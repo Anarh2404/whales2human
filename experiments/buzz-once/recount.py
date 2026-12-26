@@ -148,7 +148,7 @@ if __name__ == "__main__":
     print(f"all-case mean {mean:.8f} m, fixed half {mean/2:.8f} m,",
           "misses", sum(v <= 0 for _, _, v in cases))
     print("omit_B_hunt(chronological) dropped cases maximum minimum_m maximum_m")
-    for i, hunt in enumerate([None] + sorted(counts)):
+    for i, hunt in enumerate([None] + sorted(b.hunts)):
         kept = [c for c in cases if c[1] != hunt]
         n, low, high = bounds(kept)
         print(i or "none", counts[hunt], len(kept), n, f"{low:.8f}", f"{high:.8f}")

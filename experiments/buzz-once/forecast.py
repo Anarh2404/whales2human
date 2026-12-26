@@ -162,8 +162,8 @@ def before(tracks, recipient, scored):
               f"gain={np.mean(values):+.5f} m^2" if values else "unresolved")
 
 
-def report(tracks, delay):
-    b, *senders = tracks
+def report(tracks, b, delay, diagnostic):
+    senders = [tag for tag in tracks if tag != b]
     counts = Counter()
     all_ticks = [d for a in senders
                  for d in candidates(tracks[a], tracks[b], a, delay, counts)]
@@ -194,7 +194,7 @@ def report(tracks, delay):
     worst = scored[gains.argmin()]
     print(f"  largest loss #{worst[0]} A={worst[1].sender} "
           f"signed forecast error (actual minus baseline)={error.min():+.5f} m")
-    if not delay:
+    if not delay and diagnostic:
         nearby(all_ticks, taken, scored)
         before(tracks, b, scored)
 
@@ -203,5 +203,8 @@ def forecast(data, groups):
     for offsets in groups.values():
         tracks = {name: Track(data[name][0]+offset, data[name][1])
                   for name, offset in offsets.items()}
-        for lag in (0, 120):
-            report(tracks, lag)
+        for b in tracks:
+            selected = b in {"sw03_253a", "sw18_140a"}
+            print("Original recipient" if selected else "Selection challenge")
+            for lag in (0, 120):
+                report(tracks, b, lag, selected)

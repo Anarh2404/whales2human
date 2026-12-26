@@ -2,7 +2,7 @@
 from bisect import bisect_right
 from collections import Counter
 from dataclasses import dataclass
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from itertools import permutations
 from pathlib import Path
 import runpy
@@ -14,7 +14,23 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "buzz-hunt-control/score.py"
 if sha256(SOURCE.read_bytes()).hexdigest() != "43008733b3b99befd4067833e0da8c1ed7281e329635d772ff7fcdc6dbb68bf7":
     raise ValueError("Use #3156 score.py from 779d95d315")
-audit = runpy.run_path(str(SOURCE))  # checks the parent, read() verifies clall.txt
+audit = runpy.run_path(str(SOURCE))  # checks the parent
+
+
+def read(path, groups):
+    """Same input as #3156, now also keeping the Azores pair for forecasts."""
+    rows = {tag: [] for tags in groups.values() for tag in tags}
+    with path.open("rb") as f:
+        if file_digest(f, "sha256").hexdigest() != audit["parent"]["SHA"]["clall.txt"]:
+            raise ValueError("Check clall.txt against S429C")
+        f.seek(0)
+        next(f)
+        for line in f:
+            _, t, name, z = line.split()
+            tag = name[1:-1].decode("ascii")
+            if tag in rows:
+                rows[tag].append((float(t), float(z)))
+    return {tag: np.array(sorted(values)).T for tag, values in rows.items()}
 
 
 @dataclass(frozen=True, order=True)
@@ -109,11 +125,12 @@ def summarize(name, rows, details=False):
 
 
 def main(path):
-    data = audit["read"](path)
+    dates = [*audit["DATES"], "2021-08-03 Azores"]
+    groups = {d: audit["parent"]["NEAR"][d] for d in dates}
+    data = read(path, groups)
     print("S429C marks", *(f"{tag}={len(t)}" for tag, (t, _) in data.items()))
-    groups = {d: audit["parent"]["NEAR"][d] for d in audit["DATES"]}
     runs = {a[-4:]+">"+b[-1]: cases(data, d, a, b)
-            for d, tags in groups.items() for a, b in permutations(tags, 2)}
+            for d in audit["DATES"] for a, b in permutations(groups[d], 2)}
     if list(map(len, runs.values())) != audit["EXPECTED"]:
         raise ValueError("Reconcile counts with #3156 before proceeding")
     for name, rows in runs.items():

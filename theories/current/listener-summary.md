@@ -36,6 +36,8 @@
 
 **Buzz depth, 26 December 2026.** In the [within-hunt audit of T-2061](../../experiments/buzz-hunt-control/README.md), the three directions selected for apparent approaches kept +3.86 to +6.99 m at the same depth order. Matching hunt phase reduced all three. They share two recipients on two reused dates. The next test needs measured arrivals and the recipient's pursuit history.
 
+**Counting each swim once, 27 December 2026.** [The strongest local buzz comparison](../failed/buzz-once.md) kept at least +2.65 m across all largest selections of separate minutes off Dominica. Omitting one hunt allowed +1.14 m, below the planned half. Adjusting the forecast two metres toward the companion’s depth beat earlier swimming and a delayed cue for five of seven recipients on three reused dates. Choose recipients in advance and verify arrivals on new pairs.
+
 ## What does recur: companions hunt at the same times
 
 Most near companions hunt in the same minutes (+.39, [T-1351](hunt-together.md)) and often begin together. In 14 of 38 such starts the second whale had left the surface before either of the two clicked ([T-1362](first-click-cue.md)). The other 24 pairings give [22 distinct later starts against 14.93 shifted](first-click-cue.md#counting-each-possible-follower-once), an unresolved excess. Whales of one place and hour share [course, depth and pace](../../discoveries/shared-hour.md). So the others of an hour foretell a little of what one whale does, and no page shows that sound is the reason.

@@ -1,4 +1,4 @@
-S429C marks sw03_253a=35132 sw03_253b=55756 sw03_253c=30184 sw18_140a=73166 sw18_140b=64724
+S429C marks sw03_253a=35132 sw03_253b=55756 sw03_253c=30184 sw18_140a=73166 sw18_140b=64724 sw21_215a=55700 sw21_215b=28300
 sw03_253a -> sw03_253b ticks 1932 A runs 103
   outside/hunts/depth/past/follow-up/kept 0 0 36 0 4 63
 sw03_253a -> sw03_253c ticks 976 A runs 103
@@ -49,6 +49,7 @@ Primary half threshold +2.18957
 140b>a excluding near starts n=84 all=+4.17421 max_n=65 range=[+2.36563,+9.31335] early=+6.18661 near_starts=0
 140b>a A-20s n=97 all=+1.69480 max_n=75 range=[-0.87032,+5.10260] early=+3.00259 near_starts=5
 140b>a A+20s n=94 all=+2.90736 max_n=75 range=[+0.55765,+6.06668] early=+2.09367 near_starts=5
+Original recipient
 sw03_253a delay=0 grid=7801 cue=218 screened_out=124 under_five=11 supported=83 overlap=30 issued=53 missing=5 scored=48
   prior toward=+2.35484 m next toward=+18.01713 m baseline MSE=1256.03997 adjusted MSE=1243.20902 gain=+12.83095 m^2
   omitted histories in order (n:gain) 9:+14.60510 4:+13.41657 6:+14.40763 6:+16.44252 10:-4.00399 7:+24.42916 6:+9.29131
@@ -66,6 +67,29 @@ sw03_253a delay=120 grid=7801 cue=217 screened_out=132 under_five=10 supported=7
   omitted histories in order (n:gain) 10:-6.26355 6:+4.69297 9:-7.89842 6:-9.17194 7:-13.83970 6:+0.19933 2:-18.11045
   losses or ties by issue number 1 3 4 5 7 11 12 13 15 17 18 19 20 22 27 31 34 35 38 40 42 45 46 47
   largest loss #13 A=sw03_253c signed forecast error (actual minus baseline)=-85.76563 m
+Selection challenge
+sw03_253b delay=0 grid=7801 cue=227 screened_out=126 under_five=13 supported=88 overlap=25 issued=63 missing=5 scored=58
+  prior toward=+3.84721 m next toward=+10.30512 m baseline MSE=1387.83133 adjusted MSE=1373.13506 gain=+14.69628 m^2
+  omitted histories in order (n:gain) 8:+17.77708 5:+15.52522 10:+17.01997 7:+10.53448 11:+17.01140 10:+12.98448 7:+12.26678
+  losses or ties by issue number 2 3 4 6 8 10 11 17 20 22 24 29 32 34 36 37 42 43 45 47 52 53 56 57 61 62
+  largest loss #45 A=sw03_253a signed forecast error (actual minus baseline)=-127.81723 m
+sw03_253b delay=120 grid=7801 cue=226 screened_out=131 under_five=15 supported=80 overlap=25 issued=55 missing=1 scored=54
+  prior toward=-3.56802 m next toward=+5.82053 m baseline MSE=1534.05436 adjusted MSE=1539.19105 gain=-5.13669 m^2
+  omitted histories in order (n:gain) 7:-8.51043 6:-8.06413 8:-4.65417 5:-3.83746 11:-17.34001 10:-2.37769 7:+7.98185
+  losses or ties by issue number 1 2 3 5 10 15 17 18 19 20 21 23 25 27 29 31 34 38 39 40 41 46 47 49 50 52 54 55
+  largest loss #39 A=sw03_253a signed forecast error (actual minus baseline)=-170.74512 m
+Selection challenge
+sw03_253c delay=0 grid=7080 cue=137 screened_out=77 under_five=20 supported=40 overlap=16 issued=24 missing=1 scored=23
+  prior toward=-2.16772 m next toward=+20.03076 m baseline MSE=1460.98373 adjusted MSE=1444.75242 gain=+16.23131 m^2
+  omitted histories in order (n:gain) 3:+14.38422 1:+19.42043 3:+39.84475 5:+30.92167 7:-1.69983 4:-9.19057
+  losses or ties by issue number 3 4 7 8 9 10 11 13 15 18 20 23
+  largest loss #7 A=sw03_253b signed forecast error (actual minus baseline)=-55.37445 m
+sw03_253c delay=120 grid=7080 cue=138 screened_out=81 under_five=13 supported=44 overlap=19 issued=25 missing=0 scored=25
+  prior toward=+16.70777 m next toward=+24.14039 m baseline MSE=2324.12773 adjusted MSE=2268.15572 gain=+55.97201 m^2
+  omitted histories in order (n:gain) 3:+61.75329 1:+60.21401 2:+52.69295 4:+61.09260 8:+46.16300 6:+47.87407 1:+58.45134
+  losses or ties by issue number 1 4 7 10 11 16 17 18 20 21 25
+  largest loss #18 A=sw03_253b signed forecast error (actual minus baseline)=-94.14445 m
+Original recipient
 sw18_140a delay=0 grid=5306 cue=173 screened_out=76 under_five=14 supported=83 overlap=17 issued=66 missing=5 scored=61
   prior toward=+2.94872 m next toward=+15.59208 m baseline MSE=1989.57471 adjusted MSE=1957.02722 gain=+32.54749 m^2
   omitted histories in order (n:gain) 1:+31.05948 4:+34.09324 8:+38.17890 9:+45.31509 12:+35.35014 6:+34.35589 11:+33.88480 10:+7.74621
@@ -83,3 +107,36 @@ sw18_140a delay=120 grid=5306 cue=173 screened_out=85 under_five=9 supported=79 
   omitted histories in order (n:gain) 1:-39.19606 4:-42.52379 5:-46.76130 12:-38.30097 13:-50.22486 8:-38.40615 9:-50.48653 6:-36.10020
   losses or ties by issue number 1 3 5 6 9 11 13 14 17 18 19 22 24 28 29 30 31 32 33 35 38 39 40 42 43 44 45 46 50 51 53 54 55 56 57 59 60 61 62
   largest loss #22 A=sw18_140b signed forecast error (actual minus baseline)=-98.15210 m
+Selection challenge
+sw18_140b delay=0 grid=5306 cue=164 screened_out=69 under_five=19 supported=76 overlap=12 issued=64 missing=2 scored=62
+  prior toward=-1.76117 m next toward=+15.21532 m baseline MSE=2100.88939 adjusted MSE=2085.29981 gain=+15.58958 m^2
+  omitted histories in order (n:gain) 4:+14.26804 4:+9.05715 8:+12.25169 13:+13.58146 9:+24.40317 9:+15.78552 10:+17.47358 5:+18.37381
+  losses or ties by issue number 1 2 5 10 12 14 20 21 24 25 27 33 35 36 37 39 40 41 43 46 50 52 55 57 59 61 62
+  largest loss #55 A=sw18_140a signed forecast error (actual minus baseline)=-117.88461 m
+sw18_140b delay=120 grid=5306 cue=163 screened_out=72 under_five=13 supported=78 overlap=10 issued=68 missing=2 scored=66
+  prior toward=+1.40009 m next toward=+14.87104 m baseline MSE=2565.28302 adjusted MSE=2561.28860 gain=+3.99442 m^2
+  omitted histories in order (n:gain) 2:-3.66181 5:-2.22776 10:+6.52376 14:+0.73203 11:+27.38843 10:-5.20511 9:+9.34149 5:+1.06447
+  losses or ties by issue number 3 5 10 11 12 15 16 18 22 24 25 26 31 32 34 38 39 40 41 42 43 44 47 48 54 55 56 59 61 63 64
+  largest loss #59 A=sw18_140a signed forecast error (actual minus baseline)=-116.99106 m
+Selection challenge
+sw21_215a delay=0 grid=6025 cue=21 screened_out=15 under_five=1 supported=5 overlap=1 issued=4 missing=1 scored=3
+  prior toward=+53.77748 m next toward=+38.58237 m baseline MSE=3021.56320 adjusted MSE=3077.61361 gain=-56.05041 m^2
+  omitted histories in order (n:gain) 2:-259.28878 1:+45.56877
+  losses or ties by issue number 2 4
+  largest loss #4 A=sw21_215b signed forecast error (actual minus baseline)=-63.82219 m
+sw21_215a delay=120 grid=6025 cue=21 screened_out=17 under_five=2 supported=2 overlap=0 issued=2 missing=0 scored=2
+  prior toward=+6.79701 m next toward=-4.16144 m baseline MSE=612.95896 adjusted MSE=670.31498 gain=-57.35603 m^2
+  omitted histories in order (n:gain) 1:-140.78550 1:+26.07345
+  losses or ties by issue number 2
+  largest loss #2 A=sw21_215b signed forecast error (actual minus baseline)=-34.19638 m
+Selection challenge
+sw21_215b delay=0 grid=6025 cue=30 screened_out=17 under_five=2 supported=11 overlap=1 issued=10 missing=0 scored=10
+  prior toward=+16.55941 m next toward=+31.48564 m baseline MSE=6098.33867 adjusted MSE=5977.34746 gain=+120.99120 m^2
+  omitted histories in order (n:gain) 2:-10.03304 2:+155.58452 1:+124.96516 3:+175.40560 1:+121.09662 1:+160.30590
+  losses or ties by issue number 3 6 8 10
+  largest loss #10 A=sw21_215a signed forecast error (actual minus baseline)=-57.21027 m
+sw21_215b delay=120 grid=6025 cue=30 screened_out=19 under_five=1 supported=10 overlap=0 issued=10 missing=1 scored=9
+  prior toward=+34.78244 m next toward=+33.23165 m baseline MSE=1111.95663 adjusted MSE=1099.60626 gain=+12.35036 m^2
+  omitted histories in order (n:gain) 1:-0.85141 2:+48.01490 1:+2.66100 3:-32.54880 2:+41.33213
+  losses or ties by issue number 2 3 6 9 10
+  largest loss #10 A=sw21_215a signed forecast error (actual minus baseline)=-37.53894 m
