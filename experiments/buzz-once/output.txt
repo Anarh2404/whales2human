@@ -1,0 +1,71 @@
+S429C marks sw03_253a=35132 sw03_253b=55756 sw03_253c=30184 sw18_140a=73166 sw18_140b=64724
+sw03_253a -> sw03_253b ticks 1932 A runs 103
+  outside/hunts/depth/past/follow-up/kept 0 0 36 0 4 63
+sw03_253a -> sw03_253c ticks 976 A runs 103
+  outside/hunts/depth/past/follow-up/kept 31 25 12 0 3 32
+sw03_253b -> sw03_253a ticks 1891 A runs 177
+  outside/hunts/depth/past/follow-up/kept 85 8 27 1 5 51
+sw03_253b -> sw03_253c ticks 1006 A runs 177
+  outside/hunts/depth/past/follow-up/kept 109 23 18 0 0 27
+sw03_253c -> sw03_253a ticks 933 A runs 134
+  outside/hunts/depth/past/follow-up/kept 2 69 19 3 1 40
+sw03_253c -> sw03_253b ticks 976 A runs 134
+  outside/hunts/depth/past/follow-up/kept 2 56 33 1 1 41
+sw18_140a -> sw18_140b ticks 1955 A runs 205
+  outside/hunts/depth/past/follow-up/kept 43 34 29 3 3 93
+sw18_140b -> sw18_140a ticks 2025 A runs 176
+  outside/hunts/depth/past/follow-up/kept 3 40 36 0 4 93
+253a>b n=63 all=+0.95680 max_n=47 range=[-0.87187,+1.25910] early=+0.67864 near_starts=5
+  early misses a1 a4 a8 a11 a15 a26 a29 a31 a38 a41 a42 a43 a44 a50 a51 a52 a53 a62
+  omitted hunt:n:remaining max_n:min:max 1:12:38:-0.83550:+1.63546 2:6:42:-1.36422:+1.02043 3:15:37:-1.77353:+0.66896 4:6:44:-1.56663:+0.54448 5:7:40:+1.61084:+4.11473 6:7:41:-0.06036:+1.22724 7:10:40:-2.10572:-0.33888
+253a>c n=32 all=-2.71620 max_n=24 range=[-3.98458,-1.61393] early=-1.72665 near_starts=4
+  early misses a3 a8 a9 a14 a15 a22 a24 a26 a27 a28 a29
+  omitted hunt:n:remaining max_n:min:max 1:5:21:-4.68599:-2.15359 2:4:20:-4.55209:-1.70732 3:5:20:-4.02397:-2.12005 4:6:21:-4.50843:-3.24605 5:8:17:-0.86791:+2.40403 6:4:21:-4.70434:-2.12385
+253b>a n=51 all=+2.85231 max_n=36 range=[+0.09706,+3.88685] early=+2.94483 near_starts=4
+  early misses b1 b5 b6 b7 b10 b12 b14 b15 b16 b17 b24 b31 b33 b36 b37 b47 b49 b51
+  omitted hunt:n:remaining max_n:min:max 1:16:25:+2.76455:+7.37093 2:6:32:+0.25255:+2.50773 3:10:29:-1.30723:+2.82810 4:5:33:+1.07462:+5.14161 5:5:33:-1.43353:+1.75529 6:4:33:-0.36436:+3.74083 7:5:31:+0.17889:+4.57994
+253b>c n=27 all=+2.79890 max_n=16 range=[-5.03279,-1.45840] early=-3.36641 near_starts=3
+  early misses b1 b9 b11 b12 b13 b16 b24 b25 b27
+  omitted hunt:n:remaining max_n:min:max 1:5:13:-7.75243:-4.76133 2:5:14:-4.89696:-0.97069 3:1:15:-2.06901:+1.74366 4:4:13:-2.80662:+1.29454 5:8:13:-11.16617:-9.28900 6:4:12:-1.71687:+3.04897
+253c>a n=40 all=+0.82340 max_n=30 range=[+0.08822,+3.20581] early=+2.13585 near_starts=3
+  early misses c2 c9 c10 c11 c15 c19 c23 c29 c31 c33 c34 c36 c39 c40
+  omitted hunt:n:remaining max_n:min:max 2:3:28:+0.55786:+2.83146 3:6:26:-0.58090:+2.89544 4:9:24:-0.25204:+3.24845 5:13:20:+0.27397:+2.40026 6:9:22:+0.48358:+4.73484
+253c>b n=41 all=-2.60720 max_n=31 range=[-2.36778,-0.84367] early=-1.42887 near_starts=1
+  early misses c4 c6 c10 c11 c14 c16 c22 c24 c27 c30 c31 c32 c33 c39 c41
+  omitted hunt:n:remaining max_n:min:max 2:5:28:-2.33353:-1.70065 3:8:26:-1.18223:+0.37815 4:6:26:-3.95447:-2.39973 5:12:22:-0.82542:+1.13045 6:10:22:-3.47967:-1.33206
+140a>b n=93 all=-0.92106 max_n=79 range=[-4.05349,+0.52794] early=-0.32332 near_starts=8
+  early misses a1 a2 a5 a8 a9 a12 a17 a19 a25 a30 a31 a33 a34 a35 a36 a37 a38 a42 a43 a45 a46 a48 a49 a52 a54 a57 a58 a63 a64 a68 a71 a72 a74 a75 a76 a79 a81 a83 a85 a89 a90 a93
+  omitted hunt:n:remaining max_n:min:max 1:6:73:-3.91165:+1.04633 2:10:72:-3.54782:+0.49896 3:13:69:-4.93394:-1.21368 4:18:62:-3.36952:+1.74351 5:13:68:-4.85485:-0.28252 6:13:68:-4.29281:+0.47975 7:11:69:-4.60508:+0.57493 8:9:72:-2.93674:+1.41952
+140b>a n=93 all=+4.37915 max_n=72 range=[+2.65441,+9.13639] early=+5.58457 near_starts=9
+  early misses b8 b9 b18 b20 b23 b32 b35 b38 b39 b42 b45 b46 b48 b50 b54 b56 b61 b63 b64 b67 b68 b69 b72 b78 b82 b91
+  min b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b15 b17 b19 b20 b21 b23 b25 b27 b28 b29 b31 b32 b33 b35 b37 b38 b39 b41 b42 b43 b44 b45 b46 b48 b50 b52 b53 b55 b56 b57 b58 b59 b60 b61 b62 b63 b64 b66 b67 b68 b69 b71 b72 b74 b75 b76 b77 b78 b80 b81 b82 b83 b84 b85 b87 b89 b90 b91 b93
+  max b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b14 b15 b17 b18 b20 b21 b24 b25 b26 b28 b29 b30 b32 b34 b35 b36 b38 b39 b41 b42 b43 b44 b45 b47 b49 b51 b52 b53 b54 b56 b57 b58 b59 b60 b61 b62 b63 b65 b66 b67 b68 b69 b71 b72 b74 b75 b76 b77 b78 b79 b81 b82 b83 b84 b85 b86 b88 b90 b92 b93
+  contrast by case in metres +6.568 +17.214 +6.316 +28.856 +5.704 +29.180 +27.502 -1.799 -15.809 +17.405 +2.120 +19.670 +6.652 +40.992 +12.706 +53.162 +15.770 -15.875 -67.457 -3.480 +7.205 -28.370 -54.307 -13.493 +28.702 +3.797 -31.196 +30.359 +36.091 +3.478 -15.170 -30.350 +12.628 +16.374 -12.405 +22.291 +13.178 -16.768 -1.588 +40.242 +27.954 -25.098 +35.025 +8.373 -0.612 -38.809 +1.674 -21.764 +11.187 -42.757 +8.148 +19.481 +1.787 -8.106 -26.496 -39.821 +18.290 +12.912 +28.114 +23.654 -31.266 +5.625 -11.700 -17.294 +21.596 +37.449 -2.107 -8.691 -3.636 -30.298 +1.231 -27.896 +48.376 +36.057 +10.997 +29.191 +19.958 -21.890 +6.359 -7.245 +23.803 -23.771 +24.864 +44.652 +55.583 +34.928 -16.463 +2.001 -11.248 +22.980 -15.923 -2.320 +24.129
+  omitted hunt:n:remaining max_n:min:max 2:3:69:+2.33361:+9.09742 3:5:67:+1.51753:+8.48323 4:12:63:+3.23080:+9.27493 5:17:61:+3.38331:+9.27492 6:18:59:+4.61675:+10.10781 7:7:65:+2.67093:+9.85097 8:16:59:+2.53305:+9.78412 9:15:61:+1.14355:+7.28873
+253bc>a n=91 all=+1.96048 max_n=59 range=[-2.68109,+2.24706] early=+1.47048 near_starts=7
+  early misses b1 b5 b6 b7 b10 b12 b14 b15 b16 b17 c2 b24 b31 c9 b33 b36 c10 c11 c15 c19 c23 c31 c33 c34 c36 c39 c40 b47 b49 b51
+  omitted hunt:n:remaining max_n:min:max 1:16:48:-1.92843:+3.68591 2:9:53:-2.65326:+1.81282 3:16:50:-3.60081:+1.42376 4:14:51:-2.05368:+2.35710 5:18:49:-2.56607:+1.23139 6:13:49:-3.04634:+2.77736 7:5:54:-2.89135:+2.49312
+Primary half threshold +2.18957
+140b>a excluding near starts n=84 all=+4.17421 max_n=65 range=[+2.36563,+9.31335] early=+6.18661 near_starts=0
+140b>a A-20s n=97 all=+1.69480 max_n=75 range=[-0.87032,+5.10260] early=+3.00259 near_starts=5
+140b>a A+20s n=94 all=+2.90736 max_n=75 range=[+0.55765,+6.06668] early=+2.09367 near_starts=5
+sw03_253a delay=0 grid=7801 cue=218 screened_out=124 under_five=11 supported=83 overlap=30 issued=53 missing=5 scored=48
+  prior toward=+2.35484 m next toward=+18.01713 m baseline MSE=1256.03997 adjusted MSE=1243.20902 gain=+12.83095 m^2
+  omitted histories in order (n:gain) 9:+14.60510 4:+13.41657 6:+14.40763 6:+16.44252 10:-4.00399 7:+24.42916 6:+9.29131
+  losses or ties by issue number 3 4 5 8 9 11 12 15 16 18 19 20 22 23 25 26 30 31 34 37 42 44 45 46 49 50 51
+  largest loss #46 A=sw03_253c signed forecast error (actual minus baseline)=-66.88447 m
+sw03_253a delay=120 grid=7801 cue=217 screened_out=132 under_five=10 supported=75 overlap=26 issued=49 missing=3 scored=46
+  prior toward=+5.36351 m next toward=+11.43211 m baseline MSE=1006.57015 adjusted MSE=1013.90900 gain=-7.33885 m^2
+  omitted histories in order (n:gain) 10:-6.26355 6:+4.69297 9:-7.89842 6:-9.17194 7:-13.83970 6:+0.19933 2:-18.11045
+  losses or ties by issue number 1 3 4 5 7 11 12 13 15 17 18 19 20 22 27 31 34 35 38 40 42 45 46 47
+  largest loss #13 A=sw03_253c signed forecast error (actual minus baseline)=-85.76563 m
+sw18_140a delay=0 grid=5306 cue=173 screened_out=76 under_five=14 supported=83 overlap=17 issued=66 missing=5 scored=61
+  prior toward=+2.94872 m next toward=+15.59208 m baseline MSE=1989.57471 adjusted MSE=1957.02722 gain=+32.54749 m^2
+  omitted histories in order (n:gain) 1:+31.05948 4:+34.09324 8:+38.17890 9:+45.31509 12:+35.35014 6:+34.35589 11:+33.88480 10:+7.74621
+  losses or ties by issue number 5 6 8 11 12 14 16 19 20 24 25 28 30 31 32 33 35 43 44 46 48 50 53 56 58 65
+  largest loss #24 A=sw18_140b signed forecast error (actual minus baseline)=-115.67741 m
+sw18_140a delay=120 grid=5306 cue=173 screened_out=85 under_five=9 supported=79 overlap=17 issued=62 missing=4 scored=58
+  prior toward=-8.62788 m next toward=+3.31995 m baseline MSE=1952.82816 adjusted MSE=1995.44424 gain=-42.61608 m^2
+  omitted histories in order (n:gain) 1:-39.19606 4:-42.52379 5:-46.76130 12:-38.30097 13:-50.22486 8:-38.40615 9:-50.48653 6:-36.10020
+  losses or ties by issue number 1 3 5 6 9 11 13 14 17 18 19 22 24 28 29 30 31 32 33 35 38 39 40 42 43 44 45 46 50 51 53 54 55 56 57 59 60 61 62
+  largest loss #22 A=sw18_140b signed forecast error (actual minus baseline)=-98.15210 m
