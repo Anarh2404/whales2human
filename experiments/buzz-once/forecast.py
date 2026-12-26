@@ -16,7 +16,9 @@ class Track:
         first, last = first[keep], last[keep]
         self.tenth = t[first+10]
         # At five seconds of age even a possible continuation is resolved.
-        self.ends = t[last[np.r_[t[first[1:]] - t[last[:-1]] > 1, True]]] if len(last) else t[:0]
+        split = t[first[1:]] - t[last[:-1]] > 1
+        self.onsets = t[first[np.r_[True, split]]] if len(first) else t[:0]
+        self.ends = t[last[np.r_[split, True]]] if len(last) else t[:0]
 
     def depth(self, t):
         i = np.searchsorted(self.t, t) - 1
@@ -55,6 +57,24 @@ class Decision:
     past: float
     prediction: float
     observed: float
+    cell: tuple
+    features: tuple
+    cue: bool
+
+    def gain(self):
+        error = self.sign * (self.observed - self.prediction)
+        return error**2 - (error-2)**2
+
+
+def check_history(a, b, g, delay, v, keys, change):
+    """Replace both futures at issue, including marks right on the boundary."""
+    now = g[-1]
+    b = b.truncated(now)
+    w, k = features(a.truncated(now), b, g, delay)
+    np.testing.assert_array_equal(w, v[:len(g)])
+    np.testing.assert_array_equal(k, keys[:len(g)])
+    done = g+60 <= now
+    np.testing.assert_array_equal(b.depth(g[done]+60)-w[done, 0], change[:len(g)][done])
 
 
 def candidates(a, b, sender, delay, counts):
@@ -72,28 +92,82 @@ def candidates(a, b, sender, delay, counts):
         ha, hb, side, flag, _, cue = keys[i]
         previous = pool[ha, hb, side, flag]
         if cue:
+            check_history(a, b, g[:i+1], delay, v, keys, change)
+        if cue or delay == 0:
             ids = [j for j in previous if g[j]+60 <= g[i] and np.isfinite(change[j])]
             if len(ids) < 5:
-                counts["under_five"] += 1
+                counts["under_five"] += int(cue)
             else:
                 distance = np.abs(v[ids]-v[i]).sum(axis=1)
                 order = np.lexsort((-g[ids], distance))
                 nearest = np.array(ids)[order[:5]]
-                # Features and eligibility must survive removing all later marks.
-                now = g[i]
-                w, k = features(a.truncated(now), b.truncated(now), g[i:i+1], delay)
-                np.testing.assert_array_equal(w[0], v[i])
-                np.testing.assert_array_equal(k[0], keys[i])
-                yield Decision(now, sender, hb, side, side*v[i, 1],
-                               change[nearest].mean(), change[i])
+                yield Decision(g[i], sender, hb, side, side*v[i, 1],
+                               change[nearest].mean(), change[i],
+                               (sender, ha, hb, side, flag), tuple(v[i]), bool(cue))
         previous.append(i)
+
+
+def nearby(candidates, taken, scored):
+    """Post hoc. No control can reuse an issued minute or another control."""
+    busy = [d.g for d in taken]
+    controls = defaultdict(list)
+    for d in candidates:
+        if not d.cue and np.isfinite(d.observed):
+            controls[d.cell].append(d)
+    paired = []
+    for i, d in scored:
+        def distance(c):
+            gap = sum(abs(x-y) for x, y in zip(c.features, d.features))
+            return gap+abs(c.prediction-d.prediction), abs(c.g-d.g), c.g
+
+        valid = (c for c in controls[d.cell] if abs(c.g-d.g) <= 300
+                 and all(abs(c.g-t) >= 60 for t in busy))
+        c = min(valid, key=distance, default=None)
+        if c is not None:
+            busy.append(c.g)
+            paired.append((i, d.hunt, d.gain(), c.gain()))
+    print("  matched", len(paired), "unmatched", len(scored)-len(paired))
+    if not paired:
+        return
+    _, hunt, actual, placebo = np.array(paired).T
+    delta = actual-placebo
+    print(f"  immediate={actual.mean():+.5f} nearby={placebo.mean():+.5f} "
+          f"difference={delta.mean():+.5f} m^2")
+    print("  omit each history (n:difference)", *(
+        f"{sum(hunt == h)}:{delta[hunt != h].mean():+.5f}"
+        for h in np.unique(hunt) if np.any(hunt != h)))
+    print("  issue:immediate:nearby", *(f"{i}:{a:+.3f}:{b:+.3f}" for i, _, a, b in paired))
+
+
+def before(tracks, recipient, scored):
+    """The earlier minute must end strictly before the listed A run starts."""
+    b = tracks[recipient]
+    totals = Counter()
+    gains = defaultdict(list)
+    for _, d in scored:
+        a = tracks[d.sender]
+        onset = a.onsets[np.searchsorted(a.ends, d.g-5, side="right")-1]
+        times = d.g - np.array([120., 60.])
+        z = b.depth(times)
+        if onset <= times[1]:
+            totals["overlap"] += 1
+        elif not np.all(b.history(times) == d.hunt) or not np.isfinite(z).all():
+            totals["missing"] += 1
+        else:
+            gains[d.sign*(z[1]-z[0]) > 0].append(d.gain())
+    print("  before onset: overlap", totals["overlap"], "missing", totals["missing"])
+    for direction in (True, False):
+        values = gains[direction]
+        print("  already toward" if direction else "  away or level", len(values),
+              f"gain={np.mean(values):+.5f} m^2" if values else "unresolved")
 
 
 def report(tracks, delay):
     b, *senders = tracks
     counts = Counter()
-    choices = sorted(d for a in senders
-                     for d in candidates(tracks[a], tracks[b], a, delay, counts))
+    all_ticks = [d for a in senders
+                 for d in candidates(tracks[a], tracks[b], a, delay, counts)]
+    choices = sorted(d for d in all_ticks if d.cue)
     taken = []
     for d in choices:
         if not taken or d.g >= taken[-1].g+60:
@@ -120,6 +194,9 @@ def report(tracks, delay):
     worst = scored[gains.argmin()]
     print(f"  largest loss #{worst[0]} A={worst[1].sender} "
           f"signed forecast error (actual minus baseline)={error.min():+.5f} m")
+    if not delay:
+        nearby(all_ticks, taken, scored)
+        before(tracks, b, scored)
 
 
 def forecast(data, groups):

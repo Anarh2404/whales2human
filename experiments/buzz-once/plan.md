@@ -59,3 +59,17 @@ The minimum fell below half after two deletions. The immediate forecast gained 1
 Compute the same past-only forecast at all supported ticks. Process scored immediate cases in issue order. Match each to one tick with no immediate cue on that ordered pair, observed endpoint, same two history starts, sign and B flag, within 300 s either way (the phase scale of #3156). Do not let its outcome minute overlap any issued immediate minute for B including missing follow-up, or any previously taken control. Choose minimum sum of absolute differences in the four original matching features and baseline prediction, all in metres. Break ties by closest time, then earliest. Skip unmatched cases. This retrospective pairing uses availability but never the size of the error. A control can include other cues.
 
 Report both mean squared-error gains on matched cases, the difference and the range after dropping each represented B history with matches fixed. Show all matched issue numbers and the two gains. A zero or negative difference on either date challenges specificity, as does a reversal on deletion. Check how often B was already travelling toward A's side over the minute ending at g−60, before the A run started. Use the same past-only depth lookup at g−120 and g−60, requiring both in the current B history and A onset strictly after g−60 (latest qualifying end at g). Report missing or overlapping histories and immediate gain by prior direction (>0 versus ≤0) on all scored immediate cases. This is descriptive only.
+
+## 27 December · after matching, before changing recipients
+
+The matched differences were +69.01 and +82.98 m², but the selected recipients came from favorable directions. Challenge that selection by applying the original two-metre rule and its 120 s delay unchanged to **every other recipient** on the three non-Norwegian dates of the [parent's near group](../towards-buzz/plan.md). This covers the remaining near pair without needing a separate sonar exposure mask. Use all other tags on the same date as candidate senders (including a), earliest supported cue first, alphabetical ties. The additional matching and pre-onset diagnostics above stay confined to the first two recipients.
+
+| Date | Additional B | A | Clock and shared views |
+| --- | --- | --- | --- |
+| 2003-09-10 | sw03_253b | a, c | Same as above |
+| 2003-09-10 | sw03_253c | a, b | Same as above |
+| 2018-05-20 | sw18_140b | a | Same as above |
+| 2021-08-03 | sw21_215a | b | Add 0 s, full S429C list, #1229 and #2061 |
+| 2021-08-03 | sw21_215b | a | Add 13570.05 s, same date and uses |
+
+Same digest, tag caveats and exploratory split, including both views and any continuations of the one Azores encounter. No cross-date fitting. No new scores yet for these recipients under this rule. The [parent outcome](../towards-buzz/output.txt) in the Azores is known (17 buzzes, −2.83 m). No matching [ten-gap run](../towards-buzz/both-lists-output.txt) is no proof of separate sources. No specific listed clock or sonar fault on 215a/b, but [215b may be incomplete](../buzz-marks/README.md). Neither a fresh validation nor a search for the best recipient. For each additional B, report n, mean squared error gain and the delayed gain as above. Count how many beat both zero and delay. A loss is a counterexample to a consistent advantage in these records. Missing scores leave that comparison unresolved. No filtering for favorable counts. Stop after this selection check. Independent evidence requires new synchronized observations.
