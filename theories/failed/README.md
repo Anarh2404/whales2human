@@ -1733,4 +1733,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
-
+- [T-4106 · Within-date coda click count vs. primary spectral peak frequency (mean_pk1) in S03](s03-pk1-vs-click-count.md) · @kviz781 · [#4106](https://github.com/DenisSergeevitch/whales2human/pull/4106) (`P1 = -0.0058`, `p = 0.9210`, `NOT_SUPPORTED`, reused `S03`).
