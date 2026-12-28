@@ -22,6 +22,8 @@ import detector as d  # noqa: E402
 DATES = (HERE / "dates.txt").read_text().split()  # month and day of the pairs, 29 February left out
 MONTHS = ("02", "03", "04", "05", "06", "07")
 LINE, MONTHS_UP, HOURS, PAIRS, PAIRS_A_MONTH = 16, 4, 23, 150, 20
+STRETCH = d.NEW["B"] * d.NEW["hop"] / d.RATE  # 2.000375 s, one noise level each
+FULL = int(np.ceil(HOURS * 3600 / STRETCH))  # 41,393 stretches with sound
 
 
 def verdict(up, n):
@@ -45,45 +47,49 @@ def power(folder):
             up = sum(b - a for a, b in both)
             cell += [(up, len(both)), (-up, len(both))]
         cells.append(cell)
-    for rise in (0, 10, 20, 30):
-        passed = every = 0
-        for choice in itertools.product(*cells):
-            n = np.array([c[1] for c in choice])
-            v = verdict(np.array([c[0] for c in choice]) + rise / 100 * n, n)
-            every += v is not None
-            passed += bool(v)
-        print(f"a true rise of {rise} points: {passed:,} of {every:,} mixtures of months pass the line ({100 * passed / every:.1f}%)")
+    for together in (1, 2, 6):  # neighbouring months from the same pair of years
+        blocks = [[(sum(cells[m][k][0] for m in g), [cells[m][k] for m in g]) for k in range(8)] for g in np.arange(6).reshape(-1, together)]
+        for rise in (0, 10, 20, 30):
+            passed = every = 0
+            for choice in itertools.product(*blocks):
+                up, n = np.array([c for _, g in choice for c in g]).T
+                v = verdict(up + rise / 100 * n, n)
+                every += v is not None
+                passed += bool(v)
+            print(f"{together} months together, a true rise of {rise} points: {passed:,} of {every:,} mixtures pass the line ({100 * passed / every:.1f}%)")
     for i, y in enumerate((2018, 2019, 2020, 2021)):
         up, n = sum(c[2 * i][0] for c in cells), sum(c[2 * i][1] for c in cells)
         print(f"{y + 1} less {y}: {100 * up / n:+.1f} points, {n} pairs, higher in {sum(c[2 * i][0] > 0 for c in cells)} of 6 months")
 
 
 def effort(out):
-    """A stretch of two seconds counts as sound if the noise level of the detector is not zero"""
-    rows = {}
-    for f in sorted(out.glob("202[3-9]-??-??.npz")):
-        noise = np.load(f)["NEW_noise"]
-        rows[f.stem] = round(float((noise > -29).sum() * d.NEW["B"] * d.NEW["hop"] / d.RATE / 3600), 2)
-    pd.Series(rows, name="hours").to_csv(HERE / "effort.csv", index_label="date")
-    n = [sum(min(rows.get(f"{y}-{x}", 0) for y in (2023, 2024)) >= HOURS for x in DATES if x[:2] == m) for m in MONTHS]
-    print(len(rows), "days with", round(sum(rows.values())), "hours of sound. Pairs of dates with", HOURS, "hours on both, February to July:", n, "in all", sum(n))
+    """A stretch of two seconds counts as sound if the noise level of the detector is not zero. Opens no finds"""
+    n = pd.Series({f.stem: int((np.load(f)["NEW_noise"] > -29).sum()) for f in sorted(out.glob("202[3-9]-??-??.npz"))}, name="stretches", dtype=int)
+    pd.DataFrame({"stretches": n, "hours": (n * STRETCH / 3600).round(2)}).to_csv(HERE / "effort.csv", index_label="date")
+    print(len(n), "days with", round(n.sum() * STRETCH / 3600), "hours of sound,", int((n >= FULL).sum()), "of them with", HOURS, "or more")
 
 
 def tell(out):
-    hours = pd.read_csv(HERE / "effort.csv", index_col="date").hours
-    missing = [f"{y}-{x}" for y in (2023, 2024) for x in DATES if f"{y}-{x}" not in hours.index]
+    n = pd.read_csv(HERE / "effort.csv", index_col="date").stretches
+    missing = [f"{y}-{x}" for y in (2023, 2024) for x in DATES if f"{y}-{x}" not in n.index]
     if missing:
-        raise SystemExit(f"{len(missing)} days are not there yet, nothing is told")
-    yes = lambda day: int(d.whales(d.begin(np.load(out / f"{day}.npz")["NEW_start"], d.NEW)) > 0)  # noqa: E731
-    up, n = [], []
-    for m in MONTHS:
-        days = [x for x in DATES if x[:2] == m and min(hours[f"2023-{x}"], hours[f"2024-{x}"]) >= HOURS]
+        raise SystemExit(f"{len(missing)} days are not fetched yet, nothing is told")
+    pairs = {m: [x for x in DATES if x[:2] == m and min(n[f"2023-{x}"], n[f"2024-{x}"]) >= FULL] for m in MONTHS}
+    count = [len(x) for x in pairs.values()]
+    print("pairs of dates, February to July:", count, "in all", sum(count))
+    if verdict([0] * 6, count) is None:
+        raise SystemExit("BY THE RULE: too few pairs, no answer. No finds were opened")
+
+    def yes(day):
+        return int(d.whales(d.begin(np.load(out / f"{day}.npz")["NEW_start"], d.NEW)) > 0)
+
+    up = []
+    for m, days in pairs.items():
         a, b = sum(yes(f"2023-{x}") for x in days), sum(yes(f"2024-{x}") for x in days)
-        up, n = [*up, b - a], [*n, len(days)]
-        print(f"month {m}: {len(days)} pairs, whales on {a} dates in 2023 and {b} in 2024")
-    v = verdict(up, n)
-    print(f"2024 less 2023: {100 * sum(up) / sum(n):+.1f} points on {sum(n)} pairs, higher in {sum(x > 0 for x in up)} of 6 months")
-    print("BY THE RULE:", "too few pairs" if v is None else "the rise came" if v else "the rise did not come")
+        up.append(b - a)
+        print(f"month {m}: {len(days)} pairs, whales on {a} dates in 2023 and {b} in 2024, {100 * (b - a) / len(days):+.1f} points")
+    print(f"2024 less 2023: {100 * sum(up) / sum(count):+.1f} points on {sum(count)} pairs, higher in {sum(x > 0 for x in up)} of 6 months")
+    print("BY THE RULE:", "the rise came" if verdict(up, count) else "the line was not reached")
 
 
 if __name__ == "__main__":
