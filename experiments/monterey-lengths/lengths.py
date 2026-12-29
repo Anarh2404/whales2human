@@ -235,9 +235,10 @@ def pace(loud, r, times):
         c = c.groupby("visit").sum()
         n = c.sum()
         drawn = np.array([numbers(c.iloc[r.integers(0, len(c), len(c))].sum()) for _ in range(times // 10)])
-        (a, b), low, high = numbers(n), *np.nanpercentile(drawn, (2.5, 97.5), axis=0)
+        (a, b), low, high, no = numbers(n), *np.nanpercentile(drawn, (2.5, 97.5), axis=0), 100 * (~np.isfinite(drawn)).mean(axis=0)
         print(f"{title}. Trains with loud clicks, and those with a large spacing:", ", ".join(f"{t} {n[t]} and {n[t + ' large']}" for t in ("fast", "middle", "slow")))
         print(f"   under 0.6 s a large spacing is {a:.2f} times as common as over 0.8 s (95% limits {low[0]:.2f} to {high[0]:.2f})")
+        print(f"   without an answer, because they hold no fast train or no large spacing: {no[0]:.1f}% of the drawings here, {no[1]:.1f}% in the next line")
         if title == "all days":
             print("   BY THE RULE:", "less often in fast trains" if high[0] < 1 else "open")
             print(f"   {100 * b:.0f}% of the trains with a large spacing have a pace of 0.8 s or less (95% limits {100 * low[1]:.0f} to {100 * high[1]:.0f}%). BY THE RULE:", "often" if low[1] > 0.1 else "open")

@@ -56,7 +56,7 @@ Of a day with more than 24 trains we take 24, evenly by their order.
 
 **From the trains to the share that fits one whale** ([`stay.py`](stay.py)).
 
-- We take all pairs of trains on the same hydrophone. It was changed on 13 June 2017, 7 August 2024 and 10 April 2025. The difference is that of their times, without its sign
+- We take all pairs of trains on the same hydrophone. It was changed on 13 June 2017 and on 10 April 2025, and from 7 August 2024 until then there was none. The difference is that of their times, without its sign
 - **Each pair of days weighs the same,** however many trains it has. A day with itself is such a pair too. So a pair of trains weighs 1 / (pairs of trains of the same two days with this distance in time)
 - **One whale:** its differences follow a normal curve around zero, without the sign. Their standard deviation σ, before the sign is dropped, is free, from 0.02 to 0.15 ms in steps of 0.01
 - **Two whales:** their differences are those of trains 240 to 9,600 hours apart, all hydrophones together, on a grid of 0.005 ms and smoothed with a normal curve of 0.05 ms
@@ -104,3 +104,5 @@ We repeat the count of [T-4622](../monterey-lengths/plan.md) on 2023 to 2026, it
 - **Whether a male comes back after weeks.** The length is too weak a name for that
 
 GPT-6.3 Astra checked this plan before it was public. It found that an earlier measure of ours hung on how close two times must be to count as the same, that the program left out 2016, and that we had said "stay" where we only know "the same".
+
+*Added on 29 December 2026, 23:16 UTC, before the count: [what is told beside it, and with which words](../monterey-2026/plan.md). The rules are as they were.*

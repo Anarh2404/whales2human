@@ -69,3 +69,5 @@ After a review by GPT-6.3 Astra, which stopped the first version. The measure, t
 4. The program had rounded the hours before it compared them with 23. Now it counts stretches
 5. At 22:56 UTC the program had begun by mistake to fetch the first of these days. It was stopped within two minutes and had written nothing
 6. The second test had borrowed the dates of the first. It has its own now, and ends if the instrument is changed
+
+*Added on 29 December 2026, 23:16 UTC, before the count: [what is told beside it, and with which words](../monterey-2026/plan.md). The rules are as they were.*
