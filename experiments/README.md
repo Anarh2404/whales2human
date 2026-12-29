@@ -59474,6 +59474,10 @@ python3 -I experiments/spread_challenge.py "$D" "$D/main"
 Expect slope +0.716 ms and positive grid examples for all four
 targets at 1450 m/s. The search stops at the first positive row.
 
+## T-4908 · Advance warning at another buoy
+
+[Result](../theories/current/pulse-warning.md) · [Plan](pulse-warning/plan.md) · [Reproduction](pulse-warning/README.md). Run `python3 -I experiments/pulse-warning/score.py` with NumPy for 96 vs 20 timely hits in 171 attempts. Three dates contributed, five required. Run `python3 -I experiments/pulse-warning/delay.py` with the standard library for the [latency limits](pulse-warning/delay.txt).
+
 ## Four buoy rebound
 
 [T02 #608](../theories/current/arrival-rebound.md) · [plan](arrival-rebound-plan.md)
