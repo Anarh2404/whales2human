@@ -183,10 +183,10 @@ def wander(x, who, step, r):
     """The time between the pulses of each male makes a step at every midnight, up or down. A train that comes under 7 ms is lost, as it would be in the count"""
     import stay as s
 
-    walk = {w: np.cumsum(r.normal(0, step, 4000)) for w in np.unique(who)}
+    walk = {w: np.r_[0, np.cumsum(r.normal(0, step, 60))] for w in np.unique(who)}
     ms = x.ms + [walk[w][d - x.day[who == w].min()] for w, d in zip(who, x.day)]
-    x = x.assign(ms=ms)[ms >= s.LARGE].reset_index(drop=True)
-    return x.assign(cluster=s.clusters(x.day))
+    x, who = x.assign(ms=ms)[ms >= s.LARGE].reset_index(drop=True), who[ms >= s.LARGE]
+    return x.assign(cluster=s.clusters(x.day)), who
 
 
 def drift(histories=40, draws=200):
@@ -197,21 +197,26 @@ def drift(histories=40, draws=200):
     lengths = t.ms[np.r_[True, np.diff(t.day) > 0]].to_numpy()
     for days in (7, 14):
         for step in (0, 0.05, 0.1, 0.2, 0.3):
-            found, held = np.empty((histories, 2)), np.empty((histories, 2))
+            found, held, true = (np.empty((histories, 2)) for _ in range(3))
             for n in range(histories):
-                p = s.Pairs(wander(*s.made(lengths, days, r), step, r))
+                x, who = wander(*s.made(lengths, days, r, lift=False), step, r)
+                p = s.Pairs(x)
                 found[n], held[n] = p.answer(s.RULES)[:, 0], p.rules(*p.limits(s.RULES, draws))
-            a, b = np.nanmean(found, axis=0), held.mean(axis=0)
-            print(f"heard for {days} days, step of {step} ms a day: 6 to 18 hours {a[0]:.0%} found, rule 1 holds in {b[0]:.0%}; 2 to 5 days {a[1]:.0%} found, rule 2 holds in {b[1]:.0%}; both in {held.all(axis=1).mean():.0%}", flush=True)
+                true[n] = [w @ (who[p.i[k]] == who[p.j[k]]) / w.sum() if len(k) else np.nan for k, _, w, _ in (p.steps[q] for q in s.RULES)]
+            a, b, c = np.nanmean(found, axis=0), held.mean(axis=0), np.nanmean(true, axis=0)
+            print(
+                f"heard for {days} days, step of {step} ms a day: 6 to 18 hours {c[0]:.0%} in truth, {a[0]:.0%} found, rule 1 holds in {b[0]:.0%}; 2 to 5 days {c[1]:.0%} in truth, {a[1]:.0%} found, rule 2 holds in {b[1]:.0%}; both in {held.all(axis=1).mean():.0%}",
+                flush=True,
+            )
 
 
 # ---- days
 
 
 def fewer(up, dates):
-    """Points for 2024 over 2023 without each row of 28 days: the lowest and the highest, and the first day of the row"""
+    """Points for 2024 over 2023 without each row of 28 days of the calendar from 1 February to 31 July, whether all its dates count or not: the lowest and the highest, and the first day of the row"""
     n = pd.to_datetime("2023-" + pd.Series(dates)).dt.dayofyear.to_numpy()
-    p = [(100 * up[k].mean(), (pd.Timestamp("2022-12-31") + pd.Timedelta(days=int(a))).strftime("%d %B")) for a in range(n.min(), n.max() - 26) if (k := (n < a) | (n >= a + 28)).any()]
+    p = [(100 * up[k].mean(), (pd.Timestamp("2022-12-31") + pd.Timedelta(days=a)).strftime("%d %B")) for a in range(32, 186) if (k := (n < a) | (n >= a + 28)).any()]
     return min(p), max(p)
 
 
@@ -236,9 +241,9 @@ def days(scan):
         rows.append(np.subtract(two[1], two[0]))
     a = np.array(rows, float)
     up = [int(a[month == m, 0].sum()) for m in y.MONTHS]
-    print(f"{len(dates)} pairs: 2024 less 2023 {100 * a[:, 0].mean():+.1f} points, asked are +{y.LINE}. Higher in {sum(x > 0 for x in up)} months, asked are {y.MONTHS_UP}")
+    print(f"{len(dates)} pairs: 2024 less 2023 {100 * a[:, 0].mean():+.2f} points, asked are +{y.LINE}. Higher in {sum(x > 0 for x in up)} months, asked are {y.MONTHS_UP}")
     low, high = fewer(a[:, 0], dates)
-    print(f"points without any 28 days in a row: lowest {low[0]:+.1f}, without those from {low[1]}, highest {high[0]:+.1f}, without those from {high[1]}")
+    print(f"points without any 28 days in a row: lowest {low[0]:+.2f}, without those from {low[1]}, highest {high[0]:+.2f}, without those from {high[1]}")
     print(f"rows that keep the beat of a clock left out: {100 * a[:, 1].mean():+.1f} points")
     print("noise of 2024 less 2023, median of the day, mean of the month in dB: " + ", ".join(f"{m} {a[month == m, 2].mean():+.1f}" for m in y.MONTHS))
     for title, k in (("quieter", a[:, 2] < 0), ("noisier", a[:, 2] >= 0)):

@@ -3,6 +3,8 @@
 python3 made_up.py        run it in an empty folder outside the repository
 """
 
+import contextlib
+import io
 import pathlib
 
 import beside as b
@@ -107,14 +109,37 @@ def stay():
     b.others(s.large(*zip(*rows)), 300)
 
 
+def rule_three():
+    """Lengths, rule 3: three made-up tables on which the rule says yes although one visit alone carries it"""
+    import lengths as l
+
+    def one(rows):
+        q = pd.DataFrame(rows, columns=["visit", "pace", "spacing"])
+        loud = q.assign(date=q.visit.astype(str))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            l.pace(loud, np.random.default_rng(1230), 10000)
+        return [x for x in out.getvalue().splitlines() if "AGAINST" in x][0]
+
+    slow = [(v, 0.9, 8.0) for v in range(20)]
+    fast = [(0, 0.5, 8.0 if k == 0 else np.nan) for k in range(10)]
+    a, b, c = one(slow + fast), one(slow + [(0, 0.5, np.nan)] * 10), one([(0, 0.7, 8.0)] + [(v, 0.9, np.nan) for v in range(20)])
+    assert "CLAIM: open," in a and "CLAIM: open," in b and c.endswith("open, open"), (a, b, c)
+    print("lengths, rule 3: told as open if one visit alone carries it, if no fast train has a large spacing, and if there is one large spacing in all")
+
+
 def days():
     dates = list(pd.date_range("2023-02-01", "2023-07-31").strftime("%m-%d"))
     month = np.array([x[:2] for x in dates])
     low, high = b.fewer(np.where(month == "05", 1.0, 0), dates)
     assert low[0] < 2.5 and low[1] in ("01 May", "02 May", "03 May", "04 May") and 17 < high[0] < 21, (low, high)
+    some = [x for x in dates if x != "02-01"]
+    up = np.zeros(len(some))
+    up[:7], up[some.index("03-01")] = 1, -1
+    up[[i for i in range(some.index("03-02"), len(some), 6)][:24]] = 1
+    assert 100 * up.mean() > 16 and b.fewer(up, some)[0][0] < 15.5, b.fewer(up, some)
     print(f"days: a rise that stands in May alone is {100 * (month == '05').mean():.0f} points, and {low[0]:.0f} without the four weeks from {low[1]}")
 
 
 if __name__ == "__main__":
-    for f in (settings, pace, lengths, stay, days):
+    for f in (settings, pace, lengths, rule_three, stay, days):
         f()

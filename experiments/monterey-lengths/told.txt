@@ -89,4 +89,4 @@ $ ../monterey-sizes/between.py TABLES slow-trains.csv 2019-01-01 2022-12-30
 meet the screen for missed clicks: 0 trains halfway, 3 at both thirds, 1 of them in summer. In the others at most 37% of the gaps hold such a sound
 visits slower than 1.2 s among these days: 16, 16 of them with 210 of these trains, 0 of which meet the screen
 
-Since 29 December 2026 `tell` and `recount` print one line more for each table of rule 3: how many of the drawings have no answer. For the count above it is 0.0%. All other lines are as they were
+Since 30 December 2026 `tell` and `recount` print one line more for rule 3: how many of the drawings have no answer, and what the rule says if they count against it. For the count above they are 0.0%, and it says the same. All other lines are as they were

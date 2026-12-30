@@ -87,6 +87,4 @@ if __name__ == "__main__":
     visit = q.date.map(dict(zip(sorted(table.date[table.trains > 0]), np.repeat(v.index, v.days))))
     v = v[(v.log > np.log(1.2)) & (v["first"] >= first) & (v["first"] <= last)]
     own = [q[visit == i] for i in v.index]
-    print(
-        f"visits slower than 1.2 s among these days: {len(v)}, {sum(len(x) > 0 for x in own)} of them with {sum(map(len, own))} of these trains, {sum(((x.half > 0.5) | (x.thirds > 0.5)).sum() for x in own)} of which meet the screen"
-    )
+    print(f"visits slower than 1.2 s among these days: {len(v)}, {sum(len(x) > 0 for x in own)} of them with {sum(map(len, own))} of these trains, {sum(((x.half > 0.5) | (x.thirds > 0.5)).sum() for x in own)} of which meet the screen")

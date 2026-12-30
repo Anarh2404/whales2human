@@ -142,8 +142,8 @@ def choices(t):
         print(f"   {title}: " + ", ".join(f"{100 * a:.0f}% ({m})" if m else "none" for a, m in zip(p.answer(RULES)[:, 0], n)))
 
 
-def made(lengths, stay, r, males=65, trains=6, days=1460):
-    """Four made-up years, and who made each train. Males come at random moments, each is heard for `stay` days, a fifth more or less, and gives six trains on average at random moments. The time between his pulses wanders from hour to hour, and 7% of the trains are measured wrong"""
+def made(lengths, stay, r, males=65, trains=6, days=1460, lift=True):
+    """Four made-up years, and who made each train. Males come at random moments, each is heard for `stay` days, a fifth more or less, and gives six trains on average at random moments. The time between his pulses wanders from hour to hour, and 7% of the trains are measured wrong. A time under 7 ms is lifted to 7, if lift"""
     n = r.poisson(trains, r.poisson(males))
     who = np.repeat(np.arange(len(n)), n)
     come, long = r.uniform(0, days, len(n)), stay * r.uniform(0.8, 1.2, len(n))
@@ -152,7 +152,8 @@ def made(lengths, stay, r, males=65, trains=6, days=1460):
     who, hour = who[order], hour[order]
     own, drift = r.choice(lengths, len(n)), {}
     ms = own[who] + np.array([drift.setdefault((x, int(h)), r.normal(0, 0.075)) for x, h in zip(who, hour)])
-    ms = np.maximum(ms + np.where(r.random(len(ms)) < 0.93, r.normal(0, 0.035, len(ms)), r.uniform(-1, 1, len(ms))), LARGE)
+    ms = ms + np.where(r.random(len(ms)) < 0.93, r.normal(0, 0.035, len(ms)), r.uniform(-1, 1, len(ms)))
+    ms = np.maximum(ms, LARGE) if lift else ms
     day = (hour // 24).astype(int)
     return pd.DataFrame({"day": day, "hour": hour, "ms": ms, "cluster": clusters(day), "hydrophone": 0}), who
 
