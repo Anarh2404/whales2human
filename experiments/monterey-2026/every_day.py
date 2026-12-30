@@ -13,15 +13,17 @@ The columns:
 hydrophone          1 to June 2017, 2 to August 2024, 3 from April 2025, empty while none was in the water
 sound               counted, no file, or not counted: a file of a day in August or November 2024 or April 2025 on which the hydrophone was not on the sea floor, or not all day. What was found is empty if it is not `counted`
 bytes               of MBARI's file, 4,147,200,332 for a whole day
-hours               of sound
-noise               the middle of the detector's noise levels, 1,400 to 4,000 Hz, dB without a reference, only for days that we scanned
+finds_of            whose finds are counted: `authors`, the tables of Oestreich and others 2024, or `our scan`, made by our copy of their detector. The settings are those of their Table S3 for both
+hours               of sound. For our scans also stretches, the number of pieces of 2.000375 s with sound: 41,393 or more are 23 hours, which the count on El Niño asks for
+noise               the middle of the detector's noise levels, 1,400 to 4,000 Hz, dB without a reference, only for our scans
 finds, rows         of the detector, and rows of even distances by the rule of Oestreich and others 2024
 rows_on_a_clock     rows that keep the beat of a clock, minutes_with_a_clock the minutes with such a beat (../monterey-2016/clocks.py)
 whales              1 if the day has a row, by the settings of Table S3 in all years, 2016 too
 trains, pace_s      even trains of 20 clicks or more, and the mean time from click to click
-measured            trains whose sound was fetched, at most 24 of a day, with_spacing those with a time between the pulses, large those with 7 ms or more
+fetched             trains whose sound was fetched to measure the time between the pulses, at most 24 of a day. Empty for the days on which nobody tried: 10 to 31 December 2018 and 31 December 2022
+loud                those with 16 loud clicks or more. The others cannot be measured. with_spacing those of them that have a time between the pulses, large those with 7 ms or more
 visit               days with trains and no more than one day without between them have one number
-used_before         what the date had been used for before the counts of December 2026
+used_before         what the date had been used for before the counts of December 2026: the paper, or our T-4915 (days with whales in 2016), T-5004 (days with whales) and T-2734 (killer whales, with another detector, and the minutes with sperm whales round their calls)
 """
 
 import pathlib
@@ -39,7 +41,8 @@ for folder in ("monterey-sizes", "monterey-lengths", "monterey-stay", "monterey-
 DATES = pd.date_range("2015-08-01", "2026-12-01").strftime("%Y-%m-%d")
 WATER = {1: ("2015-08-01", "2017-06-12"), 2: ("2017-06-13", "2024-08-07"), 3: ("2025-04-10", "2026-12-01")}
 BUCKET = "https://pacific-sound-16khz.s3.us-west-2.amazonaws.com/?list-type=2&prefix={}/{:02d}/"
-LARGE = 7
+LARGE, CLICKS = 7, 16
+TRIED = ("2015-08-01", "2018-12-09"), ("2019-01-01", "2022-12-30")  # the days of the paper whose trains T-4622 has fetched, 2016 left out
 
 
 def files():
@@ -74,7 +77,9 @@ def scanned(folders):
             t, noise = d.begin(np.sort(z["NEW_start"]), d.NEW), z["NEW_noise"]
         noise = noise[noise > -29]
         rows, ticks, minutes, _ = clocks.judge(t)
-        out[f.stem] = dict(hours=len(noise) * y.STRETCH / 3600, noise=np.median(noise) if len(noise) else np.nan, finds=len(t), rows=rows, rows_on_a_clock=ticks, minutes_with_a_clock=minutes, whales=int(d.whales(t) > 0))
+        out[f.stem] = dict(
+            hours=len(noise) * y.STRETCH / 3600, stretches=len(noise), finds_of="our scan", noise=np.median(noise) if len(noise) else np.nan, finds=len(t), rows=rows, rows_on_a_clock=ticks, minutes_with_a_clock=minutes, whales=int(d.whales(t) > 0)
+        )
     return pd.DataFrame.from_dict(out, orient="index")
 
 
@@ -85,7 +90,8 @@ def paper(folder):
     q = pd.read_csv(HERE.parent / "monterey-2016/clocks.csv").set_index("date").rename(columns={"published": "whales", "on_a_clock": "rows_on_a_clock"})
     q["finds"] = pd.read_csv(HERE.parent / "monterey-2016/chance.csv").set_index("date").finds
     q["hours"] = count.hours(folder).reindex(q.index)
-    return q.loc[q.index.str[:4] != "2016", ["hours", "finds", "rows", "rows_on_a_clock", "minutes_with_a_clock", "whales"]]
+    q["finds_of"] = "authors"
+    return q.loc[q.index.str[:4] != "2016", ["finds_of", "hours", "finds", "rows", "rows_on_a_clock", "minutes_with_a_clock", "whales"]]
 
 
 def paces(folder):
@@ -98,16 +104,21 @@ def paces(folder):
 
 
 def spacings(folder, out):
-    """How many trains of a day were measured. Those of the paper's days are public, the others are read again from the files of the count"""
+    """How many trains of a day were fetched, loud enough and measured. Those of the paper's days are public, the others are read again from the files of the count. A day that was tried and had no train gets zeros"""
     import lengths
     import stay
 
     old = pd.read_csv(HERE.parent / "monterey-lengths/trains.csv")
-    new = lengths.read(stay.tables(pathlib.Path(folder), stay.new()), pathlib.Path(out)).rename(columns={"spacing": "spacing_ms"})
+    new = lengths.read(stay.tables(pathlib.Path(folder), stay.new()), pathlib.Path(out)).rename(columns={"spacing": "spacing_ms", "loud": "loud_clicks"})
     if set(old.date) & set(new.date):
         raise SystemExit("a day is in both tables of trains")
-    g = pd.concat([old, new]).groupby("date").spacing_ms
-    return pd.DataFrame({"measured": g.size(), "with_spacing": g.count(), "large": g.agg(lambda v: int((v >= LARGE).sum()))})
+    q = pd.concat([old, new])
+    q = q.assign(fetched=1, loud=q.loud_clicks >= CLICKS, with_spacing=q.spacing_ms.notna(), large=q.spacing_ms >= LARGE).groupby("date")[["fetched", "loud", "with_spacing", "large"]].sum()
+    paper = pd.read_csv(HERE.parent / "monterey-sizes/pace-days.csv").date
+    tried = [*stay.new(), *(d for d in paper if any(a <= d <= b for a, b in TRIED))]
+    if not q.index.isin(tried).all():
+        raise SystemExit(f"{q.index[~q.index.isin(tried)][0]} has trains, but nobody had tried it")
+    return q.reindex(sorted(tried), fill_value=0)
 
 
 def join(*parts):
@@ -132,22 +143,28 @@ def calendar(have, days, pace, spacing, used):
         raise SystemExit(f"{len(gone)} counted days have no table of trains, the first is {gone[0]}")
     q["bytes"] = have.astype("Int64")
     q = q.join(days).join(pace).join(spacing)
-    q.loc[counted, ["measured", "with_spacing", "large"]] = q.loc[counted, ["measured", "with_spacing", "large"]].fillna(0)  # a day whose table has no even train has none measured
+    short = q.fetched.notna() & (q.fetched != q.trains.clip(upper=24))
+    if short.any():
+        raise SystemExit(f"{q.index[short][0]} has {q.trains[short].iloc[0]} trains, but {q.fetched[short].iloc[0]} were fetched")
     at = np.flatnonzero((q.trains > 0).to_numpy())
     q["visit"] = pd.Series(np.cumsum(np.r_[True, np.diff(at) > 2]), q.index[at], dtype="Int64")
     q["used_before"] = pd.Series(used)
-    whole = ["finds", "rows", "rows_on_a_clock", "whales", "trains", "measured", "with_spacing", "large"]
+    whole = ["stretches", "finds", "rows", "rows_on_a_clock", "whales", "trains", "fetched", "loud", "with_spacing", "large"]
     return q.astype({c: "Int64" for c in whole}).round({"hours": 2, "noise": 1, "minutes_with_a_clock": 1, "pace_s": 3})[
-        ["hydrophone", "sound", "bytes", "hours", "noise", "finds", "rows", "rows_on_a_clock", "minutes_with_a_clock", "whales", "trains", "pace_s", "measured", "with_spacing", "large", "visit", "used_before"]
+        ["hydrophone", "sound", "bytes", "finds_of", "hours", "stretches", "noise", "finds", "rows", "rows_on_a_clock", "minutes_with_a_clock", "whales", "trains", "pace_s", "fetched", "loud", "with_spacing", "large", "visit", "used_before"]
     ]
 
 
 def before():
     """The days that had been used, so that nobody takes them for new ones"""
-    out = {d: "Oestreich and others 2024" for d in pd.read_csv(HERE.parent / "monterey-2016/clocks.csv").date}
-    out |= {d: "Oestreich and others 2024, T-4915" for d in pd.read_csv(HERE.parent / "monterey-2016/2016.csv").date}
-    q = pd.read_csv(HERE.parent / "oregon-seasons/monterey-scan.csv")
-    return out | dict.fromkeys(q.date[q.date.str[:4] == "2023"], "T-5004")
+    lists = [
+        ("Oestreich and others 2024", pd.read_csv(HERE.parent / "monterey-2016/clocks.csv").date),
+        ("T-4915", pd.read_csv(HERE.parent / "monterey-2016/2016.csv").date),
+        ("T-2734", [d for x in ("development", "test") for d in (HERE.parent / f"killer-whales-monterey/days-{x}.txt").read_text().split()]),
+        ("T-5004", pd.read_csv(HERE.parent / "oregon-seasons/monterey-scan.csv").date),
+    ]
+    q = pd.concat([pd.Series(name, list(days)) for name, days in lists])
+    return q.groupby(level=0, sort=False).agg(", ".join).to_dict()
 
 
 def make(folder, tables, out, *scans):
@@ -164,27 +181,43 @@ def make(folder, tables, out, *scans):
 
 
 def check():
-    """Made-up days: is each kind of gap told apart, is nothing measured never zero, and does the program stop where it must?"""
+    """Made-up days: is each kind of gap told apart, is nothing measured never zero, does the table alone say which days have 23 hours, and does the program stop where it must?"""
+    import days as y
+
     r = np.random.default_rng(0)
     days = pd.Index([d for d in DATES if any(a <= d <= b for a, b in WATER.values())][::3])
-    have = pd.Series(4147200332, [*days, "2024-08-20"])
-    n = len(days)
-    one = pd.DataFrame(dict(hours=24.0, noise=np.where(days >= "2023", 1.0, np.nan), finds=r.integers(0, 9, n), rows=0, rows_on_a_clock=0, minutes_with_a_clock=0.0, whales=0), days)
-    pace = pd.DataFrame(dict(trains=r.integers(0, 2, n), pace_s=0.9), days)
-    spacing = pd.DataFrame(dict(measured=1, with_spacing=0, large=0), days[pace.trains > 0])
+    have, n = pd.Series(4147200332, [*days, "2024-08-20"]), len(days)
+    stretches = np.where(days >= "2023", r.choice([y.FULL - 9, y.FULL - 1, y.FULL, 43192], n), np.nan)  # the first two are 23.00 hours when rounded, and too few
+    one = pd.DataFrame(
+        dict(finds_of="made up", hours=np.where(days >= "2023", stretches * y.STRETCH / 3600, 24.0), stretches=stretches, noise=np.where(days >= "2023", 1.0, np.nan), finds=r.integers(0, 9, n), rows=0, rows_on_a_clock=0, minutes_with_a_clock=0.0, whales=0),
+        days,
+    )
+    pace = pd.DataFrame(dict(trains=r.integers(0, 40, n) * r.integers(0, 2, n), pace_s=0.9), days)
+    tried = days[(days < "2018-12-10") | (days > "2018-12-31")]
+    spacing = pd.DataFrame(dict(fetched=pace.trains[tried].clip(upper=24), loud=0, with_spacing=0, large=0), tried)
     q = calendar(have, one, pace, spacing, {days[0]: "x"})
     assert len(q) == 4141 and q.index[0] == "2015-08-01" and q.index[-1] == "2026-12-01"
     assert q.sound["2024-08-20"] == "not counted" and q.sound["2015-08-03"] == "no file" and q.sound["2024-12-24"] == "no file" and q.sound.value_counts()["not counted"] == 1
     assert q.hydrophone["2017-06-12"] == 1 and q.hydrophone["2017-06-13"] == 2 and q.hydrophone["2024-08-07"] == 2 and pd.isna(q.hydrophone["2024-08-08"]) and pd.isna(q.hydrophone["2025-04-09"]) and q.hydrophone["2025-04-10"] == 3
     off = q[q.sound != "counted"].drop(columns=["hydrophone", "sound", "bytes", "used_before"])
-    on = q[q.sound == "counted"]
-    assert off.isna().all().all() and on[["finds", "trains", "measured", "with_spacing", "large", "whales"]].notna().all().all() and on.noise[on.index < "2023"].isna().all()
-    assert (on.measured[on.trains == 0] == 0).all() and on.visit[on.trains == 0].isna().all() and on.visit[on.trains > 0].notna().all()
+    on, counts = q[q.sound == "counted"], ["fetched", "loud", "with_spacing", "large"]
+    assert off.isna().all().all() and on[["finds", "trains", "whales"]].notna().all().all() and on.noise[on.index < "2023"].isna().all() and on.stretches[on.index < "2023"].isna().all()
+    assert on.loc[on.index.isin(tried), counts].notna().all().all() and on.loc[~on.index.isin(tried), counts].isna().all().all() and (~on.index.isin(tried)).sum() == len(days) - len(tried) > 0
+    assert on.visit[on.trains == 0].isna().all() and on.visit[on.trains > 0].notna().all()
     with tempfile.TemporaryDirectory() as t:  # what is read again is what was written
         q.to_csv(pathlib.Path(t) / "x.csv")
         again = pd.read_csv(pathlib.Path(t) / "x.csv", index_col="date")
         assert again.finds.isna().sum() == q.finds.isna().sum() and (again.finds.dropna() == q.finds.dropna().astype(float)).all()
-    for wrong in (lambda: calendar(have, one, pace.drop(days[5]), spacing, {}), lambda: calendar(have.drop(days[5]), one, pace, spacing, {}), lambda: join(one, one[:1]), lambda: calendar(have, one.drop(days[5]), pace, spacing, {})):
+        assert ((again.stretches >= y.FULL)[days] == (stretches >= y.FULL)).all() and (again.hours[days][stretches == y.FULL - 1] == 23).all()
+    fewer = spacing.copy()
+    fewer.loc[pace.trains[tried].idxmax(), "fetched"] = 1
+    for wrong in (
+        lambda: calendar(have, one, pace.drop(days[5]), spacing, {}),
+        lambda: calendar(have.drop(days[5]), one, pace, spacing, {}),
+        lambda: join(one, one[:1]),
+        lambda: calendar(have, one.drop(days[5]), pace, spacing, {}),
+        lambda: calendar(have, one, pace, fewer, {}),
+    ):
         try:
             wrong()
         except SystemExit as e:
