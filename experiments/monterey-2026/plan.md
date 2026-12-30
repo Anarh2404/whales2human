@@ -1,6 +1,6 @@
 # Four counts off Monterey on new days: what is told beside them, and with which words
 
-30 December 2026, 00:18 UTC, @lemonleks. Public before a find of these days was opened for one of the four counts. The detector had gone through 372 of the 1,159 days of 2023 to 2026.
+30 December 2026, 00:25 UTC, @lemonleks. Public before a find of these days was opened for one of the four counts. The detector had gone through 380 of the 1,159 days of 2023 to 2026.
 
 Four plans wait for the same new days. **Their rules stay as they are, and each is counted once.** This page adds what is told beside them, and fixes the first sentence for each ending.
 
@@ -15,9 +15,9 @@ GPT-6.3 Astra read the four plans on 29 December and looked for ways in which a 
 
 ## What had been seen of these days before
 
-- **163 dates of 2023, yes or no.** On 29 December, at 14:16 and 17:55 UTC, we counted them with this detector, to compare them [with Oregon](https://github.com/DenisSergeevitch/whales2human/pull/5004). We saw the share of days with whales in each month from January to August 2023, 15 to 68%. Among them are 127 of the 177 dates of 2023 that the count on El Niño uses. Its line of 16 points was public before, on 28 December at 22:38 UTC
+- **163 dates of 2023, yes or no.** On 29 December, at 14:15 and 17:55 UTC, we counted them with this detector, to compare them [with Oregon](https://github.com/DenisSergeevitch/whales2human/pull/5004). We saw the share of days with whales in each month from January to August 2023, 15 to 68%. Among them are 127 of the 177 dates of 2023 that the count on El Niño uses. Its line of 16 points was public before, on 28 December at 22:38 UTC
 - **Some days by another detector.** [T-2734](../../theories/failed/killer-whales-monterey.md) names sperm whales on 7 June 2023 and on three dates of June and July 2026, and April 2026 was open while its detector was made. [T-5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) read its minutes with whales on the days of possible killer whales. Nobody of us has looked at them by month
-- **All 347 days of 2016** in [T-4915](../monterey-2016/README.md): yes or no, the rows of clicks, their length and their pace in half seconds, and which keep the beat of a clock, with both settings. And the first 20 minutes of eleven of them in [our copy of the detector](../../tools/raven-detector/README.md)
+- **All 347 days of 2016** in [T-4915](../monterey-2016/README.md): yes or no, the number of rows of clicks, the longest row, how many had a pace rounded to 0.5 s and how many kept the beat of a clock, with both settings. And the first 20 minutes of eleven of them in [our copy of the detector](../../tools/raven-detector/README.md)
 - **The noise of all days,** and how well whales laid into the sound are found (T-2734)
 
 No date of 2024 or later has been counted with this detector. No pace of a train of the new days has been measured, and no spacing of the new days or of 2016.
@@ -42,14 +42,14 @@ No date of 2024 or later has been counted with this detector. No pace of a train
 - which single visits, left out, would change what the rule says
 - whether slow trains lack clicks, by [`between.py`](../monterey-sizes/between.py). It could read only known pieces of sound. Now it can read new ones once, writes down their digests, and gives each train to its own visit
 
-*If the rule holds and the pooled number is 1 or more, or fewer than 9,500 of its 10,000 drawings lie below 1, or one hydrophone alone is at 1 or more, the page says so in its first lines, with the numbers: then the season is not told apart from the change of the hydrophone.*
+*If the rule holds and there is no pooled number, or the pooled number is 1 or more, or fewer than 9,500 of its 10,000 drawings lie below 1, or one hydrophone alone is at 1 or more, the page says so in its first lines, with the numbers, or the missing comparison: then the season is not told apart from the change of the hydrophone.*
 
 **Lengths.** The first rule asks whether two trains of a day have the same large spacing more often than by chance. For the chance the spacings change places between the days of a season. An echo or a fault could do this, too. So we tell
 
 - the same with the spacings changing places within the season and the hydrophone. This would find a false spacing that one hydrophone gives to all its trains. **It would not find one that changes from day to day**
 - for that, the third pulse, as in T-4622 (`lengths.py pulses`), for each hydrophone apart. An echo from one place gives none. We say that it is there if the energy two spacings after the loudest pulse is above that of 975 of 1,000 drawings with the spacing of another day, on ten days or more. **A machine whose clicks come back from two walls gives one as well**
 - the control with other loud sounds, on days without even trains, for each hydrophone. For the years to 2018 none of 105 stretches had 7 ms or more. They were up to five from one day, so they are fewer than 105 independent ones. Below 60 stretches on 20 days we say that there is no control, over 5% we warn. None at all on 20 days still leaves up to 14% possible
-- what the third rule says if the drawings without an answer, because they hold no fast train or no large spacing, count against it, for each of its two parts. If no fast train at all has a large spacing, the first part is open. **The page follows this line and gives the other beside it**
+- what the third rule says if at least 976 of the same 1,000 drawings must give a finite ratio below 1 for its first part, or a share above 10% for the second. A drawing without an answer, because it holds no fast train or no large spacing, counts against that part. This stricter choice of the limits can change an answer even if every drawing has one. If no fast train at all has a large spacing, the first part is open. **The page follows this line and gives the other beside it**
 
 *Whatever these say, the page speaks of large spacings. That they are the lengths of whales rests on the reasons of T-4622, and it says so.*
 
@@ -80,18 +80,18 @@ Told beside it: the two shares with the differences between two whales from one 
 
 With too few pairs neither program opens a find. The hours of sound of all days go public before, as the plan says, those of 2026 too.
 
-*If the line is reached, but not without some four weeks or not without the clocks, the first lines say so.*
+*If the rule holds, but the difference falls below 16 points without some four weeks or without the clocks, points alone and before rounding, the first lines say so.*
 
 ## The first sentence for each ending
 
 | Count | If it holds | If not | If open |
 | --- | --- | --- | --- |
-| Pace | The trains of clicks that we can follow were faster in winter in the new years, too | In these days they were not faster in winter | In these days they were faster in winter, but the test stays open |
+| Pace | The trains of clicks that we can follow were faster in winter in the new years, too | In these days they were not faster in winter | In these days they were faster in winter, but the test stays open. If one season has no visit at all: the seasons could not be compared |
 | Lengths 1 | Large spacings that agree within a day were measured again in winter and in summer | | The new days do not show this for both seasons |
 | Lengths 2 | Among the visits with a length, the spacings were shorter (or longer) in winter | | They did not differ beyond doubt, or there were too few visits |
 | Lengths 3, first part | Large spacings are seen less often in fast trains | | Whether they are, stays open |
 | Lengths 3, second part | Among the trains with a large spacing more than one in ten has a pace of 0.8 s or less | | Whether it is more than one in ten, stays open |
-| Stay, both rules | By our model more than half of the pairs of trains with a large spacing are alike 6 to 18 hours apart, and under 40% 2 to 5 days apart. This can be another male, or the same one whose clicks have changed | | Only the first held, only the second held, or neither: which one, in these words. The second alone does not show that trains grow less alike |
+| Stay, both rules | The narrow part of our model fits more than half of the pairs of trains with a large spacing 6 to 18 hours apart, and under 40% 2 to 5 days apart. This can be another male, or the same one whose clicks have changed | | Only the first held, only the second held, or neither: which one, in these words. The second alone does not show that trains grow less alike |
 | Days | On X points more of the dates of 2024 than of 2023 the detector found rows of clicks, as foretold | Which of the two conditions failed: X points of the 16, or Y months of the four | Too few dates with sound |
 
 None of these says how many whales there are, how long one stays, that small spacings are females, or that El Niño was the reason.

@@ -312,7 +312,7 @@ def quiet(files, inputs):
 
     with ThreadPoolExecutor(6) as pool:
         q = pd.DataFrame([r for day in pool.map(one, files) for r in day], columns=["date", "second", "loud_sounds", "spacing_ms"])
-    q.round({"spacing_ms": 3}).to_csv(out, index=False)
+    q.to_csv(out, index=False)
     q = q[q.loud_sounds >= CLICKS]
     print(f"{len(q)} stretches with {CLICKS} loud sounds or more on {q.date.nunique()} days without whales: {q.spacing_ms.notna().sum()} with a spacing, {(q.spacing_ms >= LARGE).sum()} of {LARGE} ms and more")
 

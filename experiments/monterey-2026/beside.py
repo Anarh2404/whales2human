@@ -244,9 +244,9 @@ def days(scan):
     print(f"{len(dates)} pairs: 2024 less 2023 {100 * a[:, 0].mean():+.2f} points, asked are +{y.LINE}. Higher in {sum(x > 0 for x in up)} months, asked are {y.MONTHS_UP}")
     low, high = fewer(a[:, 0], dates)
     print(f"points without any 28 days in a row: lowest {low[0]:+.2f}, without those from {low[1]}, highest {high[0]:+.2f}, without those from {high[1]}")
-    print(f"rows that keep the beat of a clock left out: {100 * a[:, 1].mean():+.1f} points")
+    print(f"rows that keep the beat of a clock left out: {100 * a[:, 1].mean():+.2f} points")
     print("noise of 2024 less 2023, median of the day, mean of the month in dB: " + ", ".join(f"{m} {a[month == m, 2].mean():+.1f}" for m in y.MONTHS))
-    for title, k in (("quieter", a[:, 2] < 0), ("noisier", a[:, 2] >= 0)):
+    for title, k in (("quieter", a[:, 2] < 0), ("noisier", a[:, 2] > 0), ("as noisy", a[:, 2] == 0)):
         print(f"   pairs on which 2024 was {title}: {k.sum()}, {100 * a[k, 0].mean() if k.any() else np.nan:+.1f} points")
 
 

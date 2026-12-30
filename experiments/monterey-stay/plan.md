@@ -105,4 +105,4 @@ We repeat the count of [T-4622](../monterey-lengths/plan.md) on 2023 to 2026, it
 
 GPT-6.3 Astra checked this plan before it was public. It found that an earlier measure of ours hung on how close two times must be to count as the same, that the program left out 2016, and that we had said "stay" where we only know "the same".
 
-*Added on 29 December 2026, 23:16 UTC, before the count: [what is told beside it, and with which words](../monterey-2026/plan.md). The rules are as they were.*
+*Added on 30 December 2026, 00:25 UTC, before the count: [what is told beside it, and with which words](../monterey-2026/plan.md). The rules are as they were.*
