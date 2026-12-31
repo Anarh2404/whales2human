@@ -5,7 +5,7 @@
                                                                                                each conversation gets a number of its own
   python3 -I experiments/conversation-borders/make.py S19A.csv dialogues.csv OUT both          the two together
   … --all-tags      new numbers on every tag and not on sw061b only, where the numbers are known to start again
-  … --elsewhere 7   the control: as many borders at other codas of the same recordings, drawn with seed 7
+  … --elsewhere 7   the control: as many borders at other codas of the same recordings, drawn with seed 7. On sw061b both tables get the same ones
   … --rows 838      stop unless so many codas of S19A stand in a recording with several conversations
 
 S19A.csv can be the published table or one that mend.py (T-4592) wrote. OUT is a folder, the copies in it are called S19A.csv and dialogues.csv.
@@ -85,8 +85,10 @@ def main():
             own.sort(key=lambda i: float(rows[i]["TsTo"]))
             if len({talk[i] for i in own}) > 1:
                 several += len(own)
-                if a.elsewhere is not None:
+                if a.elsewhere is not None and not (file == "dialogues.csv" and name.startswith("sw061b")):
                     moved(talk, own, a.elsewhere, name)
+                    if file == "S19A.csv":                         # S01 takes the moved borders of this tag from here
+                        starts[rows[own[0]]["Tag"].lower()] = sorted((float(r["TsTo"]), talk[i]) for i, r in enumerate(rows) if r["Tag"] == rows[own[0]]["Tag"])
                 borders += sum(talk[x] != talk[y] for x, y in zip(own, own[1:]))
                 if a.what != "numbers":
                     first = {}

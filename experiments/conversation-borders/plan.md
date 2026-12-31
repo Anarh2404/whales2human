@@ -45,3 +45,9 @@ Nothing else changes, not even the order of the rows. A coda of S01 belongs to t
 **What this cannot show.** The same word does not make a study right, and another word does not show that a whale did anything. A "no" can stay only because the test has gone blind, as #2618 showed for T-1852. We do not check that for every "no". Where a conversation ends was decided by the people who made the table.
 
 The owner of a page hears of a changed verdict before the page changes.
+
+## Added while it ran
+
+- **31 December, 11:26 UTC, borders elsewhere.** On `sw061b` S01 now takes the moved borders from S19A, so that a program that reads both tables meets the same conversations in both. Before, each table drew its own. None of the twenty copies had been used yet, and the copies `both`, `recordings` and `numbers` stay the same byte for byte.
+- **11:26 UTC, order.** From here on the programs behind `discoveries` and `theories/current` run first. What runs stays the same.
+- **11:27 UTC, marks.** We also mark a share of random draws that is given as a count, such as 78 of 999, when it crosses one of the limits for p. T-1268 prints its tail in that way.
