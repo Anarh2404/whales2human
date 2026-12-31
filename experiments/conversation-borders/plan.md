@@ -21,7 +21,7 @@ A program that takes a recording for one conversation goes wrong here in two way
 
 **The table.** [make.py](make.py) writes a copy of S19A and one of S01's dialogues, both with two changes:
 
-1. Each conversation of the four recordings gets a recording's name, made as the tables do it elsewhere: `sw061b00_4021`, the recording and the second of its first coda.
+1. Each conversation of the four recordings gets a recording's name, made as the tables do it elsewhere: `sw061b00_4021`, the recording and the second of its first coda. (Since 12:10 UTC `sw061b00-14571`, see [the last section](#added-while-it-ran).)
 2. On `sw061b` each other whale of each conversation gets a number of its own: whale 2 of conversation 7 becomes 702, as in #2618. The wearer stays 1. On the other tags the numbers stay, because nobody has shown that they start again there.
 
 Nothing else changes, not even the order of the rows. A coda of S01 belongs to the conversation of the coda of S19A that starts nearest on the same tag. That gives every other recording of S01 exactly one conversation.
