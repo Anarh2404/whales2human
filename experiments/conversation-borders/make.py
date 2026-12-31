@@ -9,8 +9,9 @@
   python3 -I experiments/conversation-borders/make.py S19A.csv dialogues.csv OUT title         the control for programs that know a recording by its name:
                                                                                                sw061b00 is sw061b00-00000 in all its rows
   … --all-tags      new numbers on every tag and not on sw061b only, where the numbers are known to start again
-  … --elsewhere 7   the control: as many borders at other codas of the same recordings, drawn with seed 7. None stands where a conversation begins.
-                    S01 has sw061b in three recordings with 34 of its 36 borders inside them, so 34 of the 36 moved ones are there too
+  … --elsewhere 7   the control: 34 borders of sw061b, those inside a recording of both tables, stand at other codas, drawn with seed 7, the same codas
+                    in both tables. None of them stands where a conversation begins. A border where the other table changes its recording stays:
+                    two of sw061b in S19A, the two of sw100b003 in S01. So each coda has the same conversation and the same number in both tables
   … --rows 838      stop unless so many codas of S19A stand in a recording with several conversations
 
 S19A.csv can be the published table or one that mend.py (T-4592) wrote. OUT is a folder, the copies in it are called S19A.csv and dialogues.csv.
@@ -58,25 +59,17 @@ def draw(seed, name, free, cuts):
 
 
 def elsewhere(seed, long, talk, near):
-    """As many borders in each recording as before, at codas where no conversation begins"""
+    """Moves the borders that lie inside a recording of both tables to codas where no conversation begins"""
     for name, own in long[0].items():
-        real, place, new = places(own, talk[0]), {i: k for k, i in enumerate(own)}, {}
-        parts = {part: [place[near[i]] for i in codas] for part, codas in long[1].items() if part.startswith(name[:6])}
-        for part, at in parts.items():                             # these are borders in both tables
-            new[part] = draw(seed, part, {*at} - {at[0]} - real, len(places(long[1][part], talk[1])))
-        shared = set().union(*new.values())
-        both = shared | draw(seed, name, {*range(1, len(own))} - real - shared, len(real) - len(shared))
+        real, place, new = places(own, talk[0]), {i: k for k, i in enumerate(own)}, set()
+        for part, codas in long[1].items():
+            if part.startswith(name[:6]):
+                at = [place[near[i]] for i in codas]
+                new |= {at[0]} & real                              # S01 begins a recording here: this border stays
+                new |= draw(seed, part, {*at} - {at[0]} - real, len(places(codas, talk[1])))
         for k, i in enumerate(own):
-            talk[0][i] = 1000 + sum(b <= k for b in both)
-        for part, at in parts.items():                             # a conversation has the number that it has in S19A
-            for i, k in zip(long[1][part], at):
-                talk[1][i] = talk[0][own[max((b for b in new[part] if b <= k), default=at[0])]]
-    for name, codas in long[1].items():
-        if not any(name.startswith(other[:6]) for other in long[0]):
-            real = places(codas, talk[1])
-            new = draw(seed, name, {*range(1, len(codas))} - real, len(real))
-            for k, i in enumerate(codas):
-                talk[1][i] = 1000 + sum(b <= k for b in new)
+            talk[0][i] = 1000 + sum(b <= k for b in new)
+    talk[1].update({i: talk[0][n] for i, n in near.items()})       # a coda of S01 goes with its partner in S19A
 
 
 def names(name, own, rows, talk):
