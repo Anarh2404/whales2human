@@ -1,0 +1,47 @@
+# Which results change if a conversation ends where the table says it does? The plan
+
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · 31 December 2026 · an audit, no question about whales
+
+In the two public tables of Dominica, [S19A](../../SOURCES.md#s19a-retagged-deployment) and the dialogues of [S01](../../SOURCES.md#s01-dominica-dialogues), a recording is one conversation. **One recording is not.** `sw061b00` of 2 March 2015 holds 37 conversations and 838 of the 3,933 codas of S19A, more than any other whole tag. S01 has it in three parts, and a fourth recording with three conversations, `sw100b003`: 919 of 3,840 codas. The column `Bout` of S19A says where each conversation begins.
+
+The silences at its 36 borders last from 1.5 s to 46 minutes, 16 of them less than 15 s. That alone does not set them apart: on the other tags 35 of 190 neighbouring conversations are less than 15 s apart too, and there each has a recording of its own.
+
+A program that takes a recording for one conversation goes wrong here in two ways:
+
+- **The numbers.** The whales without the tag are 2, 3 and so on *anew in each conversation* ([T-2595](../../theories/current/one-name.md), @NikitaZhidkov). Whoever follows number 2 through the recording joins several whales.
+- **The silences.** A run of calls goes on over the border. And a test that slides or shuffles the calls of a recording puts them into silences where nobody called.
+
+## What is known, and what we had seen
+
+- About 50 programs have been run with the conversations apart, all on 24 December: 36 by @makifag ([#2623](https://github.com/DenisSergeevitch/whales2human/pull/2623), one word of 37 changed) and two of their own ([#2605](https://github.com/DenisSergeevitch/whales2human/pull/2605)), eleven results by @NikitaZhidkov ([#2618](https://github.com/DenisSergeevitch/whales2human/pull/2618), two of eleven can no longer be told, one is less than half as large). #2618 lists 1,814 programs that read the tables and name the number. Its next step was to read those that nobody had.
+- Today we recounted two pull requests by hand. For [T-1268](../../theories/current/switch-distribution.md) 78 of 999 slides reach the observed value on the table with joined codas cut apart, and 37 if runs end with the conversation ([#5284](https://github.com/DenisSergeevitch/whales2human/pull/5284#issuecomment-8250810244)). For [#5298](https://github.com/DenisSergeevitch/whales2human/pull/5298#issuecomment-8251535815) 20 of 20 sets of slides fail there, and 8 of 20. That is why we ask for all.
+- To try the runner we ran three commands whose answer was known: T-1268, T-1388 and T-548. No other output has been looked at.
+
+## The rules
+
+**The table.** [make.py](make.py) writes a copy of S19A and one of S01's dialogues, both with two changes:
+
+1. Each conversation of the four recordings gets a recording's name, made as the tables do it elsewhere: `sw061b00_4021`, the recording and the second of its first coda.
+2. On `sw061b` each other whale of each conversation gets a number of its own: whale 2 of conversation 7 becomes 702, as in #2618. The wearer stays 1. On the other tags the numbers stay, because nobody has shown that they start again there.
+
+Nothing else changes, not even the order of the rows. A coda of S01 belongs to the conversation of the coda of S19A that starts nearest on the same tag. That gives every other recording of S01 exactly one conversation.
+
+**Programs.** All 2,755 commands that open S19A, as listed for [T-4592](../s19a-rows/commands.csv), and the commands that [tools/rerun.py](../../tools/rerun.md) by @Danikanik finds on the pages of main at `94df19e07f` for programs that name S19A or S01's dialogues and are not in that list. Each runs fenced, on the published tables and on the copy, one process at a time, with at most 60 s (four times its usual time if we know it) and 0.9 GB. If its own checks stop it on the copy, because a count is no longer the published one, it runs on both without them.
+
+**What we read.** The runner marks an output in which a word of verdict, a p across .05, .025 or .01, or a sign moved. We read
+
+- every marked output of a program behind a page in `discoveries` or `theories/current`,
+- for a page in `theories/failed`, those in which a word changes,
+- 100 of the others by lot (Python's `random`, seed 2026), to see what the marks miss.
+
+**A changed verdict** is one where the study's own rule, fixed before its score, gives another word on the copy. For each of them we then run
+
+1. the two changes one at a time (`recordings`, `numbers`),
+2. twenty copies with as many borders at other codas of the same recordings (`--elsewhere 1` to `20`). If these change the word as often, any cut does it and not the borders,
+3. the same on the table that [mend.py](../s19a-rows/mend.py) puts right, because two faults can pull in opposite directions, as in T-1268. The 23 words that T-4592 found run there too.
+
+**What we expect.** Fewer than 2% of the commands change their word. Most of these will be tests that slide or shuffle calls inside a recording, and more of them will lose support than gain it. If no word changes, the page says so.
+
+**What this cannot show.** The same word does not make a study right, and another word does not show that a whale did anything. A "no" can stay only because the test has gone blind, as #2618 showed for T-1852. We do not check that for every "no". Where a conversation ends was decided by the people who made the table.
+
+The owner of a page hears of a changed verdict before the page changes.
