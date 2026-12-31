@@ -4,6 +4,8 @@
   python3 -I experiments/conversation-borders/make.py S19A.csv dialogues.csv OUT numbers       on the tag of 2 March 2015 (sw061b) each other whale of
                                                                                                each conversation gets a number of its own
   python3 -I experiments/conversation-borders/make.py S19A.csv dialogues.csv OUT both          the two together
+  python3 -I experiments/conversation-borders/make.py S19A.csv dialogues.csv OUT names         the control for programs that ask for "whale 2": on sw061b
+                                                                                               she is 102 everywhere, 3 is 103, and nothing else changes
   … --all-tags      new numbers on every tag and not on sw061b only, where the numbers are known to start again
   … --elsewhere 7   the control: as many borders at other codas of the same recordings, drawn with seed 7. On sw061b both tables get the same ones
   … --rows 838      stop unless so many codas of S19A stand in a recording with several conversations
@@ -51,7 +53,7 @@ def moved(talk, order, seed, name):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("s19a"); p.add_argument("dialogues"); p.add_argument("out", type=Path); p.add_argument("what", choices=["recordings", "numbers", "both"])
+    p.add_argument("s19a"); p.add_argument("dialogues"); p.add_argument("out", type=Path); p.add_argument("what", choices=["recordings", "numbers", "both", "names"])
     p.add_argument("--all-tags", action="store_true"); p.add_argument("--elsewhere", type=int); p.add_argument("--rows", type=int)
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -90,7 +92,7 @@ def main():
                     if file == "S19A.csv":                         # S01 takes the moved borders of this tag from here
                         starts[rows[own[0]]["Tag"].lower()] = sorted((float(r["TsTo"]), talk[i]) for i, r in enumerate(rows) if r["Tag"] == rows[own[0]]["Tag"])
                 borders += sum(talk[x] != talk[y] for x, y in zip(own, own[1:]))
-                if a.what != "numbers":
+                if a.what in ("recordings", "both"):
                     first = {}
                     for i in own:
                         first.setdefault(talk[i], whole(rows[i]["TsTo"]))
@@ -100,7 +102,7 @@ def main():
         if a.what != "recordings":
             for i, r in enumerate(rows):
                 if whole(r["Whale"]) != 1 and (a.all_tags or r["REC"].startswith("sw061b")):
-                    r["Whale"] = f"{talk[i]}{whole(r['Whale']):02d}"
+                    r["Whale"] = str(100 + whole(r["Whale"])) if a.what == "names" else f"{talk[i]}{whole(r['Whale']):02d}"
                     changed.add(i)
         if file == "S19A.csv" and a.rows not in (None, several):
             raise SystemExit(f"{several} codas stand in a recording with several conversations, not {a.rows}")
