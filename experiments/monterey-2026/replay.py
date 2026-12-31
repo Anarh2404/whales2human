@@ -2,6 +2,7 @@
 
 python3 replay.py write TABLES OUT    after both counts: trains.csv.gz, every train of the 1,506 days that was fetched, with all digits
 python3 replay.py days                what ../monterey-days/days.py told, from every-day.csv, and a line that was added after the count
+python3 replay.py quiet               the other loud sounds of quiet-until-2024.csv and quiet-from-2025.csv, on all days without even trains as planned, and on those without any row of clicks
 python3 replay.py pace                what ../monterey-sizes/pace.py told of the new days, from new-pace.csv
 python3 replay.py lengths             what ../monterey-lengths/lengths.py told of 2023 to 2026, from trains.csv.gz
 python3 replay.py stay                what ../monterey-stay/stay.py told of 2016 and 2023 to 2026, from trains.csv.gz
@@ -68,8 +69,19 @@ def days():
     print("BY THE RULE:", "the rise came" if y.verdict(up, n) else "the line was not reached")
     dates = [x for k in pairs.values() for x in k]
     whales, noise = (np.array([b[x][k] - a[x][k] for x in dates], float) for k in ("whales", "noise"))
+    for title, k in (("quieter", noise < 0), ("noisier", noise > 0)):
+        print(f"   pairs on which 2024 was {title}: {k.sum()}, {100 * whales[k].mean():+.1f} points")
     slope, level = np.polyfit(noise, 100 * whales, 1)
     print(f"ADDED AFTER THE COUNT: a straight line through the {len(dates)} pairs has {level:+.1f} points at equal noise, and {slope:+.1f} points for each dB more noise in 2024")
+
+
+def quiet():
+    q = pd.read_csv(HERE / "every-day.csv", index_col="date")
+    for name in ("until-2024", "from-2025"):
+        s = pd.read_csv(HERE / f"quiet-{name}.csv")
+        s = s[s.loud_sounds >= l.CLICKS]
+        for title, k in (("days without even trains", s.date.map(q.trains) == 0), ("days without a row of clicks, too", s.date.map(q.whales) == 0)):
+            print(f"{name}, {title}: {(s.spacing_ms[k] >= l.LARGE).sum()} of {k.sum()} stretches on {s.date[k].nunique()} days have {l.LARGE} ms or more")
 
 
 def pace():
@@ -86,4 +98,4 @@ def pace():
 
 
 if __name__ == "__main__":
-    {"write": write, "days": days, "pace": pace, "lengths": lengths, "stay": again}[sys.argv[1]](*sys.argv[2:])
+    {"write": write, "days": days, "quiet": quiet, "pace": pace, "lengths": lengths, "stay": again}[sys.argv[1]](*sys.argv[2:])

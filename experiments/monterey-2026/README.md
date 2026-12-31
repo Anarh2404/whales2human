@@ -2,13 +2,13 @@
 
 31 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The rules](plan.md) were public before the count.
 
-**A hydrophone 891 m deep off Monterey, California, hears sperm whales. A study counted the days with whales up to 2022 ([Oestreich and others 2024](https://doi.org/10.1186/s40462-024-00500-x)). We went on with the same settings of the same detector: 1,159 more days, to 1 December 2026, 630 of them with whales. From October 2025 to January 2026 it was 115 of 123 days, more than in any four months in a row before.**
+**A hydrophone 891 m deep off Monterey, California, hears sperm whales. A study counted the days with whales up to 2022 ([Oestreich and others 2024](https://doi.org/10.1186/s40462-024-00500-x)). We went on with the same settings of the same detector: 1,159 more days, to 1 December 2026, 630 of them with whales. From October 2025 to January 2026, on a third hydrophone, it was 115 of 123 days. The best four months in a row on the first two had 91 of 117.**
 
-The four questions in one line each: after El Niño the rise that we had asked for did not come. The clicks were faster in winter again, but the season cannot be told apart from the change of the hydrophone (0.933 within the two of them, 9,033 of 10,000 drawings below 1, asked were 9,500). Large whales were measured again in winter and in summer. Whether the large male that we hear later is the same one stays open.
+The four questions in one line each. After El Niño the line was not reached: 6.8 of 16 points, three months higher and four were asked. The trains of clicks were faster in winter again (0.906 times the summer, 9,696 of 10,000 drawings below 1), but the season is not told apart from the change of the hydrophone (0.933 within the two of them, 9,033 of 10,000, asked were 9,500). Large spacings, a sign of large whales, were measured again in winter and in summer. Whether the large male that we hear later is the same one stays open.
 
 ![Share of the recorded days with sperm whales, by month and year. Winter is mostly darker than summer. October 2025 to January 2026 have 94, 93, 97 and 90%, the highest month before had 87%](months.png)
 
-*Percent of the recorded days on which the detector found a row of even clicks. Months with fewer than ten days are empty. Red: another hydrophone. The third one may hear better or worse than the second, so 2025 and 2026 are not to be compared with the years above them.*
+*Percent of the recorded days on which the detector found a row of even clicks. Months with fewer than ten days are empty. Red: another hydrophone. The third one may hear better or worse than the second, so 2025 and 2026 are not to be compared with the years above them. The detector tells days with a row of even clicks, not how many whales there are.*
 
 **[`every-day.csv`](every-day.csv) has all 4,141 dates since August 2015**, also those without sound, with the hydrophone, the hours of sound, the noise, the finds, the pace of the clicks and the times between their pulses. An empty field means not measured, never zero.
 
@@ -18,37 +18,37 @@ The rules were fixed before a day was counted, and each question was counted onc
 
 | Question | What came out | By the rule |
 | --- | --- | --- |
-| **Are there more days with whales after El Niño?** February to July 2024 against 2023, the same dates | On 6.8 points more of the dates of 2024 than of 2023 the detector found rows of clicks, 82 against 71 of 162 | **The line was not reached.** 6.8 of the 16 points, three of the four months |
-| **Are the clicks faster in winter?** Winter is November to April | The trains of clicks that we can follow were faster in winter in the new years, too: 0.77 s from click to click, in summer 0.85 | **Held, but the season is not told apart from the change of the hydrophone.** Within each of the two, taken together, it is 0.933 times the summer, and 9,033 of 10,000 drawings are below 1. We had asked for 9,500 |
+| **Are there more days with whales after El Niño?** February to July 2024 against 2023, the same dates | On 6.8 points more of the dates of 2024 than of 2023 the detector found rows of clicks, 82 against 71 of 162 | **The line was not reached.** We had asked for 16 points, and for more days with whales in four of the six months. It was three |
+| **Are the clicks faster in winter?** Winter is November to April | The trains of clicks that we can follow were faster in winter in the new years, too: 0.77 s from click to click, in summer 0.85. That is 0.906 times the summer, 9,696 of 10,000 drawings are below 1 | **Held, but the season is not told apart from the change of the hydrophone.** Within each of the two, taken together, it is 0.933 times the summer, and 9,033 of 10,000 are below 1. We had asked for 9,500 |
 | **Do we measure large whales again?** | Large spacings that agree within a day were measured again in winter and in summer: 59% of the pairs agree, by chance it would be 31% at most | **Held in both seasons** |
 | Are they smaller in winter? | The spacings did not differ beyond doubt: −0.13 ms (−0.41 to +0.18) | **Open** |
-| Do fast clicks mean a small whale? | Large spacings are seen less often in fast trains, 0.52 times as often (0.34 to 0.71). But 33% of the trains with a large spacing have a pace of 0.8 s or less | **Held, both** |
-| **Is the large male that we hear later the same one?** | Of the trains 6 to 18 hours apart 52% fit the narrow part of our model (40 to 65), 2 to 5 days apart 38% (20 to 56) | **Neither rule held.** We had asked for more than 50% and less than 40%, limits included |
+| Do fast clicks mean a small whale? | Large spacings are seen less often in fast trains, 0.52 times as often (0.34 to 0.71). Among the trains with a large spacing more than one in ten has a pace of 0.8 s or less, 33% (28 to 39) | **Held, both.** The same if drawings without an answer count against it, there were none |
+| **Is the large male that we hear later the same one?** | Of the pairs of trains with a large spacing 52% fit the narrow part of our model if they are 6 to 18 hours apart (40 to 65), and 38% if they are 2 to 5 days apart (20 to 56) | **Neither rule held.** We had asked for more than 50% and less than 40%, limits included |
 
 *A spacing is the time between the pulses inside a click. It grows with the head, and 7 ms or more is a whale of 14.5 m or longer. That these are the lengths of whales rests on [an earlier page](../monterey-lengths/README.md). In brackets are 95% limits.*
 
 ## What stands beside the answers
 
-**El Niño: the noise decides more than the year.**
+**El Niño: the detector finds more on quieter dates.**
 
-- On the 91 dates on which 2024 was the quieter year it has 32 points more days with whales, on the 71 on which it was the noisier one 25 points fewer. A straight line through all pairs, added after the count, gives +2.5 points at equal noise and 5 points less for each decibel. **Who compares years by days with whales needs the noise of both**
+- On the 91 dates on which 2024 was the quieter year it has 32 points more days with whales, on the 71 on which it was the noisier one 25 points fewer. A straight line through all pairs, added after the count, gives +2.5 points at equal noise and 5 points less for each decibel. **Who compares years by days with whales should look at the noise of both**
 - Without some four weeks the difference is between +0.7 and +13.3 points
 - A second test is fixed since 28 December: February to July 2027 against 2026, on one hydrophone. The El Niño of this winter is strong
 
 **The pace: it hangs on a few visits.**
 
 - All six visits slower than 1.2 s were in summer. Without them winter is 0.964 times the summer, and without the visit of 22 August 2025 alone the rule would say "open"
-- The clicks of these six were hardly missed: in two of their 202 trains there may be clicks in the gaps ([`between.txt`](between.txt))
+- We looked at the gaps of 202 of the 679 trains of these six. In two of them clicks may have been missed ([`between.txt`](between.txt))
 - By hydrophone winter is 0.933 and 0.932 times the summer, in the two full years 0.86 and 0.88. None of these alone reaches 9,500 of 10,000
 
 **The lengths: is it the whale?**
 
-- **On days on which other trains show a large whale, a fast train shows it as often as a slow one:** 1.00 times (0.74 to 1.25). In 2019 to 2022 it was 0.67 (0.24 to 1.14). So the pace itself hides no spacing here, and the fast trains without one are rather those of other days, perhaps of other whales
+- **On days on which other trains show a large whale, a fast train shows it as often as a slow one:** 1.00 times (0.74 to 1.25). In 2019 to 2022 it was 0.67 (0.24 to 1.14). So we see no sign here that a fast pace hides the spacing, and the fast trains without one come more from other days, perhaps from other whales
 - If the spacings change places only within the same hydrophone, 36% would agree by chance at most. 59% is above it
 - **A third pulse** at twice the spacing speaks for a whale and against a single echo. It is there on the third hydrophone (228 trains of 79 days, as high in none of 1,000 drawings), and not shown on the second (60 trains of 22 days in 2023 and 2024, 334 of 1,000)
-- Other loud sounds on days without whales have a large spacing in none of 151 stretches until 2024 and in two of 111 from 2025
+- Other loud sounds, on days without an even train, have a large spacing in none of 151 stretches until 2024 and in two of 111 from 2025. Some of these days still have a row of clicks. Without them it is none of 108 and one of 69
 
-**The same male: why so different from the years before?** There 78% of the trains 6 to 18 hours apart fitted, and none 2 to 5 days apart. With the other choices that we had listed both answers stay open. *Seen after the count:* from September 2025 to February 2026 nearly all large spacings are 8.5 to 9.0 ms. When one spacing makes most of them, trains that lie weeks apart agree as well, and the model cannot tell one male from the next. One male who stays for months would look like this. That is a question of its own, and we are writing it down apart.
+**The same male: why so different from the years before?** There 78% of the pairs 6 to 18 hours apart fitted, and none 2 to 5 days apart. With the other choices that we had listed both answers stay open. *Seen after the count:* from September 2025 to February 2026 most large spacings are 8.5 to 9.0 ms. When one spacing makes most of them, trains that lie weeks apart agree as well, and the model cannot tell one male from the next. One male who stays for months would look like this, and so would several of one size. That is a question of its own, and we are writing it down apart.
 
 ## What this does not say
 
@@ -78,6 +78,7 @@ Without sound, in the folder `experiments/monterey-2026`, with numpy, pandas, sc
 
 ```sh
 python3 replay.py days                       # El Niño, from every-day.csv
+python3 replay.py quiet                      # the other loud sounds
 python3 replay.py pace                       # from new-pace.csv
 python3 replay.py lengths                    # from trains.csv.gz
 python3 replay.py stay                       # the same, four minutes
@@ -85,6 +86,6 @@ python3 beside.py pace new-pace.csv
 python3 months.py                            # the picture, with matplotlib
 ```
 
-Each gives the lines of `days.txt`, `pace.txt`, `lengths.txt` and `stay.txt`. From the sound it takes three days: [`scan.py`](../monterey-2016/scan.py) finds the clicks of a day, [`tables.py`](../monterey-2016/tables.py) writes the table, and [plan.md](plan.md#the-order) has the order of the steps. [`files.csv`](files.csv) names each file of MBARI with its size and ETag, and [`new-days.sha256`](new-days.sha256) the digest of each table.
+The four counts give the lines of `days.txt`, `pace.txt`, `lengths.txt` and `stay.txt`, `days` with three more that were added after it. From the sound it takes three days: [`scan.py`](../monterey-2016/scan.py) finds the clicks of a day, [`tables.py`](../monterey-2016/tables.py) writes the table, and [plan.md](plan.md#the-order) has the order of the steps. [`files.csv`](files.csv) names each file of MBARI with its size and ETag, and [`new-days.sha256`](new-days.sha256) the digest of each table.
 
 **How it was counted.** On 31 December 2026 between 15:16 and 16:49 UTC, each step public before the next: the hours of sound (66c684e368), the digests of the tables (d9682abe2a), days (ec2f74062c), pace (5716544388), lengths (3a3f35861d), the same male (b85866c3d8), what stands beside them (42c3251d74), the calendar (5ea4b0f129). The plans: [days](../monterey-days/plan.md), [pace](../monterey-sizes/plan-pace.md), [lengths](../monterey-lengths/plan.md), [the same male](../monterey-stay/plan.md), and [what is told beside them](plan.md). GPT-6.3 Astra read the plans before the count and stopped a first version.
