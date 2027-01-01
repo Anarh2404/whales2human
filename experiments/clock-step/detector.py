@@ -20,6 +20,11 @@ def peaks(path):
     if (info.samplerate, info.channels, info.subtype) != (60000, 1, "PCM_16"):
         raise ValueError("Expected 60 kHz mono PCM16")
     data, _ = sf.read(path, dtype="float32")
+    return extract(data)
+
+
+def extract(data):
+    """Pick peaks from an in-memory mono 60 kHz float32 waveform."""
     n = len(data)//60
     if not n:
         raise ValueError("Audio shorter than 1 ms")
