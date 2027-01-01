@@ -94,3 +94,9 @@ claim of bitwise reproduction of the Windows arrays. The identity checks
 passed before generation. No field data, behavior or animal identities.
 A next test should require additional detections to vanish on unchanged
 backgrounds when the planted train is removed, with equal alarm counts.
+
+## Follow-up with a fixed development budget
+
+[Transfer to check](held-transfer.md) raises only the K threshold
+using development backgrounds. It yields 102 alarms and 64 weak hits
+on check. Every decision there coincides with the common E vote.

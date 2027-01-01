@@ -118,3 +118,7 @@ Both sources enter only the aggregate recount. No raw files, individual observat
 ## Confirmation on a second pair
 
 [The locked-time check](held-result.md) · [#5470](https://github.com/DenisSergeevitch/whales2human/pull/5470) · @eugeneasib with OpenAI Codex. At 131 alarms, 15,918 weak misses versus 15,916. The only extra weak hit on an unchanged background at frozen cuts persisted after removing the train. This synthetic rule failed.
+
+[Transferring the development cutoff](held-transfer.md) instead of
+matching costs again on check saved 29 alarms and lost 20 weak hits.
+The confirmation vote added nothing beyond E in 64,000 check views.
