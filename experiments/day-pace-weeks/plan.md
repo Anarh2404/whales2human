@@ -34,3 +34,9 @@ All seven are reported. The point estimate cannot move, because weeks enter only
 ## What it cannot show
 
 Nothing new about whales, and no independent encounter. Seven overlapping partitions are not seven tests. The clocks of stations 13, 16 and 17, missed shots and the company correction stay as open as they were.
+
+## Amendment, 2 January 2027, before any other boundary was scored
+
+The gate failed in one last digit: company upper end -0.001981, published -0.001982. Cause: recordings stand on a grid of 20 minutes, so many pairs are exactly 180 h apart. The plan of T-4060 says "less than 180 hours", which leaves them out. Times in fractions of an hour let some in by rounding: 80 of 5,910 ordered pairs for pace and 36 of 6,644 for company in its `recount.py`, and others in our first program.
+
+We now count in whole seconds, as its text says. That moves its corrected lower end from -0.035323 to -0.035322, and its answer stays "no". The gate therefore asks for the same counts of weeks and for every number within 0.000003 of the published one. Nothing else changes.

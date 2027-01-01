@@ -20,6 +20,7 @@ TABLE = pathlib.Path(__file__).resolve().parent.parent / "day-pace-canada" / "re
 SHA = "eb01b590b21ff9d88c2b2e760b4ce76d04924ff9eae32c0faf08904e47cdf2ed"
 EAST = {"386": -54.19047, "507": -54.19012, "376": -53.46022, "504": -53.46050, "377": -49.19638, "506": -49.19592,
         "384": -53.27441, "510": -53.27477, "383": -48.73373, "505": -48.73358, "385": -49.38087, "509": -46.52543}
+NEAR, BEFORE = 180 * 3600, 3780  # s: the usual pace, and the hour before (1.05 h)
 LINE, COMPANY, NOISE = math.log(0.965), 0.18, 0.0032
 BATCHES, DRAWS, SEED = 20, 10_000, 20270102
 DAYS = "Friday Saturday Sunday Monday Tuesday Wednesday Thursday".split()
@@ -31,7 +32,7 @@ def load():
     recorders = defaultdict(list)
     for r in csv.DictReader(io.StringIO(text.decode())):
         start = dt.datetime.strptime(r["recording"].split(".")[2], "%Y%m%dT%H%M%SZ")
-        t = (start - dt.datetime(2016, 1, 1)).total_seconds() / 3600 + 339 / 3600
+        t = int((start - dt.datetime(2016, 1, 1)).total_seconds()) + 339  # whole seconds, so that 180 h is exact
         asked = float(r["asked_minutes"] or 0)
         recorders[r["station"], r["deployment"]].append(
             (t, int(r["shots"]), r["unreadable"] == "1", float(r["pace"]) if r["pace"] else None,
@@ -44,10 +45,9 @@ def centred(points):
     out, times = [], [t for t, _ in points]
     for t, v in points:
         near = []
-        i = bisect_left(times, t - 180)
-        while i < len(points) and times[i] < t + 180:
-            if abs(times[i] - t) < 180:
-                near.append(points[i][1])
+        i = bisect_left(times, t - NEAR + 1)
+        while i < len(points) and times[i] < t + NEAR:
+            near.append(points[i][1])
             i += 1
         if len(near) >= 5:
             out.append((t, v - math.fsum(near) / len(near)))
@@ -61,14 +61,14 @@ def measures(recorders):
         times = [r[0] for r in rows]
         pace, company = [], []
         for i, (t, shots, unreadable, p, c) in enumerate(rows):
-            first = bisect_left(times, t - 1.05)
+            first = bisect_left(times, t - BEFORE)
             if p is not None and not unreadable and i - first >= 3 and all(r[1] < 8 for r in rows[first:i + 1]):
                 pace.append((t, p))
             if c is not None:
                 company.append((t, c))
         for out, points in zip(found, (pace, company)):
             for t, v in centred(points):
-                hour = (t + EAST[key[1]] / 15) % 24
+                hour = (t / 3600 + EAST[key[1]] / 15) % 24
                 side = 0 if 6 <= hour < 15 else 1 if hour >= 18 else None
                 if side is not None:
                     out.append((key, t, side, v))
@@ -79,7 +79,7 @@ def blocks(rows, shift, days=7):
     """Count and sum by day, count and sum in the evening, one row for each block of a recorder."""
     sums = defaultdict(lambda: [0, 0.0, 0, 0.0])
     for key, t, side, v in rows:
-        b = sums[" ".join(key) + f" {math.floor((t - 24 * shift) / (24 * days))}"]
+        b = sums[" ".join(key) + f" {(t - 86400 * shift) // (86400 * days)}"]
         b[2 * side] += 1
         b[2 * side + 1] += v
     return np.array([sums[k] for k in sorted(sums)])  # the order of T-4060, which its seed needs
@@ -112,10 +112,10 @@ def gate(pace, company):
     print("pace    {:+.6f} ({:+.6f} to {:+.6f}), {} weeks, {:.0f} by day, {:.0f} in the evening".format(*a, len(p), *p.sum(0)[[0, 2]]))
     print("company {:+.6f} ({:+.6f} to {:+.6f}), {} weeks, {:.0f} by day, {:.0f} in the evening".format(*b, len(c), *c.sum(0)[[0, 2]]))
     print(f"corrected lower end {low:+.6f}, line {LINE:+.6f}, room {low - LINE:+.6f}")
-    got = [f"{v:+.6f}" for v in (*a, *b, low)]
-    want = "-0.009256 -0.024880 +0.005054 -0.021129 -0.040242 -0.001982 -0.035323".split()
-    assert got == want and (len(p), len(c)) == (239, 184), "GATE FAILED"
-    print("GATE PASS")
+    want = -0.009256, -0.024880, 0.005054, -0.021129, -0.040242, -0.001982, -0.035323
+    off = max(abs(x - y) for x, y in zip((*a, *b, low), want))
+    assert off < 3e-6 and (len(p), len(c)) == (239, 184), "GATE FAILED"
+    print(f"GATE PASS, at most {off:.7f} from the published numbers")
 
 
 def scan(pace, company, days):
