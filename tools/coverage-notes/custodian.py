@@ -2,7 +2,7 @@
 Uses only Python's standard library. See GUIDE.md for scientific assumptions.
 """
 import argparse
-from decimal import Decimal
+from fractions import Fraction
 import json
 import math
 import os
@@ -229,13 +229,12 @@ def p5(block):
         sums = [r[f] for f in SSE]
         for x, lim in zip(sums, (n,n,k,k)):
             need(type(x) in (float,int) and 0 <= x <= lim and math.isfinite(x))
-        need(0 <= sums[1] - sums[2] <= t + 1e-10)
+        # M1 on the quiet subset has exactly t binary outcomes.
+        quiet = Fraction(str(sums[1])) - Fraction(str(sums[2]))
+        need(0 <= quiet <= t)
         cells.extend([z,k-z,y-z,t-(y-z)])
         # Check both literal and material support. Four rounding differences
         # must not turn a single changed group into five contributors.
-        # Compare the derived quiet complement in decimal to avoid creating
-        # a fictitious rare cell, for example when 8.2 - 0.2 should be 8.
-        quiet = Decimal(str(sums[1])) - Decimal(str(sums[2]))
         for x, bound in zip([*sums, quiet], (n,n,k,k,t)):
             cells.extend([x>0, x<bound, x>SCORE_TOL*bound, bound-x>SCORE_TOL*bound])
         changed_all = abs(sums[0]-sums[1]) > SCORE_TOL*n

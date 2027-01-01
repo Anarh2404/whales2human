@@ -279,6 +279,16 @@ class FailClosed(unittest.TestCase):
             rows[1:5]=original[1:5]
             self.assertTrue(c.report(d)["studies"])
 
+    def test_quiet_subset_cannot_exceed_its_size(self):
+        for direction in (-1, 1):
+            d = only("P5")
+            for r in d["studies"][0]["groups"]:
+                r["sse_1_sound"] = 0.2
+                edge = 0.2 if direction < 0 else r["retained"] + 0.2
+                r["sse_1_all"] = edge + direction * 1e-11
+            with self.assertRaises(c.Invalid):
+                c.report(d)
+
     def test_decimal_quiet_complement(self):
         d=only("P5")
         rows=d["studies"][0]["groups"]
