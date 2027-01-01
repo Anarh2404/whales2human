@@ -1,11 +1,13 @@
 """Twenty fairer draws of 33 other rows: does a result hang on the repeats, or does it move as easily without other codas like them?
 
   python3 -I fair.py tables S782M.csv INPUTS FIX      the three tables in INPUTS without 33 other rows, in FIX/fair01 to FIX/fair20
-  python3 -I fair.py count OUT.csv WORK ...           after `again.py run WORK INPUTS once=... fair01=... fair20=...`: each printed line that gets a mark
-                                                      without the repeats (a word such as "fails", a p across a limit, a sign), and how many of the
-                                                      draws give one of its marks to the same line again. A line with a tab is a single case and
-                                                      left out. The two gains of T-782 cross no limit and get no mark. For them it counts the
-                                                      draws that move the gain at least as far, up or down ("as far")
+  python3 -I fair.py count OUT.csv WORK ...           after `again.py run WORK INPUTS once=... fair01=... fair20=...`: each printed number that gets a mark
+                                                      without the repeats, and how many of the draws give the same mark to the same number. The marks
+                                                      are a sign that turns, a p that crosses .05, .025 or .01, and another word of verdict. A line can
+                                                      hold several statistics, so each of its numbers is looked at alone. `numbers` marks a line that
+                                                      holds more or fewer numbers than before. A line with a tab is a single case and left out, and so
+                                                      is a command that stops on a table. Two gains of T-782 and one number of T-1237 cross no limit and get
+                                                      no mark. For them it counts the draws that move the number at least as far, up or down ("as far")
 
 The draws sham1 to sham3 of repeats.csv hold no clean coda of five clicks or more, the 33 repeats hold eight. Here each second row has a stand-in of its
 own: a row of the same region with the same number of clicks and the same mark of contamination, from a recording that holds no repeat. Python's
@@ -24,7 +26,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[2] / "tools"), str(HERE.parent)]
 DRAWS = [f"fair{n:02d}" for n in range(1, 21)]
-GAINS = "experiments/typeexpiry_med.py", "wide, local, gain,"           # T-782: the third number of the first two such lines
+FAR = {"experiments/typeexpiry_med.py": ("wide, local, gain,", 3, 2),    # T-782's two gains: the third number of the first two such lines
+       "experiments/coda_1237.py": ("limit S782M True ", 5, 1)}           # the most that T-1237's rule could gain
+LIMITS = .05, .025, .01
+YEAR = re.compile(r"\((\d{4}), (?:np\.float64\()?(?=[-+]?\d*\.?\d)")      # "(2014, -0.0042)" in a list of omissions: the value of that year
 
 
 def drawn(table):
@@ -57,60 +62,93 @@ def tables(table, inputs, fix):
                     repeats.write(path, to, name, quiet=True)
 
 
-def marks(a, b):
-    """{number of the line in a: (marks, line of a, line of b)}. With another number of lines the words before the first number tie them."""
-    import rerun
+def tied(a, b):
+    """{number of the line in a: (line of a, line of b)}. With another number of lines the words before the first number tie them."""
     a, b = a.splitlines(), b.splitlines()
     if len(a) == len(b):
-        both = list(enumerate(zip(a, b)))
-    else:
-        def label(line):
-            return re.split(r"[-+]?\d*\.\d+", line)[0]
-        found, both = defaultdict(list), []
-        for line in b:
-            found[label(line)].append(line)
-        for n, line in enumerate(a):
-            if found[label(line)]:
-                both.append((n, (line, found[label(line)].pop(0))))
-    given = {}
-    for n, (x, y) in both:
-        kinds = rerun.difference(*(dict(out=line, err="", code=0, files={}, opened=["-"]) for line in (x, y)))[1] if x != y else ""
-        if kinds:
-            given[n] = set(kinds.split()), x, y
+        return dict(enumerate(zip(a, b)))
+
+    def label(line):
+        return re.split(r"[-+]?\d*\.\d+", line)[0]
+    found, both = defaultdict(list), {}
+    for line in b:
+        found[label(line)].append(line)
+    for n, line in enumerate(a):
+        if found[label(line)]:
+            both[n] = line, found[label(line)].pop(0)
+    return both
+
+
+def placed(line):
+    """{place: number} for the numbers of a line. The place is the how-manieth number it is, or the year for a value in a list of years,
+    because a draw can add a year to such a list or take one out."""
+    import rerun
+    years = {m.end(): m for m in YEAR.finditer(line)}
+    given, place = {}, 0
+    for number in rerun.NUMBER.finditer(line):
+        if number.start() in years:
+            given["year " + years[number.start()][1]] = number
+        elif not any(m.start() <= number.start() < m.end() for m in years.values()):
+            place += 1
+            given[place] = number
     return given
 
 
-def gains(text):
-    return [(float(line.split("[")[1].split()[2]), line) for line in text.splitlines() if line.startswith(GAINS[1])][:2]
+def marks(x, y):
+    """{(place in the line, mark): (from, to)} for two versions of one line. Each number and each word of verdict is compared with its own counterpart."""
+    import rerun
+    if x == y:
+        return {}
+    given, a, b = {}, placed(x), placed(y)
+    if {k for k in a if isinstance(k, int)} != {k for k in b if isinstance(k, int)}:
+        return {("-", "numbers"): (str(len(a)), str(len(b)))}              # nothing ties the numbers of the two lines
+    of_a_p = [{m.start(1) for m in rerun.P.finditer(line)} for line in (x, y)]
+    for k in a.keys() & b.keys():
+        u, v = a[k], b[k]
+        p, q = float(u[0]), float(v[0])
+        if p * q < 0 and max(abs(p), abs(q)) > 1e-4:
+            given[str(k), "sign"] = u[0], v[0]
+        if u.start() in of_a_p[0] and v.start() in of_a_p[1]:
+            given.update({(str(k), f"p at {limit}"): (u[0], v[0]) for limit in LIMITS if (p <= limit) != (q <= limit)})
+    for k, (u, v) in enumerate(zip(rerun.WORD.findall(x), rerun.WORD.findall(y)), 1):
+        if u.lower() != v.lower():
+            given[str(k), "word"] = u, v
+    return given
+
+
+def moved(program, text):
+    """[(number, line)] for the numbers of FAR"""
+    start, place, most = FAR[program]
+    return [(float(placed(line)[place][0]), line) for line in text.splitlines() if line.startswith(start)][:most]
 
 
 def count(out, *works):
     seen = {}
     for path in (p for work in works for p in sorted(Path(work, "runs").glob("*.json"))):
         block = json.loads(path.read_text())
-        passes, have = block["passes"], [d for d in DRAWS if d in block["passes"]]
+        passes = block["passes"]
         for k, step in enumerate(block["steps"]):
-            if step["id"] is None or not have or "once" not in passes or passes["plain"][k]["code"] != 0:
-                continue
-            plain = passes["plain"][k]["out"]
-            if step["program"] == GAINS[0]:
-                drawn_gains = [gains(passes[d][k]["out"]) for d in have]
-                for n, ((was, x), (now, y)) in enumerate(zip(gains(plain), gains(passes["once"][k]["out"]))):
-                    far = sum(abs(g[n][0] - was) >= abs(now - was) for g in drawn_gains)
-                    seen[step["program"], n, x] = dict(program=step["program"], mark="as far", published=x.strip(), without_repeats=y.strip(), same_mark=far, draws=len(have))
-            others = [marks(plain, passes[d][k]["out"]) for d in have]
-            for n, (kinds, x, y) in marks(plain, passes["once"][k]["out"]).items():
+            have = [d for d in DRAWS if d in passes and passes[d][k]["code"] == 0]
+            if step["id"] is None or not have or any(d not in passes or passes[d][k]["code"] != 0 for d in ("plain", "once")):
+                continue                                                  # a command that stops has no whole output to compare
+            plain, program = passes["plain"][k]["out"], step["program"]
+            if program in FAR:
+                others = [moved(program, passes[d][k]["out"]) for d in have]
+                for n, ((was, x), (now, y)) in enumerate(zip(moved(program, plain), moved(program, passes["once"][k]["out"]))):
+                    far = sum(abs(g[n][0] - was) >= abs(now - was) for g in others)
+                    seen[program, n, x, str(FAR[program][1]), "as far"] = was, now, far, len(have), y
+            draws = [tied(plain, passes[d][k]["out"]) for d in have]
+            for n, (x, y) in tied(plain, passes["once"][k]["out"]).items():
                 if "\t" in x:
                     continue
-                same = sum(n in o and bool(o[n][0] & kinds) for o in others)
-                seen[step["program"], n, x] = dict(program=step["program"], mark=" ".join(sorted(kinds)), published=x.strip(), without_repeats=y.strip(), same_mark=same, draws=len(have))
+                for (place, mark), (was, now) in marks(x, y).items():
+                    seen[program, n, x, place, mark] = was, now, sum(n in d and (place, mark) in marks(*d[n]) for d in draws), len(have), y
     with open(out, "w", newline="") as f:
-        w = csv.DictWriter(f, ("program", "mark", "same_mark", "draws", "published", "without_repeats"), lineterminator="\n")
-        w.writeheader()
-        w.writerows(seen[k] for k in sorted(seen))
-    for r in seen.values():
-        print(f"{r['same_mark']:2} of {r['draws']}  {r['program'].removeprefix('experiments/')}  {r['mark']}: {r['published'][:110]}")
-
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("program", "mark", "same_mark", "draws", "number", "published", "without_repeats", "published_line", "line_without_repeats"))
+        for (program, n, x, place, mark), (was, now, same, draws, y) in sorted(seen.items()):
+            w.writerow((program, mark, same, draws, place, was, now, x.strip(), y.strip()))
+            print(f"{same:2} of {draws}  {program.removeprefix('experiments/')}  {mark}: {was} -> {now}   [{x.strip()[:90]}]")
 
 if __name__ == "__main__":
     words = sys.argv[1:]
