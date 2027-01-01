@@ -8145,6 +8145,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2248 · Removing windows with extra worksheet marks did not restore peak recovery](id-markcompetition.md)
 
+[T-5481 · Low rank or an earlier neighbor?](../theories/failed/hydro-blocks.md) · [Plan](hydro-blocks/plan.md) · [Replay](../theories/failed/hydro-blocks.md#replay) · [Results](hydro-blocks/results.txt) · [#5481](https://github.com/DenisSergeevitch/whales2human/pull/5481)
+
 [T-2262 · The largest height gap often recovered the count but overcounted Remote](id-gapcount.md)
 
 [T-2268 · A half-second shift changed recovery of 530 Remote and 152 S04 marks](id-gridphase.md)
