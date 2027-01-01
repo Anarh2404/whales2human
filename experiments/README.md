@@ -4,6 +4,8 @@
 
 [T-5356 · Whole train loss](train-loss/README.md) · [Plan](train-loss/plan.md) · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · Run `python3 -I experiments/train-loss/replay.py` with NumPy. Expect INCONCLUSIVE.
 
+[T-5503 · Why are the Norway side delays missing?](../theories/current/side-loss.md) · [Plan](side-loss/plan.md) · [Replay](../theories/current/side-loss.md#replay) · [Results](side-loss/results.txt) · [#5503](https://github.com/DenisSergeevitch/whales2human/pull/5503)
+
 [T-5355 · Gulf burst recurrence](gulf-cycle/README.md) · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · [Frozen plan](gulf-cycle/plan.md) · [Result](../theories/current/gulf-cycle.md)
 
 [T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
@@ -26375,6 +26377,8 @@ python3 ../east.py compare
 Expect 22,370 FLAC and 639 WAV files, two files with the value 192 throughout, and for the two folders the checksums `6d44bff9e3c25231` and `2ae818eebd18231d`, as in [the output](repeated-recordings/east-coast.txt). All 4.5 million files took us an hour with four readers at once, each `read` with a part of the folders named in the output (put `adeon/audio/` or `aeon/audio/` before the name), then `sums` (five minutes) and `compare`. To repeat only the comparison of whole WAV files, put [`sums.csv`](repeated-recordings/sums.csv) beside `heads`.
 
 ## Slow clicks and hunting whales
+
+[T-2038 · The same question inside the Gulf of Maine](slow-listeners-gulf/README.md) · [Plan](slow-listeners-gulf/plan.md). In `experiments/slow-listeners-gulf` run `python3 gulf.py score`. Expect **-0.008 (-0.034 to +0.017)** on 386 listener cases and "they go on hunting here too". No sound needed. `gulf.py clicks` streams 10 GB for the replay from sound.
 
 [T-3626 · Same bearings, opposite range changes](slow-bearing-range-witness/README.md) · [Plan](slow-bearing-range-witness/plan.md). Run `python -I experiments/slow-bearing-range-witness/check.py` from the repository root. Expect opposed horizontal paths on 169/175 eligible pairs while keeping the four measured bearings fixed.
 
@@ -69143,6 +69147,8 @@ Under a minute each. Expect `linked call pairs: 77` and `verdict: NO VERDICT` on
 
 [T-5028 · Quick rows beside the short creaks of 1990](chirrups/README.md)
 
+[T-5015 · Just after the ends of the rows in the Gulf](after-the-end/README.md)
+
 ## T-3316 Does a quick hunting row end like a call
 
 [Page](../theories/current/hunting-rows.md) · [plan](hunting-rows/plan.md) · [program](hunting-rows/rows.py) · [output](hunting-rows/result.txt) · [checks after the score](hunting-rows/after.txt) · [inputs with SHA-256](hunting-rows/inputs.sha256)
@@ -74934,4 +74940,19 @@ python3 -I $E/check.py "$D/IDcallR_SpermWhaleCodas.csv"
 ```
 
 Expect two `self-test passed (invented rows only)` lines with one `match:` line before the second, the power table, no output from `diff`, and `match: 1542 codas, 14 dates, T-5076 PASS, T-5002 FAIL`.
+
+## Terminal-gap ratio scaling across click counts (`n = 4..10`)
+
+[Theory note](../theories/failed/terminal-gap-ratio-scaling.md) · [Plan](terminal-gap-ratio-scaling/plan.md) · [Report](terminal-gap-ratio-scaling/report.md) · [Results](terminal-gap-ratio-scaling/results.json) · [#5003](https://github.com/DenisSergeevitch/whales2human/pull/5003)
+
+Pre-registered exploratory reanalysis across 12 non-overlapping cohorts (`S02`, `S782M`, `S01`, `S03`; `31,381` unique codas) plus separate `S19A_FOCAL` validation (`1,270` codas on `13` of `14` source dates, `sw106a < 30,625 s`, `tools/coda-pairs.csv`).
+
+```sh
+python3 -I experiments/terminal-gap-ratio-scaling/score.py --self-test
+python3 -I experiments/terminal-gap-ratio-scaling/score.py --inputs-dir "$D"
+python3 -I experiments/terminal-gap-ratio-scaling/check.py --inputs-dir "$D"
+python3 -I experiments/terminal-gap-ratio-scaling/render_docs.py --check
+```
+
+Expect `VERDICT: HETEROGENEOUS_OR_NULL -> theories/failed/terminal-gap-ratio-scaling.md`, `RE_12: mu=+0.23977 [+0.03489, +0.44466], p=0.0218081, Q=241.55, I2=95.4%` (frozen run), `RE_12 corrected (T-3340 second copies left out): mu=+0.23982 [+0.03494, +0.44471]`, `S19A_FOCAL: D=13, beta=+0.86545 [+0.31533, +1.29773], p_perm=0.0005 (GROWS)`, `CHECK PASS` for both runs, and `RENDER CHECK PASS`.
 
