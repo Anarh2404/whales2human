@@ -8,7 +8,9 @@ from pathlib import Path
 from statistics import median, fmean
 
 SOURCE = Path(__file__).resolve().parents[1] / "own-clicks"
-HASHES = """654859bff15a8cf3c4622107bad9c207dffb24933f2cf4726109ae37920c437f  calls-1.csv
+HASHES = """2262ffea53743e91d2f2679f44dc907d6ad8bf7095e7abbd5f4cba57bd43746d  others-1.csv
+68fa6fe6783bfa88357105e28e980c95870a367abb2fe6f11377883d5dec932c  others-2.csv
+654859bff15a8cf3c4622107bad9c207dffb24933f2cf4726109ae37920c437f  calls-1.csv
 ceac13ac1b221f405fb294b2e1cc7bb3d8a3615b033c3ca696729177c8da8bd5  calls-2.csv
 31b591a46ee07880b7e423528eb33d1f1c2edfa4c41d7b18326b92ca9c0b8d12  made-gulf.csv
 0e0b6cbc7d48aa08e610acd1c2914ed71cd3af5c6b79df365b1729a6dc25973a  made-pacific.csv"""
@@ -216,10 +218,62 @@ def fixture():
     print("synthetic contrast checks passed")
 
 
+def read_second(data):
+    other = read("others-1.csv") + read("others-2.csv")
+    lookup = {(r["file"], r["start"]): r["second_gaps_ms"] for r in other}
+    assert len(lookup) == len(other) == len(data)
+    result = {}
+    for i, r in enumerate(data, 1):
+        text = lookup[r["file"], r["start"]]
+        assert text.split()[:8] == r["gaps_ms"].split()[:8]
+        result[i] = tuple(round(float(x)*10) for x in text.split()[8:])
+    return result
+
+
+def remaining(row, k, second, strict):
+    # Times in twentieths of a millisecond relative to shared click nine.
+    t = 2*sum(row.gaps[8:k-1])
+    v = second[row.id]
+    possible, elapsed = [], 0
+    for j, gap in enumerate(v, 1):
+        elapsed += 2*gap
+        delta, rounding = abs(elapsed-t), k-9+j
+        if delta <= 32+rounding:
+            possible.append((len(v)-j, delta+rounding <= 32))
+    if len(possible) == 1 and (not strict or possible[0][1]):
+        return possible[0][0]
+    return None
+
+
+def other_reader(pairs, second):
+    for strict in (True, False):
+        totals = [[0]*4, [0]*4]
+        bounds = []
+        for g in group(pairs).values():
+            score = [0]*4
+            for pair in g:
+                for side, r in enumerate((pair.wide, pair.short)):
+                    n = remaining(r, pair.k, second, strict)
+                    bucket = 3 if n is None else 0 if n == 0 else 1 if n <= 2 else 2
+                    totals[side][bucket] += 1
+                    for j, ok in enumerate((bucket == 1, bucket < 2)):
+                        if n is None:
+                            score[2*j + 1-side] += 1-2*side
+                        elif ok:
+                            score[2*j] += 1-2*side
+                            score[2*j+1] += 1-2*side
+            bounds.append([v/len(g) for v in score])
+        print("reader two", "definite" if strict else "possible",
+              "0/1-2/3+/unresolved", *totals)
+        print("advance limits, conventional limits",
+              *("%.10f" % fmean(v) for v in zip(*bounds)))
+
+
 def run():
     fixture()
     data = list(chain(read("calls-1.csv"), read("calls-2.csv")))
     assert len({(r["file"], r["start"]) for r in data}) == len(data)
+    second = read_second(data)
     for sea in ("gulf", "pacific"):
         rows, dep = field(data, sea)
         full, n = match(rows)
@@ -233,6 +287,7 @@ def run():
         reverse_mean = fmean(effects(g)[0] for g in rev.values()) if rev else 0.
         print("reversed ties", len(reverse), digest(reverse), "advance %.10f" % reverse_mean)
         control = shuffled(sea)
+        other_reader(full, second)
         if sea != "gulf":
             print("diagnostic only")
         elif len(full) < 30 or len(group(full)) < 8:
