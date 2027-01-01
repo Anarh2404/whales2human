@@ -338,4 +338,26 @@ python3 -I tools/tag_onset_bench.py
 
 ## Notes after this plan
 
-Rules settled while coding are added here with a date, before the full run.
+### 2027-01-01, while writing the program, before any full run
+
+These rules were settled in the program. They do not change a threshold, a window, a world or a comparison.
+
+1. The exposure cut keeps the integer seconds that start strictly before the cut, the last of them being `floor(cut - 1e-9)`. Circular shifts wrap on that shorter grid. Hunts keep their original numbers and their raw times. A mapped cue whose window does not fit the shorter grid is dropped. An audit tag with no minute rows, and a tag whose every minute is `Baseline`, keep the whole span. Minute-file ids that are not audit tags are ignored. 23 audit tags have a cut.
+
+2. Clicking is the union of the `RC` intervals. The intervals are merged, painted onto the seconds, and capped at 1. A buzz is not clicking. A zero-length row adds no clicking. The hunt merge does keep a zero-length row: a point can sit in a gap and join two trains under the 480 s rule, and the 686 hunts were counted with those rows included.
+
+3. Size 29 does not draw an encounter. The first numbers on stream 0 are the stranger indices. Size 7 draws seven encounter indices first, then one stranger per draw.
+
+4. A repeated encounter in a size-7 study gets its own copy of the count arrays when a response is planted. The two votes do not share the deletions.
+
+5. Me and Mp use one control draw, stream branch 10. Branch 11 is reserved and unused, so Oh stays on branch 12 and Rf on branch 13. The pooled reading uses those same controls. Both scores restart each comparison's stream, so the click score uses the same draws as the buzz score.
+
+6. The thirds of a segment are cut at `length // 3` and `2 * (length // 3)` from its start. The last third holds the remainder.
+
+7. For a hunt-end cue, Oh uses relative position 1. For a buzz it uses the cue second's fraction along the listener's hunt in raw time, clipped to [0, 1].
+
+8. The busy check draws encounters as a study does, size 7 with replacement and size 29 fixed, then 40 eligible seconds without replacement, on stream 0. No stranger is drawn. Only Zb is computed. The buzz score at those seconds is printed and decides nothing.
+
+9. Under the union in rule 2, the fewest busy-then-quiet seconds on a tag is 249. The 254 named above was counted before this program. 249 is not a stopping count. Every tag still has more than the 40 seconds the check draws. The stop remains the Wilson limit of Zb on the click score.
+
+Numpy builds the score arrays and the chance sets. The counts, the hashes, the binomial test and the Wilson limits stay in the standard library. The table does not depend on the number of processes. Workers are forked from a parent that has already loaded the records.
