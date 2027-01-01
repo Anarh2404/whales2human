@@ -113,3 +113,22 @@ agreement, disagreement, boundaries and future edits. Recount by a separate
 method. Preserve the plan before scoring. New paired recordings with continuous
 audio, independent caller localization and synchronized movement or film could
 distinguish a last exchange from two already descending callers.
+
+### Implementation notes, 1 January 2027, before scoring
+
+The mark score uses all S01 rows (including one-click marks), counting B starts
+even if another B is in progress. For the chain screens run the 0.5 s, no-061b
+and consecutive checks separately against the 0.15 s screened rule. Also report
+all three together. A leading B must pass the same row screen, with the original
+0.15 s prior margin. For each primary screened chain length print its chosen lines.
+For the two-tag check search **every** screened A→B pair within the horizon, not
+just the earliest. Count anchors with a supported pair once. Apply the same row
+screen on the other tag and require the copied B to start after the copied A ends.
+If offsets or assignment conflict, abstain and count the reason. A clock fit or
+a second microphone alone cannot establish who clicked. Describe timing at the
+recorder. The 10 s pressure check concerns the whole fast-away set and the
+subset with a screened return by A. The ±1 s check requires both depths >10 m
+at each of −1, 0 and +1 s. The tag and date come from the W02 manifest, including
+the year. Use the same printed speed and depth units for both tags. For the
+placebo, shift the timestamps of the score windows only, leaving the marks in
+place. A date with no changed forecast contributes zero to the mean and flips.
