@@ -6,7 +6,7 @@ import pairs as P
 say=lambda *a:print(*a,flush=True)
 def show(name,r): say(f"{name:66s} {r['v']:+.3f} ({r['lo']:+.3f} to {r['hi']:+.3f}), {r['pairs']} pairs, {r['trains']} trains, {r['weeks']} weeks worth {r['worth']:.0f}, error {r['se']:.3f}"); return r
 def setup():
-    T=P.Trains(P.load()); i,j,c=T.once(); cs=T.clear&T.sure; return T,i,j,c,np.where(T.sure,T.less(T.y,T.sure),np.nan),np.where(T.clear,T.less(T.y,T.clear),np.nan),np.where(cs,T.less(T.y,cs),np.nan)
+    T=P.Trains(P.load()); i,j,c=T.once(); cs=T.clear&T.sure; return T,i,j,c,np.where(T.firm,T.less(T.y,T.firm),np.nan),np.where(T.clear,T.less(T.y,T.clear),np.nan),np.where(cs,T.less(T.y,cs),np.nan)
 def near(T,sp,differ=.15,lags=P.NEAR):
     a,b=T.apart(lags,~np.isnan(sp)); k=abs(sp[a]-sp[b])>=differ; return a[k],b[k]
 def forecast(T):
@@ -25,8 +25,8 @@ def score():
     n,d=near(T,T.sp),near(T,T.sp,lags=P.DAYS); R=show('R   different spacing, 0.5 to 3.1 h apart',P.like(T,zc,n)); RD=show('    that less 24 to 72 h apart',P.like(T,zc,n,d))
     sp=np.where(T.sure,T.sp,np.nan); n,d=near(T,sp),near(T,sp,lags=P.DAYS); RS=show('RS  the same, sure trains only',P.like(T,zs,n)); RSD=show('    that less 24 to 72 h apart',P.like(T,zs,n,d))
     say('--- F, output of T-5150 score.py on our table'); out=forecast(T); say('---')
-    f=forecast_rule(out); cs=T.clear&T.sure; o1=T.otherday(np.r_[a,b],T.sure); T1=show('T1  two animals at once',P.like(T,z,(a,b))); show('    control: one of them and trains of other days, same hour',P.like(T,z,o1)); D1=show('    T1 less the control',P.like(T,z,(a,b),o1))
-    v={'R':P.verdict('R',(R,RD)),'RS':P.verdict('RS',(RS,RSD)),'F':f,'T1':P.verdict('T1',(T1,D1)),'T2':'no vote'}; t2=T.third(a,b)
+    f=forecast_rule(out); cs=T.clear&T.sure; o1=T.otherday(np.r_[a,b],T.firm); own=np.load(P.SCAN/'company.npz'); own=(float(own['v']),own['V']); T0=show('T1 before our own part is taken off',P.like(T,z,(a,b))); say(f'    our own part, made-up company {own[0]:+.3f}'); T1=show('T1  two animals at once',P.like(T,z,(a,b),off=own)); show('    control: one of them and trains of other days, same hour',P.like(T,z,o1)); D1=show('    T1 less the control',P.like(T,z,(a,b),o1,off=own))
+    v={'R':P.verdict('R',(R,RD)),'RS':P.verdict('RS',(RS,RSD)),'F':f,'T1':P.verdict('T1',(T1,D1,T0)),'T2':'no vote'}; t2=T.third(a,b)
     if len(t2[0])>=20: o2=T.otherday(t2[0],cs); T2=show('T2  one of them and a train that reads like the other',P.like(T,zs,t2)); show('    control',P.like(T,zs,o2)); D2=show('    T2 less the control',P.like(T,zs,t2,o2)); v['T2']=P.verdict('T2',(T2,D2))
     else: say('T2:',len(t2[0]),'pairs')
     say('ROWS',v,'(a row whose gate failed has no vote, see gates.txt)')
@@ -43,13 +43,13 @@ def after():
         g=T.rec*24+(T.h%24).astype(int); return T.y-(np.bincount(g[use],T.y[use],g.max()+1)/np.maximum(1,np.bincount(g[use],minlength=g.max()+1)))[g]
     def slow(use,w):
         g=np.unique(T.rec*10000+(T.h//w).astype(int),return_inverse=True)[1]; return T.y-(np.bincount(g[use],T.y[use],g.max()+1)/np.maximum(1,np.bincount(g[use],minlength=g.max()+1)))[g]
-    al=T.sure; L('T1 less the mean of deployment and hour',hours(al),(a,b)); L('T2 less the mean of deployment and hour',hours(T.clear&T.sure),t2); L('T1 less the mean of 28 days',slow(al,672),(a,b))
+    al=T.firm; L('T1 less the mean of deployment and hour',hours(al),(a,b)); L('T2 less the mean of deployment and hour',hours(T.clear&T.sure),t2); L('T1 less the mean of 28 days',slow(al,672),(a,b))
     for m in (.35,.4): L(f'T1, copies from {m} at any pace',z,(i[c<m],j[c<m]))
     L('copies alone',z,(i[~k],j[~k])); both=T.clear[a]&T.clear[b]; d=abs(T.sp[a]-T.sp[b]); q=lambda m:(a[m],b[m])
     for n,m in (('within 0.15 ms',both&(d<=.15)),('0.15 to 1 ms',both&(d>.15)&(d<1)),('1 ms or more',both&(d>=1)),('not clear in one or both',~both)): L('T1, spacing '+n,z,q(m))
-    lv=np.array([np.median(r['a']) for r in T.row]); dl=abs(lv[a]-lv[b]); num=np.bincount(T.file[T.sure])[T.file[a]]
+    lv=np.array([np.median(r['a']) for r in T.row]); dl=abs(lv[a]-lv[b]); num=np.bincount(T.file[T.firm])[T.file[a]]
     for n,m in (('up to 3 dB',dl<=3),('3 to 7 dB',(dl>3)&(dl<=7)),('more than 7 dB',dl>7)): L('T1, levels apart '+n,z,q(m))
-    for n,m in (('two',num==2),('three',num==3),('four or more',num>=4)): L(f'T1, {n} sure trains in the file',z,q(m))
+    for n,m in (('two',num==2),('three',num==3),('four or more',num>=4)): L(f'T1, {n} firm trains in the file',z,q(m))
     dr=abs(np.log(T.pace[a]/T.pace[b])); say('T1 pairs by ratio of the paces: within 3%',f'{(dr<.03).mean():.1%}','10%',f'{(dr<.1).mean():.1%}','double within 5%',f'{(abs(dr-np.log(2))<.05).mean():.1%}')
     L('T1 without paces within 3% of each other',z,q(dr>=.03)); L('T1, paces 0.45 to 1.0 s only',z,q((T.pace[a]>.45)&(T.pace[a]<1)&(T.pace[b]>.45)&(T.pace[b]<1)))
     dbl=np.array([r['double'] for r in T.row]); L('T1, both with under 10% missed clicks',z,q((dbl[a]<.1)&(dbl[b]<.1)))
