@@ -1,16 +1,26 @@
 # Failed theories and what survived
 
+[T-5531 · Final click brightness](final-brightness.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · A within-file association did not improve forecasts on other days.
+
 [T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.
+
+[T-5522 · Channel Islands clocks](channel-clocks.md) · [#5522](https://github.com/DenisSergeevitch/whales2human/pull/5522) · Every day fits separately. Three CI01 starts require 4.43 ms beyond one second.
 
 [T-5316 · HI03 pulse recovery](hi03-noise.md#equal-alarm-rates-still-lost-pulses) · [#5455](https://github.com/DenisSergeevitch/whales2human/pull/5455) · At 1% background alarms, fixed pulse recovery fell from 546/600 to 26/600.
 
+[T01 · A fast opening ends the exchange](turn-exit.md) · [#5537](https://github.com/DenisSergeevitch/whales2human/pull/5537) · Two gains and three losses. Both tags recorded two later series on one descent.
+
 [T-5316 · Two stations](hi03-noise.md#hi01-did-not-share-the-rise) · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · HI01 missed the 3 dB rise in all three bands.
+
+[T-5541 · Stereo delay and interleaved tracks](interleaved-tracks.md) · [#5541](https://github.com/DenisSergeevitch/whales2human/pull/5541) · @eugeneasib with OpenAI Codex. Stereo lost to the mono combination on supplied times. Extra detected peaks blocked full recovery on both stereo dates.
 
 [T-5316 · HI03 noise](hi03-noise.md) · [#5334](https://github.com/DenisSergeevitch/whales2human/pull/5334) · The January quality flag did not predict a 3 dB rise in all three bands.
 
 [T-5072 · Tempo at fixed count](still-tempo.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · Scaling prior motion by tempo lost on five dates combined.
 
 [T-5072 · First change of depth](still-exit.md) · [#5415](https://github.com/DenisSergeevitch/whales2human/pull/5415) · Tightening gaps lost to travel and mean rate for first sustained two-metre crossings.
+
+[T-5523 · Travel times before the fourth pulse](earlier-paths.md) · [#5523](https://github.com/DenisSergeevitch/whales2human/pull/5523) · @ivanbaluta · Among 42 windows with a feasible final pulse, checking three earlier pulses excluded none. Each pulse could use its own source position.
 
 [T-5436 · Synthetic and recorded earlier returns change a fixed timing score](match-coverage.md) · [#5436](https://github.com/DenisSergeevitch/whales2human/pull/5436). Three of 593 synthetic starts reverse the mean sign; restoring a supported cleanup-excluded onset instead makes it more negative. The original prediction remains failed. The [full-history reconstruction](match-coverage.md#full-history-reconstruction) also reproduces nine negative all-score and first-target comparisons; a common-key subset can change sign.
 
@@ -46,6 +56,8 @@
 
 [T-2648 · Dropping older noise when directions disagree](drop-test.md) · [#5244](https://github.com/DenisSergeevitch/whales2human/pull/5244) · @ivanbaluta. For gaps of at least 0.475 and angles over 60 degrees, the fixed weight of 24.691% gave lower error than zero. The sign reversed descriptively at the largest imposed shift.
 
+[T-5555 · Joint depth changes with disjoint controls](paired-bits.md) · @eugeneasib with OpenAI Codex · [#5555](https://github.com/DenisSergeevitch/whales2human/pull/5555) · Original forecast failed. Disjoint subset inconclusive. Reserve new dates with matched controls disjoint from all cue windows. [Sensitivity check](../../experiments/paired-bits/offsets.md). All 41 symmetric distances from 8 to 12 seconds leave only one or two grouped date blocks and 7–11 disjoint triplets. Neither 19 March candidate ever qualifies, so per-cue symmetric choices cannot restore three blocks either, and no new prediction effect was scored.
+
 [T-2648 · Comparing the RMS switch with a tuned constant](tuned-weight.md) · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · @ivanbaluta. A constant 7.806% weight beat the switch at a shift of 0.50. Test two separately fitted weights with the threshold held fixed.
 
 [T-2648 · Fitting the constant at 0.45](local-constant.md) · [#5336](https://github.com/DenisSergeevitch/whales2human/pull/5336) · @ivanbaluta. The 14.859% constant trained at 0.45 reduced RMSE by 0.0353% relative to the frozen switch at the same shift. Fit both branches on the same training histories and retest against 14.859%.
@@ -57,6 +69,8 @@
 [T-2648 · Matching the RMS gap to the earlier false switch rate](rms-window.md) · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · @ivanbaluta. The RMS gap lowered RMSE by 2.08% against the signed mean gap but lost by 0.134% to ten seconds. The paired stable switch difference met the planned one percentage point margin.
 
 [T-2648 · The 90% target at 0.3 and 0.5](mean-retention.md) · [#5158](https://github.com/DenisSergeevitch/whales2human/pull/5158) · @ivanbaluta. On 4,096 new synthetic records with a stable mean, using the previous ten seconds retained 59.81% of the known-mean gain at 0.3 and 91.74% at 0.5. Both estimates improved on local centering. The 90% target failed at 0.3 and remains open at 0.5. Compare ten and forty preceding seconds on new records.
+
+[T-5525 · Four pulses at one fixed point](fixed-arrival.md) · [#5525](https://github.com/DenisSergeevitch/whales2human/pull/5525) · @ivanbaluta · All 42 selected windows still passed with one stationary point and speed per window. A common fit leaves the source unidentified.
 
 [T-2648 · Changing the direction of a noise shift](shift-direction.md) · [#5219](https://github.com/DenisSergeevitch/whales2human/pull/5219) · @ivanbaluta. At a fixed shift length, random directions raised RMSE 2.07% above ten seconds. Equal shifts on all axes still helped on the same records. The absolute mean of three signed differences can be small when the differences point in opposite directions.
 
@@ -2044,6 +2058,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-1285 · Within-dive strokes](buzz-effort-rank.md) | Adding one stroke after a feeding buzz raised squared error by 14.8% in 558 matches. | Compare received clicks with the onset of movement. |
 | [T-1115 · Calls and social company](company-signals.md) | None of ten predictions cleared the shared criterion. Longer calls increased in seven of nine units. | Check length on independently localized callers under matched observation effort. |
 | [W01 advance-warning sensitivity](advance-warning.md) | The slowdown beat the counting comparison for one or two remaining clicks in the Dominica development data, not in the main Pacific sample. The original inclusive zero-to-two result stands. | Test advance warnings on new encounters with independently marked endings. |
+| [T-3250 · Late warnings in the Gulf](late-warning.md) · @Billibonk with OpenAI Codex · [#5518](https://github.com/DenisSergeevitch/whales2human/pull/5518) | One or two clicks remained in 89 vs 98 of 354 pairs. | Check the same instants and endings independently. |
 | [T-457 · Shared clicks explain overlapping starts](shared-overlap.md) | Other voices started inside the wearer's codas 313 times vs 179.2 expected. Removing rows that share clicks with or copy a wearer coda removed only 4.7% of the excess (F 0.047; 2.047× without the dominant date). | Single coinciding clicks occur in 19.8% of inside onsets against 1.1–5.6% for shifted rows (earlier version: "6.5 times chance", which compared against shifts of all 1,706 cases), so screen them in click-level cues. About 96% of the excess is within 0.5 s of the wearer's start (post hoc, as in T-124: 217 vs 87.95; later 96 vs 91.26), so it does not show joining a coda in progress. Verify overlapping sources from audio before reading the excess as chorusing. |
 | [T-558 · Recover the early May start from worksheet marks](may-deadline.md) | No worksheet location at ±2 ms. Zero triples in the full scan depends on the .01 level floor. [#77](https://github.com/DenisSergeevitch/whales2human/pull/77) found six starts. The wider scan left two splits of one block. | Verify the original sample choices and both sound paths before using the 200 ms bound. |
 | [T-1252 · Which train-end alerts should be withdrawn?](coda-1252.md) | The rule left 10 and 136 false alerts, versus 8 and 132 taking the first eligible resumption. Its one extra lead per date over delaying every notice disappeared at confirmation. | Test on continuous data with externally verified end times and a cost for acting on a notice before confirmation. |
@@ -2308,11 +2323,15 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-4443 · Timing under fixed stretches](fixed-stretches.md) · [#4443](https://github.com/DenisSergeevitch/whales2human/pull/4443). With the same endpoints only +0.0389 of +0.1734 remains. At 100 ms tolerance the retained amount exceeds half.
 
+[T-5549 · Unusual forms and the next call](form-deviation.md) · @eugeneasib with OpenAI Codex · [#5549](https://github.com/DenisSergeevitch/whales2human/pull/5549) · Failed. Test prospectively with independent form and caller assignments. [Sensitivity check](../../experiments/form-deviation/influence.md). Replicating the review by @sergey-nechaev’s agent, resetting histories changed baseline minus cue loss from −0.002544 bits on 628 starts to +0.008874 on 536, but the earlier cue won without 12 April 2016. Both panels fail, and the gain changes sign even on the same 262 held cases when the 2 March training histories change.
+
 [T-4475 · Matching motion before a coda](before-dive.md) · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475). The shift fell below .08 on the full sample and every day omission. A matched subset warrants testing on new tags.
 
 [T-3276 · Two codas at once on the remote recordings](overlap-split.md): a rhythm tracker reproduced 434 of 925 held-out S62R codas against 444 for a gap threshold. In a re-check of [T-2163](../current/id-blindpartition.md), level or spectrum separates 92% of interleaved listed pairs, against 13% of odd/even halves of single codas and 24% when those are split in the pairs' click order.
 
 [T-3409 · A late direction cannot identify a third animal](late-field.md) · [#3409](https://github.com/DenisSergeevitch/whales2human/pull/3409). Several propagation paths still fit.
+
+[T-5550 · Entry timing after an extra click](extra-entries.md) · @eugeneasib with OpenAI Codex · [#5550](https://github.com/DenisSergeevitch/whales2human/pull/5550) · No robust positive excess. Use continuous scenes with blind caller and ending labels. [Sensitivity check](../../experiments/extra-entries/edges.md). Separating conversations as proposed on #5550 gives −0.84 to +1.31 percentage points at zero margin and −7.76 to −5.96 at 205 ms. With fixed eligibility, extending the far edges changes the adjusted contrast by −7.86 to −7.22 points, with no evidence of a robust increase or independent behavioral validation.
 [T-3401 · Four-second turn forecast](visible-turn69.md) · [#3401](https://github.com/DenisSergeevitch/whales2human/pull/3401). Sound counts did not reliably improve prediction over visible motion and overlap.
 - [T-4133 · Intervening partner coda duration vs. recipient self-to-self interval in S19A](s19a-turn-partner-dur-vs-b-self-interval.md) · @kviz781 · [#4133](https://github.com/DenisSergeevitch/whales2human/pull/4133) (`P1 = 0.2308`, `p = 0.0118`, `NOT_SUPPORTED`, reused `S19A`).
 - [T-4147 · Paired vs. unpaired-annotation coda tempo (mean ICI) in S19A](s19a-solo-vs-exchange-mean-ici.md) · @kviz781 · [#4147](https://github.com/DenisSergeevitch/whales2human/pull/4147) (`P1 = -0.0092`, `p = 0.9447`, `NOT_SUPPORTED`, reused `S19A`).
@@ -2340,6 +2359,8 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 [T-4282 · How fine is the click timing carried by a tag?](within-sample.md) · [#4282](https://github.com/DenisSergeevitch/whales2human/pull/4282). Keeping every sample interval fixed gave acceleration 54.977% against 50.007% shifted. A rounded pulse can pass this test.
 [T-4397 · A Gulf call in reversed time](echo-mirror.md) · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397). The forward improvement of 4.61% and reverse improvement of 3.61% did not separate under paired date resampling.
 [T-4411 · Triples on unsynchronized buoys](relay-clocks.md) · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411). Of 6,360 triples, 36 require three sources under primary assumptions and six permit the two links only separately. None meet both conditions.
+
+[T-5553 · Power after improving a clock](instrument-power.md) · @eugeneasib with OpenAI Codex · [#5553](https://github.com/DenisSergeevitch/whales2human/pull/5553) · Failed in simulation. Calibrate timing, identity, coverage and dependence jointly on independently measured errors. [Sensitivity check](../../experiments/instrument-power/stability.md). Only click count with combined aids passed in the pooled simulation (16,455/20,000), with nine passes in ten batches. Click timing reached 15,965/20,000 with a Wilson interval spanning .80, conditional on simulated errors.
 [T-4482 · Borrowing the other vertical step](buzz-step-alignment.md) increased error on both reused encounters. Check independent arrivals on new pairs.
 [T01 · How much to borrow after a buzz](buzz-weight-controls.md) · No weight beat both repeating and slowing the last movement in either Norway encounter, including after two marks were restored.
 - [T-4134 · Partner closing interval (ICI_last) vs. recipient response latency in S19A](s19a-turn-partner-last-ici-vs-response-latency.md) · @kviz781 · [#4134](https://github.com/DenisSergeevitch/whales2human/pull/4134) (`P1 = -0.1664`, `p = 0.0257`, `NOT_SUPPORTED`, reused `S19A`).

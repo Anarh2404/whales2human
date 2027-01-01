@@ -6,7 +6,7 @@
 
 - **Finding: passed, all four marks.** The newest version has a confirmed echo in 1,624 half-minutes instead of 995, and 71 of 100 of its lines are confirmed instead of 56.
 - **Taking out: passed, but the gain is small.** At confirmed lines 37.4 of 100 loud clicks go instead of 31.3. Where no line is, 1.0 of 100 are lost instead of 0.8. About 35 of 100 clicks stand at such a line only by chance, so not all of them should go.
-- **Waves: not passed.** The echo's tail does not follow the steepness of the waves surely enough (chance .020, .01 was asked).
+- **Waves: not passed.** The echo's tail does not follow the steepness of the waves surely enough (chance .050, .01 was asked).
 - **Distance and ground** had no vote, because nothing here can judge them.
 - **By region:** finding more is sure at American Samoa, Blake Plateau and Onslow Bay. At Point Sur it is not sure.
 - **The judge has one microphone and is rough,** and the gain in finding hangs on one of its two questions ([below](#what-speaks-against-us)).
@@ -51,10 +51,10 @@ At Blake Plateau the archive gives only the depth of the microphone, 941 m. We t
 | clicks of 18 dB and more at confirmed lines gone, less those 40 ms later | more, whole range above 0 | 31.3 of 100 (12,207 clicks) | 37.4; +5.2 (+2.6 to +9.3) | yes |
 | the same clicks where no line is, lost | at most 3 of 100, surely not 1 more than before | 0.8 of 100 (56,593 clicks) | 1.0; +0.3 (+0.1 to +0.5) | yes |
 | **3 Distance** | no vote | | 38 to 64 of 100 over 3 km | none |
-| **4 Waves,** tail against steepness | chance .01 or less | +.17 (.127) | +.32 (.020), 50 recorder-days | **not passed** |
+| **4 Waves,** tail against steepness | chance .01 or less | +.24 (.065), 49 recorder-days | +.26 (.050), 48 recorder-days | **not passed** |
 | **5 Ground** | no vote | version 1: 14 whales can be used | 11 | none |
 
-*Ranges hold 95 of 100 draws of weeks of a recorder, 96 of them. Step 2 reads one piece of each of 87 recordings. "Confirmed lines" are there those of both versions together. The shaken lines are counted with ships.*
+*Ranges hold 95 of 100 draws of weeks of a recorder: 96 such weeks with all 120 recordings in step 1, 75 with 87 recordings in step 2. Step 2 cleans one piece of each recording where either version has five lines or more. These are 89, and in two of them every line of the piece is in a half-minute of a ship. "Confirmed lines" are there those of both versions together. The shaken lines are counted with ships.*
 
 **The quiet recordings:** version 3 has no line there, the newest version 3, and none is confirmed.
 
@@ -83,14 +83,14 @@ The gain in finding does not hang on one region: without any one of them it is +
 
 ## The waves
 
-The tail of an echo is longer when the sea is rougher. T-5021 had asked for the steepness of the waves and missed it with a chance of .051, so it was asked once more: +.32, chance .020, from 50 recorder-days of 9 recorders. **Not shown, for the second time.** The height of the waves, which looked better in T-5021, has chance .15 here. So neither measure has held up in a planned test at new places.
+The tail of an echo is longer when the sea is rougher. T-5021 had asked for the steepness of the waves and missed it with a chance of .051, so it was asked once more: +.26, chance .050, from 48 recorder-days of 9 recorders (version 3: +.24, chance .065, 49 recorder-days). **Not shown, for the second time.** The height of the waves, which looked better in T-5021, has +.22, chance .089 here (version 3: +.15, chance .173). So neither measure has held up in a planned test at new places.
 
 ## Two faults in our count
 
 The plan leaves the half-minutes of ships out for both versions. The count of step 1 did so. Two other steps did not.
 
 - **Step 2.** In the first public count, 9,247 of 25,265 "clicks at confirmed lines" came from one recording at American Samoa with a machine's beat of about 20 ms. That count said 27.4 and 31.1 of 100, and at Onslow Bay it even had the new version worse (55 and 46). The right count leaves out 10,407 clicks in half-minutes of ships. For it every recording was cleaned once more, because the first tables do not say which click stands in which half-minute ([program](../experiments/six-regions/clean_again.py), [output](../experiments/six-regions/new/count_clean.txt)). The verdict is the same with both.
-- **Step 4.** Without the half-minutes of ships the steepness comes out at +.26, chance .050, from 48 recorder-days ([output](../experiments/six-regions/waves_clean.txt)). The table above shows the number that we had published first. It fails either way.
+- **Step 4.** The first public count, with ships still in, gave the steepness +.32, chance .020, from 50 recorder-days (version 3: +.17, chance .127, 53) and the height +.16, chance .151. This page now has the right count everywhere ([output](../experiments/six-regions/waves_clean.txt)). It fails either way.
 
 The first output is still there, marked as the wrong one ([count.txt](../experiments/six-regions/new/count.txt)).
 
@@ -103,7 +103,7 @@ The first output is still there, marked as the wrong one ([count.txt](../experim
 
 ## How it was checked
 
-Plan, programs and list were [public](https://github.com/Tenischev/whales2human/tree/aee3b529b2652d90b1132ec31776fbed97e3d598/experiments/six-regions) at 01:03:36 UTC on 1 January, before the first recording of the test was read whole. We had heard about a minute of each. The tables were public at 02:02:43, then came the weather, then the count ([output](../experiments/six-regions/new/count.txt)). Second programs that share no line with the first give the same numbers ([finding, waves](../experiments/six-regions/new/recount.txt), [taking out](../experiments/six-regions/new/recount_clean.txt), from the same table of clicks). GitHub's own list of pushes shows the times: `gh api "repos/Tenischev/whales2human/activity?ref=refs/heads/six-regions"`. Every change after the plan is in [its notes](../experiments/six-regions/plan.md#notes-after-the-plan-was-locked).
+Plan, programs and list were [public](https://github.com/Tenischev/whales2human/tree/aee3b529b2652d90b1132ec31776fbed97e3d598/experiments/six-regions) at 01:03:36 UTC on 1 January, before the first recording of the test was read whole. We had heard about a minute of each. The tables were public at 02:02:43, then came the weather, then the count ([output](../experiments/six-regions/new/count.txt)). Second programs that share no line with the first give the same numbers ([finding](../experiments/six-regions/new/recount.txt), [taking out](../experiments/six-regions/new/recount_clean.txt), from the same table of clicks, and [waves](../experiments/six-regions/recount_waves.txt), written after the review). GitHub's own list of pushes shows the times: `gh api "repos/Tenischev/whales2human/activity?ref=refs/heads/six-regions"`. Every change after the plan is in [its notes](../experiments/six-regions/plan.md#notes-after-the-plan-was-locked).
 
 Every recording has its [SHA-256](../experiments/six-regions/new/islands-recordings.csv.gz). Claude Code wrote the plan, the programs and this page. No person has checked them.
 
