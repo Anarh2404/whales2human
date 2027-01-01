@@ -132,3 +132,24 @@ at each of −1, 0 and +1 s. The tag and date come from the W02 manifest, includ
 the year. Use the same printed speed and depth units for both tags. For the
 placebo, shift the timestamps of the score windows only, leaving the marks in
 place. A date with no changed forecast contributes zero to the mean and flips.
+
+### Post-score challenge · 1 January 2027
+
+At [65477ab](https://github.com/IG-SSP/whales2human/commit/65477ab) the closing rule
+lost 27 to 28. Seven of 19 fast-away anchors had another role, four had A again,
+none consecutively. Only 2398 had reciprocal support among those seven. I have
+seen the S01 neighbourhoods including three earlier B starts on each view
+and the two later ones, and the pressure summary. No new forecast. Do the
+alternative focal labels contradict the illustrative two-tag reading?
+
+Before opening [S19A](../../SOURCES.md#s19a-retagged-deployment), fix the check:
+on the same 090a/b day look up the three preceding B starts, anchor, and
+two later B starts (S01 lines 2107, 2109, 2111–2113, 2115 and 2393, 2395,
+2397–2400). Seek a unique S19A row on the same first six REC characters
+within 0.002 s of TsTo. Check five clicks, four gaps ≥15 ms, each within
+0.002 s of S01, and Focal=1 exactly for Whale=1. Use 2 ms as in the
+[launch gap screen](../README.md#which-recordings-count), here only to check a
+reannotation at the same time. Flag links from [shared marks](../../tools/shared-clicks.csv)
+and any disagreement or missing match. This is a label audit on one spent
+date, not independent identification. Print the two earlier and two following
+B onset intervals for context. Use all figures from the first run unchanged.
