@@ -8934,6 +8934,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @ivanbaluta · [#5156](https://github.com/DenisSergeevitch/whales2human/pull/5156) · No discovery changed. [T-2648 · Repeating the 90% test](theories/current/borrow-repeat.md) supported the 90% target at 0.7 for a stable synthetic mean. No field data, downstream sensor prediction or listener test.
 
+2027-01-01 · @ivanbaluta · [#5527](https://github.com/DenisSergeevitch/whales2human/pull/5527) · No discovery changed. [T-5527 · Mistimed links with a stationary fit](theories/current/shifted-point.md) shows that 42 deliberately mistimed windows passed the joint test. This limits a proposed timing check on one reused recording. No assignment of a caller or listener.
+
 2026-12-31 · @ivanbaluta · [#5219](https://github.com/DenisSergeevitch/whales2human/pull/5219) · No discovery changed. [T-2648 · Changing the direction of a noise shift](theories/failed/shift-direction.md) rejects transfer of a window rule on simulated noise. No field or listener test.
 
 2026-12-31 · @ivanbaluta · [#5230](https://github.com/DenisSergeevitch/whales2human/pull/5230) · No discovery changed. [T-2648 · Older noise on both sides of the RMS cutoff](theories/current/cutoff-bands.md) found lower simulated correlation error with a fixed weight in both bands. No click or listener outcome tested.
