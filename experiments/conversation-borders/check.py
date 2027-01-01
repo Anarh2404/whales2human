@@ -8,9 +8,10 @@ For each copy it counts
   borders    in the four recordings with several conversations, and how many stand where a conversation begins in the published table
   matched    codas that both tables have, the same whale of the same tag within 0.1 s, and how many of them have another caller number in the other table
   split      recordings of one table whose matched codas stand in more than one recording of the other
+  one name   matched codas of the four recordings that have the same recording in both tables: none, unless the copy was made with --s01-names
 
 Ends with 1 if a copy with new borders does not have 36 in S19A and 2, 30, 2 and 2 in S01, with one name more than borders in each recording,
-or if a matched coda has two numbers, or if a recording is split. Standard library only."""
+(`title` with --s01-names lays sw061b00 in the three recordings of S01 and nothing else), or if a matched coda has two numbers, or if a recording is split. Standard library only."""
 import bisect, csv, sys
 from collections import defaultdict
 from pathlib import Path
@@ -64,16 +65,18 @@ def main():
             cut = [(a, b) for a, b in zip(own, own[1:]) if new[n][a]["REC"] != new[n][b]["REC"]]
             names = len({new[n][i]["REC"] for i in own})
             begins = sum(talk[n][a] != talk[n][b] for a, b in cut)
-            fits = not cut or (len(cut), names) == (HOLD[name], HOLD[name] + 1)
+            three = not n and {new[n][i]["REC"] for i in own} == {f"{part}_00000" for part in HOLD if part[:-1] == name}
+            fits = not cut or (len(cut), names) == (HOLD[name], HOLD[name] + 1) or three
             wrong |= not fits
             said.append(f"{name} {len(cut)}" + (f" ({begins} where a conversation begins)" if cut else "") + ("" if fits else f" and {names} names: WRONG"))
         others = sum(float(new[1][i]["Whale"]) != float(new[0][n]["Whale"]) for i, n in pairs)
         there, here = [new[1][i]["REC"] for i, _ in pairs], [new[0][n]["REC"] for _, n in pairs]
         parted = split(there, here), split(here, there)
-        moved = any(r["REC"] != q["REC"] and "-00000" not in r["REC"] for r, q in zip(new[0], old[0]))
+        moved = any(r["REC"] != q["REC"] and r["REC"][-5:] != "00000" for r, q in zip(new[0], old[0]))
+        one = sum(new[1][i]["REC"] == new[0][n]["REC"] for i, n in pairs if old[1][i]["REC"] in HOLD)
         wrong |= bool(others) or moved and any(parted)
         print(f"{folder.name}: borders " + ", ".join(said) + f". Matched {len(pairs)} codas, {others} with another number. "
-              f"Split: {parted[0]} recordings of S01, {parted[1]} of S19A")
+              f"Split: {parted[0]} recordings of S01, {parted[1]} of S19A" + (f". One name in both tables: {one}" if one else ""))
     sys.exit(wrong)
 
 

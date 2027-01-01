@@ -12,6 +12,10 @@
   … --elsewhere 7   the control: 34 borders of sw061b, those inside a recording of both tables, stand at other codas, drawn with seed 7, the same codas
                     in both tables. None of them stands where a conversation begins. A border where the other table changes its recording stays:
                     two of sw061b in S19A, the two of sw100b003 in S01. So each coda has the same conversation and the same number in both tables
+  … --s01-names     for programs that look for sw061b00 to give its codas the recordings of S01, or that cut a name at its underscore. Each
+                    conversation of the four recordings is named as the tables name all others: S01's recording, an underscore and the second of
+                    its first coda there, sw061b003_15466. On sw061b it has this name in S19A too. With `title` the codas of sw061b00 are in
+                    sw061b002_00000, sw061b003_00000 and sw061b004_00000
   … --rows 838      stop unless so many codas of S19A stand in a recording with several conversations
 
 S19A.csv can be the published table or one that mend.py (T-4592) wrote. OUT is a folder, the copies in it are called S19A.csv and dialogues.csv.
@@ -20,7 +24,7 @@ nearest in time on the same tag, as in experiments/number-scope/make.py (#2623) 
 Whale 2 of conversation 7 becomes 702, as in #2618 by @NikitaZhidkov. A recording is named by the second of its first coda: sw061b00-04021.
 If two begin in the same second, which only moved borders bring about, the later one is sw061b00-04021b.
 None of the four recordings with several conversations has an underscore in its name, and many programs leave out a recording without one.
-So the new names have none either, and in alphabetical order they stay where the old one stood. The program stops if a recording does not get
+So the new names have none either, unless you ask for --s01-names, and in alphabetical order they stay where the old one stood. The program stops if a recording does not get
 as many borders and names as it should. Prints counts only. Python 3.11 or later, standard library only."""
 import argparse, bisect, csv, io, random
 from collections import Counter, defaultdict
@@ -72,13 +76,13 @@ def elsewhere(seed, long, talk, near):
     talk[1].update({i: talk[0][n] for i, n in near.items()})       # a coda of S01 goes with its partner in S19A
 
 
-def names(name, own, rows, talk):
+def names(name, own, rows, talk, sign="-"):
     """A name for each conversation of a recording"""
     new, begun = {}, Counter()
     for i in own:
         if talk[i] not in new:
             second = f"{whole(rows[i]['TsTo']):05d}"
-            new[talk[i]] = f"{name}-{second}{'abcdefghijklmnopqrstuvwxyz'[begun[second]] if begun[second] else ''}"
+            new[talk[i]] = f"{name}{sign}{second}{'abcdefghijklmnopqrstuvwxyz'[begun[second]] if begun[second] else ''}"
             begun[second] += 1
     return new
 
@@ -86,7 +90,7 @@ def names(name, own, rows, talk):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("s19a"); p.add_argument("dialogues"); p.add_argument("out", type=Path); p.add_argument("what", choices=["recordings", "numbers", "both", "names", "title"])
-    p.add_argument("--all-tags", action="store_true"); p.add_argument("--elsewhere", type=int); p.add_argument("--rows", type=int)
+    p.add_argument("--all-tags", action="store_true"); p.add_argument("--elsewhere", type=int); p.add_argument("--rows", type=int); p.add_argument("--s01-names", action="store_true")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     tables = [read(a.s19a), read(a.dialogues)]
@@ -112,15 +116,22 @@ def main():
     if a.elsewhere is not None:
         elsewhere(a.elsewhere, long, talk, near)
 
+    sign, given, part = "_" if a.s01_names else "-", {}, {}          # the name of each conversation in S01, and the recording that holds it
+    for name, own in long[1].items() if a.s01_names else ():
+        given |= names(name, own, tables[1][0], talk[1], sign)
+        part |= {talk[1][i]: name for i in own}
+
     for n, ((rows, text), file) in enumerate(zip(tables, ("S19A.csv", "dialogues.csv"))):
         several, changed = sum(map(len, long[n].values())), set()
         for name, own in long[n].items():
-            new, cuts = names(name, own, rows, talk[n]), len(places(own, talk[n]))
+            new, cuts = names(name, own, rows, talk[n], sign), len(places(own, talk[n]))
+            if given:
+                new = {c: given[c] for c in new}
             if not cuts == borders[n][name] == len({*new.values()}) - 1:
                 raise SystemExit(f"{file}, {name}: {borders[n][name]} borders are published, the copy has {cuts} and {len({*new.values()})} names")
             if a.what in ("recordings", "both", "title"):
                 for i in own:
-                    rows[i]["REC"] = f"{name}-00000" if a.what == "title" else new[talk[n][i]]
+                    rows[i]["REC"] = f"{part.get(talk[n][i], name)}{sign}00000" if a.what == "title" else new[talk[n][i]]
                 changed |= {*own}
         if a.what in ("numbers", "both", "names"):
             for i, r in enumerate(rows):
