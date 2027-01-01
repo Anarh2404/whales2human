@@ -56,3 +56,11 @@ The target is a coarse offset warning before checking coverage.
   against using the log as given. Test synthetic offset, clock jump,
   repeated trains and wrong-date controls. No train is an independent
   whale or trial. A common error in both starts is invisible.
+
+Implementation note before matching · 1 January. One 54-click row
+exceeds the 40 ICI fields. For every exclusion mask take the larger of
+listed Duration and the sum of available within-call intervals. Reject
+nonpositive intervals in a matched prefix. Shared endpoints count as
+overlap. The raw 091a diagnostic changes only offsets, using the same
+non-straddling coda rows. The comparison is by distinct time spans,
+not independent animals. No verification outside the matched spans.
