@@ -72,6 +72,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Do bursts of Gulf click detections recur one dive cycle later? | [T-5355 · A 54-minute forecast](gulf-cycle.md) · Gains of 2.48 and 0.69 points leave a three-point advantage unresolved. |
 | Who made this coda, and how far can the caller label be trusted? | [Caller labels](caller-label-summary.md) |
+| If a hunting whale followed its neighbour's sideways course, would we have seen it? | [T-5544 · The true gap](true-gap.md) · [#5544](https://github.com/DenisSergeevitch/whales2human/pull/5544). Not if it closes a tenth of the gap. For a fifth we cannot tell. In depth, pace and speed up or down a fifth stays excluded |
 | Does click pace change when a companion is detected or lost? | [Within-track switches at Blake Escarpment](crowd-pace-switches.md) · Inconclusive against stable-company triples. |
 | Does companion pace help with separately measured follow-up? | [T-1979 · California pace window](california-pace-window.md) · [#5287](https://github.com/DenisSergeevitch/whales2human/pull/5287). The whole-record target added 0.018004 to the own-history advantage on 189 reused tracks. Test incremental gain on independently tracked recordings. |
 | Can a coda tell the whale, the family, the clan or the sea? | [Whale, unit, clan or sea](who-from-coda-summary.md) |
