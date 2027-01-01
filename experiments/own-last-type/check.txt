@@ -13,3 +13,8 @@ every call once      own+stage  seen 0.1516 · shuffled 0.1443 · p 0.1167 · al
 own, largest p without one date (0.010994502748625687, '2015-03-26')
 own and other differ 115 · repeats its own 101 · takes the other's 14
 own and other agree 826 · leaves it 12
+
+After the review: numbers of whales without the tag hold inside one conversation of S19A
+all                          pairs 1094 · can change 61 · seen 0.1516 · shuffled 0.1428 · p 0.0537 · alike 954 · expected 948.5
+second whale wears the tag   pairs 421 · can change 20 · seen 0.1811 · shuffled 0.1661 · p 0.0430 · alike 370 · expected 367.1
+second whale is another      pairs 673 · can change 41 · seen 0.1358 · shuffled 0.1298 · p 0.2837 · alike 584 · expected 581.3

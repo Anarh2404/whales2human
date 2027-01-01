@@ -2,7 +2,8 @@
 
 python3 -IB review.py coverage DATA    what the planned shuffle mixed, and what this one can change. Counts only
 python3 -IB review.py worlds DATA      how often it notices copies, on made-up worlds only
-python3 -IB review.py score DATA       the check on the real pairs"""
+python3 -IB review.py score DATA       the check on the real pairs
+python3 -IB review.py more DATA         two counts added after that check, without a vote"""
 
 import sys
 from collections import Counter, defaultdict
@@ -132,8 +133,25 @@ def score(rows, talks):
         print(f"{held}: largest share of copies not ruled out {top}%", flush=True)
 
 
+def more(rows, talks):
+    ps = pairs(rows, talks)
+    clear = [p for p in ps if p["own"] < 4]
+    apart = [p for p in clear if p["own"] != p["a"]]
+    print("one whale kept: own last type and the other's differ", len(apart), "· repeats its own", sum(p["b"] == p["own"] for p in apart), "· takes the other's", sum(p["b"] == p["a"] for p in apart), "· a third", sum(p["b"] not in (p["own"], p["a"]) for p in apart))
+    print("they agree", len(clear) - len(apart), "· leaves it", sum(p["own"] == p["a"] != p["b"] for p in clear), "· own last call of another type or none", len(ps) - len(clear))
+    rng = np.random.default_rng(SEED + 2)
+    real = s.pairs(rows, once=False)
+    seen, mean, _ = s.chance(real, "mix", 1999, rng)
+    low, high = 0, []
+    for _ in range(300):
+        x, m, p = s.chance(s.pairs(world(rows, talks, rng, 0), once=False), "mix", 199, rng)
+        high.append(x - m)
+        low += p <= 0.05
+    print(f"made-up worlds in which nobody minds a call and types stay in their conversation: the shuffle of the preprint says p <= .05 in {low / 300:.3f}, and its excess of {seen - mean:.3f} is reached in {np.mean(np.array(high) >= seen - mean):.3f}. Middle excess {np.median(high):.3f}")
+
+
 if __name__ == "__main__":
     what, folder = sys.argv[1:3]
     rows, _ = s.codas(folder)
     talks = conversations(folder, rows)
-    {"coverage": coverage, "worlds": worlds, "score": score}[what](rows, talks)
+    {"coverage": coverage, "worlds": worlds, "score": score, "more": more}[what](rows, talks)

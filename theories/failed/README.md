@@ -1,7 +1,6 @@
 # Failed theories and what survived
 
-[T-5543 · Two whales that call in turn often use the same type of call. Mostly each repeats itself, and no answer in kind is shown](own-last-type.md) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) · A preprint's count comes out again. With the caller's own last call held fixed 30% of its excess is left (p .0006), with the conversation too it is no longer seen (p .23). Up to about one copy in ten stays possible.
-[T-5531 · Final click brightness](final-brightness.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · A within-file association did not improve forecasts on other days.
+[T-5543 · Does a sperm whale answer a call with the same type of call? Beyond its own last call no excess is detected](own-last-type.md) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) · A preprint's count comes out again. With the next caller's own last call held fixed and each whale kept apart p is .051, on 61 pairs that can decide. Copies in up to about one call in ten stay possible. The planned shuffle mixed whales (found by @DenisSergeevitch).
 
 [T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.
 
