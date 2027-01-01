@@ -100,7 +100,7 @@ def main(folder):
 
     talk = defaultdict(list)
     for r in read(folder / "sperm-whale-dialogues.csv"):
-        talk[r["REC"].split("_")[0]].append({"row": r["row"], "who": r["Whale"], "at": float(r["TsTo"]), "over": float(r["TsTo"]) + float(r["Duration"]), "kind": name(shape(r)) if r["nClicks"] == "5" else None})
+        talk[r["REC"].split("_")[0]].append({"row": r["row"], "who": r["Whale"], "at": float(r["TsTo"]), "over": float(r["TsTo"]) + float(r["Duration"]), "kind": name(shape(r)) if r["nClicks"] == "5" else None, "n": int(r["nClicks"]), "gap": float(r["ICI1"])})
     print("learned from", len(pupils), "of", len(people), "· typed", sum(c["kind"] is not None for v in talk.values() for c in v))
 
     again = set()
@@ -113,12 +113,27 @@ def main(folder):
     for r in read(ROOT / "experiments/behaviour-labels/bouts.csv"):
         stage["sw" + r["tag"].split("_")[1]].append((int(r["start_s"]), int(r["end_s"]), r["phase"], r["tag"]))
 
+    listed = defaultdict(list)  # calls of S19A by tag, for the conversations of the review
+    for r in read(folder / "retag.csv"):
+        listed[r["Tag"]].append((float(r["TsTo"]), int(r["nClicks"]), float(r["ICI1"]), r["Bout"]))
+
+    def conversation(call, tag):
+        at = call["at"] - (7446.3355 if tag == "sw133a" else 0)
+        near = [(abs(t - at), b) for t, n, g, b in listed[tag] if abs(t - at) < 0.05 and n == call["n"] and abs(g - call["gap"]) < 1e-6]
+        return min(near)[1] if near else None
+
     cases, everything = [], []
     for file, calls in sorted(talk.items()):
         calls.sort(key=lambda c: c["at"])
         tag = file[:6]
         year = 2000 + int(stage[tag][0][3][2:4])
         day = str(date(year, 1, 1) + timedelta(days=int(tag[2:5]) - 1))
+        found = [conversation(c, tag) for c in calls]
+        for i, c in enumerate(calls):
+            left = next((b for b in found[i::-1] if b), None)
+            right = next((b for b in found[i:] if b), None)
+            c["bout"] = found[i] or (left if left == right else None)
+        said = {}  # last call of each number in each conversation of S19A
         number, last = 0, {}  # last call of each whale in this conversation, before the first call of the pair
         for i, c in enumerate(calls):
             if i and c["at"] - calls[i - 1]["at"] > 20:
@@ -127,10 +142,14 @@ def main(folder):
                 at = c["at"] - (7446.3355 if tag == "sw133a" else 0)
                 phase = next((p for a, b, p, _ in stage[tag] if a <= at < b), "")
                 case = {"first": calls[i - 1]["kind"], "second": c["kind"], "own": last.get(c["who"], "none") or "another", "file": file, "who": c["who"], "talk": number, "day": day, "phase": phase}
+                wears = c["who"] == "1"
+                case["one"] = (file, "1", case["own"]) if wears else (tag, c["bout"], c["who"], said.get((c["bout"], c["who"]), "none") or "another")
+                case["lost"] = not wears and c["bout"] is None
                 everything.append(case)
                 if not (calls[i - 1]["row"] in again and c["row"] in again):
                     cases.append(case)
             last[c["who"]] = c["kind"]
+            said[c["bout"], c["who"]] = c["kind"]
     print("pairs", len(everything), "· every call once", len(cases), "· dates", len({c["day"] for c in cases}))
 
     keys = {
@@ -150,6 +169,15 @@ def main(folder):
     apart = [c for c in clear if c["own"] != c["first"]]
     print("own and other differ", len(apart), "· repeats its own", sum(c["second"] == c["own"] for c in apart), "· takes the other's", sum(c["second"] == c["first"] for c in apart))
     print("own and other agree", len(clear) - len(apart), "· leaves it", sum(c["second"] != c["own"] for c in clear if c["own"] == c["first"]))
+    print("\nAfter the review: numbers of whales without the tag hold inside one conversation of S19A")
+    held = [c for c in cases if not c["lost"]]
+    for title, some in (("all", held), ("second whale wears the tag", [c for c in held if c["who"] == "1"]), ("second whale is another", [c for c in held if c["who"] != "1"])):
+        box = defaultdict(list)
+        for c in some:
+            box[c["one"]].append(c)
+        free = sum(len(v) for v in box.values() if len({c["first"] for c in v}) > 1 and len({c["second"] for c in v}) > 1)
+        seen, mean, p, alike, same = deal(some, lambda c: c["one"], 4000, rng)
+        print(f"{title:28} pairs {len(some)} · can change {free} · seen {seen:.4f} · shuffled {mean:.4f} · p {p:.4f} · alike {alike} · expected {same:.1f}", flush=True)
 
 
 main(sys.argv[1])

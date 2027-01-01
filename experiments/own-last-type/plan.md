@@ -135,3 +135,33 @@ Checks 1 to 6 use 9,999 shuffles, seed 20270102, and the 1,095 pairs unless a ch
 | `own+talk` | 7% | 57% | 93% |
 | Joins more often than it leaves | 7% | 15% | 29% |
 
+## After the review
+*1 January 2027. Written and committed before the check below ran on the real pairs. @DenisSergeevitch [found the fault](https://github.com/DenisSergeevitch/whales2human/pull/5543) in rules 5 and 8 from the plan alone, and we had scored before his comment reached us.*
+**The fault.** Rule 5 says that a number names one whale only inside a conversation. Rule 8 then shuffles by file, number and own last call, so it can deal the types of different whales among each other. His example is right: in `sw061b003`, whale 3 with "another call" before. By our link to S19A its 8 pairs lie in 7 conversations. **Of the 105 pairs of whales without the tag that `own` can change, 91 are in groups over two conversations or more** ([counts](review-coverage.txt)). Different whales have different habits, and that can give an excess without any link between two whales. So p .0006 cannot be read as "beyond the habit of one whale".
+**The check, `own, one whale`.** The same pairs, measure and 9,999 shuffles, seed 20270103.
+- Second whale wears the tag (`Whale` 1): shuffled inside file and own last call, as planned. It is one animal through the file.
+- Second whale is another: shuffled only inside one conversation of S19A (`Tag` and `Bout`), number and own last call. Its own last call has to stand in that conversation too.
+- A call of the dialogue table is linked to S19A by tag, number of clicks, first gap and a start within 0.05 s. Twelve calls have no partner. They take the conversation of the nearest linked calls on both sides if these agree. Otherwise a pair of a whale without the tag is left out. None is.
+
+It can change **61 pairs** in 13 groups on six dates, 20 of the whale with the tag and 41 of others. None is from 2 March 2015. `own, one conversation` holds the conversation for the whale with the tag too and can change 53.
+**What each outcome changes**
+
+| `own, one whale` | Then |
+| --- | --- |
+| p .01 or less, and .05 or less without any one date | The planned reading "more than its own last call" stands for a whale that we can name. A shared moment stays possible |
+| p above .05 | **No excess detected** beyond the own last call of one whale. The planned reading is limited to the shuffle by file, where mixed whales can make it. This does not show that habit explains the link |
+| In between, or lost without one date | Undecided, and the planned reading is limited in the same way |
+
+**What it could see.** 300 made-up worlds of each kind, 499 shuffles, p ≤ .05 ([review-worlds.txt](review-worlds.txt)). Here a whale without the tag keeps its types inside its conversation.
+
+| Copies among calls right after another whale's | `own, one whale` | `own, one conversation` |
+| --- | ---: | ---: |
+| None | 7% | 5% |
+| 5% | 52% | 42% |
+| 10% | 89% | 81% |
+| 15% | 99% | 97% |
+| 20% | 100% | 100% |
+
+These rates hold for copies spread evenly over all calls and for nothing else. The largest share of copies not ruled out is found as in step 3, in these worlds. **The same limit belongs to `own+talk`:** with 58 pairs that can change, its p of .23 is "no excess detected" and not "explained".
+**What we had seen:** everything in output.txt and after.txt. There the whale with the tag alone gives p .039, and holding the conversation for all gives .12 to .23. So a result above .05 or between is likely.
+The second program [check.py](check.py) gets the same check, written for it anew.
