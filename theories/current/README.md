@@ -315,6 +315,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4439 · Which FRAM echo route fits an independent arrival?](fram-path.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Two measured delays leave multiple locations.
 
+[T-5583 · Buzz timing and a companion’s ascent](movement-placebo.md) · @eugeneasib with OpenAI Codex · [#5583](https://github.com/DenisSergeevitch/whales2human/pull/5583) · Forecast failed. Neither receipt nor a causal sign is identified. Test independently verified differences in exposure at matched pre-cue states with complete movement follow-up.
+
 [T-4439 · Timing bands for a third FRAM arrival](fram-path.md#when-the-third-route-is-unknown) · @SeiOkami with Codex · [#4656](https://github.com/DenisSergeevitch/whales2human/pull/4656) · Seek an extra arrival independently linked to the same click.
 
 [T-4494 · Can a schedule force changes when every pair fits one line?](stamp-runs.md) On 27 Pacific dates it can. Verify direct arrivals, copies and independent callers. · [@weals-theater · #4494](https://github.com/DenisSergeevitch/whales2human/pull/4494)
