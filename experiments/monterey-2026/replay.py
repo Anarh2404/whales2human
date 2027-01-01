@@ -2,12 +2,13 @@
 
 python3 replay.py write TABLES OUT    after both counts: trains.csv.gz, every train of the 1,506 days that was fetched, with all digits
 python3 replay.py days                what ../monterey-days/days.py told, from every-day.csv, and a line that was added after the count
-python3 replay.py quiet               the other loud sounds of quiet-until-2024.csv and quiet-from-2025.csv, on all days without even trains as planned, and on those without any row of clicks
+python3 replay.py quiet               the controls of quiet-until-2024.csv and quiet-from-2025.csv: stretches of 40 s, five by lot of each of 162 and 148 days without an even train. They are a sample, not all such days.
+                                      Told of those with 16 loud sounds or more: all of them as planned, and those on days without a row, too
 python3 replay.py pace                what ../monterey-sizes/pace.py told of the new days, from new-pace.csv
 python3 replay.py lengths             what ../monterey-lengths/lengths.py told of 2023 to 2026, from trains.csv.gz
 python3 replay.py stay                what ../monterey-stay/stay.py told of 2016 and 2023 to 2026, from trains.csv.gz
 
-date, begin_s and end_s of the train, pace_s from click to click, loud_clicks, and spacing_ms from pulse to pulse. Empty: fewer than 16 loud clicks, or no spacing that the odd and the even clicks share. Days without a row had no even train, see every-day.csv.
+date, begin_s and end_s of the train, pace_s from click to click, loud_clicks, and spacing_ms from pulse to pulse. Empty: fewer than 16 loud clicks, or no spacing that the odd and the even clicks share. A day that is missing had no even train, see every-day.csv.
 """
 
 import pathlib
