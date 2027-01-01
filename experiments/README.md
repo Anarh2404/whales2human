@@ -71471,6 +71471,8 @@ python3 -I experiments/s19a-within-coda-ipi-last-vs-first/check.py --data-dir "$
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0015`, `p = 0.5328`), and `CHECK_PASS max_diff=8.674e-19`.
 
+[#5530](https://github.com/DenisSergeevitch/whales2human/pull/5530) · [T-5069 correction · Missing class, clock and date sensitivity](replay-supplement/followup.md)
+
 [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · [T-5069 supplement · 28 diagnostics and the final retrospective join](replay-supplement/README.md) · [Offline replay](replay-supplement/replay.py)
 
 ### T-5069 · Replaying 19 S19A studies after the row repairs
