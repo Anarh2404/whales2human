@@ -3085,6 +3085,8 @@ Expect `P1`: `S02 +0.0899` (`p=0.0001`, 118 d), `S782M +0.1512` (`p=0.0039`, 10 
 
 [T-2648 · Four combinations](../theories/current/contact-read.md) · [#5103](https://github.com/DenisSergeevitch/whales2human/pull/5103) · @ivanbaluta. Both comparisons that held after control shared the same 842 pairs. [Plan](contact-read/plan.md), [replay](../theories/current/contact-read.md#replay) and [output](contact-read/results.txt).
 
+[T-5517 · Spectral selection on buoy B](../theories/current/spectral-b.md) · [Plan](spectral-b/plan.md) · [Replay](../theories/current/spectral-b.md#replay) · [Results](spectral-b/results.txt) · [#5517](https://github.com/DenisSergeevitch/whales2human/pull/5517)
+
 ## T-3972 · Bends in click timing
 
 [Result and replay](timing-curvature/README.md) · [Plan](timing-curvature/plan.md) · [Proof](timing-curvature/proof.md). Run `python3 -I experiments/timing-curvature/weights.py` without data and `python3 -I experiments/timing-curvature/score.py PacificCodas.csv DominicaCodas.csv` with the pinned catalogues.
