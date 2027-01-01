@@ -1,0 +1,34 @@
+"""Fixed decision array order is pair, label, phase, model."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from design import MODELS, keys, np
+
+
+def load(folder, split):
+    with np.load(folder / (split + '-scores.npz')) as x:
+        p, alt, key = x['p'], x['alt'], x['keys']
+    assert np.array_equal(key, keys(split))
+    assert p.shape == (len(key), 2, 4, 5)
+    assert np.isfinite(p).all() and ((0 <= p) & (p <= 1)).all()
+    return p, alt, key
+
+
+def cells(key):
+    for panel in 'NV':
+        for arm in ('free', 'double'):
+            yield panel + arm[0].upper(), (key['panel'] == panel) & (key['arm'] == arm)
+
+
+def calibrate(folder):
+    p, _, key = load(folder, 'cal')
+    cut = np.maximum.reduce([np.sort(p[m, 0], axis=0)[-3] for _, m in cells(key)])
+    print('thresholds F0 F1 F2 F3 R')
+    for k, row in enumerate(cut):
+        print(k, *[format(v, '.17g') for v in row])
+    for name, mask in cells(key):
+        votes = p[mask, 0] > cut
+        assert votes.sum(axis=0).max() <= 2 and mask.sum() == 500
+        print('cal', name, 'max single', votes.sum(axis=0).max(),
+              'union', votes.any(axis=(1, 2)).sum())
+    return cut
