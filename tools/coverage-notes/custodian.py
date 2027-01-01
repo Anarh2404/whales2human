@@ -2,6 +2,7 @@
 Uses only Python's standard library. See GUIDE.md for scientific assumptions.
 """
 import argparse
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 import json
 import math
@@ -226,11 +227,14 @@ def p5(block):
             continue
         n,k,y,z = row[9:]
         need(n == 3*t and k == 2*t and z <= k and 0 <= y-z <= t)
-        sums = [r[f] for f in SSE]
-        for x, lim in zip(sums, (n,n,k,k)):
-            need(type(x) in (float,int) and 0 <= x <= lim and math.isfinite(x))
+        sums = []
+        for field, lim in zip(SSE, (n,n,k,k)):
+            x = r[field]
+            need(type(x) in (int, float, Decimal) and math.isfinite(x))
+            need(0 <= x <= lim)
+            sums.append(Fraction(str(x)))
         # M1 on the quiet subset has exactly t binary outcomes.
-        quiet = Fraction(str(sums[1])) - Fraction(str(sums[2]))
+        quiet = sums[1] - sums[2]
         need(0 <= quiet <= t)
         cells.extend([z,k-z,y-z,t-(y-z)])
         # Check both literal and material support. Four rounding differences
@@ -245,8 +249,8 @@ def p5(block):
         if t:
             # Keep M1 fixed in both contrasts. Treat numerical ties as ties
             # in both the group averages and the paired bootstrap.
-            scores.append([(sums[0] if changed_all else sums[1])/n, sums[1]/n,
-                           sums[2]/k, (sums[3] if changed_sound else sums[2])/k])
+            scores.append([float((sums[0] if changed_all else sums[1])/n), float(sums[1]/n),
+                           float(sums[2]/k), float((sums[3] if changed_sound else sums[2])/k)])
     if not protected(protected_cells) or (not flow_only and len(scores)<MIN_GROUPS):
         return None
     counts = dict(zip(fields, colsum(rows)))
@@ -309,12 +313,24 @@ def unique_pairs(items):
     return result
 
 
+def score_literal(token):
+    # Keep the decimal supplied by the custodian through the support checks.
+    # Bound expansion before forming any exact rational denominator.
+    need(len(token) <= 4096)
+    try:
+        value = Decimal(token)
+    except InvalidOperation as exc:
+        raise Invalid("invalid aggregate") from exc
+    need(value.is_finite() and abs(value.as_tuple().exponent) <= 4096)
+    return value
+
+
 def load(path):
     need(path.is_file() and not path.is_symlink())
     with path.open("rb") as f:
         blob = f.read(MAX_BYTES+1)
     need(0<len(blob)<=MAX_BYTES)
-    return json.loads(blob.decode("utf-8"), object_pairs_hook=unique_pairs,
+    return json.loads(blob.decode("utf-8"), object_pairs_hook=unique_pairs, parse_float=score_literal,
                       parse_constant=lambda _: need(False))
 
 

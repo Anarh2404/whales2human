@@ -30,8 +30,11 @@ def vals(d):
 class Recount(unittest.TestCase):
     def test_examples(self):
         for prefix, example in [("",fixture()),("flow_",flow_fixture())]:
-            self.assertEqual(c.load(P/(prefix+"example.json")),example)
-            self.assertEqual(c.report(example),c.load(P/(prefix+"expected.json")))
+            source = P/(prefix+"example.json")
+            expected = json.loads((P/(prefix+"expected.json")).read_text())
+            self.assertEqual(json.loads(source.read_text()), example)
+            self.assertEqual(c.report(c.load(source)), expected)
+            self.assertEqual(c.report(example), expected)
 
     def test_both_errors(self):
         r=vals(only("P3"))
@@ -278,6 +281,26 @@ class FailClosed(unittest.TestCase):
             self.assertFalse(c.report(d)["studies"])
             rows[1:5]=original[1:5]
             self.assertTrue(c.report(d)["studies"])
+
+    def test_loss_literals_before_float_rounding(self):
+        d = only("P5")
+        d["studies"][0]["groups"][0]["sse_0_all"] = "NUMBER"
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td)/"test.json"
+            for token in ("15.000000000000000001", "-1e-400", "1e-999999999"):
+                f.write_text(json.dumps(d).replace('"NUMBER"', token))
+                with self.assertRaises(c.Invalid):
+                    c.report(c.load(f))
+
+    def test_rare_change_below_binary_resolution(self):
+        d = only("P5")
+        for r in d["studies"][0]["groups"]:
+            r["sse_0_all"] = r["sse_1_all"]
+        d["studies"][0]["groups"][0]["sse_0_all"] = "NUMBER"
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td)/"test.json"
+            f.write_text(json.dumps(d).replace('"NUMBER"', "3.225000000000000001"))
+            self.assertFalse(c.report(c.load(f))["studies"])
 
     def test_quiet_subset_cannot_exceed_its_size(self):
         for direction in (-1, 1):
