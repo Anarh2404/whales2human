@@ -2496,6 +2496,8 @@ decision mismatch.
 
 [T-2648 · Shifts around a fixed pulse](../theories/current/shift-sides.md) · [#5094](https://github.com/DenisSergeevitch/whales2human/pull/5094) · @ivanbaluta. The joint shift reproduced the difference between read methods on 2,724 synthetic pairs. Neither side consistently gave the larger contrast. [Plan](shift-sides/plan.md), [replay](../theories/current/shift-sides.md#replay) and [output](shift-sides/results.txt).
 
+[T-5523 · Travel times before the fourth pulse](../theories/failed/earlier-paths.md) · [Plan](earlier-paths/plan.md) · [Replay](../theories/failed/earlier-paths.md#replay) · [Results](earlier-paths/results.txt) · [#5523](https://github.com/DenisSergeevitch/whales2human/pull/5523)
+
 ## Paired once
 
 [T-3336 result](../theories/failed/paired-once.md) · [Frozen plan](paired-once-plan.md) · [Southern Ocean search](paired-once-archive.md)
@@ -12205,6 +12207,8 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · Repeating the 90% test](../theories/current/borrow-repeat.md) · [#5156](https://github.com/DenisSergeevitch/whales2human/pull/5156) · @ivanbaluta. At 0.7 with a stable mean, using the previous ten seconds reduced four-second correlation RMSE from 0.08117 to 0.06157 on 4,096 new synthetic records. The adjusted lower bound for the 90% margin was 0.00143. [Plan](noise-borrow/repeat-plan.md), [replay and table checksums](../theories/current/borrow-repeat.md#replay) and [summary](noise-borrow/repeat.txt).
 
+[T-5527 · Mistimed links with a stationary fit](../theories/current/shifted-point.md) · [Plan](shifted-point/plan.md) · [Replay](../theories/current/shifted-point.md#replay) · [Results](shifted-point/results.txt) · [#5527](https://github.com/DenisSergeevitch/whales2human/pull/5527)
+
 ## Changing the older mean while holding recent noise fixed
 
 [T-2648 · Shifting only the oldest thirty seconds](../theories/current/stale-mean.md) · [#5211](https://github.com/DenisSergeevitch/whales2human/pull/5211) · @ivanbaluta. At both 0.3 and 0.5, ten seconds beat forty at every tested shift from 0.25 to 0.50 SD per axis. At 0.20 the direct comparisons were unresolved. [Plan](noise-borrow/stale-plan.md), [replay and table checksum](../theories/current/stale-mean.md#replay) and [summary](noise-borrow/stale.txt).
@@ -12270,6 +12274,8 @@ Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then 
 ## Can ten earlier seconds retain 90% of the gain at lower correlations?
 
 [T-2648 · The 90% target at 0.3 and 0.5](../theories/failed/mean-retention.md) · [#5158](https://github.com/DenisSergeevitch/whales2human/pull/5158) · @ivanbaluta. On 4,096 new synthetic records with a stable mean, using the previous ten seconds retained 59.81% of the known-mean gain at 0.3 and 91.74% at 0.5. The target failed at 0.3 and remains unresolved at 0.5. [Plan](noise-borrow/retention-plan.md), [replay and table checksum](../theories/failed/mean-retention.md#replay) and [summary](noise-borrow/retention.txt).
+
+[T-5525 · Four pulses at one fixed point](../theories/failed/fixed-arrival.md) · [Plan](fixed-arrival/plan.md) · [Replay](../theories/failed/fixed-arrival.md#replay) · [Results](fixed-arrival/results.txt) · [#5525](https://github.com/DenisSergeevitch/whales2human/pull/5525)
 
 ## Ten or forty seconds to estimate the background mean
 
@@ -75064,4 +75070,15 @@ python3 -I $E/units.py "$WORK"
 ```
 
 Expect `SELF_TEST_PASS`, then `72 studies, 71 tested (99%): class 1: 2, class 2: 0, class 3: 69, class 4: 0, not tested: 1`, `CHECK PASS`, and from `units.py` for T-4466 G4 `p >= .01 in 338`.
+
+## T-3340 · repeated Mediterranean codas in 23 more studies
+
+[Result](mediterranean-repeats-pooled/README.md) · [plan](mediterranean-repeats-pooled/plan.md). Python 3.11 or later with numpy and scipy. No data file is needed for the two self-tests:
+
+```bash
+python3 -I experiments/mediterranean-repeats-pooled/pooled.py test
+python3 -I experiments/mediterranean-repeats-pooled/check.py test
+```
+
+Expect `PASS: 33 rows of the plan, copies of invented rows, the trigger, 72 commands of 23 folders` and `PASS: rows left out, the answered hash, 23 main programs`. The run on the five source files takes about three hours and is described [there](mediterranean-repeats-pooled/README.md#repeat-it).
 

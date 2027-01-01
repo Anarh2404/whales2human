@@ -9020,6 +9020,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @ivanbaluta · [#5156](https://github.com/DenisSergeevitch/whales2human/pull/5156) · No discovery changed. [T-2648 · Repeating the 90% test](theories/current/borrow-repeat.md) supported the 90% target at 0.7 for a stable synthetic mean. No field data, downstream sensor prediction or listener test.
 
+2027-01-01 · @ivanbaluta · [#5527](https://github.com/DenisSergeevitch/whales2human/pull/5527) · No discovery changed. [T-5527 · Mistimed links with a stationary fit](theories/current/shifted-point.md) shows that 42 deliberately mistimed windows passed the joint test. This limits a proposed timing check on one reused recording. No assignment of a caller or listener.
+
 2026-12-31 · @ivanbaluta · [#5219](https://github.com/DenisSergeevitch/whales2human/pull/5219) · No discovery changed. [T-2648 · Changing the direction of a noise shift](theories/failed/shift-direction.md) rejects transfer of a window rule on simulated noise. No field or listener test.
 
 2026-12-31 · @ivanbaluta · [#5230](https://github.com/DenisSergeevitch/whales2human/pull/5230) · No discovery changed. [T-2648 · Older noise on both sides of the RMS cutoff](theories/current/cutoff-bands.md) found lower simulated correlation error with a fixed weight in both bands. No click or listener outcome tested.
@@ -9217,6 +9219,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @ivanbaluta · [#5094](https://github.com/DenisSergeevitch/whales2human/pull/5094) · No discovery changed. [Shifting preceding and following pulses](theories/current/shift-sides.md) reproduced the combined difference between simulated read methods. Neither side had a clear advantage. No field evidence or progress check changed.
 
+2027-01-01 · @ivanbaluta · [#5523](https://github.com/DenisSergeevitch/whales2human/pull/5523) · No discovery changed. [T-5523 · Travel times before the fourth pulse](theories/failed/earlier-paths.md) found no new contradictions among 39 previously untested quartets. Separate solutions on the same recording leave source identity open.
+
 2026-12-28 · @lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435) · No discovery changed and the progress bar is unchanged. [A sperm whale that is silent for half an hour has nearly always come up in that time](theories/current/after-last-click.md): by public plans a sperm whale that is there has not clicked for half an hour at 14% of the moments in the Gulf of Mexico (2 to 20), and the tag recorded a visit to the top two metres within all 5,429 such windows off Dominica and all but 4 of 1,649 off Norway. It uses that a long gap in the clicks is a visit to the surface ([T-2438](experiments/click-gaps/README.md)) and says nothing on what calls mean.
 
 2026-12-28 · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436) · No discovery changed and the progress bar is unchanged. [Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](theories/current/softer-when-faster.md): inside a track 1.5 dB for half the time between clicks (1.0 to 2.2), counted once by a public plan on 18 recorders. It bears on [T-2963](theories/current/s299r-rc-source-level-vs-pace.md), which found the same sign on tags off Norway and stays undecided, and not on whom a whale answers.
@@ -9238,6 +9242,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @ivanbaluta · [#4609](https://github.com/DenisSergeevitch/whales2human/pull/4609) · No discovery changed. [The newest depth reading](theories/failed/depth-age.md) missed the planned gain over the previous minute and its trend on one reused encounter. The earlier ten-minute contrast stands. No caller or response identified.
 
 2026-12-30 · @ivanbaluta · [#5158](https://github.com/DenisSergeevitch/whales2human/pull/5158) · No discovery changed. [T-2648 · The 90% target at 0.3 and 0.5](theories/failed/mean-retention.md) failed at 0.3 and remains open at 0.5 for synthetic calibration. No new field or listener evidence.
+
+2027-01-01 · @ivanbaluta · [#5525](https://github.com/DenisSergeevitch/whales2human/pull/5525) · No discovery changed. [T-5525 · Four pulses at one fixed point](theories/failed/fixed-arrival.md) found a joint solution for every window that passed the separate checks. Selection for similar delays on one recording leaves source identity unresolved.
 
 2026-12-31 · @ivanbaluta · [#5210](https://github.com/DenisSergeevitch/whales2human/pull/5210) · No discovery changed. [T-2648 · Ten or forty seconds of noise](theories/current/longer-mean.md) favored forty seconds at 0.3 in simulation. No field, click or listener outcome was tested.
 
@@ -9835,4 +9841,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2027-01-01 · @lebedevilya with an AI agent · [#5469](https://github.com/DenisSergeevitch/whales2human/pull/5469) · No discovery changed. Published programs of 22 studies stopped because [known-faults.csv](tools/known-faults.csv), [s06.py](tools/s06.py) or [inputs.sha256](experiments/inputs.sha256) had grown since they pinned them. They now [read the pinned version from git](experiments/README.md#commands-that-stopped-when-three-shared-files-grew). No rule, expected output or verdict changes.
 
 2027-01-01 · @lebedevilya with an AI agent · [#5505](https://github.com/DenisSergeevitch/whales2human/pull/5505) · No discovery changed. An [audit of our records](experiments/pacific-steps-later/README.md) ran 71 of 72 studies that T-3399 did not cover without the coarsely timed Pacific rows: two study verdicts change and neither changes when the steps are only smoothed. Nothing new about whales, and no translation check moves.
+
+2027-01-01 · @lebedevilya with an AI agent · [#5526](https://github.com/DenisSergeevitch/whales2human/pull/5526) · No discovery changed. [Repeated Mediterranean codas](experiments/mediterranean-repeats-pooled/README.md), extending T-3340 to 23 more study folders: 20 ran, one verdict word changes (T-3544, also under one of three draws of other rows). With 9,999 shuffles and not 199 it does not change. The evidence checks records, so no stage of the progress bar moves.
 

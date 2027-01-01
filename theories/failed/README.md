@@ -14,6 +14,8 @@
 
 [T-5072 · First change of depth](still-exit.md) · [#5415](https://github.com/DenisSergeevitch/whales2human/pull/5415) · Tightening gaps lost to travel and mean rate for first sustained two-metre crossings.
 
+[T-5523 · Travel times before the fourth pulse](earlier-paths.md) · [#5523](https://github.com/DenisSergeevitch/whales2human/pull/5523) · @ivanbaluta · Among 42 windows with a feasible final pulse, checking three earlier pulses excluded none. Each pulse could use its own source position.
+
 [T-5436 · Synthetic and recorded earlier returns change a fixed timing score](match-coverage.md) · [#5436](https://github.com/DenisSergeevitch/whales2human/pull/5436). Three of 593 synthetic starts reverse the mean sign; restoring a supported cleanup-excluded onset instead makes it more negative. The original prediction remains failed. The [full-history reconstruction](match-coverage.md#full-history-reconstruction) also reproduces nine negative all-score and first-target comparisons; a common-key subset can change sign.
 
 [T-368 · Shifted repeat buzzes](repeat-tail.md) · [#5299](https://github.com/DenisSergeevitch/whales2human/pull/5299) · 9.79% of eligible arrangements matched or beat the observed gain. The prediction required at most 5%.
@@ -59,6 +61,8 @@
 [T-2648 · Matching the RMS gap to the earlier false switch rate](rms-window.md) · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · @ivanbaluta. The RMS gap lowered RMSE by 2.08% against the signed mean gap but lost by 0.134% to ten seconds. The paired stable switch difference met the planned one percentage point margin.
 
 [T-2648 · The 90% target at 0.3 and 0.5](mean-retention.md) · [#5158](https://github.com/DenisSergeevitch/whales2human/pull/5158) · @ivanbaluta. On 4,096 new synthetic records with a stable mean, using the previous ten seconds retained 59.81% of the known-mean gain at 0.3 and 91.74% at 0.5. Both estimates improved on local centering. The 90% target failed at 0.3 and remains open at 0.5. Compare ten and forty preceding seconds on new records.
+
+[T-5525 · Four pulses at one fixed point](fixed-arrival.md) · [#5525](https://github.com/DenisSergeevitch/whales2human/pull/5525) · @ivanbaluta · All 42 selected windows still passed with one stationary point and speed per window. A common fit leaves the source unidentified.
 
 [T-2648 · Changing the direction of a noise shift](shift-direction.md) · [#5219](https://github.com/DenisSergeevitch/whales2human/pull/5219) · @ivanbaluta. At a fixed shift length, random directions raised RMSE 2.07% above ten seconds. Equal shifts on all axes still helped on the same records. The absolute mean of three signed differences can be small when the differences point in opposite directions.
 
