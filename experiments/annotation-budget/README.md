@@ -96,3 +96,9 @@ stratified scene samples across 5,000 panels and checks Wilson eligibility
 for all 120 distinct designs. Expect empty diffs and four sole qualifiers.
 The next study needs independent adjudication, timing of search effort
 and a real sampling frame before choosing one review policy.
+
+## Follow-up on shared mistakes
+
+[Fresh panels and an exact mean bias correction](calibration.md)
+show why the original eligibility counts vary with seed. Even with
+known mean bias, only 28 of 120 combinations qualify.
