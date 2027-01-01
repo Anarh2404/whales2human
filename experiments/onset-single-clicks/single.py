@@ -924,6 +924,10 @@ def _process_deployment(job):
     admitted_mask = admit_mask(clicks)
     low_admitted = int(admitted_mask.sum())
     low_over = int(np.count_nonzero(admitted_mask & (clicks["low"] > 0.55)))
+    low_not_one = int(np.count_nonzero(admitted_mask & (clicks["low"] != 1.0)))
+    low_lowest = float(np.nanmin(clicks["low"][admitted_mask]))
+    low_others = int((~admitted_mask).sum())
+    low_others_under = int(np.count_nonzero(~admitted_mask & ~(clicks["low"] > 0.55)))
     rate = int(metadata()["recorders"][dep]["samples_per_s"])
     rec_name, rec_length, rec_week, rec_nlisteners = [], [], [], []
     kept_index = {}
@@ -1088,6 +1092,10 @@ def _process_deployment(job):
         "frame_rows": len(frame_shares),
         "low_admitted": low_admitted,
         "low_over": low_over,
+        "low_not_one": low_not_one,
+        "low_lowest": low_lowest,
+        "low_others": low_others,
+        "low_others_under": low_others_under,
         "rate": rate,
         "slow_sha256": digest,
         "rebuilt": rebuilt,
@@ -2233,6 +2241,7 @@ def command_callers(data, derived, n_jobs):
         for which in loss_totals
     }
     low_by_rate = defaultdict(lambda: [0, 0])
+    low_values = defaultdict(lambda: [0, 1.0, 0, 0])
     left_out = []
     for dep in deps:
         result = by_dep[dep]
@@ -2265,6 +2274,11 @@ def command_callers(data, derived, n_jobs):
         over = int(result["low_over"])
         low_by_rate[rate][0] += admitted
         low_by_rate[rate][1] += over
+        values = low_values[rate]
+        values[0] += int(result["low_not_one"])
+        values[1] = min(values[1], float(result["low_lowest"]))
+        values[2] += int(result["low_others"])
+        values[3] += int(result["low_others_under"])
         lines.append(
             f"low deployment={dep} rate={rate} admitted={admitted} over={over} "
             f"share={share_text(over, admitted)} scope=file"
@@ -2292,9 +2306,14 @@ def command_callers(data, derived, n_jobs):
         lines.append(
             f"low rate={rate} admitted={admitted} over={over} share={share_text(over, admitted)} scope=file"
         )
-    lines.append(
-        "The gate low > 0.55 cannot act at 8 kHz: at 8,000 samples a second all energy lies below 4 kHz."
-    )
+    for rate in sorted(low_values):
+        not_one, lowest, others, under = low_values[rate]
+        admitted = low_by_rate[rate][0]
+        lines.append(
+            f"low_values rate={rate} admitted={admitted} not_1.00={not_one} "
+            f"share={share_text(not_one, admitted)} lowest={lowest:.2f} "
+            f"not_admitted={others} not_admitted_not_over={under} scope=file"
+        )
     print("\n".join(lines))
 
 

@@ -209,4 +209,5 @@ sounder_cross recordings_with_mark class=none recordings=0
 sounder_cross recordings_with_mark class=unlisted recordings=57
 low rate=8000 admitted=10368142 over=10368142 share=1.0000 scope=file
 low rate=16000 admitted=29698755 over=18449635 share=0.6212 scope=file
-The gate low > 0.55 cannot act at 8 kHz: at 8,000 samples a second all energy lies below 4 kHz.
+low_values rate=8000 admitted=10368142 not_1.00=782858 share=0.0755 lowest=0.56 not_admitted=6748504 not_admitted_not_over=3 scope=file
+low_values rate=16000 admitted=29698755 not_1.00=29690069 share=0.9997 lowest=0.00 not_admitted=2756323 not_admitted_not_over=775669 scope=file
