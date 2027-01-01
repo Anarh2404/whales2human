@@ -141,3 +141,38 @@ python3 depth_gate.py D --score     # the score, once
 ```
 
 NumPy and SciPy are needed. The program is run without `-I`, because `tools/s06.py` must be found (see [tools/s06.md](../../tools/s06.md)).
+
+## Notes of 1 January 2027, written before the score
+
+The plan above is unchanged from its first commit. These notes were added after the program, the census and the power run, and before any repeat was counted by band. Outputs: [census-output.txt](census-output.txt), [power-output.txt](power-output.txt).
+
+**Check.** Over all pairs our run gives T-2637's numbers: 1,183 pairs, 459 of 568 and 492 of 615, effect +0.0086.
+
+**Census, no repeats.** Of the 1,183 pairs, **987 are listed** (456 unanswered, 531 answered, 21 tags, 14 dates), 59 surface, 81 deeper than 200 m, 21 cross 2 m, 23 lie after the end of the record (all on 106a), 12 are on 078c after its skipped seconds. T-1653 expects .91 of the calls to be listed for the listed pairs and .35 for the surface pairs. The support rule is met: nine dates have five pairs or more of each kind. 2 March 2015 holds 345 of the 987.
+
+**So five pairs in six were in the listed band already.** Missed answers outside the band can then have diluted T-2637's effect only a little, and we expect E_listed close to its +0.9. We write this down before the score.
+
+**Power, listed pairs.** Chance alone moves E_listed by 2.2 points (one standard deviation).
+
+| Planted | Same again | Another form | Not told | No | Undecided | Found |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 1.5% | 1.6% | 1.2% | 95.7% | 0.0% | 4.3% |
+| +5 points | 31.8% | 0% | 18.4% | 49.7% | 0.2% | 50.1% |
+| +8 | 65.7% | 0% | 21.6% | 11.4% | 1.3% | 87.3% |
+| **+10** | **83.6%** | 0% | 13.3% | 2.6% | 0.5% | **96.9%** |
+| +15 | 99.3% | 0% | 0.7% | 0.1% | 0% | 100% |
+| −5 | 0% | 33.0% | 17.5% | 49.1% | 0.4% | 50.5% |
+| −8 | 0% | 67.0% | 22.4% | 10.1% | 0.5% | 89.4% |
+| −10 | 0% | 84.4% | 12.4% | 2.6% | 0.6% | 96.8% |
+| −15 | 0% | 99.4% | 0.6% | 0% | 0% | 100% |
+
+2,000 trials a row over 400 worlds, every trial counted, none failed. *Found* is any of the first three verdicts. Ten planted points are found in 97% of trials, above the 80% that the plan asks for, so **a *no* may be read, for 10 points**. Five points are found in half of the trials and called *no* in the other half, so a *no* says nothing about 5.
+
+**Settled while coding.**
+
+- The program puts the three folders it needs on its own path, so it also runs with `python3 -I`. We ran it so.
+- The sensitivity band 5 to 200 m keeps the surface rule at 2 m.
+- **The surface fit will not be read.** With 59 pairs the model has nearly as many terms as pairs. We print the fit and the raw counts and draw no conclusion from E_surface or from listed minus surface. The planned contrast with the surface therefore carries no weight.
+- One more description is printed: the same fit on every pair that is neither listed nor surface (137 pairs).
+- For the reading "answers only after a has ended" chance comes from the first 500 of the 2,000 draws, to save time.
+- The band from the one sample at the start of a holds 1,010 pairs, the band 5 to 200 m holds 809, and leaving out 078b removes one pair.
