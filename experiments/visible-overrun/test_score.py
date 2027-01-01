@@ -1,9 +1,17 @@
 import unittest
 
-from score import compare, flags, summarize
+from score import compare, flags, summarize, section_returns
 
 
 class TestReturns(unittest.TestCase):
+    def test_cutoff(self):
+        own = [(0, 2, 3), (10, 4, 12)]
+        marks = [(3, 3, 3), (5, 3, 4), (10, 3, 5)]
+        ticks = {2: [0, 1, 2, 3]}
+        classes = {4: 6}
+        visible = section_returns(own, marks, ticks, classes, {3})
+        self.assertEqual(list(visible), [(4, (10, False, True, False, False))])
+
     def test_strict(self):
         self.assertEqual(flags(4, 5, 6), (True, True))
         self.assertEqual(flags(4, 4, 6), (False, True))

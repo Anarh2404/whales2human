@@ -34,33 +34,44 @@ def disputed():
     return lines
 
 
+def section_returns(own, clicks, ticks, classes, flagged):
+    """Emit every gap within 30 seconds, including abstentions."""
+    for prior, target in zip(own, own[1:]):
+        t, q, _ = target
+        p = prior[1]
+        previous = bisect_left(ticks[p], t)
+        if not previous:
+            raise ValueError("Tied B starts")
+        left = ticks[p][previous - 1]
+        if t - left > 30:
+            continue
+        index = bisect_left(clicks, (t,))
+        if not index or clicks[index - 1][0] <= left:
+            yield None
+            continue
+        u, a, visible = clicks[index - 1]
+        prior_class = max(3, previous)
+        if prior_class >= 8:
+            yield 8, None
+            continue
+        x, y = flags(prior_class, visible, classes[q])
+        recent = t - u <= u - left
+        clean = flagged.isdisjoint([p, a, q])
+        yield prior_class, (t, x, y, recent, clean)
+
+
 def returns(source):
-    ticks = source["ticks"]
-    clip = source["category"]
     flagged = disputed()
     count = cues = 0
     for (tag, rec), (own, _, clicks) in sorted(source["groups"].items()):
-        for prior, target in zip(own, own[1:]):
-            t, q, _ = target
-            p = prior[1]
-            previous = bisect_left(ticks[p], t)
-            if not previous:
-                raise ValueError("Tied B starts")
-            left = ticks[p][previous - 1]
-            if t - left > 30:
-                continue
+        for event in section_returns(own, clicks, source["ticks"], source["classes"], flagged):
             count += 1
-            index = bisect_left(clicks, (t,))
-            if not index or clicks[index - 1][0] <= left:
+            if event is None:
                 continue
             cues += 1
-            u, a, visible = clicks[index - 1]
-            if clip(previous) == 8:
-                continue
-            x, y = flags(clip(previous), visible, source["classes"][q])
-            recent = t - u <= u - left
-            clean = flagged.isdisjoint([p, a, q])
-            yield (tag, rec, clip(previous)), (t, x, y, recent, clean)
+            previous, row = event
+            if row is not None:
+                yield (tag, rec, previous), row
     if (count, cues) != (991, 547):
         raise ValueError((count, cues))
 
@@ -126,14 +137,18 @@ def recount(sample):
             if y != outcome:
                 counter = wins if y else losses
                 counter[key, t] += 1
+    if (wins.total(), losses.total()) != tuple(summarize(sample, "primary")[3:5]):
+        raise ValueError("Pair recount disagrees")
+    report_reuse(wins, losses, matched)
+
+
+def report_reuse(wins, losses, matched):
     print("contributors (cases, largest weight)")
     for counter in (wins, losses):
         print(len(counter), max(counter.values(), default=0))
     for flag in (True, False):
         answers = [y for _, _, x, y in matched if x == flag]
         print("matched", flag, sum(answers), len(answers))
-    if (wins.total(), losses.total()) != tuple(summarize(sample, "primary")[3:5]):
-        raise ValueError("Pair recount disagrees")
 
 
 if __name__ == "__main__":
