@@ -75101,3 +75101,19 @@ python3 -I experiments/mediterranean-repeats-pooled/check.py test
 
 Expect `PASS: 33 rows of the plan, copies of invented rows, the trigger, 72 commands of 23 folders` and `PASS: rows left out, the answered hash, 23 main programs`. The run on the five source files takes about three hours and is described [there](mediterranean-repeats-pooled/README.md#repeat-it).
 
+## Two trains at once
+
+[Page](../theories/current/two-at-once.md) · [Plan](two-at-once/plan.md) · [Recordings with MD5](two-at-once/recordings.csv.gz)
+
+Python 3.13 with numpy, scipy, numba and soundfile. The first command streams 144 GB from NOAA's public bucket and keeps only click times (250 MB in `$SCAN`), about an hour and a half on 4 cores. The rest needs no sound.
+
+```sh
+cd experiments/two-at-once; export SCAN=/some/empty/folder
+python3 scan.py read 8     # recordings at once
+for g in counts copies shuffled company power; do python3 gates.py $g; done   # company takes 12 minutes and comes before power and score
+python3 score.py score
+python3 score.py after
+python3 score.py more     # added after the score
+```
+
+Expected: [gates](two-at-once/gates.txt), [score](two-at-once/score.txt), [after](two-at-once/after.txt), [more](two-at-once/more.txt).

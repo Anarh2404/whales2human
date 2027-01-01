@@ -87,6 +87,16 @@ matched P other MSE 618 0.039723486971615186 0.0413337498409721
 min AMAR509_stn19 AMAR509.9.20161204T145852Z.flac AMAR509.9.20161204T175852Z.flac 14163 14166 -0.1824317213863889 968.3 492.4 577.87 301.7
 max AMAR505_stn17 AMAR505.9.20160826T155922Z.flac AMAR505.9.20160826T175922Z.flac 7930 7933 0.14092584364628513 883.8 506.3 568.46 985.9
 lead
- 
+
 F   saving 4.44% (2.14% to 6.96%)
-T1 less the control, our own part not taken off                    +0.172 (+0.101 to +0.244), 1453 pairs, 2501 trains, 333 weeks worth 146, error 0.036
+T1 less the control, our own part not taken off
+   all                                                             +0.172 (+0.101 to +0.244), 1453 pairs, 2501 trains, 333 weeks worth 146, error 0.036
+   levels up to 3 dB apart                                         +0.256 (+0.172 to +0.345), 801 pairs, 1466 trains, 281 weeks worth 141, error 0.044
+   levels more than 3 dB apart                                     +0.090 (+0.003 to +0.180), 652 pairs, 1180 trains, 233 weeks worth 122, error 0.045
+   levels more than 7 dB apart                                     +0.033 (-0.098 to +0.165), 286 pairs, 538 trains, 151 weeks worth 101, error 0.068
+   two firm trains in the file                                     +0.128 (+0.036 to +0.219), 718 pairs, 1436 trains, 272 weeks worth 127, error 0.046
+   three or more                                                   +0.234 (+0.123 to +0.338), 735 pairs, 1065 trains, 200 weeks worth 122, error 0.055
+   paces not within 3%                                             +0.140 (+0.069 to +0.213), 1293 pairs, 2249 trains, 316 weeks worth 141, error 0.037
+firm trains 0.5 to 3.1 h apart, any spacing                        +0.234 (+0.201 to +0.267), 27693 pairs, 10971 trains, 509 weeks worth 212, error 0.017
+R with the trains that are not sure                                +0.051 (+0.022 to +0.081), 16936 pairs, 4566 trains, 218 weeks worth 64, error 0.015
+    that less 24 to 72 h apart                                     +0.025 (-0.010 to +0.059), 16936 pairs, 4566 trains, 218 weeks worth 64, error 0.017

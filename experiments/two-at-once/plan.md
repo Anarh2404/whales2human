@@ -115,6 +115,14 @@ No pace of two real trains of ours had been compared.
 - **G5 was too kind.** It counted only pairs whose trains come from different recordings. In a quarter of the pairs in made-up sums both trains come mostly from one recording: a real train, and a second one out of its leftover clicks. With these the rules for sure trains give a likeness of +0.135 (error 0.009) out of nothing, and even pairs from different recordings +0.08. Hence firm trains, which cut T1 from 6,652 to 1,453 pairs, and the subtraction of what is left. We tried about ten rules on made-up sums and took one of the best, so the gate draws new sums. The limit of 0.03 above the same trains read alone stays. The whole likeness is taken off as well, which the old rule did not do. (For a short while an unpublished draft of this change judged the likeness against 0 with a limit of 0.06 and left the trains read alone out of it. By that draft sums of two fail by a hair, +0.061, because the trains read alone already give +0.059. We went back to the published comparison after seeing this.)
 - **G7 failed at first.** With a level that fades in ten days T1 said yes in 29.6% of the worlds, because trains one to three days away have already lost a part of it. So the lower end less the control has to pass +0.05 and not 0. New worlds were drawn with another seed (3 in place of 1).
 
+## Added after the score, 1 January 2027
+
+Nothing above was changed. A separate reviewer (Claude Fable 5.2) found:
+
+- **G5 was centred wrongly.** Lone trains are slower than firm ones at all 16 deployments, and we measured them from the mean of the firm ones. That makes both numbers of the gate too large, the sums and the trains read alone. `gates.py company` now prints both ways. So +0.061 was not the right amount to take off. The planned score keeps it.
+- G4 reads 30.0% with firm trains. The 34% above is from before that change.
+- The twenty pairs of T1 were not looked at before the score.
+
 ## Limits
 
 The files were chosen by the first program. One hydrophone: T1 proves two sources, not who they are, and is about one minute, not hours. T2 needs the spacing to mark one whale over hours, which cannot be proven here. Weeks next to each other are not independent. A pace that two animals share can come from food, depth or noise.

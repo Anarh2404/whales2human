@@ -77,5 +77,10 @@ def after():
 def more():
     """added after the score"""
     T,i,j,c,z,zc,zs=setup(); say('F with sure trains only'); forecast_rule(forecast(T,T.clear&T.sure,False))
-    k=~T.copies(i,j,c); a,b=i[k],j[k]; show('T1 less the control, our own part not taken off',P.like(T,z,(a,b),T.otherday(np.r_[a,b],T.firm)))
+    k=~T.copies(i,j,c); a,b=i[k],j[k]; lv=np.array([np.median(r['a']) for r in T.row]); dl=abs(lv[a]-lv[b]); num=np.bincount(T.file[T.firm],minlength=len(T.files))[T.file[a]]; dr=abs(np.log(T.pace[a]/T.pace[b]))
+    say('T1 less the control, our own part not taken off')
+    for n,m in (('all',dl>=0),('levels up to 3 dB apart',dl<=3),('levels more than 3 dB apart',dl>3),('levels more than 7 dB apart',dl>7),('two firm trains in the file',num==2),('three or more',num>2),('paces not within 3%',dr>=.03)):
+        show('   '+n,P.like(T,z,(a[m],b[m]),T.otherday(np.r_[a[m],b[m]],T.firm)))
+    show('firm trains 0.5 to 3.1 h apart, any spacing',P.like(T,z,T.apart(P.NEAR,T.firm)))
+    sp=np.where(T.clear&~T.sure,T.sp,np.nan); zu=np.where(~np.isnan(sp),T.less(T.y,~np.isnan(sp)),np.nan); show('R with the trains that are not sure',P.like(T,zu,near(T,sp))); show('    that less 24 to 72 h apart',P.like(T,zu,near(T,sp),near(T,sp,lags=P.DAYS)))
 if __name__=='__main__': {'score':score,'after':after,'more':more}[sys.argv[1]]()
