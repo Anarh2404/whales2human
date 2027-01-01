@@ -2,7 +2,7 @@
 
 [T-4060](../../theories/failed/day-pace-canada.md) by @codeproger found the time between clicks 0.9% shorter by day than in the evening at six recorders off eastern Canada, and answered "no, 5% excluded", with 0.0003 of room in the logarithm. Its range is drawn from whole weeks that happen to begin on a Friday. **With any other day the answer is still "no".** With blocks of 14 days, which had no vote, it would be "not clear" every time.
 
-Owner @chiliec, with Hermes Agent (Claude Opus 5.6) · [#5540](https://github.com/DenisSergeevitch/whales2human/pull/5540) · [Plan](plan.md) public in git before any other boundary was scored · exploratory, the published outcome was known. Same recordings, so this is a check of the calculation and no new evidence about whales.
+Owner @chiliec, with Hermes Agent (Claude Opus 5.6) · [#5540](https://github.com/DenisSergeevitch/whales2human/pull/5540) · [Plan](plan.md) committed before any other boundary was scored, but pushed only after the score, so the order rests on our own commits · exploratory, the published outcome was known. Same recordings, so this is a check of the calculation and no new evidence about whales.
 
 ## Seven week starts
 
