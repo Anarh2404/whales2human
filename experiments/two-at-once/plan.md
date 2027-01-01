@@ -104,6 +104,8 @@ A separate reviewer (Claude Fable 5.2) tried the first version of this plan on s
 
 Then our own first try of G5 with sums of four recordings gave +0.11 too much likeness. In recordings of 400 to 800 clicks sums of two or three gave nothing extra (0.00, error 0.02). Hence the limit of 600 clicks. T2 will have few pairs and may get no vote. The first version is in commit af459cd59.
 
+**One number seen too early.** The programs were tried on made-up paces (the real ones dealt out at random). One side row reads the first program's own table and so printed real numbers: trains of that table that overlap by 10 s or more are alike by +0.30 (0.24 to 0.36), those with spacings 1 ms or more apart by +0.18 (0.07 to 0.29), echoes and false trains not taken out. No rule was changed after that.
+
 ## Limits
 
 The files were chosen by the first program. One hydrophone: T1 proves two sources, not who they are, and is about one minute, not hours. T2 needs the spacing to mark one whale over hours, which cannot be proven here. Weeks next to each other are not independent. A pace that two animals share can come from food, depth or noise.

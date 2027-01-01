@@ -19,7 +19,7 @@ def forecast(T):
         rows.append(f"{T.names[T.rec[k]]},{o['path'].split('/')[-1]},{T.h[k]:.4f},{a:.1f},{b:.1f},{len(r['t'])},{r['pace']:.4f},{r['jit']:.4f},{np.median(r['a']):.1f},{((q>=a-1e-3)&(q<=b+1e-3)).sum()},{o['n']},{o['noise']:.1f},{r['r1'][0]:.3f},{r['r1'][1]:.1f},{r['r1'][2]:.1f}")
     data=gzip.compress(('\n'.join(rows)+'\n').encode(),mtime=0); t.write_bytes(data); (P.H/'our-clear-trains.csv.gz').write_bytes(data)
     (root/'experiments/next-train-pace/inputs.sha256').write_text(hashlib.sha256(data).hexdigest()+'  experiments/pace-hours-canada/clear-trains.csv.gz\n')
-    p=subprocess.run([sys.executable,'-I',str(root/'experiments/next-train-pace/score.py')],capture_output=True,text=True); say(p.stdout[-6000:],p.stderr[-800:]); shutil.rmtree(root); return p.stdout
+    p=subprocess.run([sys.executable,'-I',str(root/'experiments/next-train-pace/score.py'),'--rows',str(root/'rows.csv')],capture_output=True,text=True); say(p.stdout[-6000:],p.stderr[-800:]); shutil.rmtree(root); return p.stdout
 def score():
     T,i,j,c,z,zc,zs=setup(); k=~T.copies(i,j,c); a,b=i[k],j[k]
     n,d=near(T,T.sp),near(T,T.sp,lags=P.DAYS); R=show('R   different spacing, 0.5 to 3.1 h apart',P.like(T,zc,n)); RD=show('    that less 24 to 72 h apart',P.like(T,zc,n,d))
