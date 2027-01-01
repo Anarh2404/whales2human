@@ -423,6 +423,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3914 · Did a clan match restart calling in Chile?](../theories/failed/playback-restarts.md) · [Plan](playback-restarts/plan.md) · [Replay](playback-restarts/README.md). Includes private transcription format, scan verification, a second SQL implementation and exact overlap checks. [Omitted-group forecast](restart-transfer/README.md) with exact label permutations. [Two starts decide the stimulus gain](restart-transfer/README.md#two-starts-decide-the-sign).
 
+[T-3914 · Continued calling during playback](playback-continuation/README.md) · [#5571](https://github.com/DenisSergeevitch/whales2human/pull/5571) · [Plan](playback-continuation/plan.md) · [Scores](playback-continuation/result.txt). Requires the same private transcription as #3914.
+
 [T01 · Fork at the same dive stage](../theories/failed/fork-swap.md) · [Plan](fork-swap/plan.md) · [Inputs and replay](fork-swap/README.md). Check 55 matches and the single remaining two-tag comparison.
 
 [T-426 · Two late peaks](../theories/failed/peak-delay.md) · [Plan](peak-delay/plan.md) · [Replay](peak-delay/README.md#replay) · [Independent count](peak-delay/check.py). Insert delays and detection errors in 211 measured histories and check the exact recovery ceiling.
