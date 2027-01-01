@@ -1,5 +1,5 @@
 """python3 gates.py counts | company | copies | power : gates G2 to G7 of plan.md. No real pair's paces are compared here"""
-import csv,gzip,sys
+import csv,gzip,pickle,sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -52,7 +52,7 @@ def company():
     global _F
     T=P.Trains(P.load()); u=T.firm; off=np.bincount(T.rec[u],T.y[u],len(T.names))/np.maximum(1,np.bincount(T.rec[u],minlength=len(T.names))); n=np.bincount(T.file); _F=T.files; r=np.random.default_rng(0)
     nq=np.array([len(o['q']) for o in T.files]); ids=np.array([k for k in np.flatnonzero(n==1)]); first=np.full(len(T.files),-1); first[T.file]=np.arange(len(T.file)); ids=ids[T.sure[first[ids]]]; rec=T.rec[first[ids]]; h=T.h[first[ids]]; y=T.y[first[ids]]-off[rec]; out={}
-    import multiprocessing as mp
+    import multiprocessing as mp; sums=[]
     for size in (2,3):
         J=[];A=[]; lim=640/size
         while len(J)<12000:
@@ -65,6 +65,7 @@ def company():
                 ix.append(r.choice(ok))
             if len(ix)==size: J.append([int(ids[b]) for b in ix]); A.append(ix)
         with ProcessPoolExecutor(4,mp_context=mp.get_context('fork')) as Q: O=list(Q.map(_sum,J,chunksize=20))
+        sums+=[(size,[int(first[ids[b]]) for b in ix],o) for ix,o in zip(A,O)]; (P.SCAN/'company.sums').write_bytes(pickle.dumps(sums))   # for tables.py
         X=np.array([(*p,off[rec[a[0]]],rec[a[0]]*1000+h[a[0]]//168) for o,a in zip(O,A) if o for p in o],float); c=X[:,0].mean(); X=X[X[:,0]==0]; z=np.log(X[:,1:3])-X[:,4:5]; g=np.unique(X[:,5],return_inverse=True)[1]; m=g.max()+1; D=P.draws(m,4000,size)
         ab,sq=np.bincount(g,z[:,0]*z[:,1],m),np.bincount(g,(z**2).sum(1)/2,m); V=(D@ab)/(D@sq); v=ab.sum()/sq.sum(); al=[(y[a[i]],y[a[j]]) for a,o in zip(A,O) if o is not None for i in range(size) for j in range(i)]; al=np.array(al); same=X[:,3]==1
         say(f'G5: 12000 sums of {size} recordings with one train each, {sum(o is not None for o in O)} of 600 clicks or fewer: {len(z)} pairs by the rules of T1, {c:.1%} more called copies; likeness {v:+.3f} ({np.percentile(V,2.5):+.3f} to {np.percentile(V,97.5):+.3f}), the trains read alone {(al0:=simple(al[:,0],al[:,1])):+.3f}, difference {v-al0:+.3f}; both trains mostly from one recording {same.mean():.1%} of the pairs, their likeness {simple(*z[same].T):+.3f}; paces within 3% {(abs(z[:,0]-z[:,1])<.03).mean():.1%}:','passed' if abs(v-al0)<=.03 else 'FAILED'); out[size]=(v,V)

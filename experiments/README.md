@@ -75272,6 +75272,14 @@ for g in counts copies shuffled company power; do python3 gates.py $g; done   # 
 python3 score.py score
 python3 score.py after
 python3 score.py more     # added after the score
+python3 tables.py write   # the committed tables
 ```
 
-Expected: [gates](two-at-once/gates.txt), [score](two-at-once/score.txt), [after](two-at-once/after.txt), [more](two-at-once/more.txt).
+**Without the scan**, from the committed tables, with numpy alone, a minute: every train, overlap and made-up pair behind R, RS and T1, and the sum taken off under both means. The second command fetches 24 recordings (about 200 MB), compares SHA-256 and reads them again.
+
+```sh
+python3 tables.py check
+python3 tables.py sample
+```
+
+Expected: [gates](two-at-once/gates.txt), [score](two-at-once/score.txt), [after](two-at-once/after.txt), [more](two-at-once/more.txt), [tables](two-at-once/tables.txt), [sample](two-at-once/sample.txt).
