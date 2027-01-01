@@ -113,6 +113,8 @@ T-5122 · [PM05 schedule](../theories/failed/pm05-joins.md#missing-whole-cycles-
 
 [T-5072 · Which side of the projected depth?](depth-components/README.md) · [#5240](https://github.com/DenisSergeevitch/whales2human/pull/5240) · Split 15 published pairs into upward and downward deviations.
 
+[T-5072 · Training or target selection?](still-screen/README.md) · [#5565](https://github.com/DenisSergeevitch/whales2human/pull/5565) · Crossed the screens from [#5242](still-median/README.md). [Plan](still-screen/plan.md) · [All errors](still-screen/result.txt)
+
 [T-5072 · Earlier still references](still-reference/README.md) · Six pairs on three dates. A single alternative reference reverses the adjusted depth difference.
 
 [T-5551 · Shared hunting conditions and apparent replies](common-prey/README.md) · [#5551](https://github.com/DenisSergeevitch/whales2human/pull/5551) · With full coverage 189/200 shared-patch null panels had positive gain versus 59/200 separate. Only 39/52 calibrated settings passed. [Field check](common-prey/field.md) · 11,082 forecasts, seven blocks, no verified joint prey measurement. [Sensitivity check](../experiments/common-prey/pairs.md). With no repeated target minutes, five of nine single-pair panels improved without depth and seven with depth. Without 2005 all three remaining panels lost under both readings, and selection still confounds partner, coverage and training sample.
@@ -31250,6 +31252,30 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 
 [The 5–<15° follow-up](t2331-near-bearing-sideways/README.md) compares recent and older candidate motion on the same minutes and did not meet the coverage rule. Run `python -I experiments/t2331-near-bearing-sideways/check.py` from the repository root. Expect agreement on 336 matched issues across both bearing bands and partitions.
 
+## T-5544 · A whale that follows the true gap
+
+[Page](../theories/current/true-gap.md), [plan](true-gap/plan.md), [#5544](https://github.com/DenisSergeevitch/whales2human/pull/5544). An audit of the planted reactions of [T-2331](#one-table-of-forecasts). From the repository root with Python 3.11 or later and NumPy, no download, under a minute:
+
+```sh
+python3 -I experiments/true-gap/score.py replay
+python3 -I experiments/true-gap/score.py score experiments/true-gap/both.csv.gz
+python3 -I experiments/true-gap/after.py cap experiments/true-gap/both.csv.gz
+python3 -I experiments/true-gap/after.py experiments/true-gap/both.csv.gz
+```
+
+Expect the published 9.0% for a fifth of the measured gap in the sideways speed, **3.0% (2.5 to 4.4) for a fifth of the true one**, CANNOT TELL, and 2.5% (2.2 to 3.1) for a tenth, COULD HAVE HIDDEN ([replay](true-gap/replay.txt), [score](true-gap/score.txt), [after the score](true-gap/after.txt)). The printed range of the depth is cut at a limit that is broken there. The third command gives every decision with the limit and without, and flags it ([output](true-gap/cap.txt)): all eight are the same both ways.
+
+**From the click lists.** `CLICKS` is a folder with `BLE2018-384.parquet` and `BLE2019-705.parquet` of [this release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes), 122 MB, [SHA-256](true-gap/inputs.sha256). Needs pyarrow, and for the recount duckdb and pandas. Half a minute each, and no step needs a manual decision:
+
+```sh
+python3 -I experiments/true-gap/both.py CLICKS make both.csv.gz
+python3 -I experiments/true-gap/link.py CLICKS link.csv
+python3 -I experiments/true-gap/after.py clicks CLICKS
+python3 -I experiments/true-gap/recount.py CLICKS
+```
+
+Expect 289 tracks on both landers, and from the recount the same errors, caps, gains and eight decisions ([output](true-gap/recount.txt)). `link.py` also needs scipy. What the design could find before the score: `score.py world` and `score.py design` ([world](true-gap/world.txt), [design](true-gap/design.txt)). The learner of T-2331 with the errors put in once more needs scikit-learn and over half an hour on one core: `after.py learner both.csv.gz` ([output](true-gap/after-learner.txt)).
+
 ## T-5100 · Whose depth do other click tracks predict?
 
 [Result](../theories/failed/depth-and-identity.md) · [Plan](depth-and-identity/plan.md) · [Inputs and commands](depth-and-identity/README.md). Run `python3 -ISB -Werror experiments/depth-and-identity/verify.py` from the repository root with Python 3.12. Expect 2,085 outcomes, 115 links and 167 file bounds. The exact calculation uses the repository tables. Full replay adds two public click lists, NumPy, SciPy and DuckDB.
@@ -61685,6 +61711,31 @@ python3 -I -B experiments/missing_mark_transfer.py data
 
 Expect 221 matched H, +2.0324 points, 194 nominal and nine guaranteed under timing uncertainty. On 1,741 older H the best balanced accuracy at .005 is .815123 against 1,522 rivals. The 5% pooled and separate caps permit 593 and 399 H respectively. The unrelated auxiliary number gives 806.60 expected fitted hits with the specified 76 permissions. Keeping duration at ±20 ms and fractions at ±.005 gives 1,015 older guarantees with zero older false alarms. Accepting just their boxes guarantees 10/670 later H and exposes 19/28 later fours.
 
+## Tag off recheck
+
+[Plan](tag-off-recheck/plan.md) · [Expected output](tag-off-recheck/output.txt) · Pages: [ending together](../theories/failed/end-together.md#with-corrected-records), [one depth in one dive](../theories/failed/same-depth.md#with-corrected-records), [listener map](../theories/current/listener-map.md), [next move](../theories/current/next-move.md).
+`cut/sitecustomize.py` changes what `scipy.io.loadmat` returns in every Python process that has the folder on `PYTHONPATH`. So any program here that reads S06 can run with it, without `-I` and without a change to the program. `$D` as in the sections of the programs. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+C=experiments/tag-off-recheck/cut
+for p in end-together/end_together end-together/checks same-depth/same_depth same-depth/checks; do
+  python experiments/$p.py "$D/S06"                               # as published
+  PYTHONPATH=$C python experiments/$p.py "$D/S06"                 # cut where the tag came off
+  MEND=1 PYTHONPATH=$C python experiments/$p.py "$D/S06"          # and the sensor faults mended
+done
+MEND=1 PYTHONPATH=$C python experiments/next-move/gap.py next_move "$D/S06" "$D/retag.csv"
+MEND=1 PYTHONPATH=$C python experiments/tag-off-recheck/more_draws.py "$D/S06" "$D/retag.csv"          # a number at the end changes the seed
+NINE=1 MEND=1 PYTHONPATH=$C python experiments/tag-off-recheck/direction.py "$D/S06" "$D/retag.csv" 9999   # codas slid later, earlier, either way; "gap" at the end repairs the gap
+NINE=1 MEND=1 PYTHONPATH=$C python experiments/next-move/events.py "$D/S06"                            # departures counted once per whale and time: 53
+NINE=1 MEND=1 PYTHONPATH=$C python experiments/next-move/next_move.py "$D/S06" "$D/retag.csv"           # the planned score: p .0270
+NINE=1 MEND=1 PYTHONPATH=$C python experiments/listener-map/gap.py listener_map "$D/S06" "$D/clall.txt" "$D/retag.csv"   # all 27 cells
+MEND=1 PYTHONPATH=$C python experiments/listener-map/gap.py trimmed "$D/S06" "$D/clall.txt" "$D/retag.csv"
+MEND=1 PYTHONPATH=$C python experiments/listener-map/recount.py "$D/S06" "$D/clall.txt" "$D/retag.csv"   # p .002, .38 without the cut
+MEND=1 PYTHONPATH=$C python experiments/tag-off-recheck/one_bout.py "$D/S06" "$D/clall.txt" "$D/retag.csv"
+```
+
+Seconds for the first two studies, up to three minutes for the others. Each cut and each repair is reported on stderr. **`NINE=1`** cuts nine more records, whose off times [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) took later from T-1632 (@sergey-nechaev). Ending together, one depth and the listener map print the same. In next move 53 departures are left of 54 (the programs print 52 and 53, since they count only one companion of `sw15_078a`; `events.py` counts all), +.22 bits, p = .001 with the gap repaired, but **the frozen score no longer passes**: .027 by `next_move.py` as planned (limit .025; .025 with sixteen cut), and .0258 (.0251 to .0266) with eighteen seeds of 9,999 draws. `direction.py` slides the codas only later (p .0045), only earlier (.055) or either way as planned. In its repeat 34 of 35 are left, p = .21. The other verdicts stay. For 115b and 134a #1953 gives two times. The second is used, since at the first both still rise as fast as a whale. `MEND=only` mends without cutting and gives p .4844 for `same_depth`, as the reviewers of #2032 found.
+
 ## Two overlapping openings
 
 [T02 · Which sounds could arrive in time?](../theories/current/prefix-tracks.md) · [Screen](prefix-tracks-plan.md) · [Three other phones](prefix-phones-plan.md) · [Missing partners](prefix-partners-plan.md) · [Counts and controls](prefix-checks.md) · [Geometry](prefix-geometry.md) · @ZabelinK with OpenAI Codex
@@ -63654,6 +63705,19 @@ python3 -I $E/check.py S19A.csv S06 listed  # the same by the second program, al
 
 Expect a gain of +0.0749 without phase and +0.0749 with it from both programs, +0.0658 with finer phases, and PASS for all eight worlds. Each world takes about a minute, the scores less than two. With the listed type names expect +0.1758 and +0.0676 from both programs.
 
+The repaired tables and the number of days. `$D` holds `S19A.csv`, `S06` and the two tables made here:
+
+```sh
+python3 -I experiments/s19a-rows/mend.py "$D/S19A.csv" "$D/clicks.csv" --clicks
+python3 -I experiments/s19a-rows/mend.py "$D/S19A.csv" "$D/both.csv"
+python3 -I $E/mended.py "$D" score                  # 1 minute
+python3 -I $E/mended.py "$D" vocabulary             # half a minute
+python3 -I $E/mended.py "$D" redraw                 # half a minute
+for n in "11 100" "22 60" "44 40"; do for w in phase mem0.1; do python3 -I $E/mended.py "$D" planted $w $n; done; done   # up to 5 minutes each
+```
+
+Expect +0.064 [-0.029, +0.157] without the changed rows, +0.133 [-0.021, +0.287] on `both`, +0.067 with line 3137 as published, and no answer in every row. With rare types pooled over the training days expect +0.058 [-0.044, +0.160] and -0.136 on `sw103` without the changed rows.
+
 ## Neighbour style
 [Finding](../theories/current/neighbour-style.md) · [plan](neighbour-style-plan.md). Needs Python 3.10 or later with NumPy and SciPy, `pacific_coda_data.csv` from
 [S02](../SOURCES.md#s02-pacific-codas) and `figures/figure_4.pdf` from the [arXiv source](https://arxiv.org/e-print/2307.05304v4) of Leitão et al. Run from the repository root with both files in `$D`.
@@ -65072,6 +65136,29 @@ python3 gcc.py "$S" "$A" > clock.txt && python3 targets.py "$D" "$A" && python3 
 ```
 
 Fixed seeds, no manual step but the reader of the pictures. OOI may change its live folder: compare with [inputs.csv.gz](oregon-ends/inputs.csv.gz).
+
+## T-5536 falling silent together within two minutes
+
+[T-5536](../theories/current/fast-silence.md) asks whether two hunting whales stop clicking together faster than a shared hour explains. [Plan](fast-silence/plan.md). Python 3.11+ and NumPy (2.4 tested), for the sound also SciPy, soundfile and numba. Everything but the two optional lines reads tables of this repository only:
+
+```sh
+cd experiments/fast-silence
+python3 fast.py score > output.txt            # 3 minutes: pooled +1.17 (-0.41 to +2.75), undecided
+python3 check.py > check.txt                  # the second program: 27.65, 121.72 and 12.89 expected
+python3 fast.py count > count.txt             # made-up worlds, an hour or more, no real end is compared
+python3 sound.py score ends-sound.csv         # sound.txt: 96 of 174 ends confirmed, with these alone +22.2 (+5.4 to +39.7)
+python3 after.py oregon                       # after-oregon.txt: check 1, +1.6 (-0.2 to +5.7)
+python3 after.py score after-moments.csv      # after-gulf.txt: checks 2 to 5
+python3 after.py noise after-ends.csv         # after-noise.txt: checks 6 and 7
+python3 review.py score review-moments.csv    # review.txt: checks 8 to 10, 10 of 32 pairs, +19.6 (+2.3 to +39.7)
+python3 review.py hour                        # review-hour.txt: check 11, 15 minutes
+# optional, the sound around the ends again from NOAA, by pieces, nothing kept, 20 minutes each
+python3 sound.py read new-ends.csv
+python3 after.py read new-moments.csv && python3 after.py readall new-noise.csv
+python3 review.py read new-review.csv
+```
+
+Fixed seeds, no manual step.
 
 ## Falling silent together
 
@@ -68380,9 +68467,10 @@ python3 -I $E/repeats.py write "$D/S782M.csv" "$FIX/S782M.csv"                  
 python3 -I $E/repeats.py write "$D/IDcallR_SpermWhaleCodas.csv" "$FIX/IDcall.csv"
 python3 -I $E/control.py "$D/sperm-whale-dialogues.csv" "$FIX/IDcall.csv"              # with scipy: T-44's numbers without the block
 python3 -I $E/answered.py five-six "$FIX/S782M.csv"                                    # #3043 without the second rows
+python3 -I $E/fair.py tables "$D/S782M.csv" "$D" "$FIX"                                # twenty tables without 33 other rows like them
 ```
 
-Expect 26 sure pairs and 7 by place, 0.38 and 0.17 pairs by chance, 0.23 and 0.69 by place in recording 161 if its other codas are dealt out anew (6 seen), 0 of 108560 pairs in two recordings of one day, tables of 5,258 and 32,261 rows, and in the control 126 openings with 66.71, 61.08 and 61.09 ms and 94.10 against 81.09. #3043 then has 13 pairs of recordings on five dates and stays `coverage_only`. The run of all published commands takes six and a half hours of computing and is described [there](mediterranean-repeats/README.md#repeat-it).
+Expect 26 sure pairs and 7 by place, 0.38 and 0.17 pairs by chance, 0.23 and 0.69 by place in recording 161 if its other codas are dealt out anew (6 seen), 0 of 108560 pairs in two recordings of one day, tables of 5,258 and 32,261 rows, and in the control 126 openings with 66.71, 61.08 and 61.09 ms and 94.10 against 81.09. #3043 then has 13 pairs of recordings on five dates and stays `coverage_only`. `fair.py` writes twenty Mediterranean tables of 5,258 rows each, in `fair01` to `fair20`. The run of all published commands takes six and a half hours of computing and is described [there](mediterranean-repeats/README.md#repeat-it).
 
 ## T-2793 One day under two names
 
