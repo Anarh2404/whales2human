@@ -88,3 +88,19 @@ Each collection left out; windows of 1, 2 and 5 minutes in cells of 10, 15 and 3
 ## Known limits
 
 No whale was seen. A track is a direction (Gulf, Oregon) or a voice (Norway). Distances are unknown, so close companions cannot be picked out. The same males, and the same groups, may be there on many days. Known faults looked up for S1812G, S-OOI and S09: two, a weak hydrophone at the Slope array of 2018, which is not used here, and swapped coordinates, which we do not use.
+
+## Added after the score
+
+*1 January 2027.* Part 1 is **undecided**: pooled +1.17 (-0.41 to +2.75), Gulf +5.6 (-0.2 to +10.3), Oregon +0.6 (-0.3 to +3.1), Norway +1.3 (-3.2 to +9.1) ([output.txt](output.txt)). That stands, whatever follows.
+
+**Two slips of ours, found by the second count.** The ends of Gulf tracks lie on a grid of 30 s, and we drew on one of 15 s, which makes chance a little too small. And our program leaves out groups without a real pair when it adds up chance, which the text does not say.
+
+**A lead from part 2.** In the Gulf 96 of 174 ends that can be told are confirmed, 55%. With confirmed ends alone 12 of 35 pairs end within two minutes, 4.2 expected, +22.2 (+5.4 to +39.7). We did not expect that, and it rests on 35 pairs. The checks below try to break it. **They were written down before they were run** ([after.py](after.py)), after we had looked at the list of the 12 pairs: their files, seconds, sines and the noise at their ends.
+
+1. **Does Oregon repeat it?** T-2782 published for every end how many clicks come from its delay in the minute before and after ([ends.csv](../oregon-ends/ends.csv)) and left out the tracks whose clicks go on at half the rate or more. We take these 1,086 tracks and make the count of part 1. T-2782 gives +2.1 (-0.5 to +5.5) for them within five minutes against dealt hunts, the value within two minutes we have not seen. *Repeated*: range above 0. *Not repeated*: range includes 0 and the value is under 5. Otherwise open. Beside it the harder limit of 30%.
+2. **One whale and its echo?** An echo falls silent with its whale. For each of the 12 pairs the clicks at both angles in the six minutes before the first end: the largest share of the smaller train that follows the other at one slowly drifting lag of up to 4 s (`most()` of T-2560, both directions, minute by minute, middle value), against the same with one train moved by 20, 30, 40 and 50 s. An echo if the share is .15 or more above the moved one.
+3. **Does the click finder go deaf?** Our check uses the same click finder for both whales, so a moment at which it hears less would "confirm" both ends. We count the clicks from everywhere else (.05 or more from both tracks) in minutes 2 to 6 before the first and after the second end, and the background. The same at confirmed ends that have no other end within five minutes. Deaf if what is left elsewhere is, in the middle, under half of what is left at single ends, or if the background rises by 1 dB more.
+4. **Few moments?** Number of separate moments, more than five minutes apart, and the count with each day left out.
+5. **Luck of the labels.** The labels "confirmed" dealt anew among the ends of each day that can be told or not, 2,000 times: how often is the score as high?
+
+If 2 or 3 finds a fault in a pair, the count is made again without it. Nothing here can turn the verdict of part 1.

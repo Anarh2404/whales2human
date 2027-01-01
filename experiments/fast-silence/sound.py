@@ -59,16 +59,23 @@ def one(a):
     fs = int(vla.FS)
     m = (BEFORE + AFTER) // 60
     n = [[""] * m for _ in range(3)]
-    with sf.SoundFile(noise.Far(noise.URL + path, size)) as f:
-        for k in range(m):
-            at = end - BEFORE + 60 * k
-            if at < 0 or int((at + 60) * fs) > f.frames:
-                continue
+    far = noise.Far(noise.URL + path, size)
+    f = sf.SoundFile(far)
+    for k in range(m):
+        at = end - BEFORE + 60 * k
+        if at < 0 or int((at + 60) * fs) > f.frames:
+            continue
+        try:
             f.seek(int(at * fs))
-            d, _ = vla.clicks(f.read(60 * fs, dtype="float32", always_2d=True))
-            for q, (at_sine, half) in enumerate(((sine, BEAM), (sine, BEAM / 2), (empty, BEAM))):
-                t = np.sort(d[abs(tracks.sine(d) - at_sine) <= half, 0].astype(float)) if len(d) else []
-                n[q][k] = "" if at_sine == 9 else tracks.steady(t)[0] if len(t) > 2 else 0
+            x = f.read(60 * fs, dtype="float32", always_2d=True)
+        except sf.LibsndfileError:                                                # some files hold a broken frame: that minute stays empty
+            far.seek(0)
+            f = sf.SoundFile(far)
+            continue
+        d, _ = vla.clicks(x)
+        for q, (at_sine, half) in enumerate(((sine, BEAM), (sine, BEAM / 2), (empty, BEAM))):
+            t = np.sort(d[abs(tracks.sine(d) - at_sine) <= half, 0].astype(float)) if len(d) else []
+            n[q][k] = "" if at_sine == 9 else tracks.steady(t)[0] if len(t) > 2 else 0
     return [site, name, whale, f"{end:.0f}", f"{sine:.3f}", *n[0], *n[1], *n[2]]
 
 
