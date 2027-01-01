@@ -54,7 +54,7 @@ Each row forecasts other kinds, so compare within a row and not between rows. We
 
 ## On the repaired table
 
-*Added on 1 January 2027 in [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW), on the same codas, so exploratory.* 76 rows of S19A have a click entered twice or several codas in one row. Several people had met such rows. @sergey-nechaev listed and repaired them and asked which results change ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)). Our program for the listed types was too slow for that audit, so the last table had not been tried. We ran the same forecast now.
+*Added on 1 January 2027 in [#5584](https://github.com/DenisSergeevitch/whales2human/pull/5584), on the same codas, so exploratory.* 76 rows of S19A have a click entered twice or several codas in one row. Several people had met such rows. @sergey-nechaev listed and repaired them and asked which results change ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)). Our program for the listed types was too slow for that audit, so the last table had not been tried. We ran the same forecast now.
 
 **The answer stays open: 0.064 bits with the phase known (-0.029 to 0.157).** When the type is the outcome, [#4592](../../experiments/s19a-rows/README.md#use-it) lets the table without the changed rows decide, because the repair itself names their types. With the repaired rows kept the gain is 0.133 (-0.021 to 0.287), and one of them makes nearly all of the difference.
 
