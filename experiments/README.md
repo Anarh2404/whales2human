@@ -75275,7 +75275,7 @@ python3 score.py more     # added after the score
 python3 tables.py write   # the committed tables
 ```
 
-**Without the scan**, from the committed tables, with numpy alone, a minute: every train, overlap and made-up pair behind R, RS and T1, and the sum taken off under both means. The second command fetches 24 recordings (about 200 MB), compares SHA-256 and reads them again.
+**Without the scan**, from the committed tables, with numpy alone, in seconds: every train, overlap and made-up pair behind R, RS and T1, and the sum taken off under both means. The second command fetches 24 recordings (about 200 MB), compares SHA-256 and reads them again.
 
 ```sh
 python3 tables.py check

@@ -1,10 +1,11 @@
-"""python3 tables.py check     every row of plan.md and the made-up company again, from the committed tables alone (numpy, no scan, no other program of ours)
+"""python3 tables.py check     R, RS, T1 and the made-up company again, from the committed tables alone (numpy, no scan, no other program of ours; F and T2 are not recounted)
 python3 tables.py sample    24 recordings fetched from NOAA again, SHA-256 compared, read again and compared with trains.csv.gz (200 MB)
 python3 tables.py write     makes the tables out of the scan (after gates.py company)
 
 trains.csv.gz    every counted train. recording: row of recordings.csv.gz, the first is 0. in_recording: all clicks of the recording. level: median of its clicks, dB over the noise.
                  spacing: ms, empty if not clear. score: its chain over the best of five shuffles, 0 if the recording has more than 600 clicks and was not tried.
                  class: crowded (more than 600 clicks), chance (score below 1.2), sure, firm (score 2.0 or more and 35 clicks or more; these are sure too).
+                 Set before rounding: one train prints 2 and is sure.
 overlaps.csv.gz  every pair of firm trains that share 10 s. a, b: rows of trains.csv.gz. copy: share of clicks one repeats of the other. use: kept, copy (share 0.5 or more), copy-pace (0.35 or more and paces within 3%).
 sums.csv.gz      every made-up sum: number, trains (rows of trains.csv.gz), whether it had 600 clicks or fewer and was read.
 sum-pairs.csv.gz every pair of firm trains found at once in a sum: paces, use (kept, copy), one: 1 if both come mostly from one recording.
