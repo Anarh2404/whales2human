@@ -18,6 +18,11 @@ fixed. Adding an unweighted group to own history gave +0.00380683 and
 +0.00608638 bits. This comparison was retrospective on spent dates. The
 later form protocol had already disclosed low support and opposite signs.
 
+[Doubling every other role](specificity.md) gives the same forecast
+as doubling the latest one on 115 starts on a and 121 on b. The
+eight and two differing starts do not overlap. No paired start can
+distinguish these weighting rules on both views.
+
 ## Why the comparison is fragile
 
 Of 435 a/b links, 420 passed local uniqueness, part and repeated-click
