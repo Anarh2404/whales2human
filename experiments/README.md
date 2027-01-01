@@ -12147,6 +12147,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · Fixed and varying membership](../theories/current/shared-histories.md) · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · @ivanbaluta. The change in fixed minus zero RMSE was 0.00010066 on 55,984 common histories and 0.00037104 with separate selection. [Plan](noise-borrow/common-plan.md), [summary](noise-borrow/common.txt) and [replay and checksum](../theories/current/shared-histories.md#replay).
 
+## Matching histories above 0.580 on their current RMS gap
+
+[T-2648 · Matching histories above 0.580 on their current RMS gap](../theories/current/rms-paired.md) · [#5464](https://github.com/DenisSergeevitch/whales2human/pull/5464) · @ivanbaluta. At matched gaps the constant did better relative to the upper weight for crossings. The upper weight won for histories that stayed high. The winner for crossings was unresolved. [Plan](noise-borrow/rms29-plan.md), [figure](noise-borrow/rms29.svg), [results](noise-borrow/rms29.txt) and [replay](../theories/current/rms-paired.md#checks-and-replay).
+
 ## Testing three fixed calibration rules at a smaller shift
 
 [T-2648 · Three frozen rules at a shift of 0.45](../theories/current/shift-transfer.md) · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · @ivanbaluta. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. [Plan](noise-borrow/transfer-plan.md), [code](noise-borrow/transfer.py), [summary](noise-borrow/transfer.txt) and [replay](../theories/current/shift-transfer.md#replay).
@@ -18616,6 +18620,8 @@ probability and saving (negative for every worsened prediction).
 and existing T-3375 index give 392 scored targets and 60 returns. Expect
 46 rejected offsets, .005158 nats saved versus .001925 after moving
 marks and rebuilding history. Shifting 259b forward 6 s cost .001227.
+
+[Joint timing check](repeat-tail/README.md) · [Result](../theories/failed/repeat-tail.md). Same inputs and fits. Expect 19,587 of 200,000 draws at least as good.
 
 ## T-368 · Repeat buzzes after earlier search
 
@@ -25519,6 +25525,20 @@ and one transfer case. Primary mean errors (repeat/baseline/full):
 .034541/.037825/.035491. The direct Decimal recount matches every
 primary row set. No manual labels or unscored cases treated as silence.
 
+## Horizontal distance on the Norwegian pair
+
+[T-401 follow-up](horizontal-gap/README.md) · [Plan](horizontal-gap/plan.md).
+Follow the [input links and versions](horizontal-gap/README.md#replay).
+With Python 3.12, NumPy 2.2.6 and PyMuPDF 1.26.7 run from the root.
+
+```sh
+python -I experiments/horizontal-gap/test_method.py &&
+python -I experiments/horizontal-gap/run.py "$APPENDIX" "$ARCHIVE"
+```
+
+Expect eight tests, a map margin of 937.100 m and no required
+spread from dive positions at 3 m/s and 100 m per whale.
+
 ## T-401 Norwegian paired-tag separation audit
 
 [Plan](norway-pair-separation-plan.md) - [Results](../theories/failed/norway-pair-separation.md)
@@ -27104,6 +27124,15 @@ python3 -I experiments/clean-beginning-depth/score.py
 python3 -I experiments/clean-beginning-depth/recount.py
 python3 -I experiments/clean-beginning-depth/grouped.py
 python3 -I experiments/clean-beginning-depth/grouped_check.py
+```
+
+## Clean-beginning turning test (step 1: power gate)
+
+[Plan](clean-beginning-turn/plan.md) · [Result](../theories/current/clean-beginning-turn.md) · [Replay](clean-beginning-turn/README.md). Standard library. Expect pooled effective votes 105.5, floor 910, `floor_met False`. No course read.
+
+```sh
+python3 -I experiments/clean-beginning-turn/inventory.py
+python3 -I experiments/clean-beginning-turn/recount.py
 ```
 
 ## Does a sperm whale begin to click when it becomes audible
@@ -50076,6 +50105,8 @@ Expect [count.txt](own-clicks/count.txt): in the Gulf of Mexico 795 of 846 right
 
 **From the sound:** [ear.py](own-clicks/ear.py) follows one caller, [listen.py](own-clicks/listen.py) feeds it with the stretches of [test.csv](own-clicks/test.csv). It reads them in pieces out of the public buckets of [SRHGOM](../SOURCES.md#srhgom-gulf-rockhopper-recordings) and [SPIPAN](../SOURCES.md#spipan-pacific-islands-seabed-recordings) and keeps none of the sound, about 80 minutes with four processes. `KEEP` is a folder of your own for what it reads. The commands stand in the plan, with one change: run `count.py collect` before `donors.py`, because it reads every `.pkl` in `KEEP` ([output](own-clicks/collect.txt)). [live.py](own-clicks/live.py) reads the same stretches once more with the sound cut off after each click, and the made-up calls, too, together about two hours. `live.py why` then looks at the forecasts that are not made. The made-up calls, the pictures of the blind look and of single calls, and the first step of [echoed.py](own-clicks/echoed.py) need the sound, too.
 
+[Second Gulf reader's seed deadline](w01-seed-deadline/README.md) compares the credited trigger with the handoff of the nine-click seed. Its standard-library scorer and independent recount use the three pinned live exports above.
+
 ## Coda 1196
 
 [Which direct switches happen during the wait?](../theories/current/coda-1196.md) · [Plan after pilot counts](https://github.com/weals-theater/whales2human/blob/ec30fa24ee72421824e28d30f58b8a1a9a3b77e9/experiments/surviving-warnings-plan.md) · [Original comparison](../theories/current/coda-1120.md)
@@ -57842,6 +57873,8 @@ Each takes under a minute. Expect 46 hunts, +0.33, p .1944 and `not supported`. 
 
 [Braking during an approach, T-2061](partner-buzz-approach-braking/README.md) · [Plan](partner-buzz-approach-braking/plan.md) · [Independent check](partner-buzz-approach-braking/check.py). Two Norwegian minute archives and a pinned chart key yield 386 forecasts on three reused dates. Only S148M contributes scored cases. Cue and baseline both give 22.018 m MAE.
 
+[Approach by hunt, T-2061](../theories/failed/buzz-hunt-transfer.md) · [Plan](buzz-hunt-transfer/plan.md) · [Output](buzz-hunt-transfer/output.txt). Run `python3 -I experiments/buzz-hunt-transfer/check.py` on the two published summaries. Expect 2/3 selected directions to improve.
+
 [Distance to a fixed depth, T-2061](buzz-distance/README.md) · [Plan](buzz-distance/plan.md) · [Output](buzz-distance/output.txt). On the same S429C input, Python 3.13 and NumPy 2.3.5, expect 440 cases, with two of three selected directions retaining over half of their advantage. For 253c → a the margin is −0.0936 m. The [optional seven-date comparison](buzz-distance/README.md#does-the-reference-depth-itself-stand-out) uses all three parent files and checks the full ±30 m range.
 
 ```sh
@@ -65556,7 +65589,7 @@ Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [sco
 
 ## Depth scale of the Azores tag
 
-[T-4284](../theories/current/echo-toolbox.md). `python3 -I experiments/echo-toolbox/check.py` recounts the comparison of the new echo commands and the four ships, standard library only, 1 second. Expect `scored rule 19, found again 18, new 2` and `heard 2, passed 0: NO VERDICT`.
+[T-4284](../theories/current/echo-toolbox.md). [Echo 0.6 validation](echo-forensics/tool/toolkit/validation/RESULT.md) covers sound speed and within-click spacing. `python3 -I experiments/echo-toolbox/check.py` recounts the comparison of the new echo commands and the four ships, standard library only, 1 second. Expect `scored rule 19, found again 18, new 2` and `heard 2, passed 0: NO VERDICT`.
 
 [T-3791](../theories/current/echo-forensics.md). `python3 -I experiments/echo-forensics/check.py` recounts the calls with an echo, standard library only, 2 seconds. Expect `calls tested: 11774 with an echo by the plan's rule: 19`. `replay.py` repeats every score with the program. The program in Rust is in [tool/](echo-forensics/tool/README.md).
 
@@ -69947,6 +69980,10 @@ for s in 4 5 6 13 15 16 17 19; do python3 scan.py $s 32 20; done
 python3 score.py table T     # writes trains.csv.gz, SHA-256 5f35cacc5c8ac171981ca2bafa80a5318e78a6cd6c593529d774ed621225f6b0
 python3 score.py score
 ```
+
+## 29 ideas from the papers of the Earth Species Project
+
+[T-4479](esp-ideas/README.md) · [program](esp-ideas/form_check.py) · [output](esp-ideas/form_check.txt) · [made-up studies](esp-ideas/power.py) · [their output](esp-ideas/power.txt). 29 ideas with what became of each, and 5R1 against sinking speed.
 
 ## T-3333 Could the pace forecast ever have passed?
 
@@ -74641,4 +74678,88 @@ python3 -I experiments/s429c-bottom-phase-ici-iqr-vs-depth/check.py --data-dir "
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.2107`, `p = 0.0007`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4123 · Within-whale bottom-phase duration vs. internal pause rate in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-pause-rate-vs-bottom-duration.md) · [plan](s429c-pause-rate-vs-bottom-duration/plan.md) · [scorer](s429c-pause-rate-vs-bottom-duration/score.py) · [stdlib verifier](s429c-pause-rate-vs-bottom-duration/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-pause-rate-vs-bottom-duration/score.py --self-test
+python3 -I experiments/s429c-pause-rate-vs-bottom-duration/score.py --data-dir "$D" --json-out "$D/t4123.json"
+python3 -I experiments/s429c-pause-rate-vs-bottom-duration/check.py --data-dir "$D" --score-json "$D/t4123.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0845`, `p = 0.1001`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4148 · Within-date coda duration vs. first-peak click-to-click difference (meandiff_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-drift-vs-duration.md) · [plan](s03-pk1-drift-vs-duration/plan.md) · [scorer](s03-pk1-drift-vs-duration/score.py) · [stdlib verifier](s03-pk1-drift-vs-duration/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-drift-vs-duration/score.py --self-test
+python3 -I experiments/s03-pk1-drift-vs-duration/score.py --data-dir "$D" --json-out "$D/t4148.json"
+python3 -I experiments/s03-pk1-drift-vs-duration/check.py --data-dir "$D" --score-json "$D/t4148.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0625`, `p = 0.1938`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4149 · Within-date coda duration vs. spectral peak spacing (mean_pk2 - mean_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk2-minus-pk1-gap-vs-duration.md) · [plan](s03-pk2-minus-pk1-gap-vs-duration/plan.md) · [scorer](s03-pk2-minus-pk1-gap-vs-duration/score.py) · [stdlib verifier](s03-pk2-minus-pk1-gap-vs-duration/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk2-minus-pk1-gap-vs-duration/score.py --self-test
+python3 -I experiments/s03-pk2-minus-pk1-gap-vs-duration/score.py --data-dir "$D" --json-out "$D/t4149.json"
+python3 -I experiments/s03-pk2-minus-pk1-gap-vs-duration/check.py --data-dir "$D" --score-json "$D/t4149.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0342`, `p = 0.5759`), and `CHECK_PASS max_diff=2.082e-17`.
+
+### T-4150 · Within-date opening interval (ICI1) vs. primary spectral peak (mean_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-vs-opening-ici1.md) · [plan](s03-pk1-vs-opening-ici1/plan.md) · [scorer](s03-pk1-vs-opening-ici1/score.py) · [stdlib verifier](s03-pk1-vs-opening-ici1/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-vs-opening-ici1/score.py --self-test
+python3 -I experiments/s03-pk1-vs-opening-ici1/score.py --data-dir "$D" --json-out "$D/t4150.json"
+python3 -I experiments/s03-pk1-vs-opening-ici1/check.py --data-dir "$D" --score-json "$D/t4150.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0873`, `p = 0.0964`), and `CHECK_PASS max_diff=4.163e-17`.
+
+### T-4151 · Within-date closing interval (ICI_last) vs. primary spectral peak (mean_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-vs-closing-ici-last.md) · [plan](s03-pk1-vs-closing-ici-last/plan.md) · [scorer](s03-pk1-vs-closing-ici-last/score.py) · [stdlib verifier](s03-pk1-vs-closing-ici-last/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-vs-closing-ici-last/score.py --self-test
+python3 -I experiments/s03-pk1-vs-closing-ici-last/score.py --data-dir "$D" --json-out "$D/t4151.json"
+python3 -I experiments/s03-pk1-vs-closing-ici-last/check.py --data-dir "$D" --score-json "$D/t4151.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0250`, `p = 0.5539`), and `CHECK_PASS max_diff=6.939e-18`.
+
+### T-4152 · Within-date first-peak dispersion ratio of 'a'-vowel vs. 'i'-vowel codas in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-a-vs-i-pk1-dispersion.md) · [plan](s03-a-vs-i-pk1-dispersion/plan.md) · [scorer](s03-a-vs-i-pk1-dispersion/score.py) · [stdlib verifier](s03-a-vs-i-pk1-dispersion/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/score.py --self-test
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/score.py --data-dir "$D" --json-out "$D/t4152.json"
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/check.py --data-dir "$D" --score-json "$D/t4152.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-1.3456`, `p = 0.0006`), and `CHECK_PASS max_diff=2.220e-16`.
+
+### T-4165 · Within-whale deepest click depth vs. bottom-zone click fraction in S429C (Exploratory)
+
+[Result](../theories/current/s429c-bottom-click-fraction-vs-max-depth.md) · [plan](s429c-bottom-click-fraction-vs-max-depth/plan.md) · [scorer](s429c-bottom-click-fraction-vs-max-depth/score.py) · [stdlib verifier](s429c-bottom-click-fraction-vs-max-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/score.py --self-test
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t4165.json"
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t4165.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3859`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 

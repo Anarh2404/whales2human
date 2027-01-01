@@ -79,6 +79,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4165 · Within-whale deepest click depth vs. bottom-zone click fraction in S429C](s429c-bottom-click-fraction-vs-max-depth.md) · @kviz781 · [#4165](https://github.com/DenisSergeevitch/whales2human/pull/4165). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3859`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Measure bottom-phase foraging fraction using a fixed absolute vertical band (e.g., within 100 m of max depth) on continuous-pressure DTAGs.
+
 [T-5356 · Missing five clicks together](train-loss.md) · @AlexandrYZ · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · A loud control failed in Hawaii. Test natural templates with independent arrival labels. [SB02 joins](../../experiments/sb02-pcm/README.md) · @ignatnikitenko · No exact repeat at 56 boundaries. [Smooth joins](../../experiments/sb02-jump/README.md) can hide gaps.
 
 [T-3092 · When an answer becomes the next prediction](shared-answers.md) · [#5236](https://github.com/DenisSergeevitch/whales2human/pull/5236) checks which earlier answers constrain a count comparison. Moving only the other count gave nine matches on average, the same as observed.
@@ -259,6 +261,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Two shifts on the same histories](shared-histories.md) · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · @ivanbaluta. The difference persisted when membership stayed fixed. Allowing each shift its own eligible histories increased it. At 0.50 test whether dropping helps more on histories newly above the RMS threshold than on those passing twice.
 
+[T-2648 · Matching histories above 0.580 on their current RMS gap](rms-paired.md) · [#5464](https://github.com/DenisSergeevitch/whales2human/pull/5464) · @ivanbaluta. At matched gaps the constant did better relative to the upper weight for crossings. The upper weight won for histories that stayed high. The winner for crossings was unresolved. Test the tighter match as the primary comparison on new histories.
+
 [T-2648 · Three frozen rules at a shift of 0.45](shift-transfer.md) · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · @ivanbaluta. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. Compare with a constant trained at 0.45.
 
 [T-2648 · Crossing the RMS threshold](rms-entry.md) · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · @ivanbaluta. At 0.50 dropping older noise helped more among new qualifiers. Their current gaps were also smaller. Test whether the current gap alone can guide the choice of weight without a second version of each history.
@@ -400,6 +404,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4981 · Beginnings at Jacksonville](beginnings-jacksonville.md) · @a-sido · [#4981](https://github.com/DenisSergeevitch/whales2human/pull/4981). With nothing planted, the unchanged search found a train in 13 of 129 minutes, above the 10% limit, so no vote. Uncounted, a find came before 105 of 181 beginnings, 58%, corrected for the background 53%. These dates were already opened for other questions. The published tables take the mast as upright.
 
 [T-5073 · After a clean beginning, does a neighbour change depth more?](clean-beginning-depth.md) · @a-sido · [#5073](https://github.com/DenisSergeevitch/whales2human/pull/5073). Inconclusive: 18 already-clicking excess cases and 4 paired days, below the floor of 20 and 6. After review, a shuffle of whole beginnings gives p 0.0625; the planned row shuffle (0.028) is a diagnostic only. The turning test remains unrun.
+
+[T-5327 · Clean-beginning turning test — power gate only](clean-beginning-turn.md) · @a-sido · [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327). Pooled 105.5 effective votes (142 raw) vs floor 910; no turn scored. T-3944's 447 was a 31-deployment forecast, not this clean-list count.
 
 [T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, not found by day. In July nearly every night, less in August. Find a recording of a known fish with this sound.
 
