@@ -94,3 +94,13 @@ python3 -I experiments/overlap-loss/loss.py DATA fetch       # 35 files pass thr
 python3 -I experiments/overlap-loss/loss.py DATA plant OUT   # the planned run
 python3 -I experiments/overlap-loss/loss.py score OUT
 ```
+## Added before the score
+*1 January 2027, after the plan was public as [#5599](https://github.com/DenisSergeevitch/whales2human/pull/5599) (track T-5599) and before the planned run. We held the text against the program line by line. Nothing in the program changed. These rules stood only in the code:*
+
+- **Which pairs form the pool (1, 3).** An ordered pair of a host and a donor is in the pool of a class if the donor, put 2.0 s after the host, falls into the limits of its group and leg and forms a pair of that class with the host. After that every place that is drawn must pass the same test again.
+- **When another pair is drawn (2).** Also if check 3 finds no quiet place beside the donor's clicks. The places are tried in the order +30, −30, +45, −45, +60, −60, +80, −80, +100 and −100 ms. Quiet means: no listed click on phone 4 or phone 3 from 3 ms before to the end of any cut. The background goes to the near place of the same pair.
+- **Finding (5).** Runs of clicks are then made from all clicks from 25 s before to 25 s after the piece that was searched anew.
+- **Heading (6).** The heading of the array is taken every 2 s.
+- **Groups 15 degrees apart (no vote).** The legs get shares like the pairs of two groups 3 to 10 s apart in T-1475's table.
+- **All whales of one group (no vote).** Close and wide plants count as 117 to 124, as T-1475's pairs 3 to 10 s apart do. A pair is kept if it is found as either.
+- **Check 1.** The 1,500 are shared out by the length of the four pieces. Half are drawn within 1.2 s of the start of any listed coda of the piece, half anywhere from 12 s after its beginning to 15 s before its end. A draw outside these ends is left out, so there are a little fewer. The wave is the loudest click of the piece that fits between phones 4 and 5 at .95 or better. The piece searched anew is 10 s long and begins 3 s before the plant.
