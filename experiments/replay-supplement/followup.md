@@ -146,3 +146,59 @@ d0fc7d3bd43e34a2db86c07178c659011a9bf0c6dfa5ac1c1d5c7960eeaefaee  windows.tsv
 ```
 
 The private archive is still needed to audit original collection provenance and regenerate the entire ledger directly from its historical file paths. No source recordings, fitted objects or full private archive are included.
+
+## Line audit of the saved runs
+
+The previous case export preserved the main predictions but omitted sensitivity estimates printed only on stdout. [All 156 score rows](sensitivity.tsv) now include the source log, line number and SHA-256. The 45 requested rows are the five checks below on clicks, sum and s01, in motion, output and retrospective modes. Motion and retrospective repeat the same five refits within each repair, leaving 30 distinct rows when the mode label and provenance are ignored. These are exploratory checks of the same encounters. The parent [repair replay](../rhythm-repair/README.md) already ran these checks.
+
+The original 14-date sum/motion setting gives +0.00473 bits per known focal onset versus the uniform padded metronome (611 cases). With the stricter isolation filter the point estimate is −0.03797 (171 cases). Both intervals cover zero. Changing the selected cases and refitting can change the sign. This comparison cannot identify a causal effect of overlap.
+
+|Sum clock, motion|N|M1 − M0|M2 − M1|M2 − metronome|95% interval for last column|
+|---|---:|---:|---:|---:|---:|
+|Minimum gap 0.20 s|616|−.01628|−.01534|+.00402|[−.00936, .01681]|
+|Minimum gap 0.50 s|606|−.01834|−.00929|+.00794|[−.00750, .02470]|
+|Information cut 10 ms earlier|611|−.01572|−.00848|+.00476|[−.00746, .01775]|
+|Complete cue, zero minimum gap|626|−.01708|−.01702|+.00240|[−.00920, .01632]|
+|Complete and isolated|171|−.00914|−.02246|−.03797|[−.07701, .02707]|
+
+The gap is measured from the last visible click of the selected nonfocal coda to the information cutoff. The upper bound from that click to B onset stays at five seconds. The isolated filter also rejects other overlap and preceding focal histories extending into the cue. Completeness is retrospective. The three comparisons are log probability differences in bits, positive favoring the first model. Intervals use the parent date bootstrap above. The TSV preserves the original five-place rounding.
+
+* Across the nine repaired isolation rows the last gain ranges from −.03812 to −.01046. All 45 repaired sensitivity intervals for this comparison include zero.
+* The other 111 rows include 15 original-data counterparts and 96 main, tag-deletion, regularization and donor-eligible fits across four versions and four modes. Strict does not repeat the five filter checks. In the repaired versions, omitting 061b gives −.05003 to −.01649 across 12 rows, while the donor-eligible subset gives +.00479 to +.01982. All these intervals cover zero. The matched fit still compares against the metronome. Its shuffled-donor control is separate.
+* Rows 0.01 and 1 change the inverse regularization strength from 0.1. The repaired gains range from −.00366 to +.00060 and −.03670 to +.00708 respectively. Neither range supports a stable advantage.
+* ID 63 diagnostic assertions in the partial runs above also reported maximum relative deviations 0.00086978 (clicks) and 0.00807813 (both and exact) from the expected count vector. These are the maximum absolute count differences divided elementwise by the respective expected counts, before rounding. They are data integrity checks.
+
+### Other captured outputs
+
+The five trace files index 835 nonempty paths and 582 distinct original file hashes across groups. Each entry is [relative label, SHA-256 of original bytes, lines or earlier identical label within the group]. Repeated lines retain their positions. The six marked parameter lines in five model outputs are represented by their hashes. A trace can be a partial run, a repeat of published results, or a program usage message. Its presence does not establish a successful exit. Refer to the [audit](../s19a-replay-audit/README.md) for run status. Labels below identify the historical working tree, not paths to upstream source data.
+
+|Trace|Paths|Coverage|
+|---|---:|---|
+|[Rhythm](trace-rhythm.jsonl)|57|All 16 base and repaired logs, main and alternate clocks, exclusion counts, class counts, tag and subset checks|
+|[Panels](trace-panels.jsonl)|309|Date contributions and summaries, selected-case outputs, comparison diagnostics and first-study selections|
+|[Lower IDs](trace-low.jsonl)|320|Historical stdout for IDs below 200, including the relinked ID 67 check|
+|[Higher IDs](trace-high.jsonl)|128|Historical stdout for IDs 200 and higher, including earlier partial versions of the recovered runs|
+|[Checks](trace-checks.jsonl)|21|Earlier role, context, timing, sequence, donor and overlap diagnostics, including the corrected join and failed count assertions|
+
+For example, the early and expanded ID 6 development captures report pooled gains −.0364 on 26 units and −.0832 on 37. The ID 11 C1 date means change from −1.479 to −.636 squared degrees and C3 from −1.028 to −.623. These repeat the historical comparisons, with no fresh held-out date. In the timing checks a click by another animal still cannot certify exhaustive focal annotations.
+
+### Verify or rebuild
+
+From the repository root with Python 3.12. The first verification needs only the standard library. The second uses NumPy 2.3.5 to reconstruct all 16 control summaries from the released donor and substitution tables, including the date intervals and exceedance counts.
+
+```bash
+p="$PWD/experiments/replay-supplement"
+python3 -IB "$p/logcheck.py"
+python3 -IB "$p/logcheck.py" table | cmp - "$p/sensitivity.tsv"
+scratch=$(mktemp -d)
+python3 -IB "$p/rows.py" check "$scratch/export"
+python3 -IB "$p/logcheck.py" "$scratch/export"
+```
+
+For fresh fits use the Replay directory from the parent run above. [refit_logs.py](refit_logs.py) checks the four program hashes, executes the scoring portion without writing case tables, then compares every printed selection and fit line before the substitution loop with the replay logs. Expect 16 lines (12 checked lines per ordinary mode and 7 per strict run). It uses the parent data, dependencies and date splits. Different optimizers may change rounded values. Compare the parent logs to the submitted table separately with the SHA-256 column.
+
+```bash
+(cd "$REPLAY" && python3 -IB "$p/refit_logs.py")
+```
+
+For historical provenance only, from the author's historical working root, with TEMP pointing at its accompanying temporary tree, run `python3 -IB "$p/logcheck.py" pack rhythm "$TEMP"` and repeat for panels, low, high and checks. This last extraction needs the archived files. The preceding verification uses public evidence. Service logs, private paths, source datasets, installation errors and duplicate repository snapshots are outside the published result tables. This audit cannot classify lost files or certify the absence of every equivalent result elsewhere.
