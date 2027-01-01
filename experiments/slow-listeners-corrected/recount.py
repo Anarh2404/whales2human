@@ -2,8 +2,12 @@
 
 Written from plan.md before the numbers of corrected.py were read. Its own loading of the
 release, its own map between the two arrays, its own gates and its own match to the published
-cases. The bout and listener screens are slow.bouts and slow.listeners, and the score is
-slow.exposures, as the plan requires of any program.
+cases. Shared with corrected.py, and so not checked by this count: slow.bouts, slow.listeners,
+slow.beginnings and slow.exposures, which the plan requires of any program, the azimuth of
+lander.azel, the corrected calibration of listen.arrays, and the hashes of corrected.check_hashes.
+
+Both readings of a value stored on a gate are counted: "admit" as the runs of the plan, and
+"reject" (plan.md, last dated note).
 
 Two side counts follow. The H2 formula of corrected.h2_of on the published tables of T-2038:
 that part is no second program, it asks whether the formula gives the page's numbers. And what
@@ -26,12 +30,14 @@ PREFIX = {"2022": "AMAR511", "2023": "AMAR700", "2024": "AMAR370"}
 turn = lambda x: (np.asarray(x) + 180) % 360 - 180
 
 
-def season(data, y, corrected=False):
+def season(data, y, corrected=False, ties="admit"):
     old = {k: np.array(v) for k, v in json.load(open(ROOT / "experiments/slow-listeners/array.json"))[y].items()}
     new = listen.arrays()[y]
     t = pq.read_table(Path(data) / f"{y}.parquet", columns=["recording", "second", "loud", "low", "alike", "x", "y", "up"])
     rec = np.array(t.column("recording").to_pylist())
     col = {c: t.column(c).to_numpy(zero_copy_only=False).astype(float) for c in ("second", "loud", "low", "alike", "x", "y", "up")}
+    if ties == "reject":  # a stored 11.8, 0.40 or 0.55 is read as the decimal and fails the strict >
+        col["loud"], col["low"], col["alike"] = np.round(col["loud"], 1), np.round(col["low"], 2), np.round(col["alike"], 2)
     v = np.column_stack([col["x"], col["y"], col["up"]])
     if not corrected:
         v = v @ np.linalg.inv(new["T"]).T @ old["T"].T
@@ -54,7 +60,7 @@ def season(data, y, corrected=False):
         b = slow.bouts(sec[i], az[i], loud[i], low[i])
         if not b:
             continue
-        B[name] = [dict(begin=float(q[0]), end=float(q[1]), bearing=float(q[5]), snr=float(q[6])) for q in b]
+        B[name] = [dict(begin=round(float(q[0]), 2), end=round(float(q[1]), 2), bearing=float(q[5]), snr=float(q[6]), exact=float(q[0])) for q in b]  # begin as slow.table writes it
         edges = np.arange(0, R[name] + slow.BIN, slow.BIN)
         L[name] = [("listener", float(c), np.histogram(x, edges)[0], np.zeros(0, int)) for c, x in slow.listeners(sec[i], az[i], [q[5] for q in b])]
     return R, B, L
@@ -81,9 +87,9 @@ def found(pub, mine):
     for name, rows in B.items():
         for i, p in enumerate(rows):
             for j, q in enumerate(B2.get(name, [])):
-                dt, da = abs(q["begin"] - p["begin"]), abs(float(turn(q["bearing"] - p["bearing"])))
+                dt, da = abs(q["exact"] - p["begin"]), abs(float(turn(q["bearing"] - p["bearing"])))  # the match uses the unrounded begin, as the plan says
                 if dt <= 0.5 and da <= 4:
-                    pairs.append((dt, da, name, p["begin"], q["begin"], i, j))
+                    pairs.append((dt, da, name, p["begin"], q["exact"], i, j))
     used_p, used_q = set(), set()
     for dt, da, name, pb, qb, i, j in sorted(pairs):
         if (name, i) not in used_p and (name, j) not in used_q:
@@ -143,28 +149,47 @@ def alone(X, Y):
 
 
 if __name__ == "__main__":
+    import corrected
+
     data = sys.argv[1]
-    per = {frame: {y: season(data, y, frame == "corrected") for y in ("2022", "2023", "2024")} for frame in ("earlier", "corrected")}
-    print("A second count, by a program that shares only slow.bouts, slow.listeners and slow.exposures with corrected.py")
-    for frame in ("earlier", "corrected"):
-        for years in (("2022", "2024"), ("2023",)):
-            mine = tuple({k: v for y in years for k, v in per[frame][y][s].items()} for s in range(3))
-            line = f"{frame} {'+'.join(years)}:"
-            if frame == "earlier":
-                fb, nb, begins, cases, hit = found(published(years), mine)
-                line += f" published bouts found {fb} of {nb}, published cases found {hit} of {cases} at {begins} beginnings;"
-            n, m, nb2, nbeg = mean_change(mine)
-            print(line, f"rebuilt bouts {nb2}, beginnings {nbeg}, cases {n}, mean change {m:+.6f}")
+    corrected.check_hashes(data)
+    print("A second count. Its own loading, map, gates and match to the published cases.")
+    print("Shared with corrected.py: slow.bouts, slow.listeners, slow.beginnings, slow.exposures, lander.azel, listen.arrays, the hash check")
+    per = {}
+    for ties in ("admit", "reject"):
+        per[ties] = {frame: {y: season(data, y, frame == "corrected", ties) for y in ("2022", "2023", "2024")} for frame in ("earlier", "corrected")}
+        print()
+        print(f"A value stored on a gate: {ties}" + (" (the runs of the plan)" if ties == "admit" else " (the other reading, counted afterwards)"))
+        for frame in ("earlier", "corrected"):
+            for years in (("2022", "2024"), ("2023",)):
+                mine = tuple({k: v for y in years for k, v in per[ties][frame][y][s].items()} for s in range(3))
+                line = f"{frame} {'+'.join(years)}:"
+                if frame == "earlier":
+                    fb, nb, begins, cases, hit = found(published(years), mine)
+                    line += f" published bouts found {fb} of {nb}, published cases found {hit} of {cases} at {begins} beginnings;"
+                n, m, nb2, nbeg = mean_change(mine)
+                print(line, f"rebuilt bouts {nb2}, beginnings {nbeg}, cases {n}, mean change {m:+.6f}")
+    print()
+    print("Rows of the release stored on a gate, beside the two stored values next to it")
+    for y in ("2022", "2023", "2024"):
+        t = pq.read_table(Path(data) / f"{y}.parquet", columns=["loud", "alike", "low"])
+        parts = []
+        for name, digits, gate in (("loud", 1, 11.8), ("alike", 2, 0.40), ("low", 2, 0.55)):
+            v = np.round(t.column(name).to_numpy(zero_copy_only=False).astype(float), digits)
+            step = 10.0 ** -digits
+            n = [int((np.abs(v - (gate + k * step)) < step / 10).sum()) for k in (-1, 0, 1)]
+            parts.append(f"{name} {gate - step:.{digits}f} / {gate:.{digits}f} / {gate + step:.{digits}f}: {n[0]} / {n[1]} / {n[2]}")
+        print(f"{y}: " + "; ".join(parts))
     print()
     print("The H2 formula of corrected.h2_of on the published tables of T-2038. The page has -0.66, p = 0.2029, and -0.85, p = 0.1827")
     for years in (("2022", "2024"), ("2023",)):
         print(f"{'+'.join(years)} published tables: {published_h2(years)}")
     print()
-    print("Bouts with no bout under the other array that begins within 0.5 s in the same recording")
+    print("Bouts with no bout under the other array that begins within 0.5 s in the same recording, a value on a gate admitted")
     sums = {}
     for y in ("2022", "2023", "2024"):
         for tag, a, b in (("earlier only", "earlier", "corrected"), ("corrected only", "corrected", "earlier")):
-            total, overlap, apart, empty = alone(per[a][y][1], per[b][y][1])
+            total, overlap, apart, empty = alone(per["admit"][a][y][1], per["admit"][b][y][1])
             sums[tag] = [u + v for u, v in zip(sums.get(tag, [0, 0, 0, 0]), (total, overlap, apart, empty))]
             print(f"{y} {tag}: {overlap + apart + empty} of {total}; {overlap} overlap a bout there in time, {apart} are beside a bout that does not overlap, {empty} are in a recording with no bout there")
     for tag, (total, overlap, apart, empty) in sums.items():

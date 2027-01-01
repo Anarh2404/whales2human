@@ -129,5 +129,63 @@ class Stop(unittest.TestCase):
         self.assertEqual(called, [1])
 
 
+class AfterTheReview(unittest.TestCase):
+    def test_the_line_takes_an_array_of_bearings(self):
+        got = c.beyond_line(np.array([15.0, -15.0, 15.01, 345.0, 180.0, 0.0]), 0.0)
+        self.assertEqual(got.tolist(), [False, False, True, False, True, False])
+
+    def test_a_value_stored_on_a_gate_under_both_readings(self):
+        import tempfile
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        f4 = lambda v: pa.array(np.array(v, dtype="f4"))
+        table = pa.table({
+            "recording": pa.array(["20220101T000000Z"] * 3),
+            "second": pa.array([1.0, 2.0, 3.0]),
+            "loud": f4([11.8, 11.9, 11.7]), "low": f4([0.55, 0.56, 0.54]), "alike": f4([0.40, 0.41, 0.39]),
+            "x": f4([1, 0, 0]), "y": f4([0, 1, 0]), "up": f4([0, 0, 1]),
+            "echo": pa.array([False, False, False]),
+        })
+        kept = c.TIES
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "made-up.parquet"
+                pq.write_table(table, path)
+                c.TIES = "admit"
+                got = c.load_year(path)["20220101T000000Z"]
+                self.assertEqual((got["loud"] > 11.8).tolist(), [True, True, False])
+                self.assertEqual((got["alike"] > 0.4).tolist(), [True, True, False])
+                self.assertEqual((got["low"] > 0.55).tolist(), [True, True, False])
+                c.TIES = "reject"
+                got = c.load_year(path)["20220101T000000Z"]
+                self.assertEqual((got["loud"] > 11.8).tolist(), [False, True, False])
+                self.assertEqual((got["alike"] > 0.4).tolist(), [False, True, False])
+                self.assertEqual((got["low"] > 0.55).tolist(), [False, True, False])
+        finally:
+            c.TIES = kept
+
+    def test_read_and_onset_write_nothing_after_a_failed_check(self):
+        import tempfile
+
+        kept = c.prepare, c.compute, c.stage_a_summary
+        c.prepare = lambda data: {}
+        c.compute = lambda blob, which, data: []
+        c.stage_a_summary = lambda results, blob: (False, "stage A: FAIL\n", {})
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                out = Path(folder)
+                for argv in (["corrected.py", "read", "DATA", str(out / "reading.txt"), str(out / "cases.csv")],
+                             ["corrected.py", "onset", "DATA", str(out / "onset.txt")]):
+                    with self.assertRaises(SystemExit) as caught:
+                        c.main(argv)
+                    self.assertEqual(caught.exception.code, 2)
+                self.assertEqual(list(out.iterdir()), [])
+                self.assertEqual(c.main(["corrected.py", "check", "DATA", str(out / "check.txt")]), 0)
+                self.assertEqual((out / "check.txt").read_text(), "stage A: FAIL\n")
+        finally:
+            c.prepare, c.compute, c.stage_a_summary = kept
+
+
 if __name__ == "__main__":
     unittest.main()

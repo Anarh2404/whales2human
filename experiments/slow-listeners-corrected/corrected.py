@@ -4,8 +4,10 @@
     python3 -I -B experiments/slow-listeners-corrected/corrected.py check DATA experiments/slow-listeners-corrected/check.txt
     python3 -I -B experiments/slow-listeners-corrected/corrected.py read DATA experiments/slow-listeners-corrected/reading.txt experiments/slow-listeners-corrected/cases.csv
     python3 -I -B experiments/slow-listeners-corrected/corrected.py onset DATA experiments/slow-listeners-corrected/onset.txt
+    python3 -I -B experiments/slow-listeners-corrected/corrected.py ties DATA experiments/slow-listeners-corrected/ties.txt
 
-check writes its file and exits 0 whether the floors pass or fail. read and onset
+ties was added after the runs: the same counts under both readings of a stored value that
+sits exactly on a gate (plan.md, last dated note). check writes its file and exits 0 whether the floors pass or fail. read and onset
 exit 2 and write nothing when stage A has not passed. They recompute the clicks.
 They do not read check.txt. The plan is experiments/slow-listeners-corrected/plan.md.
 """
@@ -17,7 +19,6 @@ import json
 import os
 import sys
 import tempfile
-import traceback
 from collections import Counter
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -86,6 +87,11 @@ LOSS_BEGIN = "beginning not found"
 LOSS_LISTENER = "beginning found, listener not within 4°"
 
 STATE = None
+# A stored loud of 11.8, alike of 0.40 or low of 0.55 sits on a gate. "admit" reads the stored
+# float32 as the float64 just above the decimal, so it passes the strict >. "reject" reads it as
+# the decimal itself, so it fails. The runs of the plan are "admit". See the last note of plan.md.
+TIES = "admit"
+TIE_DIGITS = {"loud": 1, "low": 2, "alike": 2}
 
 
 def die(msg):
@@ -139,7 +145,8 @@ def same_bout(dt, bearing_a, bearing_b, dt_max=BOUT_TOL_S, deg_max=BOUT_TOL_DEG)
 
 
 def beyond_line(az, caller, line=LINE):
-    return angular_distance(az, caller) > line
+    """More than 15 degrees from the caller. A number or an array of bearings."""
+    return np.abs(slow.turn(np.asarray(az, float) - caller)) > line
 
 
 def crosses(own, other, line=LINE):
@@ -301,6 +308,11 @@ def load_year(path):
     }
     echo = table.column("echo").combine_chunks().to_numpy(zero_copy_only=False).astype(bool)
     del table, rec
+    if TIES == "reject":
+        for name, digits in TIE_DIGITS.items():
+            cols[name] = np.round(cols[name], digits)
+    elif TIES != "admit":
+        die(f"TIES is 'admit' or 'reject', not {TIES!r}")
     order = np.argsort(stamps, kind="mergesort")
     stamps = stamps[order]
     for name in cols:
@@ -361,7 +373,8 @@ def one_frame(job, mat, up, loss):
     if len(t):
         v = xyz @ np.asarray(mat, float)
         nrm = np.linalg.norm(v, axis=1)
-        # Stored float32, compared as lander.directions compares it.
+        # The columns are float64 here. Under TIES = "admit" a stored value on a gate passes it;
+        # lander.directions, given the float32 column, would fail it. See TIES above.
         keep = (np.abs(nrm - 1) < 0.12) & (loud > 11.8) & (job["alike"] > 0.4)
         out["admitted"] = int(keep.sum())
         out["echo"] = int(echo[keep].sum())
@@ -383,7 +396,7 @@ def one_frame(job, mat, up, loss):
     for centre, times in (slow.listeners(tt, az, callers) if built else []):
         mask = np.abs(slow.turn(az - centre)) < 6
         for caller in callers:
-            mask &= np.abs(slow.turn(az - caller)) > slow.AWAY
+            mask &= beyond_line(az, caller)
         bins, text = pack_clicks(times, job["seconds"])
         pace = " ".join(str(p) for p in slow.pace(np.asarray(times, float), job["seconds"]))
         out["listeners"].append({
@@ -628,8 +641,9 @@ def run_score(results, which, years):
         try:
             with redirect_stdout(buf):
                 slow.score(prefixes)
-        except Exception:
-            return float("nan"), buf.getvalue() + traceback.format_exc(), None
+        except Exception as error:
+            # A scorer that stops is a failed run, not a failed check, and a traceback holds local paths.
+            die(f"slow.score stopped on {'+'.join(years)}, {which}: {type(error).__name__}: {error}")
         text = buf.getvalue()
         R, B, L = slow.read(prefixes)
         verdicts, mean = verdicts_of(R, B, L)
@@ -1145,7 +1159,50 @@ def stage_c_text(results):
     return "\n".join(lines) + "\n"
 
 
+def ties_text(data):
+    """Both readings of a value stored on a gate, side by side. Added after the runs of the plan."""
+    global TIES
+    lines = [
+        "The same counts under both readings of a value stored exactly on a gate.",
+        "loud is stored to 0.1 and gated at > 11.8; alike and low to 0.01 and gated at > 0.4 and > 0.55.",
+        "admit: the stored value passes (the runs of the plan). reject: it fails. Neither is the gate",
+        "T-2038 applied to the unrounded values. Counted after the outcomes were seen. Exploratory.",
+    ]
+    kept = TIES
+    try:
+        for rule in ("admit", "reject"):
+            TIES = rule
+            blob = prepare(data)
+            results = compute(blob, ("earlier", "corrected"), data)
+            found_bouts, found_cases, _b, _c = found_counts(results, blob)
+            lines += ["", f"ties: {rule}"]
+            lines.append(
+                f"published cases found: {found_cases['2022'] + found_cases['2024']} of 1047 (floor 943), "
+                f"{found_cases['2023']} of 559 (floor 476); published bouts found: {sum(found_bouts.values())} of 1069"
+            )
+            for which in ("earlier", "corrected"):
+                for name, years in PAIRS.items():
+                    mean, text, verdicts = run_score(results, which, years)
+                    cases = cases_of(results, which, years)
+                    begins = len({(c["name"], c["bout_index"]) for c in cases})
+                    keep = [t.strip() for t in text.splitlines() if t.strip().startswith(("1.", "random moments", "2.", "->"))]
+                    lines.append(f"{which} {name}: {len(cases)} cases at {begins} beginnings with a listener, mean {mean:+.6f}")
+                    lines += [f"    {t}" for t in keep]
+                    lines.append(f"    {h2_line('H2', h2_of(results, which, years))}")
+                    if which == "earlier":
+                        target, limit = FLOOR_SCORE[name]
+                        lines.append(f"    floor of the mean: distance {abs(mean - target):.6f} from {target:.3f}, limit {limit:.3f}: {'PASS' if abs(mean - target) <= limit + DUST else 'FAIL'}")
+    finally:
+        TIES = kept
+    return "\n".join(lines) + "\n"
+
+
 def main(argv):
+    if len(argv) >= 2 and argv[1] == "ties":
+        if len(argv) != 4:
+            die("usage: corrected.py ties DATA ties.txt")
+        emit(argv[3], ties_text(argv[2]))
+        return 0
     if len(argv) < 2 or argv[1] not in ("check", "read", "onset"):
         print(__doc__.strip())
         return 1
@@ -1163,8 +1220,7 @@ def main(argv):
     if cmd == "check":
         emit(argv[3], check_text)
         return 0
-    if not passed:
-        require_stage_a(False)
+    require_stage_a(passed)
     corrected = compute(blob, ("corrected",), data)
     by_name = {r["name"]: r for r in corrected}
     for row in earlier:
@@ -1176,10 +1232,10 @@ def main(argv):
             emit(argv[3], text)
             write_cases(argv[4], rows)
 
-        commit_outputs(True, write)
+        commit_outputs(passed, write)
         return 0
     text = stage_c_text(earlier)
-    commit_outputs(True, lambda: emit(argv[3], text))
+    commit_outputs(passed, lambda: emit(argv[3], text))
     return 0
 
 
