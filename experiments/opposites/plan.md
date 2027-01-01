@@ -43,7 +43,7 @@ Written on 1 January 2027, before any of the six measures was computed. Owner @g
 
 ### 1. Kinetics: does one call bring the next, or does a clock run?
 
-Chemistry knows both. In an autocatalytic reaction the product speeds up its own making. In a reaction with a refractory step nothing happens until the stock is refilled. Human actions come in bursts ([Goh and Barabási 2008](https://doi.org/10.1209/0295-5075/81/48002)). The pages on the [whale's own cycle](../../theories/current/own-cycle.md) fitted this curve as a side term and never reported its shape.
+Chemistry knows both. In an autocatalytic reaction the product speeds up its own making. In a reaction with a refractory step nothing happens until the stock is refilled. Human actions come in bursts ([Goh and Barabási 2008](https://doi.org/10.1209/0295-5075/81/48002) [S5520A](../../SOURCES.md#s5520a-bursts-and-memory)). The pages on the [whale's own cycle](../../theories/current/own-cycle.md) fitted this curve as a side term and never reported its shape.
 
 - **Cases.** Every call of a wearer, if the tag stays deeper than 1 m for the 10 s after its start. The gap is the time to the start of the wearer's next call in that table, however late.
 - **Measure.** The chance per second that the next call starts: −ln(1 − gaps in the span / gaps at least as long as its lower end) / length of the span. Its value for 6 to 10 s over that for 2 to 4 s, natural logarithm.
@@ -53,7 +53,7 @@ Chemistry knows both. In an autocatalytic reaction the product speeds up its own
 
 ### 2. Conversation: called over, does the whale repeat itself or fall silent?
 
-When people talk at once, one of them drops out, or starts the turn again ([Schegloff, Jefferson and Sacks 1977](https://doi.org/10.2307/413107); [Schegloff 2000](https://doi.org/10.1017/S0047404500001019)). Here the next call was scored only when it came ([T-643](../../theories/failed/overlap-phase-reset.md), [T-1806](../../theories/current/after-overlap.md)). Whether the whale falls silent was not asked.
+When people talk at once, one of them drops out, or starts the turn again ([Schegloff, Jefferson and Sacks 1977](https://doi.org/10.2307/413107) [S5520B](../../SOURCES.md#s5520b-self-repair); [Schegloff 2000](https://doi.org/10.1017/S0047404500001019) [S5520C](../../SOURCES.md#s5520c-overlapping-talk)). Here the next call was scored only when it came ([T-643](../../theories/failed/overlap-phase-reset.md), [T-1806](../../theories/current/after-overlap.md)). Whether the whale falls silent was not asked.
 
 - **Overlapped.** A wearer's call during which a call of another whale begins, after the wearer's start and before its end.
 - **Cleanly answered.** A wearer's call that no call of another whale touches, and a call of another whale begins within 2 s after its end.
@@ -78,7 +78,7 @@ A whale clicks by pushing air through its nose. By Boyle's law that air has half
 
 ### 4. Signs: is the last call before a dive as long as the dive?
 
-In human languages the form of a word is mostly arbitrary, yet some signs are like what they mean: a longer form for a longer thing ([Perniss, Thompson and Vigliocco 2010](https://doi.org/10.3389/fpsyg.2010.00227)). [W02](../../discoveries/dive.md) looks at the first call below 10 m. The last call before leaving the surface was not scored.
+In human languages the form of a word is mostly arbitrary, yet some signs are like what they mean: a longer form for a longer thing ([Perniss, Thompson and Vigliocco 2010](https://doi.org/10.3389/fpsyg.2010.00227) [S5520D](../../SOURCES.md#s5520d-iconicity)). [W02](../../discoveries/dive.md) looks at the first call below 10 m. The last call before leaving the surface was not scored.
 
 - **Dive.** Depth goes above 30 m, reaches 300 m or more and comes back below 30 m within the record.
 - **Case.** The wearer's last call that begins in the 5 minutes before the depth passes 30 m.
@@ -88,7 +88,7 @@ In human languages the form of a word is mostly arbitrary, yet some signs are li
 
 ### 5. Coupled clocks: at nearly the same pace, do two hunting whales lock or keep apart?
 
-Two coupled oscillators of nearly the same rate pull each other into step ([Strogatz 2000](https://doi.org/10.1016/S0167-2789(00)00094-4)). Animals that sense by their own signal do the opposite: a weakly electric fish moves its rate away from a neighbour's ([Bullock, Hamstra and Scheich 1972](https://doi.org/10.1007/BF00696517)), and bats shift their call ([Ulanovsky et al. 2004](https://doi.org/10.1098/rspb.2004.2750); [Gillam, Ulanovsky and McCracken 2006](https://doi.org/10.1098/rspb.2006.0047)). A neighbour that clicks at exactly one's own pace stands at a fixed delay after every own click, like an echo of a thing that is not there. Whales heard at once in the Gulf share a pace for about an hour ([T-2560](../../discoveries/pace-of-the-hour.md)). Nobody looked at the narrow zone of almost equal pace.
+Two coupled oscillators of nearly the same rate pull each other into step ([Strogatz 2000](https://doi.org/10.1016/S0167-2789(00)00094-4) [S5520E](../../SOURCES.md#s5520e-coupled-oscillators)). Animals that sense by their own signal do the opposite: a weakly electric fish moves its rate away from a neighbour's ([Bullock, Hamstra and Scheich 1972](https://doi.org/10.1007/BF00696517) [S5520F](../../SOURCES.md#s5520f-electric-fish)), and bats shift their call ([Ulanovsky et al. 2004](https://doi.org/10.1098/rspb.2004.2750) [S5520G](../../SOURCES.md#s5520g-bat-frequencies); [Gillam, Ulanovsky and McCracken 2006](https://doi.org/10.1098/rspb.2006.0047) [S5520H](../../SOURCES.md#s5520h-bat-playback)). A neighbour that clicks at exactly one's own pace stands at a fixed delay after every own click, like an echo of a thing that is not there. Whales heard at once in the Gulf share a pace for about an hour ([T-2560](../../discoveries/pace-of-the-hour.md)). Nobody looked at the narrow zone of almost equal pace.
 
 - **Tables.** [`minutes-*.csv.gz` and `pairs-*.csv`](../gulf-pace/) of T-2560 for Canyon 2018 (both tables), Canyon 2019 and Slope 2019, as at upstream commit `fdd0dd6103`. Sound: [S2634G](../../SOURCES.md#s2634g-gulf-of-mexico-shru-vertical-hydrophone-arrays). A reading is the interval between clicks of one followed whale every 30 s.
 - **Pairs.** Two whales of one table heard together for 300 s or more at angles 0.04 or more apart in sine (`seconds`, `apart`).
@@ -103,7 +103,7 @@ Two coupled oscillators of nearly the same rate pull each other into step ([Stro
 
 ### 6. Noise of physics: does the pace wander, or is it held?
 
-Many signals of living things, speech and music among them, have as much slow change as fast change ("1/f", [Voss and Clarke 1975](https://doi.org/10.1038/258317a0)). The measure is detrended fluctuation analysis ([Peng et al. 1994](https://doi.org/10.1103/PhysRevE.49.1685)). An exponent of 0.5 means no memory, 1 is the 1/f case, 1.5 a random walk. The [memory of call tempo](../../theories/failed/tempo-memory-decay.md) was scored for a few calls back. This scaling was not.
+Many signals of living things, speech and music among them, have as much slow change as fast change ("1/f", [Voss and Clarke 1975](https://doi.org/10.1038/258317a0) [S5520I](../../SOURCES.md#s5520i-noise-spectra)). The measure is detrended fluctuation analysis ([Peng et al. 1994](https://doi.org/10.1103/PhysRevE.49.1685) [S5520J](../../SOURCES.md#s5520j-detrended-fluctuation-analysis)). An exponent of 0.5 means no memory, 1 is the 1/f case, 1.5 a random walk. The [memory of call tempo](../../theories/failed/tempo-memory-decay.md) was scored for a few calls back. This scaling was not.
 
 - **Clicks.** Source [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), `clall.txt`, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. No row is copied here.
 - **Runs.** Within a tag, consecutive intervals between clicks that all lie from 0.2 to 2.5 s. Runs of 128 intervals or more. A tag needs 1,000 intervals in such runs.
@@ -124,7 +124,7 @@ NumPy 2.5.5, SciPy 1.18.1, Python 3.13. Expected output: [`results.txt`](results
 
 ## Added on 2 January 2027, after the score
 
-The text above is as it stood at `26abd59147`. The [result](../../theories/failed/opposites.md) lists what a review found afterwards. In short:
+The [original plan](https://github.com/gulldan/whales2human/blob/26abd5914714de5e82e1dca0ed6b42704c249d8a/experiments/opposites/plan.md) is preserved at `26abd59147`. Source links S5520A–S5520J were added after review. The rules above are unchanged. The [result](../../theories/failed/opposites.md) lists what a review found afterwards. In short:
 
 - The promise that one reading of every pair is retired was wrong for pairs 1, 3 and 6. Their measures could not tell the two readings apart.
 - All recordings had been read before, so the whole battery is exploratory.
