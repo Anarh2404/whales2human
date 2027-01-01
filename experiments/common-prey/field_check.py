@@ -89,7 +89,7 @@ def events(folder):
             yield tags[code - 1], round(stamp * 1000)
 
 
-def sample(folder):
+def sample(folder, with_starts=False):
     good = defaultdict(dict)
     for tag, stamp, depth in minutes(folder):
         if tag in TAGS:
@@ -119,8 +119,9 @@ def sample(folder):
                     continue
                 near = int(abs(good[a][u] - good[b][t]) <= 100)
                 own = marks[b, phase[b]]
-                rows.append((int(t - MINUTE in own), int(t in own), near,
-                             int(t in marks[a, phase[b]]), int(t + MINUTE in own)))
+                row = (int(t - MINUTE in own), int(t in own), near,
+                       int(t in marks[a, phase[b]]), int(t + MINUTE in own))
+                rows.append((t, *row) if with_starts else row)
             pairs[i, a, b] = rows
     return pairs
 
