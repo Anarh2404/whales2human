@@ -2914,6 +2914,8 @@ then seven reruns and `verdict retire`.
 
 [T-2648 · Interpolated values and normalization](../theories/current/read-values.md) · [#5107](https://github.com/DenisSergeevitch/whales2human/pull/5107) · @ivanbaluta. On 5,854 synthetic pairs the length of the noisy signal contributed the most to the score change. [Plan](read-values/plan.md), [replay](../theories/current/read-values.md#replay) and [output](read-values/results.txt).
 
+[T-5514 · Outside levels on four receivers](../theories/current/outer-levels.md) · [Plan](outer-levels/plan.md) · [Replay](../theories/current/outer-levels.md#replay) · [Results](outer-levels/results.txt) · [#5514](https://github.com/DenisSergeevitch/whales2human/pull/5514)
+
 ## Previous ending order
 
 [T-3610 evidence](../theories/failed/ending-phase.md) · [Plan](ending-phase/plan.md)

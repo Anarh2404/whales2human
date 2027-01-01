@@ -682,6 +682,8 @@
 
 2026-12-30 · @ivanbaluta · [#5107](https://github.com/DenisSergeevitch/whales2human/pull/5107) · No discovery changed. [Interpolated values and normalization](theories/current/read-values.md) separated three contributions to an offline synthetic score at a fixed waveform. No source or listener evidence changed. No progress check passed.
 
+2027-01-01 · @ivanbaluta · [#5514](https://github.com/DenisSergeevitch/whales2human/pull/5514) · No discovery changed. [T-5514 · Outside levels on four receivers](theories/current/outer-levels.md) found five unanimous outward falls in seven covered cases, but no stable majority. Controls often did the same. One reused recording and no independently established sequence boundary.
+
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) · No discovery changed. [T-3794](theories/failed/moving-bottom.md) reproduces the [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412) counts. Motion can fool the disjoint estimator on controlled inputs with assigned onsets. No field misclassification or progress change.
