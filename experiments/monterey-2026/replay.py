@@ -96,9 +96,10 @@ def rules(*folders):
         for f in (f for x in folders for f in pathlib.Path(x).rglob(f"MARS-{date.replace('-', '')}T*.txt")):
             t = pd.read_csv(f, sep="\t")["Begin Time (s)"].drop_duplicates().sort_values().to_numpy()
             for c in l.trains(f):
-                x = np.round(np.diff(t[(t > c[0] - 1e-6) & (t < c[-1] + 1e-6)]) / 0.25) * 0.25
+                x = np.diff(t[(t > c[0] - 1e-6) & (t < c[-1] + 1e-6)])
+                x = np.round(np.where(x < 0.4, np.nan, x) / 0.25) * 0.25  # as in whales() of ../monterey-2016/detector.py
                 same = [len(k) for k in np.split(x, np.flatnonzero(np.diff(x)) + 1) if 0.5 <= k[0] <= 2]
-                print(f"   {len(c)} clicks, {np.diff(c).min():.2f} to {np.diff(c).max():.2f} s apart. At most {max(same, default=0)} distances in a row are the same and between 0.5 and 2 s. The rule asks for 6")
+                print(f"   {len(c)} clicks, {np.diff(c).min():.2f} to {np.diff(c).max():.2f} s apart. By the rule for rows at most {max(same, default=0)} distances in a row are the same, it asks for 6 and leaves out those under 0.4 s")
 
 
 def pace():

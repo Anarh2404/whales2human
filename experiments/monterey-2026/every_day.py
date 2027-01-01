@@ -17,7 +17,7 @@ finds_of            whose finds are counted: `authors`, the tables of Oestreich 
 hours               of sound. For our scans also stretches, the number of pieces of 2.000375 s with sound: 41,393 or more are 23 hours, which the count on El Niño asks for
 noise               the middle of the detector's noise levels, 1,400 to 4,000 Hz, dB without a reference, only for our scans
 finds, rows         of the detector, and rows of even distances by the rule of Oestreich and others 2024
-                    A row: six distances or more between one find and the next are the same, rounded to a quarter of a second, and lie between 0.5 and 2 s
+                    A row: six distances or more between one find and the next are the same, rounded to a quarter of a second, and lie between 0.5 and 2 s. Those under 0.4 s are left out
 rows_on_a_clock     rows that keep the beat of a clock, minutes_with_a_clock the minutes with such a beat (../monterey-2016/clocks.py)
 whales              1 if the day has a row, by the settings of Table S3 in all years, 2016 too. It does not ask for a train
 trains, pace_s      even trains of 20 clicks or more, and the mean time from click to click. Another rule, that of ../monterey_pace.py: from 0.35 to 2.5 s, the distance may drift slowly,
