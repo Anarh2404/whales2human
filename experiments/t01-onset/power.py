@@ -3,6 +3,7 @@
 All probabilities are exact until printed. Only the Neyman-Pearson (NP)
 test randomizes, and it controls size for the specified 15/15 null only.
 """
+
 import argparse
 from fractions import Fraction
 from functools import lru_cache
@@ -15,16 +16,15 @@ def optimal(n):
 
     def masses(p):
         # Binomial(n, p/20), with common denominator 20**n.
-        return [comb(n, i) * p**i * (20 - p)**(n - i) for i in counts]
+        return [comb(n, i) * p**i * (20 - p) ** (n - i) for i in counts]
 
     null, fast, slow = map(masses, (3, 4, 2))
     total = 400**n
     # Likelihood ratio proportional to (17/12)**f * (17/27)**s.
     # Clear denominators before ranking to avoid rounding at the boundary.
-    a = [17**i * 12**(n - i) for i in counts]
-    b = [17**i * 27**(n - i) for i in counts]
-    ranked = sorted(((a[f] * b[s], f, s) for f in counts for s in counts),
-                    reverse=True)
+    a = [17**i * 12 ** (n - i) for i in counts]
+    b = [17**i * 27 ** (n - i) for i in counts]
+    ranked = sorted(((a[f] * b[s], f, s) for f in counts for s in counts), reverse=True)
     remaining = total // 20
     hits = 0
     for _, f, s in ranked:
@@ -51,7 +51,7 @@ def paired(n, fast, slow):
             tail += ways
             if 20 * tail > 2**d:  # conditional fair-sign tail exceeds 5%
                 break
-            hits += comb(n, d) * tie**(n - d) * ways * win**k * loss**(d - k)
+            hits += comb(n, d) * tie ** (n - d) * ways * win**k * loss ** (d - k)
     return Fraction(hits, 400**n)
 
 

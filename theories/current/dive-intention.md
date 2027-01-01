@@ -31,6 +31,13 @@ listener was already descending ten seconds before click one in each case.
 Only six openings qualified for the onset test. No date had both speeds,
 so there were **zero matched pairs**. The test still needs new encounters.
 
+[With 180 s of follow-up on five paired dates](../../experiments/t01-onset/README.md),
+one fast opening and three slower ones still give no comparison within a
+pair of animals in the same direction. Even allowing any role on B, none
+of 331 distinct eligible fifth-click times on the tag grid preceded the
+specified descent. This last check was added after the score. Checking
+A alone cannot fix that gap if B's listed arrivals stay fixed.
+
 A [20-minute stay check](calf-stay.md) found the potential recipients
 already 589 and 890 m deep in both cases where tempo beat their speed.
 The 12 outcomes also matched a forecast from prior depth and speed.
