@@ -5,7 +5,9 @@ specific explanation of the W01 advance-warning gap. If all checks from
 any one year could prove unusable, the minimum rises to **28 checks on
 16 dates**. Starting on the busiest dates would require 174 checks for
 that guarantee. The [date schedule](schedule.csv) lists three separate
-allocations. Do not add the columns together.
+allocations. Do not add the columns together. If one further ending
+outside the lost year could be unresolved, use the separate
+[32-check allocation](extra.csv) below.
 
 These are conditional minima. Nobody checked audio in this study.
 Each credited check must establish that a terminal alarm really was the
@@ -61,6 +63,37 @@ both the weights and schedules gives the following sensitivity check.
 | Pacific 2000-08-05 | 15 | 18 | 26 |
 | Both | 20 | 24 | 34 |
 
+## What if one more ending is ambiguous?
+
+This [review extension](review.md) was specified after seeing the primary
+results. The original 28 checks can fail if the year 2000 is lost and
+the 2003-07-01 ending cannot be resolved. The worst margin then drops
+to **−1.561 percentage points**. A confirmed missing mark has the same
+effect on this upper bound as an unresolved ending.
+
+The minimum under this stronger condition is **32 checks across 17
+dates**, with a worst margin of +0.224 points. Highest weight first
+takes 34 and busiest first takes 175. Use [extra.csv](extra.csv) in
+place of the original schedule. It reallocates checks as well as adding
+them. Starting on a high-weight date can still be useful, but concentrating
+on one year makes more of the review depend on a single batch.
+
+[stress.py](stress.py) tracks credit after neither loss, a single check,
+a year or both. When a year is added, both losses may be in the earlier
+years, just the single loss may be in the new year, or the new year
+itself may be lost. It tests every year and extra check on the result.
+
+For a separate lower bound, even allow the reviewer to assume that
+**only 2000 or 2007** could be lost. Split 31 checks among those years
+and all other years pooled. For each split take the highest weights
+in each group. Increasing any selected weight cannot decrease the sum
+left after deleting the largest remaining weight. Try losing each of
+the two years and then the largest remaining check. Even the best split
+guarantees only 121/12 units of summed daily credit. It takes strictly
+more than the gap-closing threshold (about 10.208 units) to keep
+the gap positive. Thus even
+this easier problem fails at 31. The verifier uses exact fractions.
+
 ## How to verify the minimum
 
 The [plan](plan.md) fixes the decision and competing orders.
@@ -86,10 +119,12 @@ after inspecting the two scripts and input files, run
 ```sh
 cd experiments/w01-audit-budget
 python3 -I -B audit.py
+python3 -I -B stress.py
 python3 -I -B verify.py
 ```
 
-Expect the counts above and 12 successful comparisons. Both scripts
+Expect the counts above, 12 primary comparisons and the 31-check
+upper bound of 121/12. All scripts
 read local CSVs and print to standard output. The first checks the
 [pinned table](../runs/2026-12-20-w01-advance-warning/by-date.csv)
 digest and prints the schedule on lines 5–61.
