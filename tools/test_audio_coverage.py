@@ -153,6 +153,34 @@ class Files(unittest.TestCase):
         self.assertIn("incomplete: 1/2", self.cli(*args))
         self.assertIn("incomplete: 1/2", self.cli("check", self.u, self.w))
 
+    def test_report_ignored_purposes_even_when_reference_agrees(self):
+        self.u.write_text(self.u.read_text().replace(",search,", ",scan,")
+                          + "A,3,4,score,scored,,log\nA,6,7,scan,read,,log\n")
+        self.cli("freeze", self.u, self.p, self.m)
+        text = self.cli("check", self.u, self.w, "--manifest", self.m)
+        self.assertIn("covered_no_match: 2/2", text)
+        self.assertIn("Not counted as searches: scan 2, score 1", text)
+        self.assertIn("Declared complete, no search logged, check the spelling: A", text)
+
+    def test_report_declared_streams_without_exact_search_names_once(self):
+        self.u.write_text(self.u.read_text().replace("A,2,3", "a,2,3"))
+        self.p.write_text(self.p.read_text() + "A,20,30,search,server,complete\n")
+        self.cli("freeze", self.u, self.p, self.m)
+        text = self.cli("check", self.u, self.w, "--manifest", self.m)
+        self.assertIn("covered_no_match: 2/2", text)
+        self.assertNotIn("Not counted as searches", text)
+        warning = "Declared complete, no search logged, check the spelling:"
+        self.assertEqual([line for line in text.splitlines() if line.startswith(warning)], [warning + " A"])
+        self.assertNotIn(warning, self.cli("check", self.u, self.w))
+
+    def test_declared_stream_has_a_search_outside_the_period(self):
+        self.u.write_text(self.u.read_text().replace("A,2,3", "A,21,22"))
+        self.cli("freeze", self.u, self.p, self.m)
+        text = self.cli("check", self.u, self.w, "--manifest", self.m)
+        self.assertIn("covered_no_match: 2/2", text)
+        self.assertNotIn("Not counted as searches", text)
+        self.assertNotIn("check the spelling", text)
+
     def test_require_explicit_timed_coverage(self):
         original = self.p.read_text()
         for data in (original.replace("complete", "partial"), original.replace("server", ""),

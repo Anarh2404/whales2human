@@ -31,7 +31,14 @@ A,2018-06-04T15:00:00Z,2018-06-04T15:12:00Z,search,run-42,complete,0
 A,2018-06-04T15:14:00Z,2018-06-04T16:00:00Z,search,run-42,complete,0
 ```
 
-Use one logging scope per run and the same canonical stream IDs throughout. Resolve aliases first and abstain if a mapping is uncertain. Use exact lowercase `target` and `search`. Supply the listed headers only. Optional `clock_s` defaults to zero. Use decimal seconds since 1970 or zoned ISO timestamps as above, with at most six fractional digits. Both search times may be blank. A declaration needs both times and `coverage_status=complete`. Invalid input exits 2. A successful report exits 0 even with gaps. The producer command creates a new file and refuses to overwrite it.
+Use one logging scope per run and the same canonical stream IDs throughout. Resolve aliases first and abstain if a mapping is uncertain. Use exact lowercase `target` and `search`.
+
+Before relying on `covered_no_match`, check the two diagnostics at the end of the report.
+
+- `Not counted as searches` lists the number of received rows for each other purpose. If a producer uses `scan` for a search, confirm its meaning and normalize the label before freezing and checking the export.
+- `Declared complete, no search logged` lists each declared stream with no `search` row anywhere in the received log. Check for differences such as `WAT_BP_02` versus `wat_bp_02`. A genuinely quiet stream can also appear here.
+
+These messages leave the classification unchanged. Supply the listed headers only. Optional `clock_s` defaults to zero. Use decimal seconds since 1970 or zoned ISO timestamps as above, with at most six fractional digits. Both search times may be blank. A declaration needs both times and `coverage_status=complete`. Invalid input exits 2. A successful report exits 0 even with gaps. The producer command creates a new file and refuses to overwrite it.
 
 Treat the manifest as sensitive metadata. Keep an independent, trusted copy. Rebuilding it from a damaged file can reproduce the damage perfectly. A digest verifies agreement with the reference. It cannot authenticate the producer, find omissions already in that reference or prove that the target roster is complete.
 

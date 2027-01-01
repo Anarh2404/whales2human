@@ -14,7 +14,7 @@ import hashlib
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -174,13 +174,20 @@ def main(argv=None):
                 writer.writeheader()
                 writer.writerows(records)
         else:
-            records = check(read(args.received, ao.USED), read(args.windows, ao.WINDOWS),
-                            read(args.manifest, MANIFEST) if args.manifest else [])
+            used = read(args.received, ao.USED)
+            manifest = read(args.manifest, MANIFEST) if args.manifest else []
+            records = check(used, read(args.windows, ao.WINDOWS), manifest)
             for who, date, state, reasons in records:
                 print(who, date, state, ",".join(reasons) or "-", sep="\t")
             for state in STATES:
                 dates = [d for _, d, group, _ in records if group == state]
                 print(f"{state}: {len(dates)}/{len(records)} encounters on {len(set(dates))} dates")
+            other = Counter(u["purpose"] for u in used if u["purpose"] != "search")
+            if other:
+                print("Not counted as searches:", ", ".join(f"{k} {n}" for k, n in sorted(other.items())))
+            quiet = {p["stream"] for p in manifest} - {u["stream"] for u in used if u["purpose"] == "search"}
+            if quiet:
+                print("Declared complete, no search logged, check the spelling:", ", ".join(sorted(quiet)))
             print("Coverage is relative to the declared search export. Planned intervals cannot prove actual use.")
     except (ValueError, ArithmeticError, OSError, csv.Error) as exc:
         print(f"cannot audit: {exc}", file=sys.stderr)
