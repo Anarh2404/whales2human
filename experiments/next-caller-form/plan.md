@@ -94,6 +94,15 @@ The preprint and its numbers. Of the table: the counts above, the share of chang
 - "Next" is the next marked coda on one tag, at any distance in time. Calls are missing near the surface.
 - Other claims of the preprint (the gap alphabet, the classes as carrier, handoff or closure) are not tested.
 
+## Notes before the score
+
+2 January 2027, after the plan was public as [#5595](https://github.com/DenisSergeevitch/whales2human/pull/5595) and before any score. Plan and program were read side by side.
+
+- **A wrong count in rule 7.** 313 codas, 56.2 and 27.0 were counted without the conversation of rule 5. With it, as the rule says and the program does, 42 callers have both kinds, 304 codas, weight 55.1, of it 26.7 from 31 March 2015. No rule changes.
+- **Said more exactly.** Rule 5: if several S19A rows lie within .06 s, one with the same `Whale` goes first, then the nearest. Rule 3: at most 1,000 steps, `random_state=0`. Seven codas have the same start as the next row. The line in the file decides their order, as rule 1 says.
+- **Attack 3 in numbers.** *Before the end:* changed codas whose next coda begins before `TsTo + Duration`, against all unchanged codas. *After the end:* the other changed codas, against the same unchanged ones. Scores and weights as in rules 6 and 7. The program is [more.py](more.py).
+- **Attack 2 in numbers.** The inside mean of `--turned` against the real inside mean, one for the forecast and one for the long codas.
+
 ```sh
 python3 -I experiments/next-caller-form/score.py DATA            # counts only
 python3 -I experiments/next-caller-form/power.py DATA 300
