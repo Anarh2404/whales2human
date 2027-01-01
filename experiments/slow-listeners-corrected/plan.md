@@ -4,7 +4,7 @@ Written on 2 January 2027, before any listener change was computed on either set
 
 The question has three stages. Stage A rebuilds the bouts, the listeners and the cases of [T-2038](../../discoveries/slow-click-listeners.md) from the single clicks of [T-2986](../../tools/whale-minutes.md), with the directions turned back to the array T-2038 used, and asks for the published cases. Stage B, only if that check passes, reads the same clicks with the corrected directions. Stage C, only if the check passes, reads H2 of [T-5134](../../tools/onset-level.md) with the p of [T-5183](../../tools/onset-flip.md) on both sets of cases. If stage A fails, B and C are not run.
 
-Owner of the track: @OWNER. Pull request: #XXXX.
+Owner of the track: @lari4. Pull request: #5613.
 
 ## What was opened before this commit
 
@@ -259,3 +259,11 @@ The caller rows passed to `score` are built as `recording` builds them. A bout w
 `loud > 11.8`, `alike > 0.4` and `low > 0.55` are the comparisons `lander.directions` and `bouts` write, applied to the stored float32 values. A stored value that prints as 11.8, 0.40 or 0.55 is the float32 number just above that decimal, so the comparison admits it. The gate is not rewritten to make the printed decimal fail.
 
 H2 uses `Line`, `Table` and `p_flipped`. It keeps recordings that have a listener, as `make_study` keeps recordings with steps, and every beginning of those recordings. The onset step is `round(begin / 5)` with `begin` read back at 0.01 s. An active step has at least 2 clicks. The listener string caps a bin at 35, and that cap does not change the active step. Weeks are `onset_bench.week`, summed by `by_weeks` in order of the week number. On the published recording names, `onset_bench.week` and `slow.minute // 10080` agree; the program stops if they do not. The program does not import `experiments/onset-single-clicks/single.py`.
+
+## Dated note, 2 January 2027, after the runs
+
+By the supervisor of the run. When the pull request had its number, the placeholders for the owner and the pull request near the top of this file were replaced by @lari4 and #5613. The plan as first committed is `35d379a095`.
+
+Found afterwards, and named on the result page. The caller angle of the trust rule compares the turned-back direction of a click with its corrected direction carried through the same map. For one click those are the same vector, so the half of the condition for trusting neither that rests on a median angle over 15° could not have been met. The rule was not changed and the answer it gives was not changed. The page says what the answer rests on.
+
+`recount.py` and `recount.txt` were added after the runs. They are a second count of the check and of the means, the H2 formula on the published tables, and a count of the bouts that only one array finds. None of it moves a floor, a band or a verdict.
