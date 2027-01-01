@@ -111,3 +111,26 @@ def rows(a, b):
                              pre=state(z1, z2, b.buzz(t - 2*M)),
                              past=a.buzz(t - M).astype(int),
                              lead=a.buzz(t + M).astype(int))), counts
+
+
+def build(tracks):
+    parts = []
+    print('block A B candidate B-supported past-supported both-supported')
+    for group, names in enumerate(BLOCK):
+        for choice, (a, b) in enumerate(combinations(names, 2)):
+            for direction, (u, v) in enumerate(((a, b), (b, a))):
+                data, counts = rows(tracks[u], tracks[v])
+                print(group, u, v, *counts)
+                assert len(data) > 0
+                parts.append(data.assign(block=group, choice=choice,
+                                         direction=direction, recipient=v))
+    return pd.concat(parts, ignore_index=True)
+
+
+def select(d, first=0, sixth=0):
+    choice = np.zeros(7, dtype=int)
+    choice[[0, 5]] = first, sixth
+    panel = d[d.choice == choice[d.block.to_numpy()]].copy()
+    assert not panel.duplicated(['recipient', 't']).any()
+    assert panel.groupby(['block', 'direction']).ngroups == 14
+    return panel.reset_index(drop=True)
