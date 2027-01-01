@@ -45,3 +45,20 @@ separately. Never promote a peak to an attributed coda. A reflection,
 a later pulse, a clipped peak or a different whale may fit. This
 retrospective method uses later samples, so it cannot supply a live
 forecast or establish hearing. Keep estimates separate from originals.
+
+## Post hoc continuation check
+
+After the 23 detections, the 12 slow references and the pattern of
+missing marks were known, especially a16 row 7. Before running the
+continuation check, specify this diagnostic on every surviving A row
+with at least six clicks. In each band take the median signed offset
+of the five recovered peaks from the A marks. Predict clicks six
+through the last using this offset and their A times. Require the
+strongest centred energy within ±45 samples to reach 100 times the
+same background for every remaining click. Retain the earliest tied
+maximum. Repeat on 40 local shifts of the entire continuation by ±10,
+±20, …, ±200 ms. Require support for all 40 searches in the file.
+Report how many shifts pass and compare the weakest true peak with
+the strongest of the 40 minima. These are dependent diagnostics on
+the selected excerpts. No p-value. Report local sample numbers for
+review. Check if a missing initial mark could renumber click five.
