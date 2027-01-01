@@ -70,3 +70,12 @@ Outcomes made up on the real predictors, one fate for each ten-minute block, 400
 ## What it cannot show
 
 The wearer label follows loudness and can name the wrong whale. Seven dates, one place, reused. Nobody knows that the companion heard the call; tags list few calls made at the surface. A gain would be information that is there for a listener, not a reaction and not a meaning. The progress bar does not move either way.
+
+## Notes after the score
+
+2027-01-02, after review. Nothing above was changed.
+
+- **078c.** The cut at 16,316 s has no good reason. We took the tag to have come loose, but it stayed on to 36,143 s, and the record only skips 9 to 17 s at 16,346 s. The planned score keeps the cut. `after.py`, part 10, gives the score with the whole record.
+- **T-325.** "All in this study too" holds for its four dates. At least one of its cases, 078c calling, probably lies behind the cut.
+- **Simulation.** `--power` went through a set in random order and left out the limit of 0.02 bits. Repaired, with 2,000 rounds, half of W02's strength passes in 13 to 17%, not 10 to 12%. The other rows hold.
+- **Not said above:** predictors are standardised with the case weights. "The caller's coda before this one" is the last eligible one within ten minutes.

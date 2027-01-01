@@ -28,7 +28,7 @@ CLOCK = {"106a": (0, False), "106b": (12898, False), "114a": (0, False), "114b":
          "061b": (0, True), "061c": (3833.84, True), "078a": (0, True), "078b": (1224.22, True), "078c": (2466.84, True),
          "090a": (0, True), "090b": (1449.71, True), "091a": (0, True), "091b": (2000.20, True), "100a": (0, False), "100b": (2751, False)}
 SKIP_091A, LOST = 6432.0, 11.23   # the record of 091a leaves out 11.23 s here; its clock above holds after the gap
-STOP_078C = 16316.0               # the record of 078c skips and the tag came loose
+STOP_078C = 16316.0               # the record of 078c skips 9 to 17 s at 16,346 s. The tag stayed on: see the note of 2 January in plan.md
 FS, SHALLOW, VISIT = 10, 10.0, 5.0
 DELAY, HORIZON = 60.0, 1200.0
 FAST = 0.5
@@ -228,15 +228,15 @@ def coverage(cs):
               *(cell[f, s] for f in (1, 0) for s in ("up", "sink", "deep")), "|", sum(c["measured"] for c in g), sum(c["listed"] for c in g))
 
 
-def power(cs, rounds=400):
+def power(cs, rounds=2000):
     """Outcomes made up on the real predictors: one draw for each block of a caller, so that its codas share their fate"""
     rng = np.random.default_rng(20270101)
     for name, p_fast, p_slow in (("nothing", .5, .5), ("half of W02", .75, .4), ("W02 as published for deep first calls", .95, .08)):
         for sink in (0, 1.5):
             hit = pos = 0
             for _ in range(rounds):
-                draw = {k: rng.random() for k in {(c["caller"], c["block"]) for c in cs}}
-                shift = {k: rng.normal(0, .5) for k in {c["date"] for c in cs}}
+                draw = {k: rng.random() for k in sorted({(c["caller"], c["block"]) for c in cs})}
+                shift = {k: rng.normal(0, .5) for k in sorted({c["date"] for c in cs})}
                 y = []
                 for c in cs:
                     p = p_fast if c["fast"] else p_slow
@@ -244,7 +244,7 @@ def power(cs, rounds=400):
                     y.append(float(draw[c["caller"], c["block"]] < 1 / (1 + np.exp(-e))))
                 g, _ = gain(cs, np.array(y))
                 v = np.array(list(g.values()))
-                ok = flips(v) <= .05 and np.sort(v)[:-1].mean() > 0
+                ok = v.mean() >= .02 and flips(v) <= .05 and np.sort(v)[:-1].mean() > 0
                 hit, pos = hit + ok, pos + (v.mean() > 0)
             print(f"{name}; B's sinking moves the log odds by {sink}: rule passes {hit / rounds:.2f}, gain above zero {pos / rounds:.2f}", flush=True)
 
