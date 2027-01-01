@@ -4,11 +4,13 @@
 
 **When each hunt of the stranger is laid onto the same-numbered hunt of the listener, and still nobody responds, the click score is the one that breaks.** After minus before against zero calls a change in clicking in 80.8% of studies of 7 encounters and in 99.8% of studies of all 29. The mean lean is 3.6 fewer seconds of clicking in the two minutes after the cue than in the two minutes before. Slides, a turn inside the hunt, and a matched third of the hunt do the same. A fresh stranger stays at 5.0% and 5.3%. On the buzz count in that world a long move is moderately high (about 8 to 10%) and a short clock error is a little low.
 
-A cue placed at the end of the listener's own hunt is called by almost every comparison in every study. The ends of the listener's other hunts go the other way: they call that cue in about 1% of studies, and in none when the end is only a time of day.
+A cue placed at the end of the listener's own hunt is called by almost every comparison in every study. The ends of the listener's other hunts go the other way: they call that cue in about 1% of studies.
+
+**Matched controls depend on how the band is counted.** The plan counts a chance set as far when it is farther from zero than the cue. Counted by the side of the chance sets the cue falls on, [a reading added after the run](#the-same-bands-counted-by-the-nearer-side), a matched third of the hunt calls a change in buzzing in 13.4% and 13.5% of studies by the clock, where the plan's count gives 6.3% and 6.5%. A turn inside the hunt goes from 0.8% to 16.8% with hunts aligned. Turning or sliding the whole record, and a fresh stranger, come out the same under both counts.
 
 A silence on one buzz in five, held to a cut that really is 5%, is found by a fresh stranger in 37.8% of studies of 7 encounters and in 95.1% of studies of all 29, when the cue is a time of day. With hunts aligned, the same silence is found in 71.1% and in 100%. This is a check of methods. No published result was rescored. A comparison that is too generous does not make a finding wrong, and one that holds does not make it right.
 
-@OWNER · [#XXXX](https://github.com/DenisSergeevitch/whales2human/pull/XXXX) · T-XXXX · Grok wrote the plan, the program and this page from a brief. Nobody has recounted. Exploratory: every one of these records was used by earlier pages, and the real companions' buzzes were tested in T-2061, T-2066 and T-1655 on an overlapping source. This page does not rescore those results. [Plan](../experiments/tag-onset-bench/plan.md), public in `fdefbdeda7` before any program of this task. [Output](../experiments/tag-onset-bench/output.txt).
+@OWNER · [#XXXX](https://github.com/DenisSergeevitch/whales2human/pull/XXXX) · T-XXXX · Grok wrote the plan, the program and this page from a brief. Claude supervised the run, reran the program with the same output, recounted four cells with [a second program](#what-was-recounted) and added the second count of the bands. No person has recounted. Exploratory: every one of these records was used by earlier pages, and the real companions' buzzes were tested in T-2061, T-2066 and T-1655 on an overlapping source. This page does not rescore those results. [Plan](../experiments/tag-onset-bench/plan.md), public in `fdefbdeda7` before any program of this task. [Output](../experiments/tag-onset-bench/output.txt).
 
 An *onset test* asks whether a tagged whale's hunting changes in the two minutes after a cue, compared with the two minutes before and with a chance comparison. The cue here is the start of a buzz marked on another tag. That other tag is always from a different encounter, so the listener cannot have heard it. [T-1674](null-bench.md) measured the usual comparisons for coda exchanges. [T-4217](onset-bench.md) and [T-4582](onset-state.md) did it for onset tests on bottom-recorder hunting records. This page is that question on tag records, the step named in the rows of [T-2805](../theories/current/chance-summary.md) and of [T-4217](onset-bench.md).
 
@@ -16,7 +18,7 @@ An *onset test* asks whether a tagged whale's hunting changes in the two minutes
 
 2,000 studies with nothing there in each cell. "Found" is p ≤ .05, two-sided, with 95% Wilson limits. **Bold: the lower limit lies above 5%.** Shares below are rounded to 0.1 point. The bold follows the unrounded limit in the output. A rate whose upper limit lies below 5% is too strict; those cells are left in ordinary type. A fresh stranger is the reference. Every p ≤ .10 rate is in the [output](../experiments/tag-onset-bench/output.txt).
 
-The score is the mean of encounter means. One comparison, Mp, weights every cue of the study equally. A band of 200 chance sets counts the observed score as one more set, p = (k + 1) / 201. Ties, and a chance set with no cue left, count as far from zero. That is the count [T-1674](null-bench.md) uses. It is not the count [T-4217](onset-bench.md) first printed, which is 12 of 201 for a fair band.
+The score is the mean of encounter means. One comparison, Mp, weights every cue of the study equally. A band of 200 chance sets counts the observed score as one more set, p = (k + 1) / 201. Ties, and a chance set with no cue left, count as far from zero. The one more set is how [T-1674](null-bench.md) counts. It is not the count [T-4217](onset-bench.md) first printed, which is 12 of 201 for a fair band. "Far from zero" is this plan's own rule, and it is not the only one in use: [the same bands counted by the nearer side](#the-same-bands-counted-by-the-nearer-side) are below.
 
 ### Buzz starts
 
@@ -94,7 +96,38 @@ Clicking at a hunt end follows this table. In W1 it is 100% except the other hun
 
 The plan expected a hunt end in W0 to hold for every comparison except the sign test at size 7. The bootstrap is too generous, sign flips are too strict at size 7 (2.1%), and the other hunts' ends find the cue in 0 of 2,000 studies at both sizes. Those controls are themselves hunt ends. An end has an empty two minutes after it, so the control scores sit far from zero. A clock-placed cue does not. A band that asks whether the cue is as far from zero as those ends almost never says yes.
 
-In W1 the cue sits on the listener's own hunt end. The mean buzz score is −0.63 and the mean click score is −89 seconds. The plan expected every comparison except the other hunts' ends and a fresh stranger to be too generous, and those two to hold. The first part is what printed. A fresh stranger holds. The other hunts' ends are too strict (about 1% for buzzes, at or under 0.2% for clicks), where the plan expected a hold. The observed score is the same large negative number the other comparisons use. The chance sets, which are the ends of the other hunts, rank farther from zero often enough that the observed score is the extreme one in only about 1 study in 100.
+In W1 the cue sits on the listener's own hunt end. The mean buzz score is −0.63 and the mean click score is −89 seconds. The plan expected every comparison except the other hunts' ends and a fresh stranger to be too generous, and those two to hold. The first part is what printed. A fresh stranger holds. The other hunts' ends are too strict (about 1% for buzzes, at or under 0.2% for clicks), where the plan expected a hold. The observed score is the same large negative number the other comparisons use. The chance sets, which are the ends of the other hunts, rank farther from zero often enough that the observed score is the extreme one in only about 1 study in 100. The nearer-side count below gives 2.0% and 0.3%, so the count is not the reason. A likely one, which the bench did not test: under this mapping the cues are nearly all of the listener's own hunt ends, and each chance set draws again from those same ends, so the observed mean sits in the middle of sets that scatter around it.
+
+## The same bands, counted by the nearer side
+
+Added on 2027-01-02, after the full run, by the supervisor of that run. Exploratory: the tables above had been read. The program and its output are unchanged. [`rank.py`](../experiments/tag-onset-bench/rank.py) runs the twelve cells with nothing there again, on the same seeds and the same chance sets, and changes only how a band is counted. [Output](../experiments/tag-onset-bench/rank.txt).
+
+The plan counts a band by distance from zero: k is the number of chance sets whose score is at least as far from zero as the observed score. That is a fair count when the chance sets are centred on zero, as they are when a whole record is turned or slid. Controls taken from a chosen part of the hunt are not centred on zero. There the plan's count asks whether the cue is farther from zero than its controls. A reader of a control usually asks whether the cue lies outside its controls, and that is the second count. With `low` the chance sets at or below the observed score and `high` those at or above it, p = min(1, 2 × (min(low, high) + 1) / 201). A tie, and a chance set with no cue left, count on both sides. This is the band with the score as one more set of [T-4217](onset-bench.md), `band_one` in `tools/onset_bench.py`. A fair band is found in 10 of 201 studies under either count. The three readings against zero use no band, so their lines are the same in both outputs, and `rank.py` stops if they are not.
+
+Buzz starts, nothing there. Each cell gives the plan's count, then the nearer side with its 95% Wilson limits. **Bold: the lower limit of the nearer-side rate lies above 5%.**
+
+| | Comparison | W0, 7 encounters | W0, all 29 | W1, 7 encounters | W1, all 29 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Ta | Cue series turned, every shift | 5.85% → **6.15%** (5.2–7.3) | 6.20% → **6.05%** (5.1–7.2) | 9.10% → **9.10%** (7.9–10.4) | 8.15% → **7.80%** (6.7–9.1) |
+| Tn | The same, shifts within 60 s left out | 6.15% → **6.15%** (5.2–7.3) | 6.15% → 5.85% (4.9–7.0) | 9.55% → **9.20%** (8.0–10.5) | 8.75% → **8.15%** (7.0–9.4) |
+| S2 | Whole record slid by 2 minutes or more | 5.70% → **6.25%** (5.3–7.4) | 6.30% → **6.45%** (5.5–7.6) | 9.45% → **9.40%** (8.2–10.8) | 8.00% → **8.25%** (7.1–9.5) |
+| S20 | Whole record slid by 20 minutes or more | 6.05% → 5.95% (5.0–7.1) | 5.65% → **6.15%** (5.2–7.3) | 9.60% → **9.70%** (8.5–11.1) | 7.95% → **7.90%** (6.8–9.2) |
+| Ck | Clock wrong by 2 to 20 minutes | 6.15% → **7.40%** (6.3–8.6) | 5.90% → **7.45%** (6.4–8.7) | 3.95% → 5.15% (4.3–6.2) | 3.35% → 4.05% (3.3–5.0) |
+| In | Turned inside each hunt or gap | 5.70% → **6.00%** (5.0–7.1) | 6.10% → 5.70% (4.8–6.8) | 2.85% → **8.50%** (7.4–9.8) | 0.75% → **16.75%** (15.2–18.4) |
+| Me | Matched third of the hunt, encounters | 6.30% → **13.40%** (12.0–15.0) | 6.55% → **13.50%** (12.1–15.1) | 7.25% → **14.20%** (12.7–15.8) | 6.05% → **13.05%** (11.6–14.6) |
+| Mp | The same controls, cues pooled | 3.25% → **8.35%** (7.2–9.6) | 3.00% → **8.55%** (7.4–9.9) | 5.55% → **12.35%** (11.0–13.9) | 5.55% → **11.80%** (10.5–13.3) |
+| Oh | Same point in the listener's other hunts | 6.35% → **9.45%** (8.2–10.8) | 7.25% → **10.65%** (9.4–12.1) | 5.60% → **7.60%** (6.5–8.8) | 5.10% → **6.75%** (5.7–7.9) |
+| Rf | A fresh stranger | 5.25% → 5.45% (4.5–6.5) | 5.30% → 5.25% (4.4–6.3) | 4.15% → 4.15% (3.4–5.1) | 4.45% → 4.50% (3.7–5.5) |
+
+**Where the whole record moves, the count does not matter.** In this table every turn and every slide is within 0.6 point of its rate under the plan's count. A fresh stranger holds under both counts in all twelve cells, for both scores (4.2% to 5.6% by the nearer side).
+
+**Where the controls come from a part of the hunt, it does.** A matched third is called in 13.1% to 14.2% of studies, and in 8.4% to 12.4% with the cues pooled, which the plan's count calls too strict by the clock. The same point in the other hunts is called in 6.8% to 10.7%. A turn inside the hunt, with hunts aligned, goes from the lowest rate of the table to 16.8% at all 29 encounters. A clock error of 2 to 20 minutes rises to 7.4% by the clock. The bench did not separate the reasons. Two are likely. These controls have a mean score that is not zero, so the plan's count measures them against the wrong centre. And buzz cues come in runs (the median gap is 66 seconds, inside the window), while each control second is drawn on its own, so the cue mean scatters more than a control mean does.
+
+**The click score** keeps its pattern. With hunts aligned, the moves of the whole record are called in 65% to 68% of studies of 7 encounters and in 99.7% to 99.9% of studies of all 29 under both counts. By the clock, a matched third goes from 8.15% and 7.85% to 18.05% and 18.25%, the pooled form from 5.35% and 5.60% to 13.95% and 13.85%, and a short clock error from 5.25% and 4.40% to 7.90% and 6.70%.
+
+**Hunt ends.** By the clock, the ends of the listener's other hunts call the cue in 0 of 2,000 studies under the plan's count and in 96.8% and 100% by the nearer side. A cue placed by the clock is not a hunt end and its controls are. It is nearer zero than every control, and outside all of them. That comparison tells a hunt end from an ordinary moment, which is not a response. With hunts aligned both counts stay at 2.1% or under for both scores.
+
+The honest cuts of the planted table were taken under the plan's count and were not run again under this one.
 
 ## Responses put in
 
@@ -190,15 +223,15 @@ The extract is source [S2648R](../SOURCES.md), sperm whales tagged off Norway, 2
 
 An encounter is a group of tags whose records overlap, or whose earliest times fall within 12 hours. That is the same partition as overlap or the same UTC start date. It gives 31 encounters. Two of them have no tag with 50 buzzes, so 29 qualify. The listener is the qualifying tag in the encounter with the most buzzes. The stranger is another qualifying tag from outside the encounter. Fifteen pairs of tags overlap in time. No study pairs two tags from one encounter. No score in this bench is a listener against a whale tagged at the same time, and none is a before-against-after of a real sonar or playback exposure.
 
-A hunt is a train of regular clicks with no gap over 8 minutes, kept when the train lasts at least 10 minutes. Those constants are from T-2061. Depth is not used, because it exists for 29 tags and the hunt has to be defined for all 44. There are 686 hunts. 10,038 buzzes fall inside a hunt and 19 fall outside. The 19 are dropped in every world. A point of zero length can bridge a gap of 8 minutes or under, and those points are in the hunt count. They add no clicking.
+A hunt is a run of regular-click trains and buzzes with no gap over 8 minutes, kept when the run lasts at least 10 minutes. Those constants are from T-2061. Depth is not used, because only 25 of the 44 tags have minute rows of their own and the hunt has to be defined for all 44. There are 686 hunts. 10,038 buzzes fall inside a hunt and 19 fall outside. The 19 are dropped in every world. A point of zero length can bridge a gap of 8 minutes or under, and those points are in the hunt count. They add no clicking.
 
-The main table uses the whole record, including minutes marked as an exposure. Session marks exist for 29 tags. `Baseline` does not mean the absence of sonar (fault `norway-baseline-sonar`). The sensitivity line cuts an audit tag at its first minute whose session is not Baseline. 23 tags have such a cut. Tags with no minute rows stay whole.
+The main table uses the whole record, including minutes marked as an exposure. Session marks exist for 29 ids of the minute file. 25 of them are tags of this extract, and the other four are combined ids (`sw19_248ab`, `sw19_250ab`, `sw19_253abc`, `sw19_255ab`) that the bench ignores. `Baseline` does not mean the absence of sonar (fault `norway-baseline-sonar`). The sensitivity line cuts a tag at its first minute whose session is not Baseline. 23 tags have such a cut. Two tags with minute rows are Baseline throughout (`sw10_147a`, `sw19_259a`) and stay whole, as do the 19 tags with no minute rows.
 
 ## Two sensitivities, and the check that has to fail
 
 **Time since the record began**, instead of time of day. Buzz score only. The rotations hold at both sizes (5.0% to 5.6% at size 7, 4.6% to 5.1% at size 29). The bootstrap is still too generous (15.2% and 7.1%). The sign test is still too strict (2.1% and 3.1%). A matched third is too generous (6.2% and 6.1%). A fresh stranger holds (4.8% and 5.0%). Lining the cues up by time of day is a slightly harsher clock for the slides. It is not what makes the bootstrap too generous.
 
-**Minutes before the first exposure mark**, size 29, buzz score. The bootstrap stays too generous (8.0% by the clock, 7.4% with hunts aligned). A fresh stranger holds (5.4% and 4.8%). By the clock, the same point in the other hunts rises to 12.2% (10.8–13.7). With hunts aligned, the bootstrap, the sign readings and the moves of the whole record stay between 82% and 96%. A turn inside the hunt is 87.7%. A matched third is 61.6% by encounters and 87.3% with the cues pooled. The other hunts are 15.0%, and a fresh stranger is 4.4%. Cutting at the first session other than Baseline does not repair the bootstrap.
+**Minutes before the first exposure mark**, size 29, buzz score. The bootstrap stays too generous (8.0% by the clock, 7.4% with hunts aligned). A fresh stranger holds (5.4% and 4.8%). By the clock, the same point in the other hunts rises to 12.2% (10.8–13.7). With hunts aligned, the moves of the whole record are 6.10% to 6.95% for the buzz score, a turn inside the hunt is 0.95%, and the other hunts are 7.65%. The click score with hunts aligned keeps its lean after the cut: the bootstrap, the sign readings and the moves of the whole record stay between 82% and 96%, a turn inside the hunt is 87.7%, a matched third is 61.6% by encounters and 87.3% with the cues pooled, the other hunts are 15.0%, and a fresh stranger is 4.4%. Cutting at the first session other than Baseline does not repair the bootstrap.
 
 **Busy minutes.** The plan required one comparison with a known answer. The cues are 40 seconds on the listener's own record, each just after a stretch with at least 60 seconds of clicking and just before a stretch with at most 10. There is no stranger. The bootstrap on the click score calls this in 2,000 of 2,000 studies at both sizes. The lower limit is 99.8%. The buzz score at those same seconds decides nothing. It is called in 79.4% of studies of 7 encounters and in every study of all 29. The fewest such seconds on a listener is 249. The plan's note of 254 was counted before the program united the click intervals. 249 is not a stopping count. Every listener still has more than 40.
 
@@ -210,8 +243,9 @@ These follow the numbers above.
 2. **Do not read clicking after a buzz against zero, or against a moved cue, when the cue sits at the same point in the hunt as the stranger's buzz.** Those comparisons call a response in 31% to 100% of studies. The lean is 3.6 seconds. A fresh stranger does not call it.
 3. **A sign test on these means is too strict.** 2.4% at 7 encounters and 2.9% at 29, for buzzes by the clock. On 7 encounters only a unanimous sign reaches .05, and a silence on one buzz in five is found in 22.7% of studies.
 4. **Seven encounters miss a lot of a partial silence.** A fresh stranger finds a silence on one buzz in five in 37.8% of such studies by the clock and in 71.1% with hunts aligned. All 29 encounters find it in 95.1% and in 100%.
-5. **The ends of the listener's other hunts are the wrong control for a hunt-end cue.** They find it in 0 of 2,000 studies by the clock and in about 1% of studies when the cue is itself a hunt end. For a buzz start with hunts aligned, that comparison holds for the buzz count (5.6% and 5.1%) and is a little high for clicking (8.9% and 8.0%).
-6. **A fresh stranger is the comparison that stays near 5% in both worlds, for both scores, and for hunt ends.** It also finds the planted responses, once the study is large enough. It will not see a pattern every stranger shares. The click lean with hunts aligned is that pattern.
+5. **The ends of the listener's other hunts are the wrong control for a hunt-end cue.** By the clock they find it in 0 of 2,000 studies as the plan counts and in 96.8% and 100% by the nearer side: the comparison tells a hunt end from an ordinary moment. When the cue is itself a hunt end they find it in 2.1% of studies or fewer under either count. For a buzz start with hunts aligned, that comparison holds for the buzz count as the plan counts (5.6% and 5.1%) and is too generous by the nearer side (7.6% and 6.8%). For clicking it is 8.9% and 8.0%, and 13.0% and 12.5% by the nearer side.
+6. **A matched control from the same part of the hunt is not safe on these tags.** Read as most pages read a control, by the side of the controls the cue falls on, a matched third of the hunt calls a change in buzzing in 13% to 14% of studies with nothing there, and the same point in the other hunts in 7% to 11%. The plan's count hides most of that, because it measures the controls against zero.
+7. **A fresh stranger is the comparison that stays near 5% in both worlds, for both scores, for hunt ends, and under both counts.** It also finds the planted responses, once the study is large enough. It will not see a pattern every stranger shares. The click lean with hunts aligned is that pattern.
 
 ## What this cannot show
 
@@ -221,6 +255,25 @@ These follow the numbers above.
 - Towed arrays, single click times, coda exchanges, and any window other than 120 seconds or any hunt gap other than 8 minutes.
 - New encounters. Both sizes are drawn from these 29.
 - That the within-hunt click lean has a single cause. The bench did not look up where in a hunt the clicking falls. The rate says the lean is there, under this mapping, and that the usual comparisons call it.
+
+## What was recounted
+
+Added on 2027-01-02 by the supervisor of the run.
+
+- **The whole output, by the same program.** The committed output was written on 8 threads, because the process pool could not start where Grok ran. A second run on 18 processes gave the same 828 lines.
+- **Four cells, by a second program.** [`recount.py`](../experiments/tag-onset-bench/recount.py) was written from the plan and does not import the bench. It reproduces the census exactly: 44 tags, 686 hunts, 10,038 buzzes inside a hunt and 19 outside, 701.53 hours, 31 encounters and 29 that qualify. For studies of all 29 encounters with nothing there it uses its own random draws, so its rates agree only within sampling error. [Output](../experiments/tag-onset-bench/recount.txt).
+
+| All 29 encounters, nothing there | Bench, bootstrap | Second program, bootstrap | Bench, sign test | Second program, sign test |
+| --- | ---: | ---: | ---: | ---: |
+| W0, buzz score | 7.50% | 7.25% | 2.85% | 2.05% |
+| W0, click score | 8.35% | 8.30% | 3.00% | 3.60% |
+| W1, buzz score | 6.15% | 5.90% | 2.35% | 2.60% |
+| W1, click score | 99.80% | 99.75% | 99.65% | 99.55% |
+
+The mean click lean with hunts aligned is −3.600 seconds in the bench and −3.594 in the second program.
+
+- **Every cell of the tables on this page** was checked against the two outputs by a script.
+- **Not recounted:** any band, any study of 7 encounters, the exposure cut, the hunt-end cue and the planted responses. No person has recounted anything.
 
 ## Test your own comparison
 
@@ -247,9 +300,12 @@ print(false_alarm(my_test, world="W0", size=7, studies=200))
 python3 -I tools/test_tag_onset_bench.py                                          # 32 tests, made-up numbers, no extract
 python3 -I tools/tag_onset_bench.py --checks                                      # the three stopping checks
 python3 -I tools/tag_onset_bench.py | diff experiments/tag-onset-bench/output.txt -   # the table
+python3 -I experiments/tag-onset-bench/test_rank.py                               # 6 tests of the second count
+python3 -I experiments/tag-onset-bench/rank.py | diff experiments/tag-onset-bench/rank.txt -       # the nearer side
+python3 -I experiments/tag-onset-bench/recount.py | diff experiments/tag-onset-bench/recount.txt -  # the second program
 ```
 
-Numpy builds the score arrays and the chance sets. The counts, the hashes, the sign test and the Wilson limits are the standard library. The interpreter that wrote the committed output had numpy. Seeds are fixed, and stdout does not depend on the number of processes. `--jobs` sets the workers. On the run that wrote the output the process pool could not start, the studies ran on 8 threads, and the table took about 42 minutes. `--quick` runs 40 null studies and 20 planted studies of each cell, with 40 chance sets, and does not decide a check.
+Numpy builds the score arrays and the chance sets. The counts, the hashes, the sign test and the Wilson limits are the standard library. The interpreter that wrote the committed output had numpy. Seeds are fixed, and stdout does not depend on the number of processes. `--jobs` sets the workers. On the run that wrote the output the process pool could not start, the studies ran on 8 threads, and the table took about 42 minutes. On 18 processes the same table took under 5 minutes, and the nearer-side cells under 3. `--quick` runs 40 null studies and 20 planted studies of each cell, with 40 chance sets, and does not decide a check.
 
 The first lines of the output are:
 

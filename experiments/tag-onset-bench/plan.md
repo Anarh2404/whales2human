@@ -365,3 +365,13 @@ Numpy builds the score arrays and the chance sets. The counts, the hashes, the b
 ### 2027-01-01, still before any table
 
 The process pool could not start: creating its semaphore raised `PermissionError`. The studies then run on threads. Each study is still a function of its seed, and the fixed bootstrap lists and sign-flip lists are built once before the workers start. A run with `--jobs 1` does not use a pool. No rate had been read when this was added.
+
+### 2027-01-02, after the full run
+
+Added by the supervisor of the run, after the table had been read. Nothing above is changed, and no threshold, window, world or comparison of the plan is moved.
+
+1. **A second count of the bands.** The plan counts a chance set as far when its score is at least as far from zero as the observed score. Where the chance sets are not centred on zero, that is not the question a control usually answers. `experiments/tag-onset-bench/rank.py` runs the twelve cells with nothing there again, on the same seeds and the same chance sets, and counts by the nearer side with the observed score as one more set: with `low` the sets at or below the observed score and `high` those at or above it, `p = min(1, 2 * (min(low, high) + 1) / 201)`. A tie, and a chance set with no cue left, count on both sides. This is `band_one` of `tools/onset_bench.py`. It is exploratory. The page prints both counts side by side. The planted cells and their honest cuts were not run under this count.
+
+2. **A second program.** `experiments/tag-onset-bench/recount.py` recounts the census, and the bootstrap and the sign test for studies of all 29 encounters in W0 and W1, from this plan alone. Its random draws are its own.
+
+3. **Corrections to the page, not to a rate.** The sentence on the exposure cut gave click-score rates under the words "buzz score". The page said depth and session marks exist for 29 tags: the minute file has 29 ids, 25 of them tags of the extract. A hunt was described as a train of regular clicks, where the rule above merges regular-click trains and buzzes.
