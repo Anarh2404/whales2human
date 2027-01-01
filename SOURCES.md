@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2027-01-01 | @ignatnikitenko with OpenAI Codex · [#5522](https://github.com/DenisSergeevitch/whales2human/pull/5522) | T-5522 · [Channel Islands clocks](theories/failed/channel-clocks.md) | [S5522C](#s5522c-channel-islands) · Checked two deployment records and 464 FLAC prefixes for constant-rate timing. |
 | 2027-01-01 | @ignatnikitenko · [#5455](https://github.com/DenisSergeevitch/whales2human/pull/5455) | T-5316 · [HI03 pulse recovery](theories/failed/hi03-noise.md#equal-alarm-rates-still-lost-pulses) | Reused NOAA and US Navy [S5316H](#s5316h-sanctsound-hawaii) HI03 deployment 01, 25–30 January and 1–6 February 2019. Injected synthetic pulses in seconds 20–30 of 12 files. [Generation and prefix checks](experiments/hi03-noise/recovery.py). Counts and ratios only. |
 | 2027-01-01 | @ignatnikitenko · [#5456](https://github.com/DenisSergeevitch/whales2human/pull/5456) | T-5122 · [PM05 schedule](theories/failed/pm05-joins.md#missing-whole-cycles-cannot-explain-june) | Reused NOAA and US Navy [SANCTPM05](#sanctpm05-sanctsound-at-gardner-pinnacles) [#5122 inventory](experiments/pm05-joins/audit.py). Checked phase and [97 successor headers](experiments/pm05-joins/phase.py), including the last file. No audio frames. |
 | 2027-01-01 | @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) | [T-5069 · Replay supplement](experiments/replay-supplement/README.md) | Derived records only from [the earlier audit](experiments/s19a-replay-audit/README.md) and linked studies. Reuse [S19A](#s19a-retagged-deployment), [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings), [S06](#s06-depth-and-posture) for shared-date scoring, controls and attribution checks after #4592. No new recordings. |
@@ -5323,6 +5324,26 @@ This is the ledger for the work published here. The original researchers collect
 - **Single-click release used for [#3689](https://github.com/DenisSergeevitch/whales2human/pull/3689)** (27 December 2026). @lemonleks, [T-2986, Who clicked when](tools/whale-minutes.md), [release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes). Only 2022, 2023 and 2024 Parquets ([SHA-256](experiments/near-train/plan.md#inputs-and-split)), the same three entrance deployments. @abarsegov developed the direction and row searches, @1nkfox the T-2803 comparison. Rebuilt directions from detected marks and moved donor trains in time and bearing. No separate redistribution rights assumed. Only derived counts shared.
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## S5522C Channel Islands
+
+NOAA Office of National Marine Sanctuaries and U.S. Navy (2020),
+[SanctSound Raw Passive Acoustic Data](https://doi.org/10.25921/saca-sp25),
+NOAA NCEI. NOAA/ONMS, Naval Postgraduate School and US Navy LMR,
+chief scientist John Joseph. Public NOAA archive, no separate licence
+identified in the deployment records. No audio or annotations redistributed.
+
+[T-5522](theories/failed/channel-clocks.md), 1 January 2027. November 1–29
+2018 UTC, deployment 01. Both records describe continuous sampling at
+96 kHz. CI02 flags low frequencies from 30 November. Deployment SHA-256
+
+- [CI01](https://storage.googleapis.com/noaa-passive-bioacoustic/sanctsound/audio/ci01/sanctsound_ci01_01/metadata/SanctSound_CI01_01.json) `c40498d4790311d3e412697f3e93585e88a1b924d262c98bb59e98412896bc57`
+- [CI02](https://storage.googleapis.com/noaa-passive-bioacoustic/sanctsound/audio/ci02/sanctsound_ci02_01/metadata/SanctSound_CI02_01.json) `5f6d73e2988007173e661807f75112eff3a2a47a13217f59b0446f7053fa695e`
+
+[Replay](experiments/channel-clocks/audit.py) pins a combined SHA-256
+of timestamps, names, object generations, sample counts and digests of
+bytes 0–41. Only timing summaries published. See also the
+[CI02 pinniped controls](theories/failed/seen-but-silent.md).
 
 ## S5026A Archive check
 
