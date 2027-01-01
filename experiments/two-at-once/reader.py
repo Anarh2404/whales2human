@@ -98,7 +98,7 @@ def chains(q,s):
         if len(c)<14: break
         used[c]=True; g=np.diff(t[c]); med=np.median(g); one=g[g<1.5*med]; pace=float(np.median(one))
         jit=float(np.median(np.abs(np.diff(np.log(one))))) if len(one)>3 else 9.
-        out.append(dict(c=c,t=t[c],a=s[c].astype(np.float32),pace=pace,jit=jit,double=float((g>=1.5*med).mean()),counts=len(c)>=25 and jit<0.045 and pace<1.2))
+        out.append(dict(c=c,top=float(top),t=t[c],a=s[c].astype(np.float32),pace=pace,jit=jit,double=float((g>=1.5*med).mean()),counts=len(c)>=25 and jit<0.045 and pace<1.2))
     return out
 def read(x):
     y=band(x); q,s,noise=clicks(y); out=dict(seconds=len(x)/FS,n=len(q),noise=noise,q=q.astype(np.int32),s=s.astype(np.float32),trains=chains(q,s))

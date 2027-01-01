@@ -49,22 +49,23 @@ Our programs were set up on **station 14**, which is in neither test: 1,900 reco
 
 **Pace** is in log, less the mean of its deployment. **Likeness** as in T-4020: sum of w·x·y over sum of w·(x²+y²)/2, w = 1/√(pairs of the one × pairs of the other). **Unit:** a week (168 h from 1 January 2015, 00:00 UTC) of a deployment, by the earlier train. Weeks with pairs are drawn 4,000 times, seed 0, 95% interval from the percentiles. A row worth fewer than 15 equal weeks, (Σw)²/Σw², has no vote.
 
-- **At once:** two counted trains of one file share 10 s or more and have 8 clicks or more each in that time. Their spacing need not be clear.
-- **Copy:** an echo off the surface, one train split in two, or two whales in step. Take the clicks of the sparser train in the shared time. If half of them or more are repeated by the other train within 12 ms, at one lag up to 4 s (forwards or backwards) that may drift by up to 6 ms a second, the pair is a copy and is left out. On station 14, 4% of unrelated trains and all made-up echoes are called copies.
-- **R:** clear trains of one deployment, 0.5 to 3.1 h apart, spacings 0.15 ms or more apart; less the same 24 to 72 h apart.
-- **F:** T-5150's `score.py`, unchanged, on our table.
-- **T1:** pairs at once that are no copy. Means of deployments over all counted trains.
-- **T2:** X and Y are a pair of T1 with clear spacings 1.0 ms or more apart. B is a clear train 0.5 to 3.1 h away, earlier or later, within 0.15 ms of X and 1.0 ms or more from Y. Y is scored with B. Means over clear trains.
+- **Sure train.** In a crowded recording chains come out of clicks that belong together by chance, and their pace follows the crowd. So we move every click of a recording by up to 3 s at random, five times, and note the best score of a chain. A train is sure if its recording has 600 clicks or fewer, it counts, and its score is 1.2 times that or more.
+- **At once:** two sure trains of one file share 10 s or more and have 8 clicks or more each in that time. Their spacing need not be clear.
+- **Copy:** an echo off the surface, one train split in two, or two whales in step. Take the clicks of the sparser train in the shared time, and the share of them that the other train repeats within 12 ms, at one lag up to 4 s (forwards or backwards) that may drift by up to 6 ms a second. From 0.5 on the pair is a copy and is left out, and from 0.35 on if the two paces are within 3%.
+- **R:** clear trains of one deployment, 0.5 to 3.1 h apart, spacings 0.15 ms or more apart; less the same 24 to 72 h apart. **RS:** the same with sure trains only.
+- **F:** T-5150's `score.py`, unchanged, on our table of clear trains.
+- **T1:** pairs at once that are no copy. Means of deployments over sure trains. **Control:** each of these trains with every sure train of its deployment 24 to 72 h away at the same clock hour (within 90 minutes). It takes out the season and the hour.
+- **T2:** X and Y are a pair of T1 with clear spacings 1.0 ms or more apart. B is a sure, clear train 0.5 to 3.1 h away, earlier or later, within 0.15 ms of X and 1.0 ms or more from Y. Y is scored with B. Control as in T1, with clear trains.
 
 | Row | Yes | No |
 | --- | --- | --- |
-| R | lower end above 0, and lower end of R less days above 0 | upper end below +0.08 |
+| R, RS | lower end above 0, and lower end less days above 0 | upper end below +0.08 |
 | F | saving of 1% or more, lower end above 0 | saving 0 or less |
-| T1, T2 | lower end above +0.05 | upper end below +0.10 |
+| T1, T2 | lower end above +0.05, and lower end less the control above 0 | upper end below +0.10 |
 
 Anything else is undecided. Yes is looked at first. T1 and T2 have to pass +0.05 because our program may give up to 0.03 by itself (G5) and wrongly read whales some more.
 
-**Verdict (a):** *rebuilt from the sound* if R is yes, *the forecast too* if F is yes, *not rebuilt* if R is no, else *undecided*.
+**Verdict (a):** *rebuilt from the sound* if R is yes, *and not made by crowded recordings* if RS is yes, *the forecast too* if F is yes, *not rebuilt* if R is no, else *undecided*.
 
 **Verdict (b):**
 
@@ -84,13 +85,24 @@ A row whose gate fails has no vote. Nothing is loosened.
 - **G2** Every listed file read, MD5 right.
 - **G3** In 500 files of the table (seed 0) we find 70% or more of its trains, half or more of the shorter one shared in time and pace within 8%. Fails: R and F are told without a vote.
 - **G4** T2 only. The two halves of a clear train, where each is clear by itself, read within 0.15 ms in 80% or more. Pairs of T1 with clear spacings read within 0.15 ms of each other in 25% or fewer, else the spacing belongs to the place and not to the whale.
-- **G5** T1 only. **Made-up company:** the clicks of two recordings of one deployment, 10 days or more apart and within 90 minutes of the same clock hour, are laid over each other (time and level above the noise; of two within 15 ms the louder stays) and read again from step 2. 1,500 sums, files with one or more counted trains. The likeness of pairs at once by the rules of T1 in which the two trains come from different recordings (each by most of its clicks) must be within 0.03 of the likeness of the same trains read alone. The same with four recordings in one sum, 1,000 sums. Pairs in which both come from the same recording are left out here. 100 sums of two are also made from the sound itself and compared.
-- **G6** Copies on all stations: trains laid over themselves with a lag of 0.03 to 2.7 s, drift up to 4 ms a second, a quarter of the clicks lost: 95% or more called copies. Unrelated trains: 8% or fewer.
-- **G7** Power on the real pairs and weeks of T1 and T2, 1,000 worlds each. Model 1: normal paces with a part shared within an hour, also in half of the deployments only. Model 2: real paces; in the world without a link each second pace comes from a train 10 days or more away at the same clock hour (within 90 minutes). In 5% or fewer worlds without a link the row says yes, at a true +0.20 in 80% or more.
+- **G5** T1 and T2. **Made-up company:** the clicks of two recordings of one deployment, 10 days or more apart and within 90 minutes of the same clock hour, are laid over each other (time and level above the noise; of two within 15 ms the louder stays) and read again from step 2, with the rules for sure trains and copies. 12,000 sums of two and 12,000 of four, drawn among recordings with 600 and 300 clicks or fewer; sums of more than 600 clicks are left out as real ones are. The likeness of pairs at once whose trains come from different recordings must be within 0.03 of the likeness of all sure trains of the same recordings read alone, each of the one with each of the other.
+- **G6** Copies: trains laid over themselves with a lag of 0.03 to 2.7 s, drift up to 4 ms a second, a quarter of the clicks lost: 95% or more called copies. Unrelated trains: 8% or fewer.
+- **G7** Power on the real pairs and weeks of T1 and T2, 1,000 worlds each. In worlds without a link, and in worlds with only a slow level that fades in ten days (+0.20), yes in 5% or fewer. With +0.20 shared within hours, in all or in half of the deployments, yes in 80% or more. The same with real paces: strangers from 10 days or more away at the same clock hour, and the first train's own pace put in for a fifth of them.
+- **G8** Shuffled clicks give 2% or fewer as many sure trains as the real ones.
 
 ## Without a vote
 
-T1 and T2 without each deployment (both extremes), less the mean of deployment and hour of the day, and with copies from 0.4 or 0.6. T1 by spacing (alike, 0.15 to 1, 1 ms or more, not clear), by difference in level, by number of trains in the file, beside T1 at the same hour of another day. T2 with limits of 0.5 and 0.10 ms. T1 from the first program's own table with its own overlaps. R with the second spacing, with 1 ms, and by campaign. Trains of ours in the 1,000 other files. Regular machines and paces that repeat to 0.1 ms. Twenty pairs of T1 drawn with seed 0 and looked at before the score.
+T1 and T2 without each deployment (both extremes), less the mean of deployment and hour of the day, and with copies from 0.35 or 0.4 at any pace. T1 by spacing (alike, 0.15 to 1, 1 ms or more, not clear), by difference in level and by number of sure trains in the file, without paces within 3%. T2 with limits of 0.5 and 0.10 ms. T1 from the first program's own table with its own overlaps. R with the second spacing, with 1 ms, and by campaign. Trains of ours in the 1,000 other files. Regular machines and paces that repeat to 0.1 ms. Twenty pairs of T1 drawn with seed 0 and looked at before the score.
+
+## Changed before the score, 1 January 2027, while the sound was being read
+
+A separate reviewer (Claude Fable 5.2) tried the first version of this plan on station 14 and on made-up clicks. Three things were wrong with it, and no pace of two real trains of the eight stations had been compared.
+
+- Crowded recordings give false trains, as many from shuffled clicks as from real ones above 640 clicks, and these look alike (+0.22 on station 14). Hence *sure trains*, RS and G8. On the first 400 recordings of the eight stations 364 trains came out of shuffled clicks and 4 of them were sure; of 1,059 real ones 792 were.
+- T1 was compared with zero only. The page of T-4020 gives +0.13 for other days at the same hour. Hence the control.
+- Two echoes at once slipped through the copy rule in 4% of made-up cases. Hence the stricter limit for paces within 3%.
+
+Then our own first try of G5 with sums of four recordings gave +0.11 too much likeness. In recordings of 400 to 800 clicks sums of two or three gave nothing extra (0.00, error 0.02). Hence the limit of 600 clicks. T2 will have few pairs and may get no vote. The first version is in commit af459cd59.
 
 ## Limits
 
