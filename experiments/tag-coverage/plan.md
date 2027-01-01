@@ -25,3 +25,9 @@ cannot contribute. Reject a method that bridges gaps, exposes keys, counts
 a single wearer twice or disagrees with a millisecond-by-millisecond
 enumeration. No behavioral outcome, effect estimate, independence claim,
 test reservation or contact.
+
+Exploratory follow-up after the recount. The drone paper describes about
+40 s of travel plus 20 s of alignment. Compare March 2024 attachments
+at exactly 60 s and within 6 s (nearest alternative) and 30 s (half
+a minute). These are sensitivity examples chosen after inspection.
+Do not identify a whale, link a tag or infer overlap from this comparison.
