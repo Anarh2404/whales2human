@@ -1,6 +1,6 @@
 import unittest
 
-from score import compare, flags
+from score import compare, flags, summarize
 
 
 class TestReturns(unittest.TestCase):
@@ -8,6 +8,17 @@ class TestReturns(unittest.TestCase):
         self.assertEqual(flags(4, 5, 6), (True, True))
         self.assertEqual(flags(4, 4, 6), (False, True))
         self.assertEqual(flags(4, 5, 4), (True, False))
+
+    def test_timing_and_distance(self):
+        key = ("106a", "section", 4)
+        sample = [(key, (0, True, True, True, True)),
+                  (key, (60, False, False, True, False)),
+                  (key, (61, False, True, False, True))]
+        self.assertEqual(summarize(sample, "primary"), [3, 3, 1, 1, 0, 2, .5, -1, .5])
+        self.assertEqual(summarize(sample, "near"), [3, 2, 1, 1, 0, 1, 1])
+        self.assertEqual(summarize(sample, "timing")[3:6], [1, 0, 1])
+        self.assertEqual(summarize(sample, "clean")[3:6], [0, 0, 1])
+        self.assertEqual(summarize(sample, "rotate")[3:6], [0, 2, 2])
 
     def test_fixed_margins(self):
         # One hit, one false alarm, one correct rejection.

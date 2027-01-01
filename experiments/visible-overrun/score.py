@@ -1,11 +1,9 @@
 """Visible counts at a recorded return. Run from repository root with DATA."""
 import csv
 import runpy
-import sys
 from bisect import bisect_left
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import product
-from pathlib import Path
 
 
 def flags(previous, cue, answer):
@@ -46,6 +44,8 @@ def returns(source):
             t, q, _ = target
             p = prior[1]
             previous = bisect_left(ticks[p], t)
+            if not previous:
+                raise ValueError("Tied B starts")
             left = ticks[p][previous - 1]
             if t - left > 30:
                 continue
@@ -58,8 +58,9 @@ def returns(source):
             if clip(previous) == 8:
                 continue
             x, y = flags(clip(previous), visible, source["classes"][q])
-            yield (tag, rec, clip(previous)), (t, x, y, t-u <= u-left,
-                                             flagged.isdisjoint([p, a, q]))
+            recent = t - u <= u - left
+            clean = flagged.isdisjoint([p, a, q])
+            yield (tag, rec, clip(previous)), (t, x, y, recent, clean)
     if (count, cues) != (991, 547):
         raise ValueError((count, cues))
 
@@ -75,6 +76,15 @@ def groups_for(sample, mode):
     return groups
 
 
+def nearby(group):
+    cross = [(a, b) for a, b in product(group, repeat=2)
+             if a[1] and not b[1] and abs(a[0] - b[0]) <= 60]
+    used = len({r[0] for pair in cross for r in pair})
+    wins = sum(a[2] and not b[2] for a, b in cross)
+    losses = sum(b[2] and not a[2] for a, b in cross)
+    return used, wins, losses, len(cross)
+
+
 def summarize(sample, mode):
     used = variable = wins = losses = pairs = low = high = 0
     for group in groups_for(sample, mode).values():
@@ -82,12 +92,8 @@ def summarize(sample, mode):
         if mode == "rotate":
             rows = [(prev[1], cur[2]) for prev, cur in zip(group[-1:] + group[:-1], group)]
         if mode == "near":
-            cross = [(a, b) for a, b in product(group, repeat=2)
-                     if a[1] and not b[1] and abs(a[0] - b[0]) <= 60]
-            used += len({r[0] for pair in cross for r in pair})
-            w = sum(a[2] and not b[2] for a, b in cross)
-            l = sum(b[2] and not a[2] for a, b in cross)
-            total = len(cross)
+            size, w, l, total = nearby(group)
+            used += size
         else:
             w, l, total, lo, hi = compare(rows)
             low += lo
@@ -106,8 +112,36 @@ def summarize(sample, mode):
     return result
 
 
+def recount(sample):
+    """Post-score check: give each flagged return its actual number of controls."""
+    wins, losses = Counter(), Counter()
+    matched = set()
+    for key, (t, x, y, *_) in sample:
+        if not x:
+            continue
+        for other, (u, flag, outcome, *_) in sample:
+            if key != other or flag:
+                continue
+            matched.update(((key, t, x, y), (other, u, flag, outcome)))
+            if y != outcome:
+                counter = wins if y else losses
+                counter[key, t] += 1
+    print("contributors (cases, largest weight)")
+    for counter in (wins, losses):
+        print(len(counter), max(counter.values(), default=0))
+    for flag in (True, False):
+        answers = [y for _, _, x, y in matched if x == flag]
+        print("matched", flag, sum(answers), len(answers))
+    if (wins.total(), losses.total()) != tuple(summarize(sample, "primary")[3:5]):
+        raise ValueError("Pair recount disagrees")
+
+
 if __name__ == "__main__":
     sample = list(returns(runpy.run_path("experiments/count-at-entry/check.py")))
+    recount(sample)
+    for p in range(3, 8):
+        subset = [item for item in sample if item[0][2] == p]
+        print("prior", p, *summarize(subset, "primary"))
     print("eligible", len(sample))
     for x in (True, False):
         outcomes = [r[2] for _, r in sample if r[1] == x]
