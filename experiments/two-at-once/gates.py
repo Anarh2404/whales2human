@@ -87,7 +87,7 @@ def copies():
         if T.file[i]!=T.file[j] and at_once(a,b): u.append(copy(a,b))
     e,u=np.array(e),np.array(u); a,b=(e>=P.COPY).mean(),(u>=P.COPY).mean(); say(f'G6: made-up echoes called copies {a:.1%}, unrelated trains {b:.1%}:','passed' if a>=.95 and b<=.08 else 'FAILED', '| at 0.4',f'{(u>=.4).mean():.1%}','at 0.6',f'{(e>=.6).mean():.1%} {(u>=.6).mean():.1%}')
 def power(worlds=1000):
-    T=P.Trains(P.load()); i,j,c=T.once(); k=~T.copies(i,j,c); i,j=i[k],j[k]; y,x=T.third(i,j); r=np.random.default_rng(1); z=T.less(T.y,T.firm); own=np.load(P.SCAN/'company.npz')['V'][:500]; own=own-own.mean()
+    T=P.Trains(P.load()); i,j,c=T.once(); k=~T.copies(i,j,c); i,j=i[k],j[k]; y,x=T.third(i,j); r=np.random.default_rng(3); z=T.less(T.y,T.firm); own=np.load(P.SCAN/'company.npz')['V'][:500]; own=own-own.mean()
     fi=np.unique(T.rec*1e6+T.h,return_inverse=True)[1]; nf=fi.max()+1; fr=np.zeros(nf,int);fh=np.zeros(nf); fr[fi]=T.rec;fh[fi]=T.h; gap=np.r_[1e9,np.diff(fh)]; gap[np.r_[True,np.diff(fr)!=0]]=1e9
     def ou(hours):
         """a level shared by a deployment that fades in so many hours"""
@@ -109,6 +109,6 @@ def power(worlds=1000):
                     g=min(1,rho/(1 if kind==4 else fade))*np.ones(len(z))
                     if kind==3: g=g*(r.permutation(len(T.names))<len(T.names)/2)[T.rec]
                     x=np.sqrt(g)*(ou(240 if kind==4 else 4) if rho else 0)+np.sqrt(1-g)*r.normal(size=len(z)); x=T.less(x,use); v,V=test(x[a],x[b],u,w); _,C=test(x[oa],x[ob],ou_,ow); d=np.nanpercentile(V-C,2.5)
-                lo,hi=np.nanpercentile(V,[2.5,97.5]); O.append((v,np.nanstd(V),lo>.05 and d>0,not(lo>.05 and d>0) and hi<.10))
+                lo,hi=np.nanpercentile(V,[2.5,97.5]); O.append((v,np.nanstd(V),lo>.05 and d>.05,not(lo>.05 and d>.05) and hi<.10))
             O=np.array(O,float); f=O.mean(0); null=rho==0 or kind==4; say(f'   {lab}: mean {f[0]:+.3f}, error {f[1]:.3f}, yes {f[2]:.1%}, no {f[3]:.1%}:','passed' if (f[2]<=.05 if null else f[2]>=.8) else 'FAILED')
 if __name__=='__main__': {'counts':counts,'company':company,'copies':copies,'shuffled':shuffled,'power':power}[sys.argv[1]]()

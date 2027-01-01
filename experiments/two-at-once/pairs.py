@@ -80,7 +80,7 @@ def like(T,z,p,q=None,unit=None,reps=4000,off=None):
 def verdict(row,r):
     """the sentences of plan.md as code. r: (the row, the row less its control)"""
     if row[0]=='R': a,b=r; return 'no vote' if a['worth']<15 else 'yes' if a['lo']>0 and b['lo']>0 else 'no' if a['hi']<.08 else 'undecided'
-    a,b=r[:2]; raw=r[-1] if len(r)>2 else a; return 'no vote' if a['worth']<15 else 'yes' if a['lo']>.05 and b['lo']>0 else 'no' if raw['hi']<.10 else 'undecided'
+    a,b=r[:2]; raw=r[-1] if len(r)>2 else a; return 'no vote' if a['worth']<15 else 'yes' if a['lo']>.05 and b['lo']>.05 else 'no' if raw['hi']<.10 else 'undecided'
 def beat(q,s,seconds,seed,n=5):
     """best score of a chain out of shuffled clicks: each click moved by up to 3 s at random, five times"""
     import reader

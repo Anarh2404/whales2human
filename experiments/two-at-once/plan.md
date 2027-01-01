@@ -62,7 +62,7 @@ Our programs were set up on **station 14**, which is in neither test: 1,900 reco
 | --- | --- | --- |
 | R, RS | lower end above 0, and lower end less days above 0 | upper end below +0.08 |
 | F | saving of 1% or more, lower end above 0 | saving 0 or less |
-| T1, T2 | lower end above +0.05, and lower end less the control above 0 | upper end below +0.10 |
+| T1, T2 | lower end above +0.05, and lower end less the control above +0.05 | upper end below +0.10 |
 
 Anything else is undecided. Yes is looked at first. T1 and T2 have to pass +0.05 because what our program makes by itself is known only roughly (G5).
 
@@ -113,6 +113,7 @@ No pace of two real trains of ours had been compared.
 
 - **G4 failed, so T2 has no vote.** Pairs of T1 with clear spacings read within 0.15 ms of each other in 34% (limit 25%; trains 10 days apart in 7%). The spacing does not tell companions apart well here. This also weakens the word "different" in R.
 - **G5 was too kind.** It counted only pairs whose trains come from different recordings. In a quarter of the pairs in made-up sums both trains come mostly from one recording: a real train, and a second one out of its leftover clicks. With these the rules for sure trains give a likeness of +0.135 (error 0.009) out of nothing, and even pairs from different recordings +0.08. Hence firm trains, which cut T1 from 6,652 to 1,453 pairs, and the subtraction of what is left. We tried about ten rules on made-up sums and took one of the best, so the gate draws new sums. The limit of 0.03 above the same trains read alone stays. The whole likeness is taken off as well, which the old rule did not do. (For a short while an unpublished draft of this change judged the likeness against 0 with a limit of 0.06 and left the trains read alone out of it. By that draft sums of two fail by a hair, +0.061, because the trains read alone already give +0.059. We went back to the published comparison after seeing this.)
+- **G7 failed at first.** With a level that fades in ten days T1 said yes in 29.6% of the worlds, because trains one to three days away have already lost a part of it. So the lower end less the control has to pass +0.05 and not 0. New worlds were drawn with another seed (3 in place of 1).
 
 ## Limits
 
