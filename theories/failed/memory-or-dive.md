@@ -84,7 +84,7 @@ Each row forecasts other kinds, so compare within a row and not between rows. We
 - **How.** The gains of the 11 real days were shifted to the true value in the first column and drawn again, 20,000 studies for each number of days from 11 to 200. An answer is "not absorbed" for a gain, and an upper end below 0.05 bits for none. If the true gain is 0.05 itself, no number of days settles it.
 - **The last row is an upper bound.** It keeps the spread between days although the gain is gone. In days with planted types and no gain the spread nearly vanishes, and 97 of 100 studies with 11 days recognise it.
 - **Planted days with a gain of about 0.08 bits** on the real timetables: found in 47 of 100 studies with 11 days, 51 of 60 with 22 and 39 of 40 with 44.
-- **Which column holds depends on one coda.** The spread between days is 0.138 and 0.229 bits, and 0.120 if line 3137 alone stays as published. Two days, `sw103` and `sw106`, make most of it. Read the table as an order of magnitude.
+- **Which column holds depends on one coda.** The spread between days is 0.138 and 0.229 bits, and 0.120 if line 3137 alone stays as published. One day, `sw106`, makes most of it without the changed rows. With them kept `sw103` joins it. Read the table as an order of magnitude.
 
 There are 14 days with depth and calls of the wearer in these sources, and 11 reach 15 scored codas. **Near the gain we measured, these days cannot settle it.** A new test should also fix, before the score, a smallest chance for every type, because one renamed coda doubled the result.
 
