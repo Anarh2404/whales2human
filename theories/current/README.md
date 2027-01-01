@@ -284,6 +284,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Noise scale at matched RMS gaps](scale-paired.md) · [#5471](https://github.com/DenisSergeevitch/whales2human/pull/5471) · @ivanbaluta. In 6,451 pairs, balancing noise scales increased the difference in gains by 7.01%. The upper weight won for histories that stayed high. Crossings had no clear winner. Test a weight choice based on observed residual RMS alone in this range.
 
+[T-5582 · Shared misses under twenty grid decisions](joint-blind-audit.md) · @eugeneasib with OpenAI Codex · [#5582](https://github.com/DenisSergeevitch/whales2human/pull/5582) · The planned synthetic excess criterion held. Shared difficulty and shared processing remain alternatives. Independently review a random sample of full negative windows by noise condition and encounter, including weak signals.
+
 [T-2648 · Two weights trained at 0.45](local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. Repeat both fits on independent training samples.
 
 [T-2648 · Averaging the other 29 lower weights](other-lower.md) · [#5407](https://github.com/DenisSergeevitch/whales2human/pull/5407) · @ivanbaluta. Using the other 29 lower weights reduced mean RMSE against both the halfway rule and the full switch. The gain was under one millionth of a correlation unit. Test averaging the upper weights with the lower rule held fixed.
