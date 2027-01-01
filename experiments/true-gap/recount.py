@@ -153,6 +153,14 @@ def error(d, kind):
     return v, min(np.quantile(drawn, .025), v * np.exp(-wide)), max(np.quantile(drawn, .975), v * np.exp(wide))
 
 
+def cap(kind):
+    """half the mean squared change between neighbouring minutes of one whale, published table of AMAR384"""
+    t = pd.read_csv(X / "forecast/2018-2019.csv.gz")
+    t = t[t.recording.str.startswith("AMAR384.") & t[kind].notna()]
+    m = t.merge(t.assign(minute=t.minute - 1), on=["recording", "whale", "minute"], suffixes=("", "_next"))
+    return (m[kind] - m[kind + "_next"]).pow(2).sum() / 2 / ((m.range ** 2 + m.range_next ** 2).sum() / 2e6 if kind == "side" else len(m)), len(m)
+
+
 # ------------------------------------------------ the forecasts of T-2331
 def forecasts(kind):
     if kind == "pace":
@@ -245,7 +253,12 @@ if __name__ == "__main__":
         v, lo, hi = error(q, kind)
         c, f = forecasts(kind), 2. if kind == "side" else 1.
         print(f"{kind:5s} {len(q)} whale-minutes on {q.day.nunique()} days, one minute wrong by {f * np.sqrt(v):.3g} ({f * np.sqrt(lo):.3g} to {f * np.sqrt(hi):.3g}), {len(c)} forecasts")
+        top, n = cap(kind) if kind != "pace" else (np.inf, 0)
+        if n:
+            print(f"      cap {f * np.sqrt(top):.3g} from {n} pairs of minutes" + (", BROKEN: below the lower end" if top < lo else ""))
         for share, word in ((.2, "a fifth"), (.1, "a tenth")):
-            a, b = planted(c, share, hi), planted(c, share, lo)
-            say = "STILL EXCLUDED" if a > UPPER[kind] else "COULD HAVE HIDDEN" if b <= UPPER[kind] else "CANNOT TELL"
-            print(f"      {word}: measured gap {planted(c, share, 0.):.1f}%, true gap {planted(c, share, v):.1f}% ({a:.1f} to {b:.1f}), found at most {UPPER[kind]}%: {say}")
+            b, say = planted(c, share, lo), []
+            for name, q in (("without the cap", hi), ("with the cap", max(lo, min(hi, top))))[:2 if n else 1]:
+                a = planted(c, share, q)
+                say.append(f"{name} {a:.1f} to {b:.1f}% " + ("STILL EXCLUDED" if a > UPPER[kind] else "COULD HAVE HIDDEN" if b <= UPPER[kind] else "CANNOT TELL"))
+            print(f"      {word}: measured gap {planted(c, share, 0.):.1f}%, true gap {planted(c, share, v):.1f}%, found at most {UPPER[kind]}%: " + " | ".join(say))

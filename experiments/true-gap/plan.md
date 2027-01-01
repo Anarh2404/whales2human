@@ -91,3 +91,11 @@ Python 3.13, numpy 2.5, scipy 1.18, pyarrow 27. Sources: [SADEON](../../SOURCES.
 | 7 | The errors of two whales in one minute were alike by +0.12. Put in at that size, with either sign | Whether the assumption of independent errors matters |
 | 8 | The upper ends that T-2331 would have found with the [repaired verticals](../lander-moved/scores/after/forecast-table.txt): 4.2, 0.0 and 3.1% | Whether a verdict hangs on the tilt of AMAR384 |
 | 9 | The [learner](../forecast/learn.py) of T-2331, whose exclusions for depth and pace stand on its page: plant on the published values, then add the error once more to all that the learner sees. That is too much error, so it is unkind to the exclusion | If the planted whales still give more than the upper end found (0.1% and 0.9%), these two exclusions stand |
+## Added after the review
+1 January 2027, after @DenisSergeevitch [commented on #5544](https://github.com/DenisSergeevitch/whales2human/pull/5544). He had read the plan, got our three caps again (0.718 m/s at 2 km from 1,795 pairs of minutes, 0.421 m/s and 27.6 m from 1,711), and made a point that we had seen only in part: the cap holds only under an assumption about the errors of neighbouring minutes.
+
+**The assumption in plain words.** The cap is half the mean squared change from one minute to the next. If two neighbouring minutes are wrong in the same way, the shared part of the error cancels in the change, and the cap comes out below the true error. It is an upper limit only if neighbouring errors are not alike, or if the real changes of the whale are at least as large as what cancels.
+
+**The check, written before it is run, in both programs** (`after.py cap` and `recount.py`): for each behaviour the cap beside the range of the error from the two landers, the likeness of neighbouring errors, and every decision twice, with the cap and without. **A cap below the lower end of the range is flagged as broken,** and then only the decision without it counts on the page. Where the two decisions differ, the page takes the one without the cap.
+
+**Already seen:** check 2 above has printed the verdicts without the cap, the recount never had a cap, and neighbouring errors in the depth are alike by +0.73. So the decisions are known to us. New are the gains of both readings side by side, the flag, and the cap by the second program.

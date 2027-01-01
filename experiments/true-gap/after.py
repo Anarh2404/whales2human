@@ -1,6 +1,7 @@
 """Checks after the score, no vote. See "Added after the score" in plan.md.
 
     python3 after.py both.csv.gz              checks 1 to 3 and 5 to 8, no download
+    python3 after.py cap both.csv.gz          after the review: every decision with the cap on the error and without it
     python3 after.py clicks CLICKS            check 4, with the click lists of both.py
     python3 after.py learner both.csv.gz      check 9, needs scikit-learn, half an hour on one core. With depth, pace, always, close or above behind it only that"""
 import csv
@@ -126,6 +127,23 @@ def main(path):
             print(f"8. against {new}%, without the cap: a fifth {say(.2)}, a tenth {say(.1)}")
 
 
+def cap(path):
+    t = S.load(path)
+    place = {k: n for n, k in enumerate(zip(t["rec"].tolist(), t["whale"].tolist(), t["minute"].tolist()))}
+    for kind in S.KINDS[:3]:
+        G, how, f = S.Gain(kind), S.HOW[kind], S.FOUND[kind]
+        k, d, r = S.differ(t, kind)
+        V, lo, hi = S.spread(np.array([q[:8] for q in t["rec"][k]]), *S.squares(kind, d, r))
+        top, pairs = S.bound(kind)
+        miss = dict(zip(k.tolist(), d))
+        m = np.array([(miss[i], miss[j]) for i in miss for j in [place.get((t["rec"][i], t["whale"][i], t["minute"][i] + 1))] if j in miss])
+        alike = (m[:, 0] * m[:, 1]).sum() / np.sqrt((m ** 2).sum(0).prod())
+        print(f"{S.NAME[kind]}: error {two(V, how):.3g} ({two(lo, how):.3g} to {two(hi, how):.3g}), cap {two(top, how):.3g} from {pairs} pairs, neighbouring errors alike by {alike:+.2f}. " + ("CAP BROKEN, below the lower end" if top < lo else "cap above the lower end"))
+        for share, word in ((.2, "a fifth"), (.1, "a tenth")):
+            say = [f"{G(share, q, how):.1f} to {G(share, lo, how):.1f}% {S.verdict(G, kind, lo, q, share)}" for q in (max(min(hi, top), lo), hi)]
+            print(f"  {word}, found at most {f}%: with the cap {say[0]} | without {say[1]}")
+
+
 def clicks(folder):
     A, C = B.read(folder, B.ONE), B.read(folder, B.TWO)
     rows, strict, same = [], [], []
@@ -188,4 +206,4 @@ def learner(path):
 
 
 if __name__ == "__main__":
-    {"clicks": lambda: clicks(sys.argv[2]), "learner": lambda: learner(sys.argv[2])}.get(sys.argv[1], lambda: main(sys.argv[1]))()
+    {"cap": lambda: cap(sys.argv[2]), "clicks": lambda: clicks(sys.argv[2]), "learner": lambda: learner(sys.argv[2])}.get(sys.argv[1], lambda: main(sys.argv[1]))()
