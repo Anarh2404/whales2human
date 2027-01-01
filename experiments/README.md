@@ -64889,6 +64889,26 @@ python3 gcc.py "$S" "$A" > clock.txt && python3 targets.py "$D" "$A" && python3 
 
 Fixed seeds, no manual step but the reader of the pictures. OOI may change its live folder: compare with [inputs.csv.gz](oregon-ends/inputs.csv.gz).
 
+## T-5536 falling silent together within two minutes
+
+[T-5536](../theories/current/fast-silence.md) asks whether two hunting whales stop clicking together faster than a shared hour explains. [Plan](fast-silence/plan.md). Python 3.11+ and NumPy (2.4 tested), for the sound also SciPy, soundfile and numba. Everything but the two optional lines reads tables of this repository only:
+
+```sh
+cd experiments/fast-silence
+python3 fast.py score > output.txt            # 3 minutes: pooled +1.17 (-0.41 to +2.75), undecided
+python3 check.py > check.txt                  # the second program: 27.65, 121.72 and 12.89 expected
+python3 fast.py count > count.txt             # made-up worlds, an hour or more, no real end is compared
+python3 sound.py score ends-sound.csv         # sound.txt: 96 of 174 ends confirmed, with these alone +22.2 (+5.4 to +39.7)
+python3 after.py oregon                       # after-oregon.txt: check 1, +1.6 (-0.2 to +5.7)
+python3 after.py score after-moments.csv      # after-gulf.txt: checks 2 to 5
+python3 after.py noise after-ends.csv         # after-noise.txt: checks 6 and 7
+# optional, the sound around the ends again from NOAA, by pieces, nothing kept, 20 minutes each
+python3 sound.py read new-ends.csv
+python3 after.py read new-moments.csv && python3 after.py readall new-noise.csv
+```
+
+Fixed seeds, no manual step.
+
 ## Falling silent together
 
 [T-2599](../theories/current/joint-silence.md) asks whether hunting whales of the Gulf of Mexico stop clicking together. [Plan](joint-silence/plan.md). Python 3.11+ and NumPy (2.5.5 tested), for the noise also SciPy and soundfile. The inputs are tables of [#2560](https://github.com/DenisSergeevitch/whales2human/pull/2560), kept outside the checkout in a folder `$D`.
