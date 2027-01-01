@@ -26,6 +26,8 @@
 
 [T-2639 · Cross call clocks](cross-clock/README.md) · [#5442](https://github.com/DenisSergeevitch/whales2human/pull/5442) · Piece clocks recovered 23 starts versus one with continuous time.
 
+[T-5490 · Proposal for two explicit Boolean confirmations before a pilot retry](w2h50-m27/README.md) · [#5490](https://github.com/DenisSergeevitch/whales2human/pull/5490). Only the hypothetical matrix differs (4/16 versus 1/16 allowed, all three differences involve the string "false"). The two actual calls pass Boolean literals and agree under both guards. The patch is unapplied. <!-- w2h50-M27 -->
+
 [T-5278 · Cross A02 pause](cross-pause/README.md) · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · Four +100 µs matches around a 20-minute recorder gap.
 
 [T-4992 · A second channel pair at locked times](joint-rescue/held-result.md) · [#5470](https://github.com/DenisSergeevitch/whales2human/pull/5470) · At 131 alarms each, H missed 15,918 weak views versus 15,916 for B. The sole extra weak hit on an unchanged background at frozen cuts persisted without the target. [Sensitivity check](../experiments/joint-rescue/held-transfer.md). At a K cutoff selected on development backgrounds, check alarms fell from 131 to 102 and weak hits from 84 to 64. Every transferred decision matched E alone on 64,000 synthetic check views, leaving no extra hits for target removal.
