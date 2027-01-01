@@ -21,6 +21,14 @@ observed offset range widened by 1 s cannot supply a qualifying start.
 Check both streams. The [candidate peaks](peaks.csv) are from a different
 date without paired movement coverage. They do not enter this score.
 
+**[Independent detections on both tags](both.md).** The two May pairs
+yielded 23 disjoint five-peak matches. Only two of 12 reference
+openings matched as consecutive peaks. Neither excerpt pair could
+be placed on the depth clock. For the original dates the updated
+[motion limit](both.md#how-much-could-two-new-annotations-buy)
+is 168 possible comparisons under generous assumptions, 117 without
+19 March. There are still zero observed comparisons.
+
 ## What was being predicted?
 
 At the fifth click on tag B, does the first-to-fifth interval on A
