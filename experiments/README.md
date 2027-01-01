@@ -74606,3 +74606,39 @@ python3 -I experiments/shape-template/posthoc_rival_check.py <data-dir> --out ex
 
 No manual step. Rows used: DominicaCodas 2005–2009 (fit), 2010–2012 (H1, now spent for this question), 2014–2016 (secondary); all S02 dates; all S03 dates.
 
+### T-4104 · Within-date coupling between first and second spectral peaks (mean_pk1 vs. mean_pk2) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-vs-pk2-coupling.md) · [plan](s03-pk1-vs-pk2-coupling/plan.md) · [scorer](s03-pk1-vs-pk2-coupling/score.py) · [stdlib verifier](s03-pk1-vs-pk2-coupling/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-vs-pk2-coupling/score.py --self-test
+python3 -I experiments/s03-pk1-vs-pk2-coupling/score.py --data-dir "$D" --json-out "$D/t4104.json"
+python3 -I experiments/s03-pk1-vs-pk2-coupling/check.py --data-dir "$D" --score-json "$D/t4104.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.6915`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
+
+### T-4108 · Within-date coda duration vs. within-coda first-peak dispersion (meandist_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-dispersion-vs-duration.md) · [plan](s03-pk1-dispersion-vs-duration/plan.md) · [scorer](s03-pk1-dispersion-vs-duration/score.py) · [stdlib verifier](s03-pk1-dispersion-vs-duration/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-dispersion-vs-duration/score.py --self-test
+python3 -I experiments/s03-pk1-dispersion-vs-duration/score.py --data-dir "$D" --json-out "$D/t4108.json"
+python3 -I experiments/s03-pk1-dispersion-vs-duration/check.py --data-dir "$D" --score-json "$D/t4108.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1206`, `p = 0.0266`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4122 · Within-whale bottom-phase depth vs. click-interval spread IQR(ln ICI) in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-bottom-phase-ici-iqr-vs-depth.md) · [plan](s429c-bottom-phase-ici-iqr-vs-depth/plan.md) · [scorer](s429c-bottom-phase-ici-iqr-vs-depth/score.py) · [stdlib verifier](s429c-bottom-phase-ici-iqr-vs-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-bottom-phase-ici-iqr-vs-depth/score.py --self-test
+python3 -I experiments/s429c-bottom-phase-ici-iqr-vs-depth/score.py --data-dir "$D" --json-out "$D/t4122.json"
+python3 -I experiments/s429c-bottom-phase-ici-iqr-vs-depth/check.py --data-dir "$D" --score-json "$D/t4122.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.2107`, `p = 0.0007`), and `CHECK_PASS max_diff=2.776e-17`.
+
