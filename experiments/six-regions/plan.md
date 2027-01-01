@@ -52,3 +52,7 @@ Each step has its own verdict. No step is dropped and none makes up for another.
 1. This plan, the programs, the list: public before the first recording is read.
 2. [run.sh](run.sh) holds every command. The recordings are read once. Tables public, then the weather, then the count: [count_six.py](count_six.py), and once more [recount_six.py](recount_six.py), which shares no line with it.
 3. A recording that cannot be read is named. None is put in its place. If our machine stops, the reading goes on where it stopped with the same programs.
+
+## Notes after the plan was locked
+
+- **1 January, 01:10 UTC, a wrong number:** "our own T-3247 at American Samoa" above is T-2994. Nothing else is changed.

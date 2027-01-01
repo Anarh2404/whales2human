@@ -43,3 +43,5 @@ At American Samoa and Blake Plateau we then looked at as many recordings again, 
 *How to read it: a recording has four pieces of 11 to 20 s in this look, so a whale that clicked at another time is missed. These are counts of recordings, not of whales, and the Line Islands and Tinian are not shown to have none.*
 
 So four regions take part ([again.csv](again.csv), [more.csv](more.csv), [again.txt](again.txt)).
+
+**Correction, the same day, 01:10 UTC.** The first table names 259 groups with calls at American Samoa as evidence for whales, in T-3247. Both are wrong. The page is [T-2994](../../theories/current/deep-callers.md), and its [details](../deep-callers/details.md#a-second-round-off-american-samoa-no-call-to-count) say that none of the 112 "calls" there that were looked at was taken for a call. So our own earlier work had warned us of these knocks. The evidence for whales at American Samoa is only our second look.
