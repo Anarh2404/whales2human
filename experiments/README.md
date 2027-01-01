@@ -74483,3 +74483,5 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 [T-5356 · SB02 audio edges](sb02-pcm/README.md) · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · 0/56 exact overlaps versus 56/56 injected.
 
 [T-5356 · SB02 sample steps](sb02-jump/README.md) · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · 0/112 real joins flagged versus 68/112 half-second omissions.
+
+[T-5490 · Require two explicit True confirmations before retrying a failed pilot setup](w2h50-m27/README.md) · [#5490](https://github.com/DenisSergeevitch/whales2human/pull/5490). The original guard allowed 4/16 retries, including three erroneous string cases. The strict guard allowed only 1/16. Both agreed on 4/4 Boolean pairs, rejected all 7/7 pairs containing None and preserved 3/3 scenarios. <!-- w2h50-M27 -->
