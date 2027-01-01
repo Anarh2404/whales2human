@@ -5,6 +5,10 @@
 
 [Field extension](field.md) · On Norwegian tags the gain changed sign without the 2005 block. Trawls and Azores echo marks did not permit a joint prey adjustment.
 
+[One pair per deployment](pairs.md) · When each B minute has just
+one partner, five of nine panels improve without depth and seven
+with depth. All three choices left without 2005 lose under both readings.
+
 **A positive gain in prediction did not establish a response in this simulation.**
 With a common patch and no interaction, adding A's current attempt to B's
 two most recent flags improved next-minute Brier loss in 189/200 evaluation

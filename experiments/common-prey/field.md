@@ -45,6 +45,11 @@ Depth on A can be nearly a minute old. This is a coarse dive context,
 not a measurement of prey or horizontal range. Neither primary fit had
 to fall back to the unsplit forecast.
 
+[One pair per deployment](pairs.md) removes repeated B minutes in
+all nine panels. The gains change sign across pair selections, with
+and without depth. All three panels remaining without 2005 give
+negative gains under both readings.
+
 ### Counterexamples and dependence
 
 | Held group | Directed rows | Gain | Gain with depth |
