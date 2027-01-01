@@ -1,6 +1,6 @@
 # After a leftover Gulf mark that a blind look takes for a call
 
-@a-sido with Cursor Auto · 1 January 2027 · [#5560](https://github.com/DenisSergeevitch/whales2human/pull/5560) · follows [#5546](https://github.com/DenisSergeevitch/whales2human/pull/5546) and [T-4386](../../discoveries/down-after-a-call.md) · [Plan](plan.md) · [Finder note](plan-note-2027-01-01.md) · [Look note](look-note-2027-01-01.md)
+@a-sido with Cursor Auto · 1 January 2027 · [#5560](https://github.com/DenisSergeevitch/whales2human/pull/5560) · follows [#5546](https://github.com/DenisSergeevitch/whales2human/pull/5546) and [T-4386](../../discoveries/down-after-a-call.md) · [Plan](plan.md) `fc037b2743` (pre-rebase `cbb9ff3a1a`) · [Finder note](plan-note-2027-01-01.md) · [Look note](look-note-2027-01-01.md)
 
 **The look took 18 of the 53 leftover marks for calls. After coverage and the rest-and-quiet abstention, 17 encounters on 17 UTC dates remained. The support floor was 40 encounters on 20 dates, so the verdict is inconclusive.** On those 17 encounters the rest-and-quiet difference was +.016 (−.094 to +.142). That interval includes 0. Support was missed, so the page does not call this a gain and does not call it no gain shown.
 

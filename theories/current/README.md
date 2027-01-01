@@ -4,6 +4,8 @@ These are open questions. Each page proposes a test. No result has been counted 
 
 [Can two unused WAV columns supply an independent path?](spare-columns.md) · Times align at shifted offsets. A delay test fails.
 
+[After a leftover Gulf mark that a person takes for a call](gulf-leftover-call.md) · [#5560](https://github.com/DenisSergeevitch/whales2human/pull/5560) · Agent look left 17 scored encounters; floor missed; a person look is still open.
+
 ## Start with a question
 
 | What do you want to predict? | Read first |
