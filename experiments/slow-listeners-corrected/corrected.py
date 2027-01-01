@@ -14,7 +14,6 @@ import gzip
 import hashlib
 import io
 import json
-import multiprocessing
 import os
 import sys
 import tempfile
@@ -420,10 +419,6 @@ def one_frame(job, mat, up, loss):
     return out
 
 
-def workers():
-    return max(1, min(8, os.cpu_count() or 1))
-
-
 def batches(items, size):
     for i in range(0, len(items), size):
         yield items[i:i + size]
@@ -541,29 +536,27 @@ def prepare(data):
 
 
 def compute(blob, which, data):
-    state = {"which": which, "cal": blob["state"]}
+    _init({"which": which, "cal": blob["state"]})
     out = []
-    ctx = multiprocessing.get_context("spawn")
-    with ctx.Pool(workers(), initializer=_init, initargs=(state,)) as pool:
-        for year in YEARS:
-            print(f"{year} loading", file=sys.stderr, flush=True)
-            groups = load_year(Path(data) / PARQUET[year][0])
-            unknown = sorted(set(groups) - blob["published"]["stamps"][year])
-            if unknown:
-                die(f"{year}: {len(unknown)} release stamps are not in the recording table")
-            absent = len(blob["published"]["stamps"][year] - set(groups))
-            print(f"{year} release omits {absent} recordings", file=sys.stderr, flush=True)
-            jobs = []
-            for rec in blob["published"]["catalogue"][year]:
-                clicks = groups.get(rec["stamp"], empty_clicks())
-                jobs.append({**rec, **clicks, "published": blob["published"]["bouts"].get(rec["name"], [])})
-            del groups
-            done = 0
-            for part in pool.imap_unordered(_run_batch, list(batches(jobs, 20)), chunksize=1):
-                out.extend(part)
-                done += len(part)
-                print(f"{year} {done}/{len(jobs)}", file=sys.stderr, flush=True)
-            del jobs
+    for year in YEARS:
+        print(f"{year} loading", file=sys.stderr, flush=True)
+        groups = load_year(Path(data) / PARQUET[year][0])
+        unknown = sorted(set(groups) - blob["published"]["stamps"][year])
+        if unknown:
+            die(f"{year}: {len(unknown)} release stamps are not in the recording table")
+        absent = len(blob["published"]["stamps"][year] - set(groups))
+        print(f"{year} release omits {absent} recordings", file=sys.stderr, flush=True)
+        jobs = []
+        for rec in blob["published"]["catalogue"][year]:
+            clicks = groups.get(rec["stamp"], empty_clicks())
+            jobs.append({**rec, **clicks, "published": blob["published"]["bouts"].get(rec["name"], [])})
+        del groups
+        done = 0
+        for part in batches(jobs, 20):
+            out.extend(_run_batch(part))
+            done += len(part)
+            print(f"{year} {done}/{len(jobs)}", file=sys.stderr, flush=True)
+        del jobs
     got = Counter(r["year"] for r in out)
     for year, rows in blob["published"]["catalogue"].items():
         if got[year] != len(rows):
