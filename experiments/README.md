@@ -10,6 +10,8 @@
 
 [T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
 
+[T01 · Clock steps](clock-step/README.md) · [#5577](https://github.com/DenisSergeevitch/whales2human/pull/5577) · [Plan](clock-step/plan.md) · [Results](clock-step/results/transition.csv). Review 16/24 sample edits flagged as abrupt and eight ambiguous changes.
+
 [T-2639 · Cross call clocks](cross-clock/README.md) · [#5442](https://github.com/DenisSergeevitch/whales2human/pull/5442) · Piece clocks recovered 23 starts versus one with continuous time.
 
 [T-5278 · Cross A02 pause](cross-pause/README.md) · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · Four +100 µs matches around a 20-minute recorder gap.
