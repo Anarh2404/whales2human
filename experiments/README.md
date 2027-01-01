@@ -884,6 +884,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-5612 Four counts off Monterey on 2023 to 2026, and a calendar since 2015
+
+[Page](monterey-2026/README.md), [rules](monterey-2026/plan.md), [every date](monterey-2026/every-day.csv), [every train](monterey-2026/trains.csv.gz). In `experiments/monterey-2026`, with numpy, pandas, scipy and numba, without sound: `python3 replay.py days`, `pace`, `lengths` and `stay` give the lines of `days.txt`, `pace.txt`, `lengths.txt` and `stay.txt`. The last takes four minutes, the others seconds. `python3 months.py` draws the picture and gives `months.txt`, with matplotlib.
+
 ## T-5152 At the entrance of the Gulf of Maine pulse spacings of 4.3 ms and more in the clicks of sperm whales are shorter from August to October, in three seasons
 
 [Page](gulf-sizes/README.md), [plan](gulf-sizes/plan.md), [second plan](gulf-sizes/plan-inside.md), [104 measured sperm whales](gulf-sizes/catches.csv). In `experiments/gulf-sizes`, with numpy and pandas: `python3 -B sizes.py count` gives the count in five seconds, expect "BY THE PLAN: shorter from August to October".

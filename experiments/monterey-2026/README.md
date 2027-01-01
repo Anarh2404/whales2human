@@ -1,6 +1,6 @@
 # Sperm whales off Monterey: the calendar goes on to December 2026, and four questions were counted once
 
-31 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The rules](plan.md) were public before the count.
+31 December 2026, @lemonleks, [#5612](https://github.com/DenisSergeevitch/whales2human/pull/5612). [The rules](plan.md) were public before the count.
 
 **A hydrophone 891 m deep off Monterey, California, hears sperm whales. A study counted the days with whales up to 2022 ([Oestreich and others 2024](https://doi.org/10.1186/s40462-024-00500-x)). We went on with the same settings of the same detector: 1,159 more days, to 1 December 2026, 630 of them with whales. From October 2025 to January 2026, on a third hydrophone, it was 115 of 123 days. The best four months in a row on the first two had 91 of 117.**
 
