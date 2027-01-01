@@ -32,3 +32,16 @@ def calibrate(folder):
         print('cal', name, 'max single', votes.sum(axis=0).max(),
               'union', votes.any(axis=(1, 2)).sum())
     return cut
+
+
+def matrix(votes, key):
+    print('panel-arm label phase n F0 F1 F2 F3 R')
+    for cell, mask in cells(key):
+        for label, m, side in [('background', mask, 0), ('weak', mask & (key['index'] % 2 == 0), 1),
+                               ('strong', mask & (key['index'] % 2 == 1), 1)]:
+            v = votes[m, side]
+            for k in range(4):
+                print(cell, label, k, len(v), *v[:, k].sum(axis=0))
+            count = v.sum(axis=(1, 2))
+            print(cell, label, 'votes >= 1 2 5 10 15 20',
+                  *[(count >= k).sum() for k in (1, 2, 5, 10, 15, 20)])
