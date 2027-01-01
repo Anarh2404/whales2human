@@ -7,6 +7,15 @@ It lost even to the history model when predicting only the wearer.
 This is a forecast of the length of a marked series already starting.
 It cannot predict whether or when the other whale will start.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [every click listed once](../../experiments/s19a-rows/README.md)
+the two are level on the later dates (.04541 against .04537), and with
+the joined codas cut apart too the update is ahead (.04541 against
+.03690). On the development dates it now saves 5.0% (6.4%). On the later
+dates it saves 4.2% (2.9%), still short of 5%, and it still loses to
+history for the wearer alone. Retired as before.
+
 ## A strong comparison that looks ahead
 
 [@RenatBogdanov's analysis in #117](https://github.com/DenisSergeevitch/whales2human/pull/117#issuecomment-7889797599)
@@ -132,3 +141,27 @@ uses three earlier openings and predicts click counts on overlapping dates.
 [T-88](third-click.md) forecasts the third click after B’s second.
 [Replay](../../experiments/README.md#duration-at-onset) ·
 [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151)
+
+## Can the choice of ending rescue the forecast?
+
+**No, for the two annotations and fixed development forecasts.**
+[@aumkara’s #1234](https://github.com/DenisSergeevitch/whales2human/pull/1234)
+[matched all 554 targets](../../experiments/duration-boundaries.md)
+to the same recorder in [S01](../../SOURCES.md#s01-dominica-dialogues).
+Twelve marked durations differ from [S19A](../../SOURCES.md#s19a-retagged-deployment).
+Giving each date equal weight, every one of the 4,096 ways to choose
+an ending per target improves on history, but only by 0.84–4.36%.
+Even the best falls short of 5%.
+
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [every click listed once](../../experiments/s19a-rows/README.md)
+the best choice saves 6.7%, and half of the choices reach 5%. That does
+not rescue the forecast, which fails on the later dates.
+
+One target illustrates why the calculation holds history fixed.
+The [extra 6.95 s interval](hidden-turns.md) on S01 line 3514 would
+put the previous call’s end 2.375 s **after** the start on S19A
+line 3610. The original forecast uses the shorter duration on line
+3608 and passes the 400 ms check. Rebuilding eligibility or fitting
+new models could change the bound. The transfer result stands.

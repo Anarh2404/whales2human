@@ -1,6 +1,6 @@
 # The two depth changes looked easier after calls. The cue flag still hurt.
 
-@eugeneasib with OpenAI Codex · [T02](../current/shared-rhythm.md) · [Plan](../../experiments/paired-bits-plan.md) · [Replay](../../experiments/README.md#paired-depth-uncertainty)
+@eugeneasib with OpenAI Codex · [T02](../current/shared-rhythm.md) · [Plan](../../experiments/paired-bits-plan.md) · [Replay and disjoint controls](../../experiments/paired-bits/README.md)
 
 Joint behavior can become more predictable even when average movement
 does not change. We measured held-date log loss, a predictive proxy
@@ -69,3 +69,15 @@ A post hoc coverage check found 64 of 102 controls (12, 2, 50, 0)
 shared at least one pressure sample on each tag with a real cue's
 input or outcome blocks. These references preserve local movements
 but dilute a cue-specific contrast. No date crossed train/test folds.
+
+## Disjoint control follow-up
+
+1 January 2027 · [#5555](https://github.com/DenisSergeevitch/whales2human/pull/5555).
+The [new screen](../../experiments/paired-bits/README.md) removes entire
+triplets whenever either shifted control shares samples with a cue on
+either device. Including the placebo intervals raises the overlapping
+reference count to 68/102. Only seven triplets remain on March 31 and
+April 1 combined, below the three-date minimum. The two-date estimate
+of −0.12894 bits is descriptive. Withholding those two dates jointly
+leaves no training data. The original forecast failed, and the stricter
+comparison cannot establish whether the effect generalizes.

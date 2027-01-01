@@ -12,6 +12,19 @@ descent. **Inconclusive.** No date offered both speeds of call after
 screening. The [caller result](../../discoveries/dive.md) stands and
 [the recipient question](dive-intention.md) stays open.
 
+[Time and direction with the original credits](../../experiments/descent-dates/links.md) allow
+at most four comparisons, all on 31 March, even with 25 additional
+directed links from [T-3074](../../tools/coda-pairs.md). [Excluding both
+disputed calls](../../experiments/descent-dates/links.md#does-a-disputed-caller-change-the-maximum)
+leaves that limit unchanged. The movement screens still leave zero. For new recordings, [check how often a tied
+day blocks the comparison](../../experiments/descent-dates/README.md).
+
+[Allowing either wearer on disputed links](../../experiments/descent-dates/roles.md)
+could raise the timing maximum to 18 pairs on three dates. Both possible
+comparisons on 19 March require the same fast call, 1350/1501. With
+its original role and outcome that date could at best tie. This is a
+post hoc restriction on the test. No new movement match is claimed.
+
 ## One revealing pair
 
 [W02](../../discoveries/dive.md#the-five-trips-that-matter-most) includes a
@@ -75,6 +88,10 @@ dates or training fits enter the test.
 | 2015-03-19 · 078a/c | 11 | 0/1 | 0/3 | 0/1 | — |
 | 2015-03-31 · 090a/b | 188 | 24/24 | 4/48 | — | 0/4 |
 | Total runs / openings | 273 | 24/25 | 4/72 | 0/1 | 0/5 |
+
+A [source-label audit](paired-descent-sources.md) found the same sole
+wearer credit for all six forecasts in the S19A annotation export.
+Both exports reuse the same recordings.
 
 The only eligible fast prediction, rows **1350/1501**, was a false alarm.
 [PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2) examined
