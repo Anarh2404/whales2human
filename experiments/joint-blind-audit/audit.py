@@ -161,3 +161,34 @@ def review(votes, key):
         assert np.array_equal(*key['index'][m].reshape(2, -1))
         print(p, 'group', *budget(int(d.any(axis=(0, 2)).sum()),
                                   int(d[:, :, 1].any(axis=0).sum())))
+
+
+def stress(x):
+    print('arm gaps Free Double', *['%.8f' % g for g in
+          excess(x)[2].reshape(2, 2).mean(axis=0)])
+    for h, sub in enumerate(np.array_split(x, 2, axis=1)):
+        print('index half', h+1, sub.shape[1], '%.8f' % excess(sub)[2].mean())
+    for i, label in enumerate(MODELS):
+        print('without', label, '%.8f' % excess(x[:, :, np.arange(20) % 5 != i])[2].mean())
+
+
+def run(folder):
+    cut = calibrate(folder)
+    for name in ('dev', 'check'):
+        print(name)
+        p, alt, key = load(folder, name)
+        votes = p > cut
+        matrix(votes, key)
+        switches(votes, alt, key)
+        for parity in (0, 1):
+            x = panel(votes, key, parity)
+            gap = evaluate(x, parity)
+            if name == 'check' and parity == 0:
+                decision(x, gap)
+                controls(x)
+                stress(x)
+        review(votes, key)
+
+
+if __name__ == '__main__':
+    run(Path(sys.argv[1]))
