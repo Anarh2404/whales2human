@@ -841,6 +841,22 @@ def _id_array(values):
     return np.array(sorted(values), dtype=np.int16)
 
 
+def whale_bearings(whale_rows):
+    out = defaultdict(list)
+    for row in whale_rows:
+        out[row["recording"]].append(float(row["bearing"]))
+    return out
+
+
+def centres_without(heard, whale_bearing):
+    """Centres with no whale row of that recording within 6 degrees. Not an outcome."""
+    missing = 0
+    for centre, _times in heard:
+        if not any(apart(centre, bearing) <= LISTENER_MATCH for bearing in whale_bearing):
+            missing += 1
+    return missing
+
+
 def process_deployment(job):
     try:
         return _process_deployment(job)

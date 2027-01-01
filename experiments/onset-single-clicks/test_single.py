@@ -398,6 +398,15 @@ class Callers(unittest.TestCase):
             10.0, 10.0, -179.0, np.array([], dtype=np.int16))
         self.assertEqual(found, 1)
 
+    def test_centre_with_no_whale_row(self):
+        heard = [(0.0, []), (20.0, [])]
+        self.assertEqual(single.centres_without(heard, [6.0]), 1)
+        self.assertEqual(single.centres_without(heard, [6.01]), 2)
+        self.assertEqual(single.whale_bearings([
+            {"recording": "a", "bearing": "1.5"},
+            {"recording": "a", "bearing": "-2"},
+        ]), {"a": [1.5, -2.0]})
+
     def test_dropped_row_blocks_the_next_beginning(self):
         dropped = (100.0, 120.0, 5.0, 0)
         blocked = (150.0, 170.0, 5.0, 1)
