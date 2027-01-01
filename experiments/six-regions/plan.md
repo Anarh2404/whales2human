@@ -56,3 +56,4 @@ Each step has its own verdict. No step is dropped and none makes up for another.
 ## Notes after the plan was locked
 
 - **1 January, 01:10 UTC, a wrong number:** "our own T-3247 at American Samoa" above is T-2994. Nothing else is changed.
+- **1 January, 02:03 UTC, before any count:** the program for the two numbers of the ground stopped, because our table of recorders has no column `hydrophone`. [places_six.py](places_six.py) now gives the name of the deployment there. It is only printed and enters no number.
