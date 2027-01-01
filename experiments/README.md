@@ -8139,6 +8139,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2303 · Shorter peak exclusion did not reliably improve assignment](id-namespacing.md)
 
+[T-5484 · Does the Norway band advantage carry to May?](../theories/failed/may-marks.md) · [Plan](may-marks/plan.md) · [Replay](../theories/failed/may-marks.md#replay) · [Results](may-marks/results.txt) · [#5484](https://github.com/DenisSergeevitch/whales2human/pull/5484)
+
 [T-2286 · Local contrast did not consistently recover more quiet marks](id-slotreview.md)
 
 [T-2259 · One completeness model missed the prevalence benchmark on a stereo tag](id-eighthtag.md)
@@ -8169,6 +8171,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2247 · Incomplete peak sets accompanied every lost correct grouping](id-detecttransfer.md)
 
+[T-5487 · Do narrow peaks usually come later on shared May marks?](../theories/failed/may-offsets.md) · [Plan](may-offsets/plan.md) · [Replay](../theories/failed/may-offsets.md#replay) · [Results](may-offsets/results.txt) · [#5487](https://github.com/DenisSergeevitch/whales2human/pull/5487)
+
 [T-2248 · Removing windows with extra worksheet marks did not restore peak recovery](id-markcompetition.md)
 
 [T-2262 · The largest height gap often recovered the count but overcounted Remote](id-gapcount.md)
@@ -8187,6 +8191,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2254 · Reviewing the weakest peak found more mismatches than recurring waveform shape](id-detectionreview.md)
 
+[T-5489 · Do earlier narrow peaks carry over to Norway?](../theories/failed/norway-offsets.md) · [Plan](norway-offsets/plan.md) · [Replay](../theories/failed/norway-offsets.md#replay) · [Results](norway-offsets/results.txt) · [#5489](https://github.com/DenisSergeevitch/whales2human/pull/5489)
+
 [T-2269 · File centering improved peak contrast transfer but lost to gap alone on Remote](id-filecontrast.md)
 
 [T-2287 · Relative height lost to absolute height at the same peak budget](id-quietbudget.md)
@@ -8202,6 +8208,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2302 · A balanced lag split did not transfer consistently across panels](id-namesupport.md)
 
 [T-2253 · Weakest peak screening retained more inexact worksheet groups](id-controlgate.md)
+
+[T-5486 · Did the narrower band catch up on the same marks?](../theories/current/may-timing.md) · [Plan](may-timing/plan.md) · [Replay](../theories/current/may-timing.md#replay) · [Results](may-timing/results.txt) · [#5486](https://github.com/DenisSergeevitch/whales2human/pull/5486)
 
 [T-2213 · Candidate margins improved ranking but fell short of the shared fit](id-cohortnorm.md)
 
@@ -8243,6 +8251,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2249 · Normalizing peak height by preceding energy lost 25 correct Remote groupings](id-peakcontrast.md)
 
+[T-5482 · Do closer picks restore timing matches?](../theories/failed/hydro-spacing.md) · [Plan](hydro-spacing/plan.md) · [Replay](../theories/failed/hydro-spacing.md#replay) · [Results](hydro-spacing/results.txt) · [#5482](https://github.com/DenisSergeevitch/whales2human/pull/5482)
+
 [T-2227 · Independent recording eligibility left 14 false links in 36 missing cases](id-ipiprospect.md)
 
 [T-2218 · Second choices recovered 44 misses but lost their advantage without February 1](id-shortlist.md)
@@ -8264,6 +8274,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2271 · Agreement between two time grids lost matches at equal review volume](id-gridconsensus.md)
 
 [T-2250 · A forced search proposed splits in 162 of 388 unmarked Remote intervals](id-emptysearch.md)
+
+[T-5483 · Which band recovers more human marks in Norway?](../theories/failed/norway-marks.md) · [Plan](norway-marks/plan.md) · [Replay](../theories/failed/norway-marks.md#replay) · [Results](norway-marks/results.txt) · [#5483](https://github.com/DenisSergeevitch/whales2human/pull/5483)
 
 [T-2200 · Removing the query rhythm from the catalogue](id-typehold.md)
 
@@ -67303,6 +67315,16 @@ python3 -IB experiments/blake-fronts/verify.py --mode eligible --audio /data/FLA
 python3 -IB experiments/blake-fronts/reflections.py /data/FLACs
 ```
 
+## T-5488 · Does an inverted return 11 ms later identify a second source?
+
+[Result](../theories/current/blake-eleven.md) · [Plan](blake-eleven/plan.md) · [Inputs and replay](blake-eleven/README.md) · [#5488](https://github.com/DenisSergeevitch/whales2human/pull/5488). With NumPy expect joint counts of 13/13, 0/8, 13/13 and 1/8. The second command needs two local NOAA recordings, SciPy and SoundFile. The optional third checks the water column against the original cast.
+
+```sh
+python3 -IB experiments/blake-eleven/check.py
+python3 -IB experiments/blake-eleven/pressure.py /data/FLACs
+python3 -IB experiments/blake-eleven/check.py --cast /data/ctd.tar.gz
+```
+
 ## T-4097 How many source labels should we check?
 
 [Result](../theories/current/role-audit.md) · [Plan](role-audit/plan.md) · [Proof](role-audit/bounds.md) · [Source replay and blind panel](role-audit/README.md). From the root, Python 3.12 standard library only for the graph.
@@ -74869,4 +74891,33 @@ python3 -IB experiments/rise-clock/test.py
 python3 -IB experiments/rise-clock/forecast.py "$D" | diff -u experiments/rise-clock/results.txt -
 python3 -IB experiments/rise-clock/audit.py "$D" experiments/rise-clock/results.txt | diff -u experiments/rise-clock/audit.txt -
 ```
+
+## The opening gap at click two, over every coda
+
+[T-5076 · every coda at click two](opening-gap-all-starts/README.md) · [#5491](https://github.com/DenisSergeevitch/whales2human/pull/5491) · [Plan](opening-gap-all-starts/plan.md). `$D` holds `S01/`, `S02/`, `S03/`, `S782M/` and `S19A/` with the files of [inputs.sha256](opening-gap-all-starts/inputs.sha256). Standard library only.
+
+```bash
+python3 -I experiments/opening-gap-all-starts/score.py --self-test
+python3 -I experiments/opening-gap-all-starts/score.py --data-dir "$D"
+python3 -I experiments/opening-gap-all-starts/check.py --self-test
+python3 -I experiments/opening-gap-all-starts/check.py --data-dir "$D"
+python3 -I experiments/first-gap-duration-predictability/render_docs.py --check
+```
+
+Expect `SELF-TEST PASS`, `holds: pooled skill +0.1907` with `9/12 groups, median +0.0703, beats tempo: True`, `CHECK SELF-TEST PASS`, `CHECK PASS` and `RENDER_DOCS CHECK PASS`.
+
+## Two coda-timing claims on old Watkins recordings
+
+[Result](watkins-opening-gap-test/README.md) · [Plan](watkins-opening-gap-test/plan.md) · [#5492](https://github.com/DenisSergeevitch/whales2human/pull/5492). One test of T-5076 and T-5002. Put [S19 IDcall v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) (SHA-256 `9386f61b…`) outside the checkout as `$D/IDcallR_SpermWhaleCodas.csv`. Standard library only. `results.json` was made with Python 3.14.3; another version may differ in the last digits, and `check.py` compares with a tolerance.
+
+```bash
+E=experiments/watkins-opening-gap-test
+python3 -I $E/score.py --self-test
+python3 -I $E/check.py --self-test
+python3 -I $E/power.py
+python3 -I $E/score.py "$D/IDcallR_SpermWhaleCodas.csv" | diff - $E/results.json
+python3 -I $E/check.py "$D/IDcallR_SpermWhaleCodas.csv"
+```
+
+Expect two `self-test passed (invented rows only)` lines with one `match:` line before the second, the power table, no output from `diff`, and `match: 1542 codas, 14 dates, T-5076 PASS, T-5002 FAIL`.
 

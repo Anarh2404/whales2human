@@ -6197,6 +6197,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023). No discovery changed. [Who dives first](theories/current/dive-order.md): one named whale went first in 44 of 49 joint dives, and without her and the year 2015 no order is left (51.3%, p .41). A habit, no evidence that one whale follows another. The page also compares camera and tag clocks on ten days. No progress check moves.*
 
 2026-12-29 · @ivanbaluta · [#4623](https://github.com/DenisSergeevitch/whales2human/pull/4623) · No discovery changed. The [26 March diagnostic](experiments/march-clock/README.md) recovered the camera clock without the target dive but the other three launches did not select a recorder clock. No caller or progress change.
+
+2027-01-01 · @ivanbaluta · [#5482](https://github.com/DenisSergeevitch/whales2human/pull/5482) · No discovery changed. [T-5482 · Do closer picks restore timing matches?](theories/failed/hydro-spacing.md) found fewer matches under shorter spacing in all four primary comparisons. Reused recordings measure agreement between devices.
 *Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
 
 *Reviewed 2026-12-24 in [#2737](https://github.com/DenisSergeevitch/whales2human/pull/2737). No discovery changed. The pages on [the pause](theories/current/pause-summary.md) and on [joint starts](theories/current/joining-summary.md) now carry what later checks found: two ranges that include 1, two looks off Hawaii, and starts too close together for simulated whales that only answer. They have no new result.*
@@ -7017,6 +7019,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-29 · @ivanbaluta · [#4639](https://github.com/DenisSergeevitch/whales2human/pull/4639) · No discovery changed. [A one-click shift after calibration](experiments/trained-shift/README.md) reproduced the trained result. Both starts met the parent order criteria on the matched subset. Individual choices depended on reversal and the five-point magnetic criterion failed at both starts. Same recordings, no progress change.
 
+2027-01-01 · @ivanbaluta · [#5486](https://github.com/DenisSergeevitch/whales2human/pull/5486) · No discovery changed. [T-5486 · Did the narrower band catch up on the same marks?](theories/current/may-timing.md) depends on one file on May 23. This scoring diagnostic leaves the 2 ms failure intact.
+
 2026-12-30 · @ivanbaluta · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · No discovery changed. [T-2648 · Estimating the mean of four seconds of noise](theories/current/noise-mean.md) accounted for 80% of a synthetic calibration shortfall at 0.7. No test of a sensor forecast, caller or listener.
 
 2026-12-31 · @ivanbaluta · [#5211](https://github.com/DenisSergeevitch/whales2human/pull/5211) · No discovery changed. [T-2648 · Shifting only the oldest thirty seconds](theories/current/stale-mean.md) found a cost to stale history in simulated noise. No field, click or listener test.
@@ -7304,6 +7308,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 2026-12-31 · @wargoblin with OpenAI Codex · [#5358](https://github.com/DenisSergeevitch/whales2human/pull/5358) · No discovery changed. [T-5358 · Outside rhythm and a change of form](theories/current/form-switch.md) retires one update on reused annotations and bounds the power of a particular conditional switch test. Neither settles a listener response.
 
 2026-12-31 · @wargoblin with OpenAI Codex · [#5438](https://github.com/DenisSergeevitch/whales2human/pull/5438) · No discovery changed. [T-5438 · Two arrivals in one peak](theories/current/blake-fronts.md) checks 29 overlapping arrivals in one reused deployment. Fitted echoes also pass. No individual or listener assignment follows and the distance calibration is not retested.
+
+2027-01-01 · @wargoblin with OpenAI Codex · [#5488](https://github.com/DenisSergeevitch/whales2human/pull/5488) · No discovery changed. [T-5488 · One inverted return, two explanations](theories/current/blake-eleven.md) gives two timing fits for one reused Blake minute. Both extrapolate poorly. There is no independent source count or listener assignment.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3793](https://github.com/DenisSergeevitch/whales2human/pull/3793) · No discovery changed. [T-3793](theories/current/answer-budget.md) bounds synthetic tests using published block sizes only. No answers observed. No progress change.
 2026-12-25 · @NikitaZhidkov · [#2811](https://github.com/DenisSergeevitch/whales2human/pull/2811) · No discovery changed and the progress bar is unchanged. [Plan first](experiments/plan-first/README.md) is about our records: in 95% of 2,652 studies the plan's commit comes before the result's, undecided by its own planned rule. In a sample of 98, plan and result reached GitHub in one push in a third. No published result is judged by it.
@@ -8886,6 +8892,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4627](https://github.com/DenisSergeevitch/whales2human/pull/4627) · No discovery changed. [The second train](experiments/second-run/README.md) also lost to reversal at start 1 and passed at start 2. This repeats a change within one descent using an untrained score. The multi-date result and progress stay unchanged.
 
+2027-01-01 · @ivanbaluta · [#5487](https://github.com/DenisSergeevitch/whales2human/pull/5487) · No discovery changed. [T-5487 · Do narrow peaks usually come later on shared May marks?](theories/failed/may-offsets.md) failed on both dates. This comparison measures peak placement on reused marks. No physical delay inferred.
+
 2026-12-30 · @ivanbaluta · [#5155](https://github.com/DenisSergeevitch/whales2human/pull/5155) · No discovery changed. [T-2648 · Borrowing a noise mean](theories/current/noise-borrow.md) improved correlation estimates in a stable synthetic setting at 0.7. No downstream sensor or animal response test.
 
 2026-12-31 · @ivanbaluta · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · No discovery changed. [T-2648 · Retesting the fixed window rule](theories/current/window-retest.md) found a small reduction in simulated correlation error. No click detection or listener test.
@@ -8923,6 +8931,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @ivanbaluta · [#4296](https://github.com/DenisSergeevitch/whales2human/pull/4296) · No discovery changed. [Fitting offsets to mixed lists](theories/failed/mixed-offsets.md) recovered 17/96 imposed errors within 100 ms on three reused dates. This tests a calibration procedure and leaves the T-2648 timing result and progress checks intact.
 
 2026-12-29 · @ivanbaluta · [#4628](https://github.com/DenisSergeevitch/whales2human/pull/4628) · No discovery changed. [Moving the reversal](experiments/one-click-shift/README.md) changed more decisions on seven dates, including on the magnetometer. This exploratory check of an untrained score leaves the trained block comparison and progress unchanged.
+
+2027-01-01 · @ivanbaluta · [#5484](https://github.com/DenisSergeevitch/whales2human/pull/5484) · No discovery changed. [T-5484 · Does the Norway band advantage carry to May?](theories/failed/may-marks.md) found fewer matches with the narrow band on both dates at 2 ms. These previously used worksheets were detector assisted.
 
 2026-12-30 · @ivanbaluta · [#5135](https://github.com/DenisSergeevitch/whales2human/pull/5135) · No discovery changed. [Forecasting with correlated noise](theories/current/noise-covariance.md) compared two covariance assumptions on synthetic records. No source or listener evidence changed. No progress check passed.
 
@@ -9091,6 +9101,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @weals-theater · [#4954](https://github.com/DenisSergeevitch/whales2human/pull/4954) · [T-4954](experiments/hourly-gaps/README.md) · No discovery changed. Search marks on one deployment exclude a specified recurring interruption at a required window. A separate test could not predict even planted interruptions. No verified recorder event, new coda or evidence of silence.
 
 2026-12-29 · @ivanbaluta · [#4640](https://github.com/DenisSergeevitch/whales2human/pull/4640) · No discovery changed. [Pairing the two scores](experiments/score-pairs/README.md) did not support more trained switches across dates or wearers. The extra threshold changed the comparison. Reused recordings, no progress change.
+
+2027-01-01 · @ivanbaluta · [#5489](https://github.com/DenisSergeevitch/whales2human/pull/5489) · No discovery changed. [T-5489 · Do earlier narrow peaks carry over to Norway?](theories/failed/norway-offsets.md) failed on 139 shared marks in one reused recording. No universal timing correction follows.
 2026-12-28 · @weals-theater · [#4283](https://github.com/DenisSergeevitch/whales2human/pull/4283) · [T-4283](experiments/delay-order/README.md) · No discovery changed. The fixed-list excess survives the planned timing allowance. A smaller label-error margin under uncertain order cannot establish actual error rates or the order of emitted calls.
 2026-12-28 · @weals-theater · [#4286](https://github.com/DenisSergeevitch/whales2human/pull/4286) · [T-4286](experiments/hidden-intervals/README.md) · No discovery changed. The 14 and 20 requirements constrain hypothetical omission-only repairs on reused lists. They do not show that such runs were missed or that whales took turns.
 2026-12-28 · @weals-theater · [#4299](https://github.com/DenisSergeevitch/whales2human/pull/4299) · [T-4299](experiments/shared-script/README.md) · No discovery changed. The local role correspondence fails under pure renaming on three reused dates. Pooling, changing maps and mistaken links remain possible. Neither true alternation nor a listener response is identified.
@@ -9180,6 +9192,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @SeiOkami with Codex · [#4752](https://github.com/DenisSergeevitch/whales2human/pull/4752) · No discovery changed. In the [four-click replay](experiments/idcall-opening-group/README.md), same-group donor history missed the threshold against other groups on 338 matched calls in eight reused catalogue components.
 
 2026-12-29 · @ivanbaluta · [#4914](https://github.com/DenisSergeevitch/whales2human/pull/4914) · No discovery changed. [Isolated late pulse reads](theories/failed/pulse-neighbors.md) failed to preserve the positive per-mark contrast at 10 Hz after second differences. The effect of neighbors changed sign at 12.5 Hz. No field inference.
+
+2027-01-01 · @ivanbaluta · [#5483](https://github.com/DenisSergeevitch/whales2human/pull/5483) · No discovery changed. [T-5483 · Which band recovers more human marks in Norway?](theories/failed/norway-marks.md) found 35 fewer matches for the wider band at equal budget on a single reused clip. No independent listener outcome.
 
 2026-12-30 · @ivanbaluta · [#5101](https://github.com/DenisSergeevitch/whales2human/pull/5101) · No discovery changed. [Two short gaps](theories/current/short-triplets.md) guaranteed both artificial neighbors reached the original window. The closer pulse prediction remained unresolved. No field evidence or progress check changed.
 
@@ -9748,5 +9762,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2027-01-01 · @lebedevilya with an AI agent · [#5467](https://github.com/DenisSergeevitch/whales2human/pull/5467) · No discovery changed. The [T-4561 page](theories/current/clan-acoustic-packing.md#correction-2027-01-01-expansion-is-not-robust) now says its `EXPANSION` is not robust, as @antonakulov's [T-5203](experiments/clan-packing-resolution-dates/results.md) showed: +0.6786 (p .1095) with coarse rows out and days matched. T-4561 was never in the discovery table or the progress bar. No new analysis.
 
 2027-01-01 · @khakhulin with OpenAI Codex · [#5480](https://github.com/DenisSergeevitch/whales2human/pull/5480) · No discovery changed. [T-5480](theories/failed/rise-clock.md) found higher rise forecast error with a recent other label on six reused dates. The comparison cannot establish hearing or rule out a response.
+
+2027-01-01 · @lebedevilya with an AI agent · [#5491](https://github.com/DenisSergeevitch/whales2human/pull/5491) · No discovery changed. T-5076 [every coda at click two](experiments/opening-gap-all-starts/README.md): by its plan the first gap forecasts the time left better than the training mean (pooled skill 0.191, 9 of 12 cohorts), worse for codas of 2 and 3 clicks as described after scoring. Reused catalogues and a retrospective row, so the progress bar is unchanged.
+
+2027-01-01 · @lebedevilya with an AI agent · [#5492](https://github.com/DenisSergeevitch/whales2human/pull/5492) · No discovery changed. [One fixed test](experiments/watkins-opening-gap-test/README.md) on Caribbean codas of 1981 to 1995: T-5076 passed and T-5002 was not shown. The recordings come from the same sea as S01, the T-5002 half was not blind, and coda types were not separated, so the README discovery table and the progress bar are left as they are.
 
 2027-01-01 · @lemonleks · [#5558](https://github.com/DenisSergeevitch/whales2human/pull/5558) · No discovery changed and the progress bar is unchanged. [The page on the false samples in OOI's hydrophone files](experiments/ooi-false-samples/README.md) is corrected: OOI's developer is told, and the daily spectrograms have the lines on all 15 days, not on the one that we had looked at.
