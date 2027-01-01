@@ -89,22 +89,25 @@ def spacing(C):
     """odd against even clicks; then the same inside each half of the train in time"""
     h=len(C)//2; m=[norm(C[::2].mean(0)),norm(C[1::2].mean(0))]
     return peak(*m),[peak(norm(c[::2].mean(0)),norm(c[1::2].mean(0))) for c in (C[:h],C[h:])],m
-def read(x):
-    y=band(x); q,s,noise=clicks(y); t=q*2e-4+1e-4; out=dict(seconds=len(x)/FS,n=len(q),noise=noise,trains=[])
+def chains(q,s):
+    """steps 2 and 3 of plan.md: trains from clicks (bins of 0.2 ms, dB above the noise)"""
+    t=q*2e-4+1e-4; out=[]; used=np.zeros(len(q),np.bool_); s=s.astype(np.float64)
     if len(q)<14 or len(q)>4000: return out
-    used=np.zeros(len(q),np.bool_); s=s.astype(np.float64)
     for _ in range(8):
         c,top=best_chain(t,s,used)
         if len(c)<14: break
         used[c]=True; g=np.diff(t[c]); med=np.median(g); one=g[g<1.5*med]; pace=float(np.median(one))
         jit=float(np.median(np.abs(np.diff(np.log(one))))) if len(one)>3 else 9.
-        r=dict(t=t[c].astype(np.float32),a=s[c].astype(np.float32),pace=pace,jit=jit,double=float((g>=1.5*med).mean()))
-        r['counts']=len(c)>=25 and jit<0.045 and pace<1.2
+        out.append(dict(c=c,t=t[c],a=s[c].astype(np.float32),pace=pace,jit=jit,double=float((g>=1.5*med).mean()),counts=len(c)>=25 and jit<0.045 and pace<1.2))
+    return out
+def read(x):
+    y=band(x); q,s,noise=clicks(y); out=dict(seconds=len(x)/FS,n=len(q),noise=noise,q=q.astype(np.int32),s=s.astype(np.float32),trains=chains(q,s))
+    for r in out['trains']:
+        c=r.pop('c')
         if r['counts']:
             Z=windows(y,q[c])
             if len(Z)>=14:
                 r['r1'],r['r1h'],m=spacing(echoes(Z,.5,4000,24000)); r['r2']=spacing(echoes(Z,0,3000,30000))[0]; r['prof']=np.stack(m).astype(np.float16)
-                S=np.abs(F.rfft(Z,NF,axis=1))**2; S=S.mean(0); r['centre']=float((S*_f).sum()/S.sum())
-        out['trains'].append(r)
+                S=(np.abs(F.rfft(Z,NF,axis=1))**2).mean(0); r['centre']=float((S*_f).sum()/S.sum())
     return out
 def decode(b): return sf.read(io.BytesIO(b),dtype='float32')[0]
