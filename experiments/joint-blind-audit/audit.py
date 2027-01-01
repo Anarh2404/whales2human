@@ -141,3 +141,23 @@ def budget(n, missed):
     prob = ['%.6f' % (1 - comb(n - missed, k) / comb(n, k)) if k <= n else '-'
             for k in (1, 5, 10, 25)]
     return n, missed, *prob, need
+
+
+def review(votes, key):
+    count = votes.sum(axis=(2, 3))
+    negative = count == 0
+    print('census: background, target counts within negative / mixed / positive')
+    for name, mask in cells(key):
+        print(name, *[int(q[mask, side].sum()) for q in
+                       (negative, (count > 0) & (count < 20), count == 20) for side in range(2)])
+    print('budget: units missed P1 P5 P10 P25 first95')
+    for name, mask in cells(key):
+        b, t = map(int, negative[mask].sum(axis=0))
+        for ratio in (1, 19):
+            print(name, ratio, *budget(b * ratio + t, t))
+    for p in 'NV':
+        m = key['panel'] == p
+        d = negative[m].reshape(2, -1, 2)
+        assert np.array_equal(*key['index'][m].reshape(2, -1))
+        print(p, 'group', *budget(int(d.any(axis=(0, 2)).sum()),
+                                  int(d[:, :, 1].any(axis=0).sum())))
