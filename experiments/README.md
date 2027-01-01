@@ -74483,3 +74483,14 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 [T-5356 · SB02 audio edges](sb02-pcm/README.md) · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · 0/56 exact overlaps versus 56/56 injected.
 
 [T-5356 · SB02 sample steps](sb02-jump/README.md) · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · 0/112 real joins flagged versus 68/112 half-second omissions.
+
+## T-3340 · repeated Mediterranean codas in 23 more studies
+
+[Result](mediterranean-repeats-pooled/README.md) · [plan](mediterranean-repeats-pooled/plan.md). Python 3.11 or later with numpy and scipy. No data file is needed for the two self-tests:
+
+```bash
+python3 -I experiments/mediterranean-repeats-pooled/pooled.py test
+python3 -I experiments/mediterranean-repeats-pooled/check.py test
+```
+
+Expect `PASS: 33 rows of the plan, copies of invented rows, the trigger, 72 commands of 23 folders` and `PASS: rows left out, the answered hash, 23 main programs`. The run on the five source files takes about three hours and is described [there](mediterranean-repeats-pooled/README.md#repeat-it).
