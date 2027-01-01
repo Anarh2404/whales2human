@@ -56,6 +56,17 @@ class Overlap(unittest.TestCase):
                 self.assertEqual(ao.ticks(stamp, "ISO"), expected)
                 self.assertEqual(ao.ticks(decimal, "decimal"), expected)
 
+    def test_invalid_zone_fields_cannot_move_a_boundary(self):
+        for suffix in ("", ".0", ".0000009"):
+            stamp = "1970-01-01T00:00:00" + suffix
+            for sign in ("+", "-"):
+                for bad in ("00:60", "00:00:60", "0061", "000099", "24:00"):
+                    with self.subTest(stamp=stamp, offset=sign + bad), self.assertRaises(ao.Fault):
+                        ao.ticks(stamp + sign + bad, "offset")
+                expected = (1 if sign == "-" else -1) * 3599 * ao.TICKS
+                self.assertEqual(ao.ticks(stamp + sign + "00:59:59", "offset"),
+                                 expected + int(suffix == ".0000009"))
+
     def test_a_short_look_inside_the_target(self):
         out = self.text([f"A,{DAY}15:20:09.058Z,{DAY}15:21:09.058Z,search,planned,,x"],
                         [f"A,{DAY}15:16:36.807Z,{DAY}15:21:36.807Z,6,2018-06-04,B+1,target"])
