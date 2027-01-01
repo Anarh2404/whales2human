@@ -29,3 +29,9 @@ Report median and largest absolute odd residual within the window,
 and all failures. Test with both unmodified and reversed B.
 Only local acoustic alignment can be assessed. Movement, paths,
 pulse copies, clipping, drift and common noise can all affect timing.
+
+Post hoc stress test, before rerunning · The second clip pair cleared
+the fitting ratio by only 179 versus 2 × 86. Swap the alternating fit
+and test blocks for all 128 comparisons with the same thresholds and
+keep the first pass authoritative. Independently recount the original
+two passes using direct nearest-peak distances and a sorted lag scan.
