@@ -71067,6 +71067,13 @@ Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0441`, exact `p = 
 
 ## After a call, who goes down
 
+**Can a second tag supply the caller's movement?** [T-4413 coverage audit](paired-surface/README.md) · [#5567](https://github.com/DenisSergeevitch/whales2human/pull/5567) · @Billibonk with OpenAI Codex. One candidate in 21 receiver entries, none among the nine surface entries. Use the same `T` and `D` as below, with only 090a/b and 091a/b required from S06.
+
+```sh
+python3 -IB experiments/paired-surface/audit.py "$T" "$D" | cmp - experiments/paired-surface/result.txt
+python3 -IB experiments/paired-surface/recount.py "$T" "$D" | cmp - experiments/paired-surface/result.txt
+```
+
 T-4413. [Result](../theories/failed/who-goes-down.md) · [plan](who-turns/plan.md) · [program](who-turns/turns.py) and [a second one](who-turns/second.py) · recorded [count](who-turns/score.txt) with its [sums at all draws](who-turns/sums.csv) and [figure](who-turns/after-a-call.png), [points of the dives](who-turns/states.txt), [test with exchanged data](who-turns/known.txt), [rehearsal](who-turns/rehearse.txt) and [grid of the Azores drawing](who-turns/grid.txt)
 
 Counted once, on 28 December 2026. Needs the table of [S19A](../SOURCES.md#s19a-retagged-deployment) and a folder with the depth files of [S06](../SOURCES.md#s06-depth-and-posture), Python 3.10 or later, NumPy and SciPy, for the figure also Matplotlib. `score` writes `sums.csv` beside the program.
@@ -75133,6 +75140,8 @@ python3 -IB experiments/rise-clock/test.py
 python3 -IB experiments/rise-clock/forecast.py "$D" | diff -u experiments/rise-clock/results.txt -
 python3 -IB experiments/rise-clock/audit.py "$D" experiments/rise-clock/results.txt | diff -u experiments/rise-clock/audit.txt -
 ```
+
+[T-5480 · Repeated codas](repeated-rise/README.md) · [#5568](https://github.com/DenisSergeevitch/whales2human/pull/5568) · [Plan](repeated-rise/plan.md) · Recount from S19A on the published forecasts. Expect 74 changes and no common reduction beating all rivals.
 
 ## The opening gap at click two, over every coda
 
