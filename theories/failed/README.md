@@ -1,14 +1,26 @@
 # Failed theories and what survived
 
+[T-5531 · Final click brightness](final-brightness.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · A within-file association did not improve forecasts on other days.
+
+[T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.
+
+[T-5522 · Channel Islands clocks](channel-clocks.md) · [#5522](https://github.com/DenisSergeevitch/whales2human/pull/5522) · Every day fits separately. Three CI01 starts require 4.43 ms beyond one second.
+
 [T-5316 · HI03 pulse recovery](hi03-noise.md#equal-alarm-rates-still-lost-pulses) · [#5455](https://github.com/DenisSergeevitch/whales2human/pull/5455) · At 1% background alarms, fixed pulse recovery fell from 546/600 to 26/600.
 
+[T01 · A fast opening ends the exchange](turn-exit.md) · [#5537](https://github.com/DenisSergeevitch/whales2human/pull/5537) · Two gains and three losses. Both tags recorded two later series on one descent.
+
 [T-5316 · Two stations](hi03-noise.md#hi01-did-not-share-the-rise) · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · HI01 missed the 3 dB rise in all three bands.
+
+[T-5541 · Stereo delay and interleaved tracks](interleaved-tracks.md) · [#5541](https://github.com/DenisSergeevitch/whales2human/pull/5541) · @eugeneasib with OpenAI Codex. Stereo lost to the mono combination on supplied times. Extra detected peaks blocked full recovery on both stereo dates.
 
 [T-5316 · HI03 noise](hi03-noise.md) · [#5334](https://github.com/DenisSergeevitch/whales2human/pull/5334) · The January quality flag did not predict a 3 dB rise in all three bands.
 
 [T-5072 · Tempo at fixed count](still-tempo.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · Scaling prior motion by tempo lost on five dates combined.
 
 [T-5072 · First change of depth](still-exit.md) · [#5415](https://github.com/DenisSergeevitch/whales2human/pull/5415) · Tightening gaps lost to travel and mean rate for first sustained two-metre crossings.
+
+[T-5523 · Travel times before the fourth pulse](earlier-paths.md) · [#5523](https://github.com/DenisSergeevitch/whales2human/pull/5523) · @ivanbaluta · Among 42 windows with a feasible final pulse, checking three earlier pulses excluded none. Each pulse could use its own source position.
 
 [T-5436 · Synthetic and recorded earlier returns change a fixed timing score](match-coverage.md) · [#5436](https://github.com/DenisSergeevitch/whales2human/pull/5436). Three of 593 synthetic starts reverse the mean sign; restoring a supported cleanup-excluded onset instead makes it more negative. The original prediction remains failed. The [full-history reconstruction](match-coverage.md#full-history-reconstruction) also reproduces nine negative all-score and first-target comparisons; a common-key subset can change sign.
 
@@ -38,6 +50,8 @@
 
 [T-5034 · Bearing scatter](bearing-scatter.md) · [#5034](https://github.com/DenisSergeevitch/whales2human/pull/5034). Extra deviations of 0.082° and 0.034° fell short of 0.2° at two arrays.
 
+[T-5516 · Four-buoy windows without B annotations](automatic-windows.md) · [#5516](https://github.com/DenisSergeevitch/whales2human/pull/5516) · @ivanbaluta · The automatic search matched 13 of 99 original windows. Shifting C by four seconds produced more windows than the unshifted search.
+
 [T-2648 · One fixed weight below the cutoff](fixed-weight.md) · [#5227](https://github.com/DenisSergeevitch/whales2human/pull/5227) · @ivanbaluta. The linear taper lost to a fixed weight of 0.24691 despite almost identical mean weights. The last quarter below the cutoff accounted for 98% of the net difference in squared error. Compare that weight with zero on either side of the cutoff.
 
 [T-2648 · Dropping older noise when directions disagree](drop-test.md) · [#5244](https://github.com/DenisSergeevitch/whales2human/pull/5244) · @ivanbaluta. For gaps of at least 0.475 and angles over 60 degrees, the fixed weight of 24.691% gave lower error than zero. The sign reversed descriptively at the largest imposed shift.
@@ -53,6 +67,8 @@
 [T-2648 · Matching the RMS gap to the earlier false switch rate](rms-window.md) · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · @ivanbaluta. The RMS gap lowered RMSE by 2.08% against the signed mean gap but lost by 0.134% to ten seconds. The paired stable switch difference met the planned one percentage point margin.
 
 [T-2648 · The 90% target at 0.3 and 0.5](mean-retention.md) · [#5158](https://github.com/DenisSergeevitch/whales2human/pull/5158) · @ivanbaluta. On 4,096 new synthetic records with a stable mean, using the previous ten seconds retained 59.81% of the known-mean gain at 0.3 and 91.74% at 0.5. Both estimates improved on local centering. The 90% target failed at 0.3 and remains open at 0.5. Compare ten and forty preceding seconds on new records.
+
+[T-5525 · Four pulses at one fixed point](fixed-arrival.md) · [#5525](https://github.com/DenisSergeevitch/whales2human/pull/5525) · @ivanbaluta · All 42 selected windows still passed with one stationary point and speed per window. A common fit leaves the source unidentified.
 
 [T-2648 · Changing the direction of a noise shift](shift-direction.md) · [#5219](https://github.com/DenisSergeevitch/whales2human/pull/5219) · @ivanbaluta. At a fixed shift length, random directions raised RMSE 2.07% above ten seconds. Equal shifts on all axes still helped on the same records. The absolute mean of three signed differences can be small when the differences point in opposite directions.
 
@@ -676,6 +692,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-2890 · A tail slap or leap makes the other sperm whales leave](tail-slaps.md) | 23 others were photographed diving in the 15 minutes after 53 bouts, 28.6 expected if slaps were like quiet surface acts (p .43). Compared with quiet acts alone, photographed departures do not rise by more than about a third (.37 to 1.30). | A rise is open: against random minutes of the day .46 to 1.98 fits, and the camera on a slapper misses others. A fall is open too, above all in the first five minutes (4 against 10.5, p .057), where the camera may simply look elsewhere. Slapper and leavers are both named in this log. |
 | [T-2653 · Some forms of a dolphin's name whistle hand over the turn](handover-whistle.md) | Within one name and one recording another name follows the "handover" forms no more often than the others: +0.2 points (−3.2 to +3.7). The published picture appears in 75% of sets in which forms mean nothing. | Forms do differ in how often the same name comes again. Compare types inside one caller and recording, and drop "next" calls that overlap the first. *Tursiops*, not *Physeter*. |
 | [T-2655 · A hunting sperm whale dodges when its click and a neighbour's nearly collide](near-collision.md) | No sign on eight dates: score −0.18, about +0.5 needed, p .80 to .81. A delay of 30 ms after near-collisions would show in 39 of 40 trials, 20 ms in 19, if the neighbour is heard throughout. If only single clicks are heard, half of them is on the border and 70% is enough. | Smooth tests miss a dodge made at few clicks: T-429's score finds the same 30 ms in 4 of 40. Say how often the test would find an effect, not only how rarely it scores this low. Say too how much the whale must hear: hearing in stretches and hearing click by click give different limits. Travel time plus clock error beyond about 3 s hides it. |
+| [T-5520 · Six pairs of opposite predictions from other sciences](opposites.md) | None decided. Listed returns after overlap differ by +1.8 points (−2.0 to +6.7). Underwater gaps prevent a silence bound. After repairs the pressure slope is −0.460 (−0.738 to +0.048). Removing a copied list leaves 138 tags on 100 dates with mean exponent 1.039. | Compare skipped beats only with independent coverage. Check that both candidate mechanisms produce distinguishable scores on simulated data first. |
 | [T02 · A projected overlap hides one of the marks](acoustic-frontier.md) · [#4602](https://github.com/DenisSergeevitch/whales2human/pull/4602) | +1.09 percentage points vs +5 required; −1.59 without Dec 24. | Score near ties separately. Preserve late gaps. |
 | [T-2648 · A smooth calibration update](noise-blend.md) · [#5147](https://github.com/DenisSergeevitch/whales2human/pull/5147) | The smooth update beat a hard switch by 0.172 percentage points but trailed always updating by 0.470 points. | On rises to 0.7 the fresh estimate beat the blend on 810 of 1,024 records. The fixed equal blend also lost to the smooth update on average. |
 | [T-2706 · Sperm whales click less in the hour after a ship has passed](ship-passes.md) | 757 ship passages in the Gulf of Mexico: 0.8% of clicks missing 45 to 105 minutes later (−14.4 to +14.0%). A smaller loss is not excluded. | Check a click table near ships, in hours without whales: at N, S and W taken together it probably counts some ships as clicks. Ship tracks date a passage to a few minutes. |
