@@ -2,7 +2,9 @@
 
     python3 after.py oregon               check 1 and the two slips, from tables alone
     python3 after.py read OUT.csv         checks 2 and 3: fetches the sound around the confirmed Gulf ends again. No sound is kept
-    python3 after.py score OUT.csv        checks 2 to 5"""
+    python3 after.py score OUT.csv        checks 2 to 5
+    python3 after.py readall OUT.csv      check 6: fetches the sound around all Gulf ends that are in a pair
+    python3 after.py noise OUT.csv        checks 6 and 7"""
 import csv
 import importlib.util
 import sys
@@ -114,6 +116,70 @@ def read(path):
             f.flush()
 
 
+def readall(path):
+    T = [("end", s, n, p, z, e, e, a, a) for s, n, p, z, _, e, a, _ in sound.ends()]
+    with ProcessPoolExecutor(2) as p, open(path, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["site", "file", "whale", "end", "elsewhere_before", "elsewhere_after", "background_before", "background_after"])
+        for t, r in zip(sound.ends(), p.map(one, T)):
+            w.writerow([t[0], t[1], t[4], r[3], *r[7:11]])
+            f.flush()
+
+
+def without(S, rise, lab=None, name="", times=300):
+    """the count without ends in a rise of the background, and without as many ends at random"""
+    print(f"  {name} all: {say(S)}")
+    near = []
+    for b in S.blocks:
+        i, j = np.triu_indices(len(b.x), 1)
+        m = (abs(b.z[i] - b.z[j]) >= S.apart - 1e-9) & (np.minimum(b.y[i], b.y[j]) - np.maximum(b.x[i], b.x[j]) >= 300)
+        c = m & (abs(b.y[i] - b.y[j]) <= S.near)
+        k = np.zeros(len(b.x), int)                                                # 0 in no pair, 1 in a pair, 2 with a near end
+        k[np.r_[i[m], j[m]]] = 1
+        k[np.r_[i[c], j[c]]] = 2
+        near.append(k)
+    flat, up = np.concatenate(near), np.concatenate(rise)
+    told = ~np.isnan(up)
+    for q, text in ((2, "with another end within 2 minutes"), (1, "other ends of pairs")):
+        v = up[(flat == q) & told]
+        print(f"    {text}: {len(v)}, background {np.median(v):+.2f} dB in the middle, up by 1 dB or more at {np.mean(v >= 1):.0%}, by 2 at {np.mean(v >= 2):.0%}, by 3 at {np.mean(v >= 3):.0%}")
+    rng = np.random.default_rng(5)
+    for dB in (1, 2, 3):
+        gone = np.where(told, up, -99) >= dB
+        part = lambda g: [~g[a:a + len(b.x)] for a, b in zip(np.cumsum([0] + [len(b.x) for b in S.blocks]), S.blocks)]
+        r = fast.result(*fast.count_local(cut(S, part(gone)))[1:])
+        ran = []
+        for _ in range(times):
+            g = np.zeros(len(flat), bool)
+            for q in (0, 1, 2):
+                k = np.flatnonzero(flat == q)
+                g[rng.choice(k, (gone & (flat == q)).sum(), replace=False)] = True
+            ran.append(fast.result(*fast.count_local(cut(S, part(g)), draws=120)[1:], boot=10)["e"])
+        print(f"    without {gone.sum()} ends in a rise of {dB} dB or more: {fast.text(r)}; as many at random {np.median(ran):+.1f} ({np.percentile(ran, 2.5):+.1f} to {np.percentile(ran, 97.5):+.1f})")
+
+
+def noise(path):
+    R = {(q["site"], q["whale"]): float(q["background_after"]) - float(q["background_before"]) if q["background_after"] and q["background_before"] else np.nan for q in csv.DictReader(open(path))}
+    F, lab = gulf_ends()
+    S = fast.gulf()
+    S.step = 30.
+    rise = [np.array([R.get((f[0].split("/")[0], k), np.nan) for k in f[5]]) for f in F]
+    print("6. GULF")
+    without(S, rise, name="ends,")
+    keep = [[c is True or c == "alone" for c in k] for k in lab]
+    T = cut(S, keep)
+    without(T, [r[np.array(k)] for r, k in zip(rise, keep) if sum(k) > 1], name="confirmed ends,")
+    S = fast.oregon()
+    sc = sys.modules.get("oregon_score") or fast.module("oregon_score", E / "oregon-ends" / "score.py")
+    M, up = sc.moments(str(E / "oregon-ends" / "tracks")), []
+    for b in S.blocks:
+        _, t, v = M[b.day]
+        mid = lambda a, c: np.median(v[(t >= a) & (t < c)]) if ((t >= a) & (t < c)).sum() >= 15 else np.nan
+        up.append(np.array([mid(y + 60, y + 360) - mid(y - 360, y - 60) for y in b.y]))
+    print("7. OREGON")
+    without(S, up, name="ends,", times=60)
+
+
 def score(path):
     R = list(csv.DictReader(open(path)))
     v = lambda q, k: float(q[k]) if q[k] else np.nan
@@ -160,4 +226,4 @@ def score(path):
 
 
 if __name__ == "__main__":
-    {"oregon": lambda: oregon(), "read": lambda: read(ARGS[1]), "score": lambda: score(ARGS[1])}[ARGS[0]]()
+    {"oregon": lambda: oregon(), "read": lambda: read(ARGS[1]), "score": lambda: score(ARGS[1]), "readall": lambda: readall(ARGS[1]), "noise": lambda: noise(ARGS[1])}[ARGS[0]]()

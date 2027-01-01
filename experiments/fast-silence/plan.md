@@ -104,3 +104,10 @@ No whale was seen. A track is a direction (Gulf, Oregon) or a voice (Norway). Di
 5. **Luck of the labels.** The labels "confirmed" dealt anew among the ends of each day that can be told or not, 2,000 times: how often is the score as high?
 
 If 2 or 3 finds a fault in a pair, the count is made again without it. Nothing here can turn the verdict of part 1.
+
+### Second addition, after checks 1 to 5 were seen
+
+Check 3 found the click finder deaf: at the 12 joint moments the clicks from everywhere else fell to 21% in the middle, at 30 single ends to 88%, and the background rose by 2.9 dB against 0.1. T-2599 had asked for noise, but compared 30 s two minutes before an end with 30 s one minute after it and looked for 3 dB. A slower or smaller rise passed.
+
+6. **The same for every end.** Background and clicks from elsewhere, minutes 2 to 6 after against 2 to 6 before, now for all 234 Gulf ends that are in a pair. Background: the level of the finder at the 200 m hydrophone. We report how many ends with and without another end within two minutes lie in a rise of 1 dB or more, and make the count of part 1 without such ends (1, 2 and 3 dB), drawn on 30 s, for all ends and for confirmed ends alone. Leaving out ends with a near end lowers the score whatever the cause, so as many such ends and as many others are also left out at random, 300 times.
+7. **The same off Oregon,** from the noise of 2 to 7.4 kHz that T-2782 published every 10 s: middle of minutes 2 to 6 after against before.
