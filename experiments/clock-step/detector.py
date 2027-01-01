@@ -212,13 +212,51 @@ def classify(a,b,na,nb,center,narrow,first_pass):
     return out
 
 
+def screen(a,b,na,result):
+    """Give gradual transitions a conservative veto on a step candidate."""
+    if result["status"]!="step":
+        return result
+    t = np.unique(np.asarray(a,dtype=np.int64))[1::2]
+    b = np.unique(np.asarray(b,dtype=np.int64))
+    cut = result["trial_cut_ms"]
+    jump = result["step_ms"]
+    base = t-result["trial_left_ms"]
+    best = -1
+    duration = middle = None
+    for width in range(10000,40001,5000):
+        centers = np.arange(cut-30000,cut+30001,1000)
+        centers = centers[(centers>=width//2) & (centers+width//2<=na)]
+        if not len(centers):
+            continue
+        fraction = np.clip((t[None,:]-centers[:,None]+width//2)/width,0,1)
+        targets = base+np.rint(jump*fraction).astype(np.int64)
+        counts = hits(targets,b,0).sum(axis=1)
+        k = counts.argmax()
+        if counts[k]>best:
+            best,duration,middle = int(counts[k]),width,int(centers[k])
+    margin = result["step_hits"]-best if best>=0 else None
+    out = dict(result,lag_change_b_ms=jump,ramp_margin=margin,
+               ramp_duration_ms=duration,ramp_center_ms=middle)
+    if margin is None or margin<4:
+        out.update(status="ambiguous",reason="gradual_change_possible",
+                   step_ms=None,time_a_ms=None)
+    return out
+
+
+def detect(a,b,na,nb):
+    return screen(a,b,na,analyze(a,b,na,nb))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("a",type=Path,help="A audio or a CSV with side,time_ms")
     parser.add_argument("b",type=Path,nargs="?",help="B audio")
     parser.add_argument("--durations",type=int,nargs=2,metavar=("A_MS","B_MS"))
     parser.add_argument("--first-pass",action="store_true",help="Reproduce the original detector")
+    parser.add_argument("--interval-pass",action="store_true",help="Reproduce v2 without the ramp check")
     opt = parser.parse_args()
+    if opt.first_pass and opt.interval_pass:
+        parser.error("Choose only one earlier version")
     if opt.b is None:
         if not opt.durations:
             parser.error("CSV input requires --durations A_MS B_MS")
@@ -231,13 +269,16 @@ def main():
                 if side not in times:
                     parser.error("Expected side A or B")
                 times[side].append(int(value))
-        result = analyze(times["A"],times["B"],*opt.durations,first_pass=opt.first_pass)
+        a,b = times["A"],times["B"]
+        na,nb = opt.durations
     else:
         if opt.durations:
             parser.error("Audio inputs already supply duration")
         a,na = peaks(opt.a)
         b,nb = peaks(opt.b)
-        result = analyze(a,b,na,nb,first_pass=opt.first_pass)
+    result = analyze(a,b,na,nb,first_pass=opt.first_pass)
+    if not (opt.first_pass or opt.interval_pass):
+        result = screen(a,b,na,result)
     print(json.dumps(result,indent=2))
 
 

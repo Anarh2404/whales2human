@@ -7,7 +7,7 @@ from detector import analyze
 from study import REFS, edits, read, write
 
 
-def cases(files):
+def cases(files,inputs_only=False):
     for i,(a,na) in sorted(files["a"].items()):
         for j,(b,nb) in sorted(files["b"].items()):
             ref = REFS.get((i,j))
@@ -31,6 +31,9 @@ def cases(files):
                     batch.append(("ramp",50,size,None,z,nb+size))
             for kind,pct,size,true_t,z,n in batch:
                 x=dict(pair=pair,kind=kind,pct=pct,edit_ms=size,true_a_ms=true_t)
+                if inputs_only:
+                    yield x,a,z,na,n
+                    continue
                 for first in (True,False):
                     if first and kind not in ("fresh","loss","loss_only","ramp"):
                         continue
