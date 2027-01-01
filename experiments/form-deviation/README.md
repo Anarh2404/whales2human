@@ -1,10 +1,17 @@
-# Cue rarity increased the error on departures from the usual form
+# Cue rarity failed the test and its gain changes sign across history boundaries
 
 T-5549 · [#5549](https://github.com/DenisSergeevitch/whales2human/pull/5549)
 · 1 January 2027 · @eugeneasib with OpenAI Codex
 · [Original plan](plan.md) · [Reading choices](method.md) · [Results](results.txt)
 
-**The prediction failed.** At a known start of role B, the last other
+**The prediction failed under both definitions of history.** After
+[separating conversations](influence.md), cue rarity reduced loss
+by 0.008874 bits on 536 starts. The earlier call still beat it when
+12 April 2016 was omitted. The original recording boundaries gave
+the opposite sign. See [the review](https://github.com/DenisSergeevitch/whales2human/pull/5549#issuecomment-8287962177)
+and [all sensitivity scores](influence.txt).
+
+On the **published recording boundaries**, at a known start of role B, the last other
 role A had used a form different from B's recent mode. Knowing how
 unusual this form was for A raised equal-date log loss from 0.884078
 to 0.886622 bits. The same information about an earlier call from A
@@ -18,7 +25,7 @@ the last own choice and both pauses. The tested addition is how rarely
 A previously used its actual cue. Each estimate uses only earlier
 completed annotations at the specified local decision time.
 
-## Observations
+## Observations with the original recording boundaries
 
 * Of 3,933 rows there were 3,477 linked components including singletons.
   Using each first line, 32 targets failed the onset screen, 957 lacked
@@ -32,8 +39,9 @@ completed annotations at the specified local decision time.
   role directions. The plan's support conditions held.
 * Thirteen dates in ten held blocks provided scores. A single day,
   2 March 2015, supplied 366 cases. Omitting its scores still gave
-  0.884783 for true rarity versus 0.883533 for baseline. True rarity
-  lost to baseline under every held-block deletion. It helped on
+  0.884783 for true rarity versus 0.883533 for baseline. On this table true rarity
+  lost to baseline under every omission of held scores, keeping
+  training unchanged. It helped on
   31 March but cost 1.84393 bits on CSV line 465. Some dates contain
   only one or two observations. Equal date weighting magnifies them.
 * Refit with the largest line per component and true rarity lost

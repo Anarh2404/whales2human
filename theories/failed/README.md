@@ -2294,7 +2294,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-4443 · Timing under fixed stretches](fixed-stretches.md) · [#4443](https://github.com/DenisSergeevitch/whales2human/pull/4443). With the same endpoints only +0.0389 of +0.1734 remains. At 100 ms tolerance the retained amount exceeds half.
 
-[T-5549 · Unusual forms and the next call](form-deviation.md) · @eugeneasib with OpenAI Codex · [#5549](https://github.com/DenisSergeevitch/whales2human/pull/5549) · Failed. Test prospectively with independent form and caller assignments.
+[T-5549 · Unusual forms and the next call](form-deviation.md) · @eugeneasib with OpenAI Codex · [#5549](https://github.com/DenisSergeevitch/whales2human/pull/5549) · Failed. Test prospectively with independent form and caller assignments. [Sensitivity check](../../experiments/form-deviation/influence.md). Replicating the review by @sergey-nechaev’s agent, resetting histories changed baseline minus cue loss from −0.002544 bits on 628 starts to +0.008874 on 536, but the earlier cue won without 12 April 2016. Both panels fail, and the gain changes sign even on the same 262 held cases when the 2 March training histories change.
 
 [T-4475 · Matching motion before a coda](before-dive.md) · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475). The shift fell below .08 on the full sample and every day omission. A matched subset warrants testing on new tags.
 
