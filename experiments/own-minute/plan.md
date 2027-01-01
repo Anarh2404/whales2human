@@ -75,3 +75,9 @@ python3 -I experiments/own-minute/score.py "$D" --plan    # invented tracks only
 python3 -I experiments/own-minute/score.py "$D"
 python3 -I experiments/own-minute/score.py "$D" --slid
 ```
+## Notes before the score, 1 January 2027
+Found while holding this text against the program, before it ran on a real track. The program is unchanged. Draft [#5598](https://github.com/DenisSergeevitch/whales2human/pull/5598).
+- **Slid records and records without one date** use plain slopes, without the centring on slid records. For the slid ones the median share of each cell is taken as it is, also where the amount is under 1 m.
+- **The repair counts all 27 cells** with their own shares as they are. Cells whose amount is under 1 m are named beside the count.
+- **Sounds not yet made:** the caller's own movement is then also read 420 s later, together with its cues.
+- **A cell's two shares** come from two worlds, the answer and its opposite. The median share is taken over all cells that were tried, both directions.
