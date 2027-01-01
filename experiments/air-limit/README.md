@@ -1,0 +1,77 @@
+# Does the air in the nose limit a run of hunting clicks? Undecided
+
+Scored on 2 January 2027 by @gulldan with a Claude Code agent, by the [plan](plan.md) fixed before scoring. **Exploratory**: the recordings were read by many earlier pages. Nothing here is about a listener, and no discovery changes.
+
+**By the rule of the plan the answer is undecided.** Hold the place in the dive fixed, and on the way down the air used in a block grows with the pressure by a slope of +0.38 (+0.09 to +0.65). A fixed amount of air asks for a slope near 0, no limit for 1, and the interval crosses one half. The two check lines cross it too. 3,890 blocks on 73 tags, 55 days, 7 places of [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), the click table of Tiago A. Marques and the tag teams.
+
+**The answer turns on how the place in the dive is measured.** The plan measured it as the depth divided by the dive's greatest depth. Measured as metres left to the greatest depth, a line added after scoring, the slope is +1.13 (+0.98 to +1.29): no sign of a limit at all. Pressure and place go together with r = 0.97 inside a whale, and the table cannot say which measure is right.
+
+| Line | Slope of air used | Spread | Slope of clicks | Slope of seconds | Blocks, tags, days |
+| --- | --- | --- | --- | --- | --- |
+| **On the way down, place held fixed (votes)** | **+0.38 (+0.09 to +0.65)** | 0.66 (0.62 to 0.70) | −0.44 (−0.66 to −0.25) | −0.57 (−0.79 to −0.37) | 3,890, 73, 55 |
+| Check: blocks of 5 clicks or more | +0.46 (+0.12 to +0.80) | 0.70 (0.66 to 0.74) | −0.35 (−0.64 to −0.08) | −0.53 (−0.78 to −0.29) | 3,939, 74, 56 |
+| Check: the way down ends at 75% | +0.65 (+0.37 to +0.93) | 0.68 (0.63 to 0.72) | −0.15 (−0.35 to +0.06) | −0.30 (−0.49 to −0.10) | 2,661, 64, 50 |
+| On the way down, plain | +0.97 (+0.87 to +1.08) | 0.67 (0.63 to 0.70) | +0.17 (+0.07 to +0.26) | −0.02 (−0.11 to +0.06) | 3,890, 73, 55 |
+| All blocks, place held fixed | +0.21 (−0.05 to +0.46) | 0.62 (0.59 to 0.65) | −0.70 (−0.94 to −0.49) | −0.72 (−0.89 to −0.56) | 13,014, 76, 60 |
+| All blocks, plain | +0.76 (+0.67 to +0.86) | 0.63 (0.60 to 0.66) | −0.06 (−0.15 to +0.03) | −0.23 (−0.31 to −0.15) | 13,014, 76, 60 |
+| A pause is 3 s or more | +0.32 (+0.09 to +0.52) | 0.58 (0.55 to 0.60) | −0.52 (−0.68 to −0.37) | −0.65 (−0.83 to −0.49) | 4,675, 76, 58 |
+| A pause is 10 s or more | +0.54 (−0.50 to +1.62) | 1.38 (1.20 to 1.51) | −0.12 (−0.89 to +0.70) | −0.33 (−0.99 to +0.37) | 755, 25, 23 |
+| Blocks of 20 clicks or more | +0.37 (+0.08 to +0.61) | 0.60 (0.57 to 0.64) | −0.48 (−0.71 to −0.30) | −0.59 (−0.81 to −0.41) | 3,771, 71, 53 |
+| The way down ends at 95% | +0.23 (−0.10 to +0.53) | 0.66 (0.63 to 0.69) | −0.63 (−0.91 to −0.37) | −0.72 (−0.97 to −0.49) | 6,231, 80, 61 |
+| **Added after scoring**: metres left to the greatest depth held fixed | +1.13 (+0.98 to +1.29) | 0.66 (0.62 to 0.70) | +0.32 (+0.19 to +0.44) | +0.19 (+0.07 to +0.31) | 3,890, 73, 55 |
+
+Intervals are from 4,000 draws of whole days. On made-up whales they held the true value in about 90% of sets, not 95% ([plan](plan.md#what-this-cannot-show)). All numbers are in [results.txt](results.txt).
+
+## What the numbers do and do not say
+
+- **Blocks do not pile up at one amount of air.** The spread is 0.70 on the 5-click line. A made-up whale with a fixed amount gave 0.42, whales that pause by chance 0.70 to 1.04 ([plan](plan.md#checked-on-made-up-whales-before-freezing)). So even under the plan's own measure of place a hard ceiling is not what ends most blocks.
+- **In the plain form the blocks do not grow shorter with depth.** On the way down a block that begins deeper holds slightly more clicks, +0.17 (+0.07 to +0.26), and over all blocks the slope is −0.06 (−0.15 to +0.03). The fall with depth that [Wahlberg 2002](https://doi.org/10.1016/S0022-0981(02)00411-2) saw on five dives off Norway, read from the abstract, does not show in this form on 73 tags.
+- **The earlier the way down is cut, the higher the slope**: +0.65 at 75%, +0.38 at 85%, +0.23 at 95%. If unlisted buzzes deep in the dive were hiding a real limit, the deeper cuts should give the higher slopes. This is reasoning from the reviewer's made-up whales, not a test.
+- **One place is far off.** Delaware gives −2.38 on 93 blocks and 3 days. Without it the slope is +0.47, without Norway +0.24, without any one day +0.33 to +0.46.
+
+| Place | Slope of air used | Spread | Blocks | Days |
+| --- | --- | --- | --- | --- |
+| Azores | +0.32 | 0.71 | 1,801 | 22 |
+| Dominica | +0.39 | 0.58 | 1,117 | 14 |
+| Gulf of Mexico | +0.18 | 0.60 | 417 | 6 |
+| Norway | +0.57 | 0.56 | 266 | 5 |
+| Kaikoura | +0.52 | 0.56 | 123 | 3 |
+| Delaware | −2.38 | 0.67 | 93 | 3 |
+| Mediterranean | +0.58 | 0.73 | 73 | 2 |
+
+**For the listener pages** this leaves things as they were. A pause in a click train cannot be set aside as one the whale had to make for air, and it cannot be shown to be free of air either.
+
+**What could decide it.** One whale whose dives differ a lot in depth, so that pressure and place come apart. Norwegian males make shallow and deep dives on one tag; the labelled trains of [S299R](../../SOURCES.md#s299r-regular-search-trains) mark buzzes too. Or audio, where buzzes are heard and not guessed from gaps.
+
+## Where the idea came from, and what else the papers offered
+
+The contributor asked for the papers on the sperm whale's relatives, on other animals that use clicks and on its ancestors to be read in full, and for their hypotheses to be checked. The air limit is the one idea we found there that had no page here and could be scored on an open table.
+
+| Paper, and what was read | What it suggests for sperm whales | Where it stands here |
+| --- | --- | --- |
+| [Austin and colleagues 2026](https://doi.org/10.1038/s41598-026-84413-2), dwarf sperm whales, main text | Clicking in turns | [T-2381](../../theories/failed/kogia-turns.md): the published test passes for one simulated whale |
+| [Sørensen and colleagues 2018](https://doi.org/10.1038/s41598-018-28022-8), porpoises, full | A mother and calf match each other's call rate | Calves: [T-1075](../../theories/current/calf-practice.md), [T-1188](../../theories/current/rhythm-maturation.md). No open table has a mother and her calf tagged together |
+| [Kohles and colleagues 2020](https://doi.org/10.1093/beheco/araa056), bats, full | A new caller's clicks draw more response than a known one's | Needs playback, which this project does not do. Nearest: [T-1317](../../theories/failed/unanswered.md) |
+| [Jones, Allen and Moss 2021](https://doi.org/10.1242/jeb.242637), review, full | A whale shifts its clicks away from a neighbour's | [T-1255](../../theories/failed/neighbour-clicks.md), [T-2827](../../theories/current/slow-click-beat.md), [pair 5 of T-5520](../../theories/failed/opposites.md) |
+| [Marrero Pérez and colleagues 2016](https://doi.org/10.1111/mms.12344) and [Jensen and colleagues 2011](https://doi.org/10.1098/rspb.2010.2604), pilot whales, full | Calls grow shorter and weaker with depth | [T-1339](../../theories/current/pressure-tempo.md), [T-1783](../../theories/current/two-kinds.md), [pair 3 of T-5520](../../theories/failed/opposites.md) |
+| [Alcázar-Treviño and colleagues 2021](https://doi.org/10.1098/rspb.2020.1905), beaked whales, main text | Dive together, hunt apart; silent near the surface | [T-1363](../../theories/current/dive-in-step.md), [T-2405](../../theories/current/up-together.md), [T-2672](../../theories/failed/killer-whale-visits.md), [T-2734](../../theories/failed/killer-whales-monterey.md) |
+| Dunn's thesis on sperm whale click trains, abstract and one chapter | Double clicks open a female's dive | Open draft [#5459](https://github.com/DenisSergeevitch/whales2human/pull/5459) by @linwetalion owns double clicks |
+| [Huggenberger and colleagues 2014](https://doi.org/10.1017/S0025315414001118), body; [Madsen and colleagues 2002](https://doi.org/10.1242/jeb.205.13.1899), extract of the text | The silent gap between a coda and the next hunting click grows with depth, because air has to be moved | Not scored. Codas and hunting clicks of one whale sit in two tables on different clocks ([T-126](../../theories/current/coda-sonar.md)) |
+| The same two and [Wahlberg 2002](https://doi.org/10.1016/S0022-0981(02)00411-2), abstract | Air limits a block of clicks | This page |
+| [Morisaka and Connor 2007](https://doi.org/10.1111/j.1420-9101.2007.01336.x), full; [Galatius and colleagues 2018](https://doi.org/10.1093/biolinnean/bly194), accepted manuscript | High, narrow clicks of other small whales arose to hide from hunters, perhaps from extinct biting sperm whales | About other species. Nearest: the killer whale pages above |
+| [Ali and colleagues 2026](https://doi.org/10.3390/biology15181619), genomes, full | No inherited difference between oceans except the Mediterranean, so coda dialects are not in the genes. 45 genomes, none tied to a clan | A rule tied to a coda type should stop at the clan's edge, one tied to how clicks are made should hold everywhere: not scored, no open table has clans of two oceans |
+| [Lambert and colleagues 2016](https://doi.org/10.1111/zoj.12456), author copy, in part | The long nose is the sperm whale's own late addition, matched once by the extinct Livyatan | Nose length sets the spacing of pulses in a click: [T-1646](../../theories/failed/size-pace.md), [T-2787](../../theories/failed/large-after-small.md) |
+| [McGowen and colleagues 2019](https://doi.org/10.1093/sysbio/syz068), results and discussion; six papers on fossil skulls and ears, one as an abstract | A calendar: the sperm whale line split off about 34 million years ago, sperm whales and dwarf sperm whales parted about 22 million years ago (dates read from the paper's web page, not from its data supplement) | No prediction for living whales |
+
+Read only as an abstract: Wahlberg 2002, Fernandez and colleagues 2021 on bat pups, Cranford 1999, Madsen 2012, Churchill and colleagues 2016. The papers themselves stay outside this repository.
+
+## Repeat it
+
+```sh
+python3 -I score.py test
+python3 -I score.py score CLALL.txt TAGS.txt > results.txt
+```
+
+`clall.txt` has SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2` and `ListOfTagsUsed.txt` `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`, both from the supplement at commit f35af43. The program reconstructs the blocks from the click times; no published summary is recomputed. No rows of the table are in this folder.
+
+**Not checked.** No second reviewer read this page; the plan and the program were reviewed before scoring. The slope of one tag alone was not looked at. Whether the Delaware tags differ in kind was not examined.

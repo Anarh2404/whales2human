@@ -47,8 +47,8 @@ def read(clall, tags):
     return out
 
 
-def blocks(t, z, pause=PAUSE, shortest=SHORTEST, down=DOWN):
-    """one row for every block that lies between two pauses, in logs: pressure at its first click, place in the dive (that click's depth over the dive's greatest), air used (sum of the pressures at its clicks), clicks, seconds; then 1 if it starts on the way down"""
+def blocks(t, z, pause=PAUSE, shortest=SHORTEST, down=DOWN, metres=False):
+    """one row for every block that lies between two pauses, in logs: pressure at its first click, place in the dive (that click's depth over the dive's greatest, or with metres the distance left to the greatest), air used (sum of the pressures at its clicks), clicks, seconds; then 1 if it starts on the way down"""
     out = []
     cut = np.flatnonzero(np.diff(t) >= DIVE_GAP) + 1
     for a, b in zip(np.r_[0, cut], np.r_[cut, len(t)]):
@@ -60,7 +60,7 @@ def blocks(t, z, pause=PAUSE, shortest=SHORTEST, down=DOWN):
             for i, j in zip(edge[::2], edge[1::2]):                            # clicks i to j of the dive
                 after_pause = a > 0 if i == 0 else gap[i - 1] >= pause          # the dive's first block follows the time at the surface
                 if j - i + 1 >= shortest and after_pause and j < b - a - 1 and gap[j] >= pause:
-                    out.append(np.r_[np.log([p[i], zd[i] / zd.max(), p[i:j + 1].sum(), j - i + 1, td[j] - td[i]]), td[i] < bottom])
+                    out.append(np.r_[np.log([p[i], max(zd.max() - zd[i], 1) if metres else zd[i] / zd.max(), p[i:j + 1].sum(), j - i + 1, td[j] - td[i]]), td[i] < bottom])
     return np.array(out).reshape(-1, 6)
 
 
@@ -170,6 +170,7 @@ def score(T):
         report(f"{name}, a pause is {pause} s or more", T, down, True, rng, pause=pause)
     report(f"{name}, blocks of 20 clicks or more", T, down, True, rng, shortest=20)
     report(f"{name}, the way down ends at 95% of the greatest depth", T, down, True, rng, down=.95)
+    report("Added after scoring, README.md: on the way down, metres left to the greatest depth held fixed", T, down, True, rng, metres=True)
 
 
 def together(S):
