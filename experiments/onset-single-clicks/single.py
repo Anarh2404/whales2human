@@ -14,11 +14,15 @@ import argparse
 import csv
 import gzip
 import hashlib
+import json
 import multiprocessing
 import random
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import time
 import traceback
 from collections import defaultdict
 from pathlib import Path
@@ -815,14 +819,124 @@ def _process_deployment(job):
     }
 
 
+def _json_default(obj):
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, np.floating):
+        return float(obj)
+    raise TypeError(f"not json: {type(obj).__name__}")
+
+
+def _worker_entry(kind, job_path, out_path):
+    """One subprocess worker. Job and result are JSON files, never pickle."""
+    try:
+        payload = json.loads(Path(job_path).read_text())
+        if kind == "deployment":
+            result = process_deployment(payload)
+        elif kind == "sight":
+            _init_sight(payload["spec"])
+            result = [sight_batch(batch) for batch in payload["batches"]]
+        else:
+            result = {"error": f"unknown worker {kind}"}
+        Path(out_path).write_text(json.dumps(result, default=_json_default))
+    except Exception:
+        Path(out_path).write_text(json.dumps({"error": traceback.format_exc()}))
+        sys.exit(1)
+
+
+def _subprocess_map(kind, payloads, n):
+    """Run JSON jobs in at most n child interpreters. Used when semaphores are blocked."""
+    tmp = Path(tempfile.mkdtemp(prefix="onset-workers-"))
+    script = str(Path(__file__).resolve())
+    py = sys.executable
+    results = [None] * len(payloads)
+    next_i = 0
+    running = []
+    try:
+        while next_i < len(payloads) or running:
+            while next_i < len(payloads) and len(running) < n:
+                i = next_i
+                next_i += 1
+                job = tmp / f"job-{i}.json"
+                out = tmp / f"out-{i}.json"
+                job.write_text(json.dumps(payloads[i], default=_json_default))
+                proc = subprocess.Popen(
+                    [py, "-I", "-B", "-u", script, "--worker", kind, str(job), str(out)],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.PIPE,
+                )
+                running.append([i, proc, out])
+            still = []
+            progressed = False
+            for item in running:
+                i, proc, out = item
+                if proc.poll() is None:
+                    still.append(item)
+                    continue
+                progressed = True
+                err = proc.stderr.read().decode("utf-8", "replace")
+                proc.stderr.close()
+                if err:
+                    sys.stderr.write(err if err.endswith("\n") else err + "\n")
+                if proc.returncode != 0 or not out.is_file():
+                    for other in still:
+                        other[1].kill()
+                    sys.exit(2)
+                results[i] = json.loads(out.read_text())
+            running = still
+            if running and not progressed:
+                time.sleep(0.2)
+    finally:
+        for item in running:
+            proc = item[1]
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait(timeout=5)
+            if proc.stderr is not None and not proc.stderr.closed:
+                proc.stderr.close()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return results
+
+
 def run_pool(fn, jobs, n):
     if not jobs:
         return []
     if n == 1 or len(jobs) == 1:
         return [fn(job) for job in jobs]
-    context = multiprocessing.get_context("spawn")
-    with context.Pool(n) as pool:
-        return list(pool.map(fn, jobs))
+    try:
+        context = multiprocessing.get_context("spawn")
+        with context.Pool(n) as pool:
+            return list(pool.map(fn, jobs))
+    except PermissionError:
+        sys.stderr.write("semaphore unavailable; using subprocess workers\n")
+        return _subprocess_map("deployment", jobs, n)
+
+
+def run_sight(spec, batches, n):
+    if not batches:
+        return []
+    if n == 1 or len(batches) == 1:
+        _init_sight(spec)
+        return [sight_batch(batch) for batch in batches]
+    try:
+        context = multiprocessing.get_context("spawn")
+        with context.Pool(n, initializer=_init_sight, initargs=(spec,)) as pool:
+            return list(pool.map(sight_batch, batches))
+    except PermissionError:
+        sys.stderr.write("semaphore unavailable; using subprocess workers\n")
+        indexed = list(enumerate(batches))
+        width = min(n, len(indexed))
+        groups = [indexed[i::width] for i in range(width) if indexed[i::width]]
+        payloads = [{"spec": spec, "batches": [batch for _i, batch in group]} for group in groups]
+        grouped = _subprocess_map("sight", payloads, len(payloads))
+        out = [None] * len(batches)
+        for group, rows in zip(groups, grouped):
+            if not isinstance(rows, list) or len(rows) != len(group):
+                sys.stderr.write("sight worker returned an unexpected payload\n")
+                sys.exit(2)
+            for (i, _batch), row in zip(group, rows):
+                out[i] = row
+        return out
 
 
 def check_results(results):
@@ -1514,13 +1628,7 @@ def command_sight(data, derived, n_jobs):
                 })
         if not batches:
             continue
-        if n_jobs == 1:
-            _init_sight(spec)
-            got = [sight_batch(batch) for batch in batches]
-        else:
-            context = multiprocessing.get_context("spawn")
-            with context.Pool(n_jobs, initializer=_init_sight, initargs=(spec,)) as pool:
-                got = list(pool.map(sight_batch, batches))
+        got = run_sight(spec, batches, n_jobs)
         failed = [row for row in got if row.get("error")]
         if failed:
             sys.stderr.write(failed[0]["error"])
@@ -1633,6 +1741,11 @@ def command_score(data, derived, n_jobs, commit, confirm):
 
 
 def main(argv):
+    if argv and argv[0] == "--worker":
+        if len(argv) != 4:
+            sys.exit(2)
+        _worker_entry(argv[1], argv[2], argv[3])
+        return 0
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
     for name in ("check", "count", "sight", "score"):

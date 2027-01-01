@@ -1,4 +1,5 @@
 """Made-up numbers for the single-click onset reading. Standard library and numpy."""
+import json
 import random
 import subprocess
 import sys
@@ -323,6 +324,22 @@ class Files(unittest.TestCase):
             single.require_plan(parent, single.CONFIRM)
         self.assertIn("frozen rule", str(missing.exception))
         single.require_plan(commit, single.CONFIRM)
+
+    def test_worker_unknown_kind_writes_error(self):
+        folder = Path(tempfile.mkdtemp())
+        job = folder / "job.json"
+        out = folder / "out.json"
+        job.write_text("{}")
+        try:
+            single._worker_entry("nope", str(job), str(out))
+            got = json.loads(out.read_text())
+            self.assertIn("unknown worker", got["error"])
+            mapped = single._subprocess_map("nope", [{"k": 1}, {"k": 2}], 2)
+            self.assertEqual([row["error"] for row in mapped], ["unknown worker nope", "unknown worker nope"])
+        finally:
+            for path in folder.iterdir():
+                path.unlink()
+            folder.rmdir()
 
 
 if __name__ == "__main__":
