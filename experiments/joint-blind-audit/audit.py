@@ -116,3 +116,28 @@ def controls(x):
         draws.append(excess(shuffled)[2].mean())
     print('copied %.8f shuffled mean %.8f sd %.8f' %
           (excess(same)[2], np.mean(draws), np.std(draws, ddof=1)))
+
+
+def budget(n, missed):
+    """Probability of at least one discovery. Keep the 95% crossing exact."""
+    from math import comb
+    if not 0 <= missed <= n:
+        raise ValueError('inconsistent census')
+    def qualifies(k):
+        return 20 * comb(n - missed, k) <= comb(n, k)
+    need = '-'
+    if missed:
+        lo, hi = 0, 1
+        while not qualifies(min(hi, n)):
+            hi *= 2
+        hi = min(hi, n)
+        while lo + 1 < hi:
+            mid = (lo + hi) // 2
+            if qualifies(mid):
+                hi = mid
+            else:
+                lo = mid
+        need = str(hi)
+    prob = ['%.6f' % (1 - comb(n - missed, k) / comb(n, k)) if k <= n else '-'
+            for k in (1, 5, 10, 25)]
+    return n, missed, *prob, need
