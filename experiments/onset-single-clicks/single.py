@@ -1,14 +1,19 @@
 """H2 at slow-click beginnings on other recorders, from the single-click release.
 
+Version 2. Callers are the committed rows in experiments/whale-minutes/slow/.
+Version 1 rebuilt those rows with bouts. That program is commit 47f8ca0691,
+and its outputs are in experiments/onset-single-clicks/first/.
+
+    python3 -I -B experiments/onset-single-clicks/single.py callers DATA --derived DIR
     python3 -I -B experiments/onset-single-clicks/single.py check DATA --derived DIR
     python3 -I -B experiments/onset-single-clicks/single.py count DATA --derived DIR
     python3 -I -B experiments/onset-single-clicks/single.py sight DATA --derived DIR
     python3 -I -B experiments/onset-single-clicks/single.py score DATA --derived DIR \\
         --plan-commit HASH --confirm "I have read the plan and no outcome was seen before"
 
-Plan: experiments/onset-single-clicks/plan.md. The click folder is an argument.
-`count` stores step histograms and does not form a residual. `score` is not part
-of the count. At most eight processes.
+Plan: experiments/onset-single-clicks/plan.md, the version 2 section.
+The click folder is an argument. `callers` and `count` store no residual.
+`score` is not part of the count. At most eight processes.
 """
 import argparse
 import csv
@@ -46,7 +51,14 @@ STRICT_K = 345
 MIN_WEEKS = 8
 SIGHT_FLOOR = 1000
 SIGHT_STRONG = 1600
-SCHEMA = 1
+SCHEMA = 2
+FRAME_PAD = 0.3
+FRAME_DEG = 6.0
+FRAME_FLOOR = 0.90
+SOUNDER_SCATTER = 0.01
+SOUNDER_GAP = 6.0
+SOUNDER_TOL = 0.02
+STEADY_SCATTER = 0.06
 CONFIRM = "I have read the plan and no outcome was seen before"
 SENTENCE = "No threshold, window or screen is changed after the count"
 STAMP_RE = re.compile(r"^\d{8}T\d{6}Z$")
@@ -65,7 +77,18 @@ VIRGINIA = ("VAC2018-510", "VAC2019-510", "VAC2018-506")
 VAC_16K = ("VAC2018-510", "VAC2019-510")
 UNCERTAIN = ("AE22023-705",)
 SPENT = ("2022", "2023", "2024")
+PRIMARY_16 = (
+    "BLE2018-384", "BLE2019-705", "HAT2018-501", "HAT2019-378",
+    "JAX2018-511", "JAX2020-495", "SAV2018-509", "SAV2019-679",
+    "CHB2018-507", "CHB2019-706", "WIL2018-504", "WIL2019-532", "WIL2020-371",
+)
+PRIMARY_8 = (
+    "BLE2017-501", "BLE2018-508", "HAT2017-509", "HAT2018-381",
+    "JAX2017-504", "JAX2018-494", "SAV2017-510", "SAV2018-505",
+    "CHB2017-507", "CHB2018-493", "WIL2017-511", "WIL2018-379",
+)
 PRIMARY_SET = frozenset(PRIMARY)
+PRIMARY_16_SET = frozenset(PRIMARY_16)
 VIRGINIA_SET = frozenset(VIRGINIA)
 OTHER = PRIMARY + VIRGINIA + UNCERTAIN
 
@@ -79,23 +102,37 @@ SCREENS = (
     "bad_stamp", "no_lays", "no_length", "out_of_water", "named_lift",
     "moved_hydrophone", "noise", "fit", "day_kind",
 )
-STAGES = ("admitted", "propeller", "final")
-
-# Fresh block. T-5183 used through 15,704,999. World stride 100,000.
+# Version 2 seeds. Version 1 used 20,000,000–23,301,999. Onset-flip used through 15,704,999.
+# 34,200,000 is unused: the 16 kHz side line draws no silence in R.
 SEED_START = {
-    ("primary", "nothing", "R"): 20_000_000,
-    ("primary", "nothing", "U"): 20_100_000,
-    ("virginia", "nothing", "R"): 21_000_000,
-    ("virginia", "nothing", "U"): 21_100_000,
-    ("primary", "silence5", "R"): 22_000_000,
-    ("primary", "silence5", "U"): 22_100_000,
-    ("primary", "silence10", "R"): 22_200_000,
-    ("primary", "silence10", "U"): 22_300_000,
-    ("virginia", "silence5", "R"): 23_000_000,
-    ("virginia", "silence5", "U"): 23_100_000,
-    ("virginia", "silence10", "R"): 23_200_000,
-    ("virginia", "silence10", "U"): 23_300_000,
+    ("primary", "nothing", "R"): 30_000_000,
+    ("primary", "nothing", "U"): 30_100_000,
+    ("virginia", "nothing", "R"): 31_000_000,
+    ("virginia", "nothing", "U"): 31_100_000,
+    ("primary", "silence5", "R"): 32_000_000,
+    ("primary", "silence5", "U"): 32_100_000,
+    ("primary", "silence10", "R"): 32_200_000,
+    ("primary", "silence10", "U"): 32_300_000,
+    ("virginia", "silence5", "R"): 33_000_000,
+    ("virginia", "silence5", "U"): 33_100_000,
+    ("virginia", "silence10", "R"): 33_200_000,
+    ("virginia", "silence10", "U"): 33_300_000,
+    ("primary16", "nothing", "R"): 34_000_000,
+    ("primary16", "nothing", "U"): 34_100_000,
+    ("primary16", "silence10", "U"): 34_300_000,
 }
+
+# Cells sight draws. primary16 has no silence of 5% and no silence of 10% in R.
+SIGHT_CELLS = (
+    ("primary", "nothing", None, N_NULL, ("R", "U")),
+    ("primary", "silence5", 0.05, N_SIGHT, ("R", "U")),
+    ("primary", "silence10", 0.10, N_SIGHT, ("R", "U")),
+    ("virginia", "nothing", None, N_NULL, ("R", "U")),
+    ("virginia", "silence5", 0.05, N_SIGHT, ("R", "U")),
+    ("virginia", "silence10", 0.10, N_SIGHT, ("R", "U")),
+    ("primary16", "nothing", None, N_NULL, ("R", "U")),
+    ("primary16", "silence10", 0.10, N_SIGHT, ("U",)),
+)
 
 _SLOW = None
 _SCORES = None
@@ -233,6 +270,118 @@ def recomputed_beginnings(rows, length, examined):
     """Drop examined rows first, then apply the beginning rule again."""
     kept = [row for row in rows if not is_near(row[0], examined)]
     return beginnings_of(kept, length)
+
+
+def caller_beginnings(rows, length):
+    """Walk every committed row, then drop a beginning whose own row is not a caller.
+
+    rows are (begin, end, gap, caller, ...). The caller flag is not a sort key.
+    """
+    return [row for row in beginnings_of(rows, length) if row[3]]
+
+
+def frame_share(found, clicks):
+    """Admitted clicks in the row's window, divided by the row's clicks, capped at 1."""
+    clicks = int(clicks)
+    if clicks < 1:
+        return 0.0
+    return min(1.0, float(found) / clicks)
+
+
+def is_sounder(scatter, gap):
+    """Default echosounder row: almost no scatter, and a gap of 6.00 s."""
+    return float(scatter) < SOUNDER_SCATTER and abs(float(gap) - SOUNDER_GAP) <= SOUNDER_TOL
+
+
+def marked_majority(marked, total):
+    """More than half. Exactly half stays. No clicks in the window is not a majority."""
+    return int(total) > 0 and int(marked) * 2 > int(total)
+
+
+def classify_row(dep, scatter, gap, marked, total, apply_screens):
+    """First caller screen that drops the row.
+
+    Returns (screen, caller, excludes). screen is 0, 1 sounder, 2 marked, 3 steady.
+    On a spent deployment apply_screens is false: the screen is still named, and the
+    row stays a caller whose bearing still removes listeners.
+    """
+    if is_sounder(scatter, gap):
+        screen = 1
+    elif marked_majority(marked, total):
+        screen = 2
+    elif dep in VIRGINIA_SET and not (float(scatter) < STEADY_SCATTER):
+        # Version 1 keeps a Virginia row only when scatter is strictly under 0.06.
+        # Equality is screen 3. The dated note of 1 January 2027 records why.
+        screen = 3
+    else:
+        screen = 0
+    if not apply_screens:
+        return screen, 1, 1
+    if screen == 0:
+        return 0, 1, 1
+    if screen == 3:
+        return 3, 0, 0
+    return screen, 0, 1
+
+
+def window_counts(second, bearing, whale, admitted, begin, end, row_bearing, bad):
+    """Admitted clicks in [begin − 0.3, end + 0.3] within 6 degrees, and how many are marked."""
+    if len(second) == 0:
+        return 0, 0
+    lo = int(np.searchsorted(second, float(begin) - FRAME_PAD, side="left"))
+    hi = int(np.searchsorted(second, float(end) + FRAME_PAD, side="right"))
+    if hi <= lo:
+        return 0, 0
+    near = admitted[lo:hi] & (np.abs(turn(bearing[lo:hi] - row_bearing)) <= FRAME_DEG)
+    found = int(near.sum())
+    if found == 0 or len(bad) == 0:
+        return found, 0
+    marked = int(np.count_nonzero(near & np.isin(whale[lo:hi], bad)))
+    return found, marked
+
+
+def largest_gap(values):
+    """Largest gap on the circle, including the wrap. One value has gap 360."""
+    if len(values) == 0:
+        return None
+    angles = np.sort(np.array([wrap180(v) for v in values], dtype=float))
+    if len(angles) == 1:
+        return 360.0
+    wrap = (float(angles[0]) + 360.0) - float(angles[-1])
+    return float(max(np.max(np.diff(angles)), wrap))
+
+
+def choose_transform(published, committed):
+    """Rotation if the differences lie together, else reflection if the sums do, else none.
+
+    Differences are tried first. A largest gap strictly under 180 degrees is no centre.
+    """
+    if len(published) == 0:
+        return None, None
+    diffs = [wrap180(p - c) for p, c in zip(published, committed)]
+    offset = circular_median(diffs)
+    if offset is not None:
+        return "rotation", offset
+    sums = [wrap180(p + c) for p, c in zip(published, committed)]
+    centre = circular_median(sums)
+    if centre is not None:
+        return "reflection", centre
+    return None, None
+
+
+def fitted_transform(pairs, minimum=MIN_MATCHES):
+    """pairs are (published bearing, committed bearing). Fewer than `minimum` recovers nothing."""
+    if len(pairs) < minimum:
+        return None, None
+    return choose_transform([p for p, _c in pairs], [c for _p, c in pairs])
+
+
+def apply_transform(kind, value, bearing):
+    if kind == "rotation":
+        return wrap180(float(bearing) + float(value))
+    if kind == "reflection":
+        return wrap180(float(value) - float(bearing))
+    return None
 
 
 def step_counts(times, length, bin_s=BIN):
@@ -373,8 +522,12 @@ def circular_median(values):
     return wrap180(median + origin)
 
 
-def greedy_deltas(published, rebuilt):
-    """One-to-one begins within 2 s. published and rebuilt are (stamp, begin, bearing)."""
+def greedy_pairs(published, rebuilt):
+    """One-to-one begins within 2 s. Returns (published bearing, committed bearing).
+
+    published and rebuilt are (stamp, begin, bearing). Sort is (abs(dt), stamp,
+    published begin, committed begin), then the row indexes, which only break ties.
+    """
     by_pub = defaultdict(list)
     by_reb = defaultdict(list)
     for stamp, begin, bearing in published:
@@ -393,14 +546,19 @@ def greedy_deltas(published, rebuilt):
                     pairs.append((dt, stamp, pb, rb, i, j, pbr, rbr))
     pairs.sort()
     used_p, used_r = set(), set()
-    deltas = []
-    for dt, stamp, _pb, _rb, i, j, pbr, rbr in pairs:
+    chosen = []
+    for _dt, stamp, _pb, _rb, i, j, pbr, rbr in pairs:
         if (stamp, i) in used_p or (stamp, j) in used_r:
             continue
         used_p.add((stamp, i))
         used_r.add((stamp, j))
-        deltas.append(wrap180(pbr - rbr))
-    return deltas
+        chosen.append((pbr, rbr))
+    return chosen
+
+
+def greedy_deltas(published, rebuilt):
+    """turn(published bearing − committed bearing) for the greedy pairs."""
+    return [wrap180(pbr - rbr) for pbr, rbr in greedy_pairs(published, rebuilt)]
 
 
 def rule1_reasons(pipeline_pass, weeks, k_null, found10_u):
@@ -524,6 +682,45 @@ def listed_hashes():
     return parquet, csvs
 
 
+def slow_table_hashes():
+    """SHA-256 of the committed slow tables, from the version 2 section only."""
+    text = (repo() / "experiments" / "onset-single-clicks" / "plan.md").read_text()
+    parts = text.split("## Version 2,", 1)
+    if len(parts) != 2:
+        sys.exit("version 2 plan section missing")
+    found = dict(re.findall(
+        r"^\| `([A-Za-z0-9-]+\.csv\.gz)` \| `([0-9a-f]{64})` \|$", parts[1], re.M))
+    if len(found) != 32:
+        sys.exit(f"slow hash list has {len(found)} files")
+    return found
+
+
+def check_rates():
+    """The thirteen primary 16 kHz deployments, and the twelve at 8 kHz, as named in version 2."""
+    if set(PRIMARY_16) | set(PRIMARY_8) != set(PRIMARY) or set(PRIMARY_16) & set(PRIMARY_8):
+        sys.exit("primary rate lists do not partition the primary set")
+    recorders = metadata()["recorders"]
+    for dep, rate in ((PRIMARY_16, 16000), (PRIMARY_8, 8000)):
+        for name in dep:
+            got = int(recorders[name]["samples_per_s"])
+            if got != rate:
+                sys.exit(f"rate mismatch {name}: recorders.csv has {got}, the plan has {rate}")
+
+
+def deployment_jobs(deps, data, derived, parquet, slow, compare=False):
+    return [
+        {
+            "deployment": dep,
+            "data": str(data),
+            "derived": str(derived),
+            "sha256": parquet[f"{dep}.parquet"],
+            "slow_sha256": slow[f"{dep}.csv.gz"],
+            "compare": bool(compare),
+        }
+        for dep in deps
+    ]
+
+
 def sha256_file(path):
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
@@ -586,71 +783,62 @@ def admit_mask(clicks):
     )
 
 
-def pack_rows(bout_tuples, scatter_max):
-    packed = [
-        (float(v[0]), float(v[1]), float(v[3]), float(v[4]), float(v[5]))
-        for v in bout_tuples
-    ]
-    before = len(packed)
-    if scatter_max is not None:
-        packed = [row for row in packed if row[3] < scatter_max]
-    return packed, before
+def match_begins(committed, rebuilt):
+    """Greedy one-to-one begins within 2 s. Both arguments are stamp to list of begins."""
+    pairs = []
+    for stamp, coms in committed.items():
+        for i, cb in enumerate(coms):
+            for j, rb in enumerate(rebuilt.get(stamp, ())):
+                dt = abs(cb - rb)
+                if dt <= MATCH_DT:
+                    pairs.append((dt, stamp, cb, rb, i, j))
+    pairs.sort()
+    used_c, used_r = set(), set()
+    matched = 0
+    for _dt, stamp, _cb, _rb, i, j in pairs:
+        if (stamp, i) in used_c or (stamp, j) in used_r:
+            continue
+        used_c.add((stamp, i))
+        used_r.add((stamp, j))
+        matched += 1
+    return matched
 
 
-def stage_stats(times, bearings, loud, low, length, scatter_max):
-    """Rows and listeners at one click screen. No residual."""
-    empty = {
-        "rows": 0, "rows_before_scatter": 0, "beginnings": 0, "beginnings_total": 0,
-        "listeners": 0, "cases": 0, "packed": [], "heard": [],
-    }
-    if times.size < 5:
-        return empty
-    packed, before = pack_rows(slow_mod().bouts(times, bearings, loud, low), scatter_max)
-    heard = []
-    if times.size >= 30:
-        callers = [row[4] for row in packed]
-        heard = slow_mod().listeners(times, bearings, callers)
-    beginnings = beginnings_of(packed, length)
-    listeners = len(heard)
+def rebuilt_against_committed(dep, kept, groups_of, clicks, admitted):
+    """Call bouts only to record why the committed rows are the callers. Not the pipeline."""
+    committed = defaultdict(list)
+    all_committed = 0
+    for row in read_csv(wm() / "slow" / f"{dep}.csv.gz"):
+        all_committed += 1
+        if row["recording"] in kept:
+            committed[row["recording"]].append(float(row["begin"]))
+    rebuilt = defaultdict(list)
+    for stamp in kept:
+        group = groups_of.get(stamp)
+        if group is None or len(group) == 0:
+            continue
+        take = admitted[group]
+        if int(take.sum()) < 5:
+            continue
+        idx = group[take]
+        packed = slow_mod().bouts(
+            clicks["second"][idx], clicks["bearing"][idx], clicks["loud"][idx], clicks["low"][idx],
+        )
+        if dep in VIRGINIA_SET:
+            packed = [row for row in packed if float(row[4]) < STEADY_SCATTER]
+        rebuilt[stamp] = [float(row[0]) for row in packed]
     return {
-        "rows": len(packed),
-        "rows_before_scatter": before,
-        "beginnings": len(beginnings) if listeners else 0,
-        "beginnings_total": len(beginnings),
-        "listeners": listeners,
-        "cases": len(beginnings) * listeners,
-        "packed": packed,
-        "heard": heard,
+        "all_committed": all_committed,
+        "committed": int(sum(len(v) for v in committed.values())),
+        "rebuilt": int(sum(len(v) for v in rebuilt.values())),
+        "matched": int(match_begins(committed, rebuilt)),
     }
 
 
-def blank_stage():
-    return {
-        "rows": 0, "rows_before_scatter": 0, "beginnings": 0, "beginnings_total": 0,
-        "listeners": 0, "cases": 0, "weeks": set(),
-    }
-
-
-def add_stage(total, stats, week):
-    for key in ("rows", "rows_before_scatter", "beginnings", "beginnings_total", "listeners", "cases"):
-        total[key] += stats[key]
-    if stats["cases"]:
-        total["weeks"].add(week)
-
-
-def whale_bearings(whale_rows):
-    out = defaultdict(list)
-    for row in whale_rows:
-        out[row["recording"]].append(float(row["bearing"]))
-    return out
-
-
-def centres_without(heard, whale_bearing):
-    missing = 0
-    for centre, _times in heard:
-        if not any(apart(centre, bearing) <= LISTENER_MATCH for bearing in whale_bearing):
-            missing += 1
-    return missing
+def _id_array(values):
+    if not values:
+        return np.array([], dtype=np.int16)
+    return np.array(sorted(values), dtype=np.int16)
 
 
 def process_deployment(job):
@@ -661,36 +849,53 @@ def process_deployment(job):
 
 
 def _process_deployment(job):
+    """Committed slow rows, caller screens, and listeners. No residual."""
     dep = job["deployment"]
+    apply_screens = dep not in SPENT
+    slow_path = wm() / "slow" / f"{dep}.csv.gz"
+    digest = sha256_file(slow_path)
+    if digest != job["slow_sha256"]:
+        return {"deployment": dep, "error": f"slow hash mismatch for {dep}"}
     parquet = Path(job["data"]) / f"{dep}.parquet"
     derived = Path(job["derived"])
     derived.mkdir(parents=True, exist_ok=True)
-    rows = deployment_rows(dep)
-    by_stamp = {row["stamp"]: row for row in rows}
+    meta_rows = deployment_rows(dep)
+    by_stamp = {row["stamp"]: row for row in meta_rows}
     whale_rows = read_csv(wm() / "whales" / f"{dep}.csv.gz")
     beat_rows = [row for row in read_csv(wm() / "beats.csv.gz") if row["recorder"] == dep]
     props = propeller_ids(whale_rows, beat_rows)
     doubles = double_ids(dep, whale_rows, vac_only_16k=False) if dep in VIRGINIA_SET else set()
+    prop_by, double_by = defaultdict(set), defaultdict(set)
+    for rec, wid in props:
+        prop_by[rec].add(int(wid))
+    for rec, wid in doubles:
+        double_by[rec].add(int(wid))
     bearings_of = whale_bearings(whale_rows)
-    scatter_max = 0.06 if dep in VIRGINIA_SET else None
+    slow_by = defaultdict(list)
+    for row in read_csv(slow_path):
+        slow_by[row["recording"]].append(row)
     clicks = load_clicks(parquet)
     names = clicks["recording"]
     _uniq, inverse = np.unique(names, return_inverse=True)
     order = np.lexsort((clicks["second"], inverse))
     clicks = {key: value[order] for key, value in clicks.items()}
     names = clicks["recording"]
-    splits = np.flatnonzero(np.diff(inverse[order])) + 1
+    inverse = inverse[order]
+    splits = np.flatnonzero(np.diff(inverse)) + 1
     groups = np.split(np.arange(len(names)), splits)
     click_of = defaultdict(int)
+    groups_of = {}
     for group in groups:
         if len(group) == 0:
             continue
-        click_of[str(names[group[0]])] += int(len(group))
+        stamp = str(names[group[0]])
+        click_of[stamp] += int(len(group))
+        groups_of[stamp] = group
     screens = {name: {"recordings": 0, "clicks": 0} for name in SCREENS}
     screens["kept"] = {"recordings": 0, "clicks": 0}
     screens["no_metadata"] = {"recordings": 0, "clicks": 0}
     seen = set()
-    for row in rows:
+    for row in meta_rows:
         seen.add(row["stamp"])
         n = click_of.get(row["stamp"], 0)
         key = row["failure"] if row["failure"] else "kept"
@@ -701,92 +906,136 @@ def _process_deployment(job):
             screens["no_metadata"]["recordings"] += 1
             screens["no_metadata"]["clicks"] += n
     admitted_mask = admit_mask(clicks)
-    stages = {name: blank_stage() for name in STAGES}
+    low_admitted = int(admitted_mask.sum())
+    low_over = int(np.count_nonzero(admitted_mask & (clicks["low"] > 0.55)))
+    rate = int(metadata()["recorders"][dep]["samples_per_s"])
     rec_name, rec_length, rec_week, rec_nlisteners = [], [], [], []
-    row_rec, row_begin, row_end, row_gap, row_scatter, row_bearing = [], [], [], [], [], []
-    hear_rec, hear_bearing, hear_counts = [], [], []
-    echo_admitted = whale_unassigned = 0
-    clicks_admitted = clicks_propeller = clicks_final = 0
-    centres = centres_missing = 0
     kept_index = {}
-    for row in rows:
+    kept = set()
+    for row in meta_rows:
         if row["failure"] is not None or row["length"] is None:
             continue
+        kept.add(row["stamp"])
         kept_index[row["stamp"]] = len(rec_name)
         rec_name.append(row["stamp"])
-        rec_length.append(row["length"])
-        rec_week.append(row["week"])
+        rec_length.append(int(row["length"]))
+        rec_week.append(int(row["week"]))
         rec_nlisteners.append(0)
-    for group in groups:
-        if len(group) == 0:
-            continue
-        stamp = str(names[group[0]])
-        info = by_stamp.get(stamp)
-        if info is None or info["failure"] is not None or info["length"] is None:
-            continue
-        idx = group
-        adm = admitted_mask[idx]
-        echo_admitted += int(clicks["echo"][idx][adm].sum())
-        whale_unassigned += int(np.count_nonzero(clicks["whale"][idx][adm] == -1))
-        clicks_admitted += int(adm.sum())
-        whale = clicks["whale"][idx]
-        prop = np.zeros(len(idx), dtype=bool)
-        bad = [wid for (rec, wid) in props if rec == stamp]
-        if bad:
-            prop = np.isin(whale, np.asarray(bad, dtype=np.int16))
+    row_rec, row_begin, row_end, row_gap = [], [], [], []
+    row_scatter, row_bearing = [], []
+    row_caller, row_screen = [], []
+    frame_shares = []
+    exclude_by = {}
+    echo_admitted = whale_unassigned = 0
+    clicks_admitted = clicks_propeller = clicks_final = 0
+    empty_f = np.array([], dtype=float)
+    empty_i = np.array([], dtype=np.int16)
+    empty_b = np.array([], dtype=bool)
+    for stamp in rec_name:
+        group = groups_of.get(stamp)
+        if group is None:
+            second = bearing = empty_f
+            whale = empty_i
+            adm = empty_b
+            echo = empty_b
+        else:
+            second = clicks["second"][group]
+            bearing = clicks["bearing"][group]
+            whale = clicks["whale"][group]
+            adm = admitted_mask[group]
+            echo = clicks["echo"][group]
+        if adm.size:
+            echo_admitted += int(echo[adm].sum())
+            whale_unassigned += int(np.count_nonzero(whale[adm] == -1))
+        clicks_admitted += int(adm.sum()) if adm.size else 0
+        prop_ids = _id_array(prop_by.get(stamp, ()))
+        double_ids_here = _id_array(double_by.get(stamp, ()))
+        prop = np.isin(whale, prop_ids) if prop_ids.size and whale.size else np.zeros(whale.shape, dtype=bool)
         after_prop = adm & ~prop
-        clicks_propeller += int(after_prop.sum())
-        bad = [wid for (rec, wid) in doubles if rec == stamp]
-        drop_double = np.zeros(len(idx), dtype=bool)
-        if bad:
-            drop_double = np.isin(whale, np.asarray(bad, dtype=np.int16))
+        clicks_propeller += int(after_prop.sum()) if after_prop.size else 0
+        drop_double = (
+            np.isin(whale, double_ids_here) if double_ids_here.size and whale.size else np.zeros(whale.shape, dtype=bool)
+        )
         final = after_prop & ~drop_double
-        clicks_final += int(final.sum())
-        masks = {"admitted": adm, "propeller": after_prop, "final": final}
-        built = {}
-        for stage in STAGES:
-            key = masks[stage].tobytes()
-            if key in built:
-                stats = built[key]
+        clicks_final += int(final.sum()) if final.size else 0
+        bad_parts = [part for part in (prop_ids, double_ids_here) if part.size]
+        bad = np.concatenate(bad_parts) if bad_parts else empty_i
+        exclude = []
+        ordered = sorted(
+            slow_by.get(stamp, ()),
+            key=lambda r: (float(r["begin"]), float(r["end"]), float(r["gap"])),
+        )
+        for row in ordered:
+            begin, end = float(row["begin"]), float(row["end"])
+            gap, scatter = float(row["gap"]), float(row["scatter"])
+            row_bearing_i = float(row["bearing"])
+            found, marked = window_counts(second, bearing, whale, adm, begin, end, row_bearing_i, bad)
+            frame_shares.append(frame_share(found, int(row["clicks"])))
+            screen, caller, excludes = classify_row(dep, scatter, gap, marked, found, apply_screens)
+            if excludes:
+                exclude.append(row_bearing_i)
+            row_rec.append(kept_index[stamp])
+            row_begin.append(begin)
+            row_end.append(end)
+            row_gap.append(gap)
+            row_scatter.append(scatter)
+            row_bearing.append(row_bearing_i)
+            row_caller.append(caller)
+            row_screen.append(screen)
+        exclude_by[stamp] = exclude
+    if frame_shares:
+        frame_mean = float(np.mean(np.asarray(frame_shares, dtype=float)))
+        frame_ok = int(frame_mean >= FRAME_FLOOR)
+    else:
+        frame_mean = None
+        frame_ok = 1
+    hear_rec, hear_bearing, hear_counts = [], [], []
+    centres = centres_missing = 0
+    if frame_ok:
+        for stamp in rec_name:
+            info = by_stamp[stamp]
+            group = groups_of.get(stamp)
+            if group is None:
+                times = bearings = empty_f
             else:
-                take = masks[stage]
-                stats = stage_stats(
-                    clicks["second"][idx][take],
-                    clicks["bearing"][idx][take],
-                    clicks["loud"][idx][take],
-                    clicks["low"][idx][take],
-                    info["length"],
-                    scatter_max,
-                )
-                built[key] = stats
-            add_stage(stages[stage], stats, info["week"])
-            if stage == "final":
-                rec_i = kept_index[stamp]
-                rec_nlisteners[rec_i] = stats["listeners"]
-                for packed in stats["packed"]:
-                    row_rec.append(rec_i)
-                    row_begin.append(packed[0])
-                    row_end.append(packed[1])
-                    row_gap.append(packed[2])
-                    row_scatter.append(packed[3])
-                    row_bearing.append(packed[4])
-                for centre, times in stats["heard"]:
-                    hear_rec.append(rec_i)
-                    hear_bearing.append(float(centre))
-                    hear_counts.append(step_counts(times, info["length"]))
-                centres += stats["listeners"]
-                centres_missing += centres_without(stats["heard"], bearings_of.get(stamp, []))
+                whale = clicks["whale"][group]
+                adm = admitted_mask[group]
+                prop_ids = _id_array(prop_by.get(stamp, ()))
+                double_ids_here = _id_array(double_by.get(stamp, ()))
+                prop = np.isin(whale, prop_ids) if prop_ids.size else np.zeros(whale.shape, dtype=bool)
+                drop_double = np.isin(whale, double_ids_here) if double_ids_here.size else np.zeros(whale.shape, dtype=bool)
+                final = adm & ~prop & ~drop_double
+                times = clicks["second"][group][final]
+                bearings = clicks["bearing"][group][final]
+            heard = []
+            if times.size >= 30:
+                heard = slow_mod().listeners(times, bearings, exclude_by[stamp])
+            rec_i = kept_index[stamp]
+            rec_nlisteners[rec_i] = len(heard)
+            for centre, click_times in heard:
+                hear_rec.append(rec_i)
+                hear_bearing.append(float(centre))
+                hear_counts.append(step_counts(click_times, info["length"]))
+            centres += len(heard)
+            centres_missing += centres_without(heard, bearings_of.get(stamp, []))
     hear_ptr = [0]
     flat = []
     for counts in hear_counts:
         flat.extend(int(v) for v in counts)
         hear_ptr.append(len(flat))
+    rebuilt = None
+    if job.get("compare"):
+        rebuilt = rebuilt_against_committed(dep, kept, groups_of, clicks, admitted_mask)
     path = derived / f"{dep}.npz"
     tmp = derived / f".{dep}.{multiprocessing.current_process().pid}.npz"
     np.savez(
         tmp,
         schema=np.int64(SCHEMA),
         sha256=np.array(job["sha256"]),
+        slow_sha256=np.array(digest),
+        frame_ok=np.int8(frame_ok),
+        frame_rows=np.int32(len(frame_shares)),
+        frame_mean=np.float64(np.nan if frame_mean is None else frame_mean),
         rec_name=np.array(rec_name, dtype="U32"),
         rec_length=np.array(rec_length, dtype=np.int32),
         rec_week=np.array(rec_week, dtype=np.int32),
@@ -797,6 +1046,8 @@ def _process_deployment(job):
         row_gap=np.array(row_gap, dtype=np.float64),
         row_scatter=np.array(row_scatter, dtype=np.float64),
         row_bearing=np.array(row_bearing, dtype=np.float64),
+        row_caller=np.array(row_caller, dtype=np.int8),
+        row_screen=np.array(row_screen, dtype=np.int8),
         hear_rec=np.array(hear_rec, dtype=np.int32),
         hear_bearing=np.array(hear_bearing, dtype=np.float64),
         hear_ptr=np.array(hear_ptr, dtype=np.int64),
@@ -805,13 +1056,10 @@ def _process_deployment(job):
         centres_without_whale=np.int64(centres_missing),
     )
     tmp.replace(path)
-    for stage in stages.values():
-        stage["weeks"] = sorted(stage["weeks"])
     print(f"processed {dep}", file=sys.stderr)
     return {
         "deployment": dep,
         "screens": screens,
-        "stages": stages,
         "clicks_admitted": clicks_admitted,
         "clicks_propeller": clicks_propeller,
         "clicks_final": clicks_final,
@@ -819,7 +1067,17 @@ def _process_deployment(job):
         "whale_unassigned": whale_unassigned,
         "centres": centres,
         "centres_without_whale": centres_missing,
+        "frame_ok": frame_ok,
+        "frame_mean": frame_mean,
+        "frame_rows": len(frame_shares),
+        "low_admitted": low_admitted,
+        "low_over": low_over,
+        "rate": rate,
+        "slow_sha256": digest,
+        "rebuilt": rebuilt,
+        "screens_applied": int(apply_screens),
     }
+
 
 
 def _json_default(obj):
@@ -954,15 +1212,23 @@ def _copy_field(archive, key):
     return np.array(archive[key])
 
 
+def _stored_text(archive, key):
+    value = archive[key]
+    return str(value.item() if getattr(value, "shape", None) == () else value)
+
+
 def load_npz(path, full):
     """Copy arrays out of the zip before closing it. count never asks for histograms."""
     archive = np.load(path, allow_pickle=False)
     if int(archive["schema"]) != SCHEMA:
         archive.close()
         sys.exit(f"schema mismatch in {path.name}")
-    sha = archive["sha256"]
     data = {
-        "sha256": str(sha.item() if getattr(sha, "shape", None) == () else sha),
+        "sha256": _stored_text(archive, "sha256"),
+        "slow_sha256": _stored_text(archive, "slow_sha256"),
+        "frame_ok": int(archive["frame_ok"]),
+        "frame_rows": int(archive["frame_rows"]),
+        "frame_mean": float(archive["frame_mean"]),
         "rec_name": _copy_field(archive, "rec_name"),
         "rec_length": _copy_field(archive, "rec_length"),
         "rec_week": _copy_field(archive, "rec_week"),
@@ -971,26 +1237,59 @@ def load_npz(path, full):
         "row_begin": _copy_field(archive, "row_begin"),
         "row_end": _copy_field(archive, "row_end"),
         "row_gap": _copy_field(archive, "row_gap"),
+        "row_caller": _copy_field(archive, "row_caller"),
+        "row_screen": _copy_field(archive, "row_screen"),
         "centres": int(archive["centres"]),
         "centres_without_whale": int(archive["centres_without_whale"]),
     }
     if full:
-        for key in ("row_bearing", "hear_rec", "hear_bearing", "hear_ptr", "counts"):
+        for key in ("row_bearing", "row_scatter", "hear_rec", "hear_bearing", "hear_ptr", "counts"):
             data[key] = _copy_field(archive, key)
     archive.close()
     return data
 
 
 def rows_of(data, rec_i):
+    """Committed rows of one recording: begin, end, gap, caller flag."""
     which = np.flatnonzero(data["row_rec"] == rec_i)
     return [
         (
             float(data["row_begin"][j]),
             float(data["row_end"][j]),
             float(data["row_gap"][j]),
+            int(data["row_caller"][j]),
         )
         for j in which
     ]
+
+
+def kept_study_rows(data, rec_i, examined_here):
+    """Caller rows with examined rows removed, as (begin, end, gap) for a second walk."""
+    return [
+        (row[0], row[1], row[2])
+        for row in rows_of(data, rec_i)
+        if row[3] and not is_near(row[0], examined_here)
+    ]
+
+
+def screen_loss(data):
+    screen = data["row_screen"]
+    return {
+        "committed": int(len(screen)),
+        "sounder": int(np.count_nonzero(screen == 1)),
+        "marked": int(np.count_nonzero(screen == 2)),
+        "steady": int(np.count_nonzero(screen == 3)),
+        "caller": int(np.count_nonzero(data["row_caller"] == 1)),
+    }
+
+
+def fmt_frame(dep, data):
+    if int(data["frame_rows"]) == 0:
+        mean = "none"
+    else:
+        mean = f"{float(data['frame_mean']):.4f}"
+    status = "pass" if int(data["frame_ok"]) else "left_out"
+    return f"frame deployment={dep} rows={int(data['frame_rows'])} mean={mean} status={status}"
 
 
 def empty_bucket():
@@ -1014,11 +1313,18 @@ def add_bucket(bucket, cases, beginnings, beginnings_total, listeners, rows, wee
 
 
 def deployment_readings(data, examined, wil_dates, dep):
-    """Three readings from stored rows. Does not read histograms."""
+    """Three readings from committed rows. Does not read histograms.
+
+    A deployment that fails the frame check contributes nothing. The walk sees every
+    committed row; a beginning whose row is not a caller is then removed. The recomputed
+    bucket removes those rows, and the examined rows, before the walk.
+    """
     readings = {name: empty_bucket() for name in ("all", "unexamined", "deciding")}
     recomputed = empty_bucket()
     night_rows = night_cases = 0
     case_rows = []
+    if not int(data["frame_ok"]):
+        return readings, recomputed, night_rows, night_cases, case_rows
     place = metadata()["recorders"][dep]["place"]
     rate = int(metadata()["recorders"][dep]["samples_per_s"])
     which_set = set_name(dep)
@@ -1028,31 +1334,34 @@ def deployment_readings(data, examined, wil_dates, dep):
         week = int(data["rec_week"][i])
         listeners = int(data["rec_nlisteners"][i])
         rows = rows_of(data, i)
+        caller_rows = [row for row in rows if row[3]]
         examined_here = examined.get(dep, {}).get(stamp, ())
         wil = dep == "WIL2020-371" and stamp[:8] in wil_dates
+        walked = caller_beginnings(rows, length)
         groups = {
-            "all": beginnings_of(rows, length),
-            "unexamined": reading_beginnings(rows, length, examined_here, False),
+            "all": walked,
+            "unexamined": [row for row in walked if not is_near(row[0], examined_here)],
         }
         if not wil:
-            groups["deciding"] = reading_beginnings(rows, length, examined_here, False)
+            groups["deciding"] = groups["unexamined"]
         night = hour_of(stamp) in NIGHT_HOURS
         if night:
-            night_rows += len(rows)
+            night_rows += len(caller_rows)
         for name, begins in groups.items():
             with_listener = begins if listeners else []
             cases = len(with_listener) * listeners
-            add_bucket(readings[name], cases, len(with_listener), len(begins), listeners, len(rows), week)
+            add_bucket(readings[name], cases, len(with_listener), len(begins), listeners, len(caller_rows), week)
             if name == "deciding" and night:
                 night_cases += cases
         if not wil:
-            again = recomputed_beginnings(rows, length, examined_here)
+            again = recomputed_beginnings(
+                [row for row in caller_rows if not is_near(row[0], examined_here)], length, ())
             with_listener = again if listeners else []
             add_bucket(
                 recomputed, len(with_listener) * listeners, len(with_listener), len(again),
-                listeners, len(rows), week,
+                listeners, len(caller_rows), week,
             )
-        for begin, end, gap in groups["all"]:
+        for begin, end, gap, _caller in groups["all"]:
             if not listeners:
                 continue
             case_rows.append({
@@ -1143,25 +1452,27 @@ def write_cases(rows, derived):
 
 
 def command_count(data, derived, n_jobs):
+    check_rates()
     parquet, _csvs = listed_hashes()
+    slow = slow_table_hashes()
     names = [f"{dep}.parquet" for dep in OTHER]
     lines, bad = verify_files(data, names, parquet)
-    if bad:
+    slow_names = [f"{dep}.csv.gz" for dep in OTHER]
+    slow_lines, slow_bad = verify_files(wm() / "slow", slow_names, slow)
+    lines.extend(slow_lines)
+    if bad or slow_bad:
         print("\n".join(lines))
         sys.exit(2)
     hexes = {name: parquet[name] for name in names}
-    jobs = [
-        {"deployment": dep, "data": str(data), "derived": str(derived), "sha256": hexes[f"{dep}.parquet"]}
-        for dep in OTHER
-    ]
+    jobs = deployment_jobs(OTHER, data, derived, parquet, slow, compare=False)
     results = check_results(run_pool(process_deployment, jobs, n_jobs))
     by_dep = {row["deployment"]: row for row in results}
     examined, examined_counts = load_examined()
     shared = wil_dates()
-    lines = [f"hash file={name} status=ok" for name in names]
+    lines = [f"hash file={name} status=ok" for name in names + slow_names]
     funnels = {which: {screen: {"recordings": 0, "clicks": 0} for screen in list(SCREENS) + ["kept", "no_metadata"]}
                for which in ("primary", "virginia", "uncertain")}
-    stage_totals = {which: {stage: blank_stage() for stage in STAGES} for which in funnels}
+    loss_totals = {which: {"committed": 0, "sounder": 0, "marked": 0, "steady": 0, "caller": 0} for which in funnels}
     click_totals = {which: defaultdict(int) for which in funnels}
     readings = {
         which: {name: empty_bucket() for name in ("all", "unexamined", "deciding")}
@@ -1179,15 +1490,21 @@ def command_count(data, derived, n_jobs):
         for screen, counts in result["screens"].items():
             funnels[which][screen]["recordings"] += counts["recordings"]
             funnels[which][screen]["clicks"] += counts["clicks"]
-        for stage, stats in result["stages"].items():
-            add_stage_dict(stage_totals[which][stage], stats)
         for key in ("clicks_admitted", "clicks_propeller", "clicks_final", "echo_admitted", "whale_unassigned"):
             click_totals[which][key] += result[key]
         centres[which][0] += result["centres"]
         centres[which][1] += result["centres_without_whale"]
         design = load_npz(Path(derived) / f"{dep}.npz", full=False)
-        if design["sha256"] != hexes[f"{dep}.parquet"]:
+        if design["sha256"] != hexes[f"{dep}.parquet"] or design["slow_sha256"] != slow[f"{dep}.csv.gz"]:
             sys.exit(f"stored hash mismatch for {dep}")
+        loss = screen_loss(design)
+        for key in loss_totals[which]:
+            loss_totals[which][key] += loss[key]
+        lines.append(
+            f"callers deployment={dep} set={which} applied=yes committed={loss['committed']} "
+            f"sounder={loss['sounder']} marked={loss['marked']} steady={loss['steady']} caller={loss['caller']}"
+        )
+        lines.append(fmt_frame(dep, design))
         got, again, nrows, ncases, rows = deployment_readings(design, examined, shared, dep)
         place = metadata()["recorders"][dep]["place"]
         rate = int(metadata()["recorders"][dep]["samples_per_s"])
@@ -1212,14 +1529,11 @@ def command_count(data, derived, n_jobs):
             lines.append(
                 f"funnel set={which} screen={screen} recordings={counts['recordings']} clicks={counts['clicks']}"
             )
-        for stage in STAGES:
-            stats = stage_totals[which][stage]
-            lines.append(
-                f"funnel set={which} stage={stage} rows={stats['rows']} "
-                f"rows_before_scatter={stats['rows_before_scatter']} "
-                f"beginnings={stats['beginnings']} beginnings_total={stats['beginnings_total']} "
-                f"listeners={stats['listeners']} cases={stats['cases']} weeks={len(stats['weeks'])}"
-            )
+        loss = loss_totals[which]
+        lines.append(
+            f"callers set={which} committed={loss['committed']} sounder={loss['sounder']} "
+            f"marked={loss['marked']} steady={loss['steady']} caller={loss['caller']}"
+        )
         clicks = click_totals[which]
         lines.append(
             f"clicks set={which} admitted={clicks['clicks_admitted']} "
@@ -1265,12 +1579,6 @@ def command_count(data, derived, n_jobs):
     lines.append(write_cases(case_rows, derived))
     lines.append("count residual=none")
     print("\n".join(lines))
-
-
-def add_stage_dict(total, stats):
-    for key in ("rows", "rows_before_scatter", "beginnings", "beginnings_total", "listeners", "cases"):
-        total[key] += stats[key]
-    total["weeks"].update(stats["weeks"])
 
 
 def published_tables(year):
@@ -1345,12 +1653,36 @@ def f_p(num):
     return scores()[2].p_flipped(list(num))
 
 
+def published_screen_hits(data_d, published_rows):
+    """Committed rows that C1 or C2 would drop and that match a published bout within 2 s."""
+    by_stamp = defaultdict(list)
+    for stamp, begin, _bearing in published_rows:
+        by_stamp[stamp].append(float(begin))
+    hits = []
+    for i in range(len(data_d["row_begin"])):
+        screen = int(data_d["row_screen"][i])
+        if screen not in (1, 2):
+            continue
+        stamp = str(data_d["rec_name"][int(data_d["row_rec"][i])])
+        begin = float(data_d["row_begin"][i])
+        for published_begin in by_stamp.get(stamp, ()):
+            if abs(begin - published_begin) <= MATCH_DT:
+                hits.append((stamp, begin, screen, published_begin))
+                break
+    return hits
+
+
 def command_check(data, derived, n_jobs):
+    check_rates()
     parquet, csvs = listed_hashes()
+    slow = slow_table_hashes()
     lines, bad = verify_files(data, [f"{dep}.parquet" for dep in list(SPENT) + list(OTHER)], parquet)
     csv_lines, csv_bad = verify_files(repo() / "experiments" / "slow-listeners", list(csvs), csvs)
+    slow_names = [f"{dep}.csv.gz" for dep in SPENT]
+    slow_lines, slow_bad = verify_files(wm() / "slow", slow_names, slow)
     lines.extend(csv_lines)
-    if bad or csv_bad:
+    lines.extend(slow_lines)
+    if bad or csv_bad or slow_bad:
         print("\n".join(lines))
         sys.exit(2)
     expected = {"2022": None, "2024": None, "2023": None}
@@ -1365,16 +1697,16 @@ def command_check(data, derived, n_jobs):
     if pool_test != 1047 or expected["2023"] != 559:
         print("\n".join(lines))
         sys.exit(2)
-    jobs = [
-        {"deployment": dep, "data": str(data), "derived": str(derived), "sha256": parquet[f"{dep}.parquet"]}
-        for dep in SPENT
-    ]
+    jobs = deployment_jobs(SPENT, data, derived, parquet, slow, compare=False)
     check_results(run_pool(process_deployment, jobs, n_jobs))
     rebuilt = {}
     for dep in SPENT:
         rebuilt[dep] = load_npz(Path(derived) / f"{dep}.npz", full=True)
+        if rebuilt[dep]["sha256"] != parquet[f"{dep}.parquet"] or rebuilt[dep]["slow_sha256"] != slow[f"{dep}.csv.gz"]:
+            sys.exit(f"stored hash mismatch for {dep}")
     recovery = {}
     records = {"2022+2024": [], "2023": []}
+    frame_failed = False
     for dep in SPENT:
         data_d = rebuilt[dep]
         meta = {row["stamp"]: row for row in deployment_rows(dep)}
@@ -1388,25 +1720,50 @@ def command_check(data, derived, n_jobs):
             info = meta.get(stamp)
             if info is not None and info["length"] is not None and info["length"] != int(seconds):
                 mismatch += 1
+        loss = screen_loss(data_d)
+        lines.append(fmt_frame(dep, data_d))
+        lines.append(
+            f"callers deployment={dep} set=spent applied=no committed={loss['committed']} "
+            f"sounder={loss['sounder']} marked={loss['marked']} steady={loss['steady']} caller={loss['caller']}"
+        )
         pub_raw = []
         for name, begin, bearing in published[dep]["raw"]:
             pub_raw.append((name.split(".", 1)[1], begin, bearing))
-        reb_raw = []
-        for i in range(len(data_d["row_begin"])):
-            stamp = str(data_d["rec_name"][int(data_d["row_rec"][i])])
-            reb_raw.append((stamp, float(data_d["row_begin"][i]), float(data_d["row_bearing"][i])))
-        deltas = greedy_deltas(pub_raw, reb_raw)
-        offset = circular_median(deltas) if len(deltas) >= MIN_MATCHES else None
-        if offset is None and len(deltas) >= MIN_MATCHES:
-            offset_status = "gap"
-        elif offset is None:
-            offset_status = "few"
+        hits = published_screen_hits(data_d, pub_raw)
+        if not hits:
+            lines.append(f"published_rows_screened deployment={dep} count=0 kept=yes")
+        for stamp, begin, screen, published_begin in hits:
+            lines.append(
+                f"published_row_screened deployment={dep} recording={stamp} begin={begin:.4f} "
+                f"screen={screen} published_begin={published_begin:.4f} kept=yes"
+            )
+        kind, value = None, None
+        if not int(data_d["frame_ok"]):
+            frame_failed = True
+            lines.append(f"transform deployment={dep} status=left_out recovered=0")
         else:
-            offset_status = "ok"
-        lines.append(
-            f"offset deployment={dep} matched={len(deltas)} status={offset_status} "
-            f"median={'' if offset is None else f'{offset:.4f}'}"
-        )
+            reb_raw = []
+            for i in range(len(data_d["row_begin"])):
+                stamp = str(data_d["rec_name"][int(data_d["row_rec"][i])])
+                reb_raw.append((stamp, float(data_d["row_begin"][i]), float(data_d["row_bearing"][i])))
+            pairs = greedy_pairs(pub_raw, reb_raw)
+            diffs = [wrap180(p - c) for p, c in pairs]
+            sums = [wrap180(p + c) for p, c in pairs]
+            kind, value = fitted_transform(pairs)
+            gap_diff = largest_gap(diffs)
+            gap_sum = largest_gap(sums)
+            if len(pairs) < MIN_MATCHES:
+                status = "few"
+            elif kind is None:
+                status = "neither"
+            else:
+                status = kind
+            value_text = "" if value is None else f"{value:.4f}"
+            lines.append(
+                f"transform deployment={dep} pairs={len(pairs)} status={status} value={value_text} "
+                f"gap_diff={'' if gap_diff is None else f'{gap_diff:.1f}'} "
+                f"gap_sum={'' if gap_sum is None else f'{gap_sum:.1f}'}"
+            )
         listeners = defaultdict(list)
         begins = defaultdict(list)
         for i, stamp in enumerate(data_d["rec_name"]):
@@ -1414,7 +1771,8 @@ def command_check(data, derived, n_jobs):
             if int(data_d["rec_nlisteners"][i]):
                 for bearing in data_d["hear_bearing"][data_d["hear_rec"] == i]:
                     listeners[stamp].append(float(bearing))
-            begins[stamp] = [row[0] for row in beginnings_of(rows_of(data_d, i), int(data_d["rec_length"][i]))]
+            begins[stamp] = [row[0] for row in caller_beginnings(rows_of(data_d, i), int(data_d["rec_length"][i]))]
+        with_beginning = 0
         recovered = 0
         in_kept = 0
         for name, begin, bearing in published[dep]["cases"]:
@@ -1426,24 +1784,31 @@ def command_check(data, derived, n_jobs):
                 screened += 1
             else:
                 in_kept += 1
-            if offset is None:
-                continue
             if not any(abs(begin - other) <= MATCH_DT for other in begins.get(stamp, [])):
                 continue
-            shifted = [wrap180(value + offset) for value in listeners.get(stamp, [])]
-            if any(apart(bearing, value) <= LISTENER_MATCH for value in shifted):
+            with_beginning += 1
+            if kind is None:
+                continue
+            shifted = [apply_transform(kind, value, item) for item in listeners.get(stamp, [])]
+            if any(apart(bearing, item) <= LISTENER_MATCH for item in shifted):
                 recovered += 1
         recovery[dep] = recovered
+        lines.append(
+            f"beginnings deployment={dep} published_cases_with_beginning={with_beginning} "
+            f"of={len(published[dep]['cases'])}"
+        )
         lines.append(
             f"coverage deployment={dep} published_cases={len(published[dep]['cases'])} "
             f"in_kept_recordings={in_kept} screened_out={screened} absent={absent} "
             f"length_mismatch={mismatch} recovered={recovered}"
         )
+        if not int(data_d["frame_ok"]):
+            continue
         for i, stamp in enumerate(data_d["rec_name"]):
             steps = steps_of(data_d, i)
             if not steps:
                 continue
-            begins_i = [row[0] for row in beginnings_of(rows_of(data_d, i), int(data_d["rec_length"][i]))]
+            begins_i = [row[0] for row in caller_beginnings(rows_of(data_d, i), int(data_d["rec_length"][i]))]
             if not begins_i:
                 continue
             pool = "2023" if dep == "2023" else "2022+2024"
@@ -1457,7 +1822,7 @@ def command_check(data, derived, n_jobs):
         "2022+2024": recovery["2022"] + recovery["2024"],
         "2023": recovery["2023"],
     }
-    passed = True
+    passed = not frame_failed
     for pool, floor in floors.items():
         score = h2_score(records[pool])
         point_band, p_band = bands[pool]
@@ -1490,18 +1855,20 @@ def build_study_recordings(derived, deps, examined, wil):
         if not path.is_file():
             sys.exit(f"missing derived table for {dep}")
         data = load_npz(path, full=True)
+        if not int(data["frame_ok"]):
+            continue
         for i, stamp in enumerate(data["rec_name"]):
             stamp = str(stamp)
             if dep == "WIL2020-371" and stamp[:8] in wil:
                 continue
             examined_here = examined.get(dep, {}).get(stamp, ())
-            rows = [row for row in rows_of(data, i) if not is_near(row[0], examined_here)]
+            rows = kept_study_rows(data, i, examined_here)
             if not rows:
                 continue
             name = f"{dep}.{stamp}"
             rec = onset_bench.Recording(name, dep, int(data["rec_length"][i]))
             rec.week = int(data["rec_week"][i])
-            rec.bouts = [(row[0], row[1], row[2]) for row in rows]
+            rec.bouts = rows
             rec.steps = steps_of(data, i)
             rec.bearings = [float(v) for v in data["hear_bearing"][data["hear_rec"] == i]]
             if rec.steps:
@@ -1515,12 +1882,14 @@ def study_shape(derived, deps, examined, wil):
     recordings = with_listeners = 0
     for dep in deps:
         data = load_npz(Path(derived) / f"{dep}.npz", full=False)
+        if not int(data["frame_ok"]):
+            continue
         for i, stamp in enumerate(data["rec_name"]):
             stamp = str(stamp)
             if dep == "WIL2020-371" and stamp[:8] in wil:
                 continue
             examined_here = examined.get(dep, {}).get(stamp, ())
-            rows = [row for row in rows_of(data, i) if not is_near(row[0], examined_here)]
+            rows = kept_study_rows(data, i, examined_here)
             if not rows:
                 continue
             recordings += 1
@@ -1565,24 +1934,34 @@ def _init_sight(spec):
 
 
 def command_sight(data, derived, n_jobs):
+    check_rates()
     parquet, _csvs = listed_hashes()
-    deps = {"primary": list(PRIMARY), "virginia": list(VIRGINIA)}
-    names = [f"{dep}.parquet" for which in deps.values() for dep in which]
+    slow = slow_table_hashes()
+    groups = {
+        "primary": list(PRIMARY),
+        "virginia": list(VIRGINIA),
+        "primary16": list(PRIMARY_16),
+    }
+    needed = list(PRIMARY) + list(VIRGINIA)
+    names = [f"{dep}.parquet" for dep in needed]
+    slow_names = [f"{dep}.csv.gz" for dep in needed]
     lines, bad = verify_files(data, names, parquet)
-    if bad:
+    slow_lines, slow_bad = verify_files(wm() / "slow", slow_names, slow)
+    lines.extend(slow_lines)
+    if bad or slow_bad:
         print("\n".join(lines))
         sys.exit(2)
-    missing = [dep for dep in list(PRIMARY) + list(VIRGINIA) if not (Path(derived) / f"{dep}.npz").is_file()]
+    missing = [dep for dep in needed if not (Path(derived) / f"{dep}.npz").is_file()]
     if missing:
-        jobs = [
-            {"deployment": dep, "data": str(data), "derived": str(derived), "sha256": parquet[f"{dep}.parquet"]}
-            for dep in missing
-        ]
+        jobs = deployment_jobs(missing, data, derived, parquet, slow, compare=False)
         check_results(run_pool(process_deployment, jobs, n_jobs))
-    for dep in list(PRIMARY) + list(VIRGINIA):
+    frame_out = []
+    for dep in needed:
         stored = load_npz(Path(derived) / f"{dep}.npz", full=False)
-        if stored["sha256"] != parquet[f"{dep}.parquet"]:
+        if stored["sha256"] != parquet[f"{dep}.parquet"] or stored["slow_sha256"] != slow[f"{dep}.csv.gz"]:
             sys.exit(f"stored hash mismatch for {dep}")
+        if not int(stored["frame_ok"]):
+            frame_out.append(dep)
     examined, _counts = load_examined()
     # examined maps hold sets; the worker initializer receives them through pickle.
     examined_plain = {
@@ -1591,34 +1970,40 @@ def command_sight(data, derived, n_jobs):
     }
     wil = sorted(wil_dates())
     passed, _why = pipeline_from_check()
-    lines = [f"hash file={name} status=ok" for name in names]
+    lines = [f"hash file={name} status=ok" for name in names + slow_names]
     lines.append(f"pipeline_from_check pass={'yes' if passed else 'no'}")
+    if frame_out:
+        for dep in frame_out:
+            lines.append(f"frame_left_out deployment={dep}")
+    else:
+        lines.append("frame_left_out count=0")
     cells = []
-    for which, members in deps.items():
+    no_study = set()
+    for which, members in groups.items():
         weeks, cases = deciding_weeks(derived, members, examined, set(wil))
         lines.append(f"deciding set={which} weeks={weeks} cases={cases}")
+        if which == "primary16":
+            lines.append("side set=primary16 decides=no")
         recordings, with_listeners = study_shape(derived, members, examined, set(wil))
         if recordings == 0 or with_listeners == 0:
             lines.append(f"study set={which} status=no_study")
-            reasons = rule1_reasons(passed, weeks, None, None)
-            lines.append(f"rule1 set={which} reading=no reason={'; '.join(reasons)}")
+            no_study.add(which)
+            if which != "primary16":
+                reasons = rule1_reasons(passed, weeks, None, None)
+                lines.append(f"rule1 set={which} reading=no reason={'; '.join(reasons)}")
             continue
         lines.append(f"study set={which} status=ok recordings={recordings} with_listeners={with_listeners}")
-        for kind, share, count in (
-            ("nothing", None, N_NULL),
-            ("silence5", 0.05, N_SIGHT),
-            ("silence10", 0.10, N_SIGHT),
-        ):
-            for world in ("R", "U"):
-                start = SEED_START[(which, kind, world)]
+        for cell_which, kind, share, count, worlds in SIGHT_CELLS:
+            if cell_which != which:
+                continue
+            for world in worlds:
                 cells.append({
                     "which": which, "kind": kind, "world": world, "share": share,
-                    "start": start, "count": count, "deps": members,
+                    "start": SEED_START[(which, kind, world)], "count": count, "deps": members,
                 })
     # Run one set at a time so each worker holds one set of tables.
     by_key = {}
-    for which in deps:
-        spec = {"derived": str(derived), "deps": deps[which], "examined": examined_plain, "wil": wil}
+    for which, members in groups.items():
         which_cells = [cell for cell in cells if cell["which"] == which]
         batches = []
         for cell in which_cells:
@@ -1631,6 +2016,7 @@ def command_sight(data, derived, n_jobs):
                 })
         if not batches:
             continue
+        spec = {"derived": str(derived), "deps": members, "examined": examined_plain, "wil": wil}
         got = run_sight(spec, batches, n_jobs)
         failed = [row for row in got if row.get("error")]
         if failed:
@@ -1640,16 +2026,16 @@ def command_sight(data, derived, n_jobs):
             key = (batch["which"], batch["kind"], batch["world"])
             by_key[key] = by_key.get(key, 0) + row["found"]
     _onset, _lean, flip = scores()
-    for which in deps:
-        if ("study set=" + which + " status=no_study") in "\n".join(lines):
+    for which in groups:
+        if which in no_study:
             continue
         k_null = {}
         found10_u = None
-        for kind, count in (("nothing", N_NULL), ("silence5", N_SIGHT), ("silence10", N_SIGHT)):
-            for world in ("R", "U"):
+        for cell_which, kind, _share, count, worlds in SIGHT_CELLS:
+            if cell_which != which:
+                continue
+            for world in worlds:
                 key = (which, kind, world)
-                if key not in by_key:
-                    continue
                 found = by_key[key]
                 low, high = flip.wilson995(found, count)
                 flag = flip.level_flag(found, count) or "level"
@@ -1662,6 +2048,8 @@ def command_sight(data, derived, n_jobs):
                     k_null[world] = found
                 if kind == "silence10" and world == "U":
                     found10_u = found
+        if which == "primary16":
+            continue
         weeks = next(int(line.split("weeks=")[1].split()[0]) for line in lines if line.startswith(f"deciding set={which} "))
         reasons = rule1_reasons(passed, weeks, k_null, found10_u)
         if reasons:
@@ -1704,6 +2092,7 @@ def command_score(data, derived, n_jobs, commit, confirm):
     Not run by the count. A failed pipeline check stops before any histogram is read.
     """
     require_plan(commit, confirm)
+    check_rates()
     passed, _why = pipeline_from_check()
     if not passed:
         print("rule1 reading=no reason=pipeline check failed")
@@ -1721,6 +2110,8 @@ def command_score(data, derived, n_jobs, commit, confirm):
         records = []
         for dep in members:
             data_d = load_npz(Path(derived) / f"{dep}.npz", full=True)
+            if not int(data_d["frame_ok"]):
+                continue
             for i, stamp in enumerate(data_d["rec_name"]):
                 stamp = str(stamp)
                 if dep == "WIL2020-371" and stamp[:8] in wil:
@@ -1729,11 +2120,13 @@ def command_score(data, derived, n_jobs, commit, confirm):
                 if not steps:
                     continue
                 examined_here = examined.get(dep, {}).get(stamp, ())
+                length = int(data_d["rec_length"][i])
                 begins = [
-                    row[0] for row in reading_beginnings(rows_of(data_d, i), int(data_d["rec_length"][i]), examined_here, False)
+                    row[0] for row in caller_beginnings(rows_of(data_d, i), length)
+                    if not is_near(row[0], examined_here)
                 ]
                 if begins:
-                    records.append((int(data_d["rec_week"][i]), steps, int(data_d["rec_length"][i]), begins))
+                    records.append((int(data_d["rec_week"][i]), steps, length, begins))
         score = h2_score(records)
         print(
             f"score set={which} points={score['points']:.4f} p={score['p']:.6f} "
@@ -1741,6 +2134,152 @@ def command_score(data, derived, n_jobs, commit, confirm):
             f"dropped_onset={score['dropped']}"
         )
     return 0
+
+
+def sounder_class_table():
+    """Default row rule against T-4601's recording classes. Not a screen and not a tune."""
+    path = repo() / "experiments" / "sounder-beat" / "test.csv"
+    classes = {}
+    for row in read_csv(path):
+        key = (row["recorder"], row["stamp"])
+        label = row["class"]
+        if key in classes and classes[key] != label:
+            sys.exit(f"sounder test.csv has two classes for {key[0]} {key[1]}")
+        classes[key] = label
+    known = ("beat", "short", "none", "unlisted")
+    row_counts = {label: [0, 0] for label in known}
+    extra_rows = defaultdict(lambda: [0, 0])
+    rec_counts = {label: 0 for label in known}
+    extra_recs = defaultdict(int)
+    for dep in list(SPENT) + list(OTHER):
+        by_rec = defaultdict(int)
+        for row in read_csv(wm() / "slow" / f"{dep}.csv.gz"):
+            marked = int(is_sounder(row["scatter"], row["gap"]))
+            stamp = row["recording"]
+            label = classes.get((dep, stamp), "unlisted")
+            slot = row_counts[label] if label in row_counts else extra_rows[label]
+            slot[0] += marked
+            slot[1] += 1 - marked
+            by_rec[stamp] += marked
+        for stamp, n_marked in by_rec.items():
+            if n_marked == 0:
+                continue
+            label = classes.get((dep, stamp), "unlisted")
+            if label in rec_counts:
+                rec_counts[label] += 1
+            else:
+                extra_recs[label] += 1
+    lines = []
+    labels = list(known) + sorted(extra_rows)
+    for label in labels:
+        marked, unmarked = row_counts[label] if label in row_counts else extra_rows[label]
+        lines.append(f"sounder_cross rows class={label} marked={marked} unmarked={unmarked}")
+    rec_labels = list(known) + sorted(extra_recs)
+    for label in rec_labels:
+        n = rec_counts[label] if label in rec_counts else extra_recs[label]
+        lines.append(f"sounder_cross recordings_with_mark class={label} recordings={n}")
+    return lines
+
+
+def share_text(over, admitted):
+    if int(admitted) == 0:
+        return "none"
+    return f"{int(over) / int(admitted):.4f}"
+
+
+def command_callers(data, derived, n_jobs):
+    """Frame check, caller screens, the sounder cross-table, low shares, rebuilt rows.
+
+    No residual and no after-minus-before. The rebuilt rows are not stored.
+    """
+    check_rates()
+    parquet, _csvs = listed_hashes()
+    slow = slow_table_hashes()
+    deps = list(SPENT) + list(OTHER)
+    names = [f"{dep}.parquet" for dep in deps]
+    slow_names = [f"{dep}.csv.gz" for dep in deps]
+    lines, bad = verify_files(data, names, parquet)
+    slow_lines, slow_bad = verify_files(wm() / "slow", slow_names, slow)
+    lines.extend(slow_lines)
+    if bad or slow_bad:
+        print("\n".join(lines))
+        sys.exit(2)
+    jobs = deployment_jobs(deps, data, derived, parquet, slow, compare=True)
+    results = check_results(run_pool(process_deployment, jobs, n_jobs))
+    by_dep = {row["deployment"]: row for row in results}
+    lines = [f"hash file={name} status=ok" for name in names + slow_names]
+    loss_totals = {
+        which: {"committed": 0, "sounder": 0, "marked": 0, "steady": 0, "caller": 0}
+        for which in ("primary", "virginia", "uncertain", "spent")
+    }
+    rebuilt_totals = {
+        which: {"table_rows": 0, "committed": 0, "rebuilt": 0, "matched": 0}
+        for which in loss_totals
+    }
+    low_by_rate = defaultdict(lambda: [0, 0])
+    left_out = []
+    for dep in deps:
+        result = by_dep[dep]
+        which = set_name(dep)
+        stored = load_npz(Path(derived) / f"{dep}.npz", full=False)
+        if stored["sha256"] != parquet[f"{dep}.parquet"] or stored["slow_sha256"] != slow[f"{dep}.csv.gz"]:
+            sys.exit(f"stored hash mismatch for {dep}")
+        if not int(stored["frame_ok"]):
+            left_out.append(dep)
+        loss = screen_loss(stored)
+        for key in loss_totals[which]:
+            loss_totals[which][key] += loss[key]
+        applied = "no" if dep in SPENT else "yes"
+        lines.append(fmt_frame(dep, stored))
+        lines.append(
+            f"callers deployment={dep} set={which} applied={applied} committed={loss['committed']} "
+            f"sounder={loss['sounder']} marked={loss['marked']} steady={loss['steady']} caller={loss['caller']}"
+        )
+        info = result.get("rebuilt")
+        if not info:
+            sys.exit(f"rebuilt comparison missing for {dep}")
+        for key in rebuilt_totals[which]:
+            rebuilt_totals[which][key] += int(info["all_committed" if key == "table_rows" else key])
+        lines.append(
+            f"rebuilt deployment={dep} set={which} table_rows={info['all_committed']} "
+            f"committed={info['committed']} rebuilt={info['rebuilt']} matched={info['matched']}"
+        )
+        rate = int(result["rate"])
+        admitted = int(result["low_admitted"])
+        over = int(result["low_over"])
+        low_by_rate[rate][0] += admitted
+        low_by_rate[rate][1] += over
+        lines.append(
+            f"low deployment={dep} rate={rate} admitted={admitted} over={over} "
+            f"share={share_text(over, admitted)} scope=file"
+        )
+    if left_out:
+        for dep in left_out:
+            lines.append(f"frame_left_out deployment={dep}")
+    else:
+        lines.append("frame_left_out count=0")
+    for which in ("primary", "virginia", "uncertain", "spent"):
+        loss = loss_totals[which]
+        applied = "no" if which == "spent" else "yes"
+        lines.append(
+            f"callers set={which} applied={applied} committed={loss['committed']} sounder={loss['sounder']} "
+            f"marked={loss['marked']} steady={loss['steady']} caller={loss['caller']}"
+        )
+        got = rebuilt_totals[which]
+        lines.append(
+            f"rebuilt set={which} table_rows={got['table_rows']} committed={got['committed']} "
+            f"rebuilt={got['rebuilt']} matched={got['matched']}"
+        )
+    lines.extend(sounder_class_table())
+    for rate in sorted(low_by_rate):
+        admitted, over = low_by_rate[rate]
+        lines.append(
+            f"low rate={rate} admitted={admitted} over={over} share={share_text(over, admitted)} scope=file"
+        )
+    lines.append(
+        "The gate low > 0.55 cannot act at 8 kHz: at 8,000 samples a second all energy lies below 4 kHz."
+    )
+    print("\n".join(lines))
 
 
 def main(argv):
@@ -1751,7 +2290,7 @@ def main(argv):
         return 0
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("check", "count", "sight", "score"):
+    for name in ("callers", "check", "count", "sight", "score"):
         command = sub.add_parser(name)
         command.add_argument("data")
         command.add_argument("--derived", required=True)
@@ -1763,6 +2302,9 @@ def main(argv):
     n_jobs = jobs_of(args.jobs)
     derived = Path(args.derived)
     derived.mkdir(parents=True, exist_ok=True)
+    if args.cmd == "callers":
+        command_callers(args.data, derived, n_jobs)
+        return 0
     if args.cmd == "check":
         return command_check(args.data, derived, n_jobs)
     if args.cmd == "count":

@@ -342,5 +342,137 @@ class Files(unittest.TestCase):
             folder.rmdir()
 
 
+class Callers(unittest.TestCase):
+    def test_frame_share_caps_at_one(self):
+        self.assertEqual(single.frame_share(10, 4), 1.0)
+        self.assertEqual(single.frame_share(1, 4), 0.25)
+        self.assertEqual(single.frame_share(0, 4), 0.0)
+        self.assertEqual(single.frame_share(3, 0), 0.0)
+
+    def test_sounder_limits(self):
+        self.assertTrue(single.is_sounder(0.009, 6.0))
+        self.assertFalse(single.is_sounder(0.01, 6.0))
+        self.assertTrue(single.is_sounder(0.0, float("6.02")))
+        self.assertTrue(single.is_sounder(0.0, float("5.98")))
+        self.assertFalse(single.is_sounder(0.0, 6.03))
+
+    def test_marked_majority(self):
+        self.assertFalse(single.marked_majority(1, 2))
+        self.assertTrue(single.marked_majority(2, 3))
+        self.assertFalse(single.marked_majority(0, 0))
+        self.assertTrue(single.marked_majority(1, 1))
+
+    def test_screens_at_their_limits(self):
+        # Sounder wins over a marked majority and over a Virginia steady failure.
+        self.assertEqual(single.classify_row("VAC2018-510", 0.001, 6.0, 3, 3, True), (1, 0, 1))
+        # Exactly half of the window stays. Two of three is screen 2 and still excludes.
+        self.assertEqual(single.classify_row("BLE2018-384", 0.05, 5.0, 2, 4, True), (0, 1, 1))
+        self.assertEqual(single.classify_row("VAC2018-510", 0.2, 5.0, 2, 3, True), (2, 0, 1))
+        # No click in the window is not a majority.
+        self.assertEqual(single.classify_row("BLE2018-384", 0.05, 5.0, 0, 0, True), (0, 1, 1))
+        # Version 1 keeps a Virginia row only when scatter is strictly under 0.06.
+        self.assertEqual(single.classify_row("VAC2018-510", 0.06, 5.0, 0, 4, True), (3, 0, 0))
+        under = float(np.nextafter(0.06, 0.0))
+        self.assertEqual(single.classify_row("VAC2018-510", under, 5.0, 0, 4, True), (0, 1, 1))
+        # The primary set does not use 0.06. A spent deployment names the screen and keeps the row.
+        self.assertEqual(single.classify_row("BLE2018-384", 0.2, 5.0, 0, 4, True), (0, 1, 1))
+        self.assertEqual(single.classify_row("2023", 0.001, 6.0, 5, 5, False), (1, 1, 1))
+        self.assertEqual(single.classify_row("2022", 0.05, 5.0, 3, 4, False), (2, 1, 1))
+
+    def test_window_is_closed_and_wraps(self):
+        second = np.array([9.7, 10.0, 10.3, 10.3000001])
+        bearing = np.array([0.0, 6.0, -6.0, 0.0])
+        whale = np.array([-1, -1, -1, 1], dtype=np.int16)
+        admitted = np.array([True, True, True, True])
+        found, marked = single.window_counts(
+            second, bearing, whale, admitted, 10.0, 10.0, 0.0, np.array([], dtype=np.int16))
+        self.assertEqual((found, marked), (3, 0))
+        second2 = np.array([10.0, 10.0])
+        bearing2 = np.array([6.0, 6.01])
+        whale2 = np.array([1, 1], dtype=np.int16)
+        found, marked = single.window_counts(
+            second2, bearing2, whale2, np.array([True, True]), 10.0, 10.0, 0.0, np.array([1], dtype=np.int16))
+        self.assertEqual((found, marked), (1, 1))
+        found, _marked = single.window_counts(
+            np.array([10.0]), np.array([179.0]), whale2[:1], np.array([True]),
+            10.0, 10.0, -179.0, np.array([], dtype=np.int16))
+        self.assertEqual(found, 1)
+
+    def test_dropped_row_blocks_the_next_beginning(self):
+        dropped = (100.0, 120.0, 5.0, 0)
+        blocked = (150.0, 170.0, 5.0, 1)
+        self.assertEqual(single.caller_beginnings([dropped, blocked], 400), [])
+        later = (190.1, 210.0, 5.0, 1)
+        got = single.caller_beginnings([dropped, later], 400)
+        self.assertEqual([row[0] for row in got], [190.1])
+
+
+class Transform(unittest.TestCase):
+    def test_rotation_reflection_or_neither(self):
+        committed = [0.0, 40.0, 80.0, -40.0]
+        published = [single.wrap180(c + 25.0) for c in committed]
+        kind, value = single.choose_transform(published, committed)
+        self.assertEqual(kind, "rotation")
+        self.assertAlmostEqual(value, 25.0)
+        # Both a rotation and a reflection would fit. Differences are tried first.
+        kind, value = single.choose_transform([25.0, 25.0, 25.0], [0.0, 0.0, 0.0])
+        self.assertEqual(kind, "rotation")
+        self.assertAlmostEqual(value, 25.0)
+        committed = [single.wrap180(i * 20 - 180) for i in range(18)]
+        centre = 15.0
+        published = [single.wrap180(centre - c) for c in committed]
+        kind, value = single.choose_transform(published, committed)
+        self.assertEqual(kind, "reflection")
+        self.assertAlmostEqual(value, centre)
+        for pub, com in zip(published, committed):
+            self.assertAlmostEqual(single.apply_transform(kind, value, com), single.wrap180(pub))
+        kind, value = single.choose_transform([0.0, 90.0, 180.0, -90.0], [0.0, 0.0, 0.0, 0.0])
+        self.assertEqual((kind, value), (None, None))
+        self.assertEqual(single.fitted_transform([(25.0, 0.0)] * 49), (None, None))
+        kind, value = single.fitted_transform([(25.0, 0.0)] * 50)
+        self.assertEqual(kind, "rotation")
+        self.assertAlmostEqual(value, 25.0)
+
+
+class Version2(unittest.TestCase):
+    def test_rates_seeds_and_schema(self):
+        single.check_rates()
+        slow = single.slow_table_hashes()
+        self.assertEqual(len(slow), 32)
+        self.assertEqual(set(single.PRIMARY_16) | set(single.PRIMARY_8), set(single.PRIMARY))
+        self.assertFalse(set(single.PRIMARY_16) & set(single.PRIMARY_8))
+        self.assertTrue(all(start >= 30_000_000 for start in single.SEED_START.values()))
+        self.assertNotIn(34_200_000, single.SEED_START.values())
+        drawn = {(which, kind, world) for which, kind, _share, _count, worlds in single.SIGHT_CELLS for world in worlds}
+        self.assertTrue(drawn <= set(single.SEED_START))
+        side = {key for key in drawn if key[0] == "primary16"}
+        self.assertEqual(side, {
+            ("primary16", "nothing", "R"),
+            ("primary16", "nothing", "U"),
+            ("primary16", "silence10", "U"),
+        })
+        handle = tempfile.NamedTemporaryFile(suffix=".npz", delete=False)
+        path = Path(handle.name)
+        handle.close()
+        try:
+            np.savez(path, schema=np.int64(1))
+            with self.assertRaises(SystemExit) as caught:
+                single.load_npz(path, full=False)
+            self.assertIn("schema", str(caught.exception))
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_count_and_callers_name_no_outcome(self):
+        banned = ("h2_score", "residuals", "p_flipped")
+        for fn in (
+            single.command_count,
+            single.command_callers,
+            single.command_sight,
+            single._process_deployment,
+        ):
+            for name in banned:
+                self.assertNotIn(name, fn.__code__.co_names, fn.__name__)
+
+
 if __name__ == "__main__":
     unittest.main()
