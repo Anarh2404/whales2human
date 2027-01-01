@@ -3,6 +3,8 @@
 1 January 2027 · @eugeneasib with OpenAI Codex · [#5551](https://github.com/DenisSergeevitch/whales2human/pull/5551)
 · [Original plan](plan.md) · [Implementation notes](method.md) · [All scores](scores.txt)
 
+[Field extension](field.md) · On Norwegian tags the gain changed sign without the 2005 block. Trawls and Azores echo marks did not permit a joint prey adjustment.
+
 **A positive gain in prediction did not establish a response in this simulation.**
 With a common patch and no interaction, adding A's current attempt to B's
 two most recent flags improved next-minute Brier loss in 189/200 evaluation

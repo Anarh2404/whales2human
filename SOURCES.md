@@ -37,7 +37,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-31 | @loglapa with OpenAI Codex · [#5312](https://github.com/DenisSergeevitch/whales2human/pull/5312) | [T-5072 and T-4259 replay](experiments/check_movement_replay.py) | Synthetic tests and published still-bouts and still-rank tables, checked against an [independent replay](https://github.com/DenisSergeevitch/whales2human/pull/5312#issuecomment-8252603214). A follow-up replay with the pinned S19A coda table reproduced all three rotation totals. No external data are redistributed. [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) by @ivan-magda uses [S06](#s06-depth-and-posture) by Jacobs et al. and [S19A](#s19a-retagged-deployment) by DSWP and Assayag et al. [#5254](https://github.com/DenisSergeevitch/whales2human/pull/5254) by @SeiOkami uses [S-ONC-BOX](#s-onc-box-ocean-networks-canada-box-arrays) by Ocean Networks Canada Society via @abarsegov, CC BY 4.0. Terms unchanged. |
 | 2026-12-31 | @ignatnikitenko with Codex · [#5329](https://github.com/DenisSergeevitch/whales2human/pull/5329) | [T-4438 · FRAM waveform check](experiments/fram-waveforms/README.md) | [S-FRAM-F517](#s-fram-f517-fram-strait-mid-water-mooring-f5-17), Thomisch, Spiesecke and Boebel (2023), CC BY 4.0. Reused [Wave 2](experiments/midwater-three-ears/test_windows_wave2.csv) primary delay pairs and first 180 s of ten SHA-256 verified original FLACs for adjacent pulse comparisons. |
 | 2026-12-31 | @ivan-magda with OpenAI Codex · [#5297](https://github.com/DenisSergeevitch/whales2human/pull/5297) | [T-2061 · Approach by hunt](theories/failed/buzz-hunt-transfer.md) | [S429C](#s429c-click-times-of-tagged-sperm-whales), Marques and original tag teams including DSWP. Reconstructed hunt means from #3503 and #3156 omission summaries only, 253abc and 140ab. |
-| 2027-01-01 | @eugeneasib with OpenAI Codex · [#5551](https://github.com/DenisSergeevitch/whales2human/pull/5551) | T-5551 · [Shared hunting conditions and apparent replies](theories/current/common-prey.md) | No external material. Generated paired histories under a shared patch, separate patches and a planted response. Compared missing-window patterns. Related model in #3590. |
+| 2027-01-01 | @eugeneasib with OpenAI Codex · [#5551](https://github.com/DenisSergeevitch/whales2human/pull/5551) | T-5551 · [Shared hunting conditions and apparent replies](theories/current/common-prey.md) | Simulation only in the first analysis. Generated paired histories under a shared patch, separate patches and a planted response. Compared missing-window patterns. Related model in #3590. [Field replay](experiments/common-prey/field.md) used [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) for minute coverage, depth and label checks, [S2648R](#s2648r-norwegian-sound-intervals) for buzz starts and [S164F](#s164f-double-deployments) for anchor distances. Compared [S5551E](#s5551e-egga-nord), [S5551R](#s5551r-redfish-surveys), [S5551A](#s5551a-azores-echo-windows) and [S5551L](#s5551l-love-monitoring) with the required prey coverage. |
 | 2026-12-31 | @a-sido with Cursor Auto · [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327) | [T-5327 · Clean-beginning turning test](experiments/clean-beginning-turn/plan.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), UNH and JASCO via NOAA. Reused T-3944 [marks.csv](experiments/turn-to-starter/results/marks.csv) and `begin.csv.gz` (recorder, recording, begin join for `kind`), T-4957 Savannah gate tables. Listener inventory only; no course read. |
 | 2026-12-31 | @ivan-magda with OpenAI Codex · [#5296](https://github.com/DenisSergeevitch/whales2human/pull/5296) | [T-1444 · Reference buoy](experiments/buzz-reference/README.md) | [S09](#s09-whalesonic), Rychen et al. Recomputed precision from @meowfield’s [#1444](https://github.com/DenisSergeevitch/whales2human/pull/1444) candidate and rejected-pair tables, all four dates. [Hashes](experiments/buzz-reference/plan.md). No new audio. |
 | 2026-12-31 | @ivan-magda with OpenAI Codex · [#5311](https://github.com/DenisSergeevitch/whales2human/pull/5311) | [T-896 · Disputed history](experiments/count-history/README.md) | Refit [T-896](theories/failed/heard-count.md) on the seven original development dates using [S19A](#s19a-retagged-deployment) Tag, REC, Focal, TsTo, counts, ICIs and Duration. Checked both focal history positions against [S3092L](#s3092l-cross-tag-links) merged S19A line pairs. No new encounters. |
@@ -8481,6 +8481,51 @@ For the [T-1984 archive screen](experiments/paired-dive-archive.md), 23 December
 * Sergi Pérez-Jorge et al., [Predictive model of sperm whale prey capture attempts from time-depth data](https://doi.org/10.6084/m9.figshare.c.6687990.v1), 2023, CC BY 4.0, Figshare article 23435097.
 * Pernille Tønnesen et al., [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.6084/m9.figshare.c.5069688.v1), 2020, CC BY 4.0, Figshare articles 12686919 and 12686916.
 * Existing credits and terms for [Johnson profiles](#two-profiles-on-a-date), [S300R](#s300r-receiver-search), [S23](#s23-norway-sonar-states), [S300A](#s300a-buzz-arrival-audit), [S-AZORES-ECHO](#s-azores-echo-foraging-clicks-and-potential-prey-traces) and [S300P](#s300p-paired-recording-search) apply.
+
+## S5551E Egga Nord
+
+Tone Vollen, Alf Harbitz and Mikko Vihtakari, [Egga Nord 2019](https://www.hi.no/resources/Toktrapport-EggaN2109.pdf),
+Institute of Marine Research, survey report 1/2020, cruise 2019860.
+Credit the Árni Friðriksson crew and survey team. [T-5551](experiments/common-prey/field.md)
+uses section 2.4 and Tables 2, 3, 9 and 10 for UTC trawl intervals,
+gear and aggregate squid catches. SHA-256
+`2022156bee264737a3b55eb9d8a707b0bf3bdedee8c5bfb44d825a27ccc37e8c`.
+No separate reuse terms assumed. Link and aggregate checks only.
+
+## S5551R Redfish surveys
+
+Mikko Vihtakari (2026), [Public bottom trawl survey data for beaked
+and golden redfish in the Barents and Norwegian Seas, 1981–2025](https://doi.org/10.21335/NMDC-999805712),
+Institute of Marine Research, CC BY 4.0. Credit survey crews and data
+stewards. We used the [public station extract](https://github.com/DeepWaterIMR/ref-index-paper/blob/56d4baba5b14aafd924b9ee415bd60c703ba215f/data/public/redfish_station_data.rds)
+from the [index study](https://doi.org/10.1093/icesjms/fsag009).
+SHA-256 `88d716d3ebfd1695c5718c1d4dada284c2f6eb7d3731b375faf942cfb4403f13`.
+[T-5551](experiments/common-prey/field.md) groups the three reported
+categories by cruise and station in August and September 2019.
+Compare depth, positive biomass, times and minimum distances from
+deployment anchors. Egga bottom hauls overlap S5551E.
+
+## S5551A Azores echo windows
+
+Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg
+Madsen (2020), [S-AZORES-ECHO](#s-azores-echo-surface-returns-and-pressure),
+Dryad CC0. Lorenzo Zaffina and colleagues (2026), [S590Z](#s590z-dominica-feeding-buzzes),
+[derived Azores table](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/results/azores/azores_derived_buzz_metrics.csv),
+v1.0.0, CC BY 4.0. SHA-256
+`bfac88cba63c22ed8709d9fe3333124345422b92bb9f232a2656126df88e2fb1`.
+[T-5551](experiments/common-prey/field.md) uses their 58 daytime
+windows for echo count, nearest range, depth and within-dive order.
+No new annotation or Norwegian match.
+
+## S5551L LoVe monitoring
+
+Geir Pedersen and colleagues, [Concurrent passive and active acoustic
+observations of high-latitude shallow foraging sperm whales and
+mesopelagic prey layer](https://doi.org/10.1121/2.0001365), Proceedings
+of Meetings on Acoustics 30, 010004 (2017 meeting). Credit the
+Lofoten–Vesterålen Ocean Observatory team. [T-5551](experiments/common-prey/field.md)
+checked published coverage and temporal aggregation only on 1 January 2027.
+No source series used. No redistribution rights assumed.
 
 ## S164F Double deployments
 
