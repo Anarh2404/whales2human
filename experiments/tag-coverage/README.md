@@ -59,12 +59,26 @@ unless the holder approves an aggregate. Python 3.10+ standard library.
   inclusive start and exclusive end. Correct offsets and drift first.
   Round bounds inward and error upward. Supply a worst-case residual
   timing error over each run, including any clock and boundary uncertainty.
+* **Check the clocks independently of the overlap.** Compare distinctive
+  sounds recorded by both tags near the start and end of each run, allowing
+  for differences in sound travel time. Check again after a restart. One
+  shared sound can expose a large offset but cannot bound drift. If the
+  remaining error cannot be bounded, put `?` in `error_ms` for the affected
+  runs. Zero means the supplied boundaries already account for all error.
 * The script removes that margin from both ends before merging runs,
   intersects all three streams, then intersects distinct devices on
   distinct wearers. Unresolved rows and runs consumed by the margin
   are counted separately. Incomplete deployments lack a retained stream.
   A zero means insufficient demonstrated overlap. Check source metadata
   before interpreting it. Conservative trimming can lose valid time.
+
+On 31 March 2015 off Dominica, the listed start of 090b was an hour
+early relative to 090a ([T-4543](../hour-early/README.md)). Assuming
+uninterrupted audio and motion during estimated wear, [@sergey-nechaev's
+review](https://github.com/DenisSergeevitch/whales2human/pull/5533#pullrequestreview-6584582204)
+found **8.4 hours** of apparent overlap before the correction and **9.0
+hours** after it. Neither duration verifies the alignment. This example
+concerns the 2015 tags, separate from the 2024 flights.
 
 ~~~sh
 cd experiments/tag-coverage
@@ -78,6 +92,9 @@ A and B share 5,800 + 4,800 ms, A and C share 6,000 ms and B and C share
 once. The longest uninterrupted run on one fixed pair is **6,000 ms**.
 The [independent calculation](check.py) enumerates individual milliseconds
 in 1,000 seeded synthetic groups and checks all three measures.
+It also tests two successive one-hour deployments. Copying the first
+start time to the second creates an apparent hour together. Marking the
+second clock unknown withholds the pair until its timing can be checked.
 
 A group count says nothing about independent dates. A common interval
 still needs verified sources, direct arrivals, adequate baseline and

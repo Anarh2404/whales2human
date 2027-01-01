@@ -38,6 +38,25 @@ def test_examples():
         raise AssertionError("Invalid input accepted")
 
 
+def test_unbounded_clock():
+    """A copied start looks plausible even when the actual runs only touch."""
+    hour = 3_600_000
+
+    def run(dep, start, error):
+        return [row[:5] + (start, start + hour, error) for row in spans(dep, dep, dep)]
+
+    first = run("A", 0, 0)
+    copied = evaluate(first + run("B", 0, 0))
+    unknown = evaluate(first + run("B", 0, "?"))
+    corrected = evaluate(first + run("B", hour, 0))
+    assert copied["longest_fixed_pair_ms"] == hour
+    assert unknown["unknown_rows"] == 3 and unknown["incomplete_deployments"] == 1
+    assert corrected["unknown_rows"] == corrected["incomplete_deployments"] == 0
+    for result in (unknown, corrected):
+        assert result["groups_with_overlap"] == 0
+        assert result["longest_fixed_pair_ms"] == result["any_pair_ms"] == result["summed_pair_ms"] == 0
+
+
 def test_grid():
     rng = random.Random(1062)
     for _ in range(1000):
@@ -71,5 +90,6 @@ def test_grid():
 
 if __name__ == "__main__":
     test_examples()
+    test_unbounded_clock()
     test_grid()
     print("Examples and 1000 synthetic grid checks passed.")
