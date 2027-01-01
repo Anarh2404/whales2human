@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal as D
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run import SOURCE, Opening, candidates, checked, features, pair, parse, pressure
 
 
