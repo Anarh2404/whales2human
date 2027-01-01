@@ -62,3 +62,26 @@ def switches(votes, alt, key):
             removed = unchanged & ~votes[m, 0].any(axis=(1, 2))
             print(cell, label, lost, gained, extra.sum(),
                   unchanged.sum() if side else '-', removed.sum() if side else '-')
+
+
+def excess(x):
+    """Last two axes are windows and readers."""
+    all_miss = (~x.any(axis=-1)).mean(axis=-1)
+    product = np.prod((~x).mean(axis=-2), axis=-1)
+    return all_miss, product, all_miss - product
+
+
+def panel(votes, key, parity):
+    a = [votes[m & (key['index'] % 2 == parity), 1].reshape(-1, 20)
+         for _, m in cells(key)]
+    return np.stack(a)
+
+
+def evaluate(x, parity):
+    observed, product, gap = excess(x)
+    print(('weak', 'strong')[parity], 'n', x.shape[1], 'cell missed observed product difference')
+    for j in range(len(x)):
+        print(('NF', 'ND', 'VF', 'VD')[j], (~x[j].any(axis=1)).sum(),
+              '%.8f %.8f %.8f' % (observed[j], product[j], gap[j]))
+    print('equal mean %.8f %.8f %.8f' % (observed.mean(), product.mean(), gap.mean()))
+    return gap
