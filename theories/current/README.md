@@ -272,6 +272,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Crossing the RMS threshold](rms-entry.md) · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · @ivanbaluta. At 0.50 dropping older noise helped more among new qualifiers. Their current gaps were also smaller. Test whether the current gap alone can guide the choice of weight without a second version of each history.
 
+[T-5579 · Apparent pauses from detector memory](ocean-pipeline.md) · @eugeneasib with OpenAI Codex · [#5579](https://github.com/DenisSergeevitch/whales2human/pull/5579) · The planned measurement artifact and single-cue repair both passed. The repair failed under distributed contamination in a secondary test. No field or animal inference. Replay matched pulse additions on independent continuous backgrounds with verified source paths. Compare concentrated and distributed interference at equal false-alarm cost.
+
 [T-2648 · Histories above 0.580 twice and new arrivals](above-paired.md) · [#5462](https://github.com/DenisSergeevitch/whales2human/pull/5462) · @ivanbaluta. The upper weight won at both shifts for 73,479 histories that stayed high. At 0.50 the constant won for 259,305 new arrivals and overall. Compare the groups at matched current gaps.
 
 [T-2648 · Changing only the upper weight](upper-only.md) · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · @ivanbaluta. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. Test the frozen rules at a shift of 0.45.
