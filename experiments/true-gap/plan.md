@@ -73,3 +73,21 @@ python3 -I score.py replay; python3 -I score.py world; python3 -I score.py desig
 python3 -I both.py CLICKS make both.csv.gz && python3 -I score.py score both.csv.gz     # the score, once
 ```
 Python 3.13, numpy 2.5, scipy 1.18, pyarrow 27. Sources: [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire, JASCO Applied Sciences and NOAA.
+## Added after the score
+1 January 2027, after [the score](score.txt) was committed and before any check below was run. The score stays as it is. **Nothing here has a vote.** A lead found here stays a lead. Programs: [`after.py`](after.py), and a recount in [`recount.py`](recount.py).
+
+**Two faults of our own plan, seen in the output.**
+- **The cap is wrong for errors that last.** We called half the squared change from minute to minute an upper limit of the error. That holds only if the errors of two minutes have nothing to do with each other. For the depth they do (likeness +0.73), because one wrong range shifts a whole track. So the second lander gives 64 m and the "limit" 28 m, and the printed range of the depth is meaningless. The sentence "it settles the depth" was not justified.
+- **The published sideways speeds may have the other sign.** They came out wrong by 1.87 m/s at 2 km, more than any other estimate. The plan took for granted that both tables count bearings the same way round. We never checked it.
+
+| | Check | What it would mean |
+| --- | --- | --- |
+| 1 | Bearings only: do the published ones run the same way round as those of T-2986? If not, the published sideways speeds are compared again with the sign turned | The row in the score was a mistake of ours. The new one tells whether the published values are as rough as our remeasured ones |
+| 2 | All verdicts without the cap. And with errors that last: two minutes no better than one, and the own error also in what came | If a verdict changes, the page takes the more careful one |
+| 3 | The error of the **published** sideways speeds over the whole season on AMAR384: half the squared change from minute to minute, less the real part of it, which is half the mean product of the changes that the two landers see. Days drawn for both. The same for the speed up or down | The strongest rival says that the quick changes are real. Then the real part is large and a fifth is excluded after all. If the whole range lies above 0.61 m/s, a fifth could have hidden, as a lead |
+| 4 | Only pairs of tracks that share 30 clicks or more, and three in ten of those of the shorter track. And slopes from the common clicks alone, the same clicks on both landers | If the error falls below 0.41 m/s, wrong pairs or other clicks made it, and our result is gone |
+| 5 | Without the twentieth of the whale-minutes with the largest differences for their range | The same, if a few outliers made it |
+| 6 | Only whales with a range of their own on both. Whales nearer and farther than 2 km | Whether the error grows with the range as we assumed |
+| 7 | The errors of two whales in one minute were alike by +0.12. Put in at that size, with either sign | Whether the assumption of independent errors matters |
+| 8 | The upper ends that T-2331 would have found with the [repaired verticals](../lander-moved/scores/after/forecast-table.txt): 4.2, 0.0 and 3.1% | Whether a verdict hangs on the tilt of AMAR384 |
+| 9 | The [learner](../forecast/learn.py) of T-2331, whose exclusions for depth and pace stand on its page: plant on the published values, then add the error once more to all that the learner sees. That is too much error, so it is unkind to the exclusion | If the planted whales still give more than the upper end found (0.1% and 0.9%), these two exclusions stand |
