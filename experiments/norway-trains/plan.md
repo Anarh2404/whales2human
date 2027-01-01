@@ -1,0 +1,61 @@
+# Plan: which results change if the Norwegian click trains are read as their authors read them?
+
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · 1 January 2027 · written before any published command of main ran on a changed table
+
+**This checks our records. It says nothing new about whales.**
+
+## What is misread
+
+[S299R](../../SOURCES.md#s299r-regular-search-trains) lists 9,391 click trains of 15 tagged whales off Norway: 7,466 regular ones (`RC`), 1,924 buzzes and one doubtful buzz. Many studies here rest on it. Four things in it are easy to take for something else.
+
+1. **`Focal` does not say whose clicks a train holds.** It is `FALSE` in all 1,600 rows of `sw17_182a` and `sw17_186a`, and in no other row. These two were the second whales of the two pairs of 2017. The ship worked on their partners, and the cruise report calls those "focal" (S101T, quoted in [norway-pair-separation.md](../../theories/failed/norway-pair-separation.md)). In the sessions that both whales of a pair heard, `SELmax` reached 125 to 128 dB at these two and 153 to 167 dB at their partners. The authors' scripts use the mark once, to pick rows of an exposure for a picture ([1_visualization.R, line 161](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/1_visualization.R#L161)). Some pages had this right, such as [paired-foraging-four.md](../../theories/failed/paired-foraging-four.md). But 27 pages ask for `Focal == TRUE` and so lose two whales. Seven more name `Focal = False` as a limit on whose clicks these are.
+2. **One regular train in five is none that the authors would count.** They keep those with more than 5 clicks and at most 5 a second ([2_GAMM_analysis.R, lines 94 to 96](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/2_GAMM_analysis.R#L94-L96)). That leaves out 1,478 of 7,466. Their median length is 0.21 s, against 53 s for the others. 899 of them come straight after a buzz, and they are 47% of all regular trains that do. With this rule and the authors' three dive states we get the 5,963 regular trains and 1,910 buzzes that the script notes. [T-2980](../../theories/current/s299r-rc-odba-vs-click-level.md) found in review that its result does not stand without these rows.
+3. **`BP` does not mean "before any sonar".** 3,018 of the 8,087 rows with this type come after the first sonar of their tag. This is [known since #2002](../../SOURCES.md#s299r-regular-search-trains), and most later studies cut each tag there.
+4. **37 rows repeat the tag, the start and the label of an earlier row.** Most later studies keep the first one only.
+
+## Copies
+
+[copies.py](copies.py) writes them from the pinned table, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`. Nothing else changes.
+
+| Copy | What differs | Rows | SHA-256 |
+| --- | --- | ---: | --- |
+| `whales` | `Focal` is `TRUE` everywhere | 1,600 | `8ffdf70ec4292b9c393c780ded3bb99270a192c2d6b00cd7efada252a7846937` |
+| `trains` | The trains that the authors leave out are called `weak` in place of `RC` | 1,478 | `a16efbf7beeb918ccaf119e4943d51999e4e6b83509ee5826d9a790ff43590dc` |
+| `gone` | The same trains are left out, so the next row is the next train that counts | 1,478 | `7918330294c0b998c9554c0e994e52c446d07185bb457d9bca0f8371fa2ac0a9` |
+| `before` | `BP` after the first `CAS`, `HPS` or `MPS` row of the tag is called `after` | 3,018 | `9c019527a81882db2d05468969224320b7c2c4e7306f64082eff9a14d0db269f` |
+| `single` | The second rows are left out | 37 | `d3dab3b5ddc67063d486ab044cff8f81bd2c696cb4dd095a4cb1cf7b147a4f74` |
+| `all` | `whales`, `trains`, `before` and `single` together | 5,042 | `eb431d438d082e22c07c6ae929c6d90f43d40beea4365124ae27c2ac615ed799` |
+
+The authors also leave out 76 rows in which the dive state is missing, 1, 5 or 6. That is a choice for their question and no fault, so no copy does it. Their paper, as T-2980 quotes it, says fewer than 5 clicks where the script says 5 or fewer. That is 1,450 trains in place of 1,478. We take the script, because its counts come out. Some studies here leave out short trains by the paper's rule already. On `trains` and `gone` they lose 28 more at most.
+
+`pausedur` and `nextLabel` keep their published values in every copy. The authors leave rows out too and do not join the pauses ([lines 64 and 75](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/2_GAMM_analysis.R#L64-L76)).
+
+## What runs
+
+- All commands that `tools/rerun.py list --reads 'Supplement_data|s299r_supplement|S299R'` finds on the pages of main at `f85e0a44b8`, 430 by a first count. A command whose program does not open the table drops out.
+- The [shared runner](../../tools/rerun.md) by @Danikanik runs them on the published table and on the six copies, one at a time, fenced and without network, 120 s for each command. What takes longer runs once more with 900 s.
+- A copy counts as the published table in the programs' checksum tests. If another check of its own stops a program on a copy, because a count or a name is not one that it knows, it runs without that check on both tables. We compare it only if it then still gives its published output on the published table. What cannot run is listed.
+
+## How we read it
+
+- The runner marks a command if a word of verdict changes in its output, a p crosses .05, .025 or .01, or a sign turns. We read every marked output of a program behind a page in `discoveries` or `theories/current`. For a page in `theories/failed` we read those in which a word changes.
+- **A changed verdict** is one where the study's own rule, fixed before its score, gives another word on a copy.
+- For each of them the same command runs on 20 copies with as much by lot (`copies.py --control 1` to `20`): two other whales without the mark, as many regular trains of each tag left out, or as many `BP` rows of each tag. If these give the new word as often, it is the number of rows that counts and not which they are.
+- Before a page changes, its owner hears of it.
+
+## What we expect
+
+- `whales` alone changes the word of at most three of the 27 studies. On their pages 20 of them miss p < .01 in more than one check.
+- Most of the changes come from `trains` and `gone`, and in studies of what follows a buzz.
+- `single` changes no word.
+
+If this is wrong, the page says so.
+
+## What we had seen before
+
+- The counts above, the pages of the studies with their published results, and T-2980's own check without such trains.
+- Two studies in open pull requests, on `whales`, `trains` and `all`. [T-4857](https://github.com/DenisSergeevitch/whales2human/pull/4857#issuecomment-8282275171) is `SUPPORTED` on the first two and `NOT_SUPPORTED` on `all`. [T-4787](https://github.com/DenisSergeevitch/whales2human/pull/4787) stays `SUPPORTED`. They are not on main and do not count here.
+
+## What this cannot show
+
+Another word on a copy does not show that a whale did anything, and the same word does not make a study right. The rule for weak trains is the authors' own, made for their way of finding clicks. The sound is not public, so we cannot say what these fragments are.
