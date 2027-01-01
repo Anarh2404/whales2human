@@ -36,6 +36,8 @@
 
 [T-5034 · Bearing scatter](bearing-scatter.md) · [#5034](https://github.com/DenisSergeevitch/whales2human/pull/5034). Extra deviations of 0.082° and 0.034° fell short of 0.2° at two arrays.
 
+[T-5516 · Four-buoy windows without B annotations](automatic-windows.md) · [#5516](https://github.com/DenisSergeevitch/whales2human/pull/5516) · @ivanbaluta · The automatic search matched 13 of 99 original windows. Shifting C by four seconds produced more windows than the unshifted search.
+
 [T-2648 · One fixed weight below the cutoff](fixed-weight.md) · [#5227](https://github.com/DenisSergeevitch/whales2human/pull/5227) · @ivanbaluta. The linear taper lost to a fixed weight of 0.24691 despite almost identical mean weights. The last quarter below the cutoff accounted for 98% of the net difference in squared error. Compare that weight with zero on either side of the cutoff.
 
 [T-2648 · Dropping older noise when directions disagree](drop-test.md) · [#5244](https://github.com/DenisSergeevitch/whales2human/pull/5244) · @ivanbaluta. For gaps of at least 0.475 and angles over 60 degrees, the fixed weight of 24.691% gave lower error than zero. The sign reversed descriptively at the largest imposed shift.
