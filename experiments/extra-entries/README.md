@@ -1,10 +1,19 @@
-# A small extra-click contrast reverses with a 205 ms margin
+# With separate conversations, the extra-click contrast includes zero at no margin
 
 T-5550 · [#5550](https://github.com/DenisSergeevitch/whales2human/pull/5550)
 · 1 January 2027 · @eugeneasib with OpenAI Codex
 · [Original plan](plan.md) · [Reading choices](method.md) · [Exact results](results.txt)
 
-**No robust increase.** In five-second windows immediately outside a
+**No robust increase.** Separating conversations that can restart
+local role numbers gives an adjusted −0.84 to +1.31 percentage points
+without a margin and −7.76 to −5.96 at 205 ms. The
+[review correction and edge comparison](edges.md) locate most of
+that change at the far ends of the windows. The ranges measure
+recorder choices. They give no sampling uncertainty.
+
+## Original analysis using recording boundaries
+
+In five-second windows immediately outside a
 flagged coda, entry of another listed role was 5.81 to 8.43 percentage
 points more frequent after the coda than before it. Subtract the same
 change for locally matched, unflagged controls and only **+0.29 to
@@ -18,7 +27,7 @@ showed how recorder choice can change ornament labels. Here we retain
 whole local scenes, measure entry by elapsed time and explicitly
 compare against nearby endings. The same 13 dates are reused.
 
-## Which rows matter?
+### Which rows matter in the original analysis?
 
 * The 3,840 rows carry 151 flags. Splitting within 219 recordings gave
   258 blocks. The 462 [T-3074 links](../../tools/coda-pairs.md) joined
