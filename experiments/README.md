@@ -97,7 +97,7 @@ python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
 
 [T-2544 · Departures after staggered returns](phase-matched-departures/README.md) · [#4636](https://github.com/DenisSergeevitch/whales2human/pull/4636). Close Gulf cohort 6/26 versus 5/3 expected at phase- and calendar-matched controls, but two clock stresses reverse the surplus. Run `python3 -I experiments/phase-matched-departures/check.py` offline for 29 variant recounts.
 
-[T-5553 · Power after improving a clock](instrument-power/README.md) · [#5553](https://github.com/DenisSergeevitch/whales2human/pull/5553) · Clock repair alone passed none. With combined improvements only one cleared the power criterion and that pass did not survive omission.
+[T-5553 · Power after improving a clock](instrument-power/README.md) · [#5553](https://github.com/DenisSergeevitch/whales2human/pull/5553) · Clock repair alone passed none. With combined improvements only one cleared the power criterion and that pass did not survive omission. [Sensitivity check](../experiments/instrument-power/stability.md). Only click count with combined aids passed in the pooled simulation (16,455/20,000), with nine passes in ten batches. Click timing reached 15,965/20,000 with a Wilson interval spanning .80, conditional on simulated errors.
 
 [T-2405 · Forecasting a companion's return](recheck-companion-return-at-departure/README.md) · [#5306](https://github.com/DenisSergeevitch/whales2human/pull/5306). On 26 close-cohort overlap cases mean absolute error rose from 6.777 to 9.523 minutes. Run the [scorer](recheck-companion-return-at-departure/score.py) and [independent recount](recheck-companion-return-at-departure/check.py) offline from repository root using the pinned Git blob.
 

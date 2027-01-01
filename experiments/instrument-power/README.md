@@ -75,3 +75,8 @@ in the clock and combined alternatives and inverts the Wilson score test.
 Codex implemented and reran both calculations. No forecast or gate was
 changed. The next measurement study needs joint estimates of attribution,
 timing and signal losses from independently labelled matched recordings.
+
+## Follow-up on simulation precision
+
+[Ten fresh batches](stability.md) retain only the click count pass
+with combined aids, and that pass still fails in one batch out of ten.
