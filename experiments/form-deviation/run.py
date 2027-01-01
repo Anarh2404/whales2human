@@ -20,7 +20,7 @@ def read(path, digest):
     return list(csv.DictReader(raw.decode().splitlines()))
 
 
-def setup(data, pairs, register):
+def inputs(data, pairs, register):
     raw = read(data, "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
     links = read(
         pairs, "61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b"
@@ -28,6 +28,14 @@ def setup(data, pairs, register):
     meta = read(
         register, "16a38e8f5d8e0ef949f0e34f414115845ad055e6be3b91fde8ac12c2fe9fea21"
     )
+    return raw, links, meta
+
+
+def setup(data, pairs, register):
+    return assemble(*inputs(data, pairs, register))
+
+
+def assemble(raw, links, meta):
     dates = {
         "sw" + s[5:]: r["date"]
         for r in meta
