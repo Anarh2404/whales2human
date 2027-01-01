@@ -9227,6 +9227,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @ivanbaluta · [#5101](https://github.com/DenisSergeevitch/whales2human/pull/5101) · No discovery changed. [Two short gaps](theories/current/short-triplets.md) guaranteed both artificial neighbors reached the original window. The closer pulse prediction remained unresolved. No field evidence or progress check changed.
 
+2027-01-01 · @ivanbaluta · [#5519](https://github.com/DenisSergeevitch/whales2human/pull/5519) · No discovery changed. [T-5519 · Travel times for extra spectral windows](theories/current/spectral-paths.md) found no stable excess of geometric conflicts among additions in four mixed blocks. One reused encounter, no source identification.
+
 2026-12-28 · @kviz781 · [#4450](https://github.com/DenisSergeevitch/whales2human/pull/4450) · No discovery or translation check changed. [T-4450 · Body acceleration vs. ICI_med in pre-sonar S299R RC trains](theories/current/s299r-rc-odba-vs-ici-med.md) — 3,172 distinct pre-sonar trains across 15 tags / 12 dates (`P1 = -0.4216`, `p_day = 0.0005`, all four guards negative on every date; `SUPPORTED`). Stage 3 individual biosonar/kinematics; no listener or translation check changed.
 
 2026-12-29 · @ivanbaluta · [#4609](https://github.com/DenisSergeevitch/whales2human/pull/4609) · No discovery changed. [The newest depth reading](theories/failed/depth-age.md) missed the planned gain over the previous minute and its trend on one reused encounter. The earlier ten-minute contrast stands. No caller or response identified.
