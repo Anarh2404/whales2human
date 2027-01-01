@@ -12,6 +12,11 @@ A further 20,000 simulations gave 977 hits (4.885%). Draws with **no**
 count errors reached the target more often in both runs. These results
 do not establish that the six visible discrepancies generated the pattern.
 
+[Exact bounds on the observed sequence](bounds.md) give a positive
+equal-date gain of 0.056983 to 0.068214 nats under every choice of
+the six disputed counts. Removing 31 March and 1 April 2015 from
+training as well as testing reverses it to −0.004706.
+
 ## What the two tags actually disagree on
 
 [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment) with
@@ -45,7 +50,7 @@ different views of the same observations.
 | 2016-05-12 | 8 | 0.04927 | 0.04913 |
 | Equal-date mean | | 0.06554 | 0.06155 |
 
-Dropping one held block at a time gives 0.04783–0.07049 on a. The
+Dropping one block of held scores at a time, keeping training fixed, gives 0.04783–0.07049 on a. The
 two-transition date gets the same weight as the 213-transition date.
 The inventory and grouping use complete recordings retrospectively.
 
