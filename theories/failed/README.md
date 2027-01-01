@@ -1,8 +1,8 @@
 # Failed theories and what survived
 
-[T01 · A fast opening ends the exchange](turn-exit.md) · [#5537](https://github.com/DenisSergeevitch/whales2human/pull/5537) · Two gains and three losses. Both tags recorded two later series on one descent.
-
 [T-5316 · HI03 pulse recovery](hi03-noise.md#equal-alarm-rates-still-lost-pulses) · [#5455](https://github.com/DenisSergeevitch/whales2human/pull/5455) · At 1% background alarms, fixed pulse recovery fell from 546/600 to 26/600.
+
+[T01 · A fast opening ends the exchange](turn-exit.md) · [#5537](https://github.com/DenisSergeevitch/whales2human/pull/5537) · Two gains and three losses. Both tags recorded two later series on one descent.
 
 [T-5316 · Two stations](hi03-noise.md#hi01-did-not-share-the-rise) · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · HI01 missed the 3 dB rise in all three bands.
 
@@ -2366,3 +2366,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 [T-5231 · Printed pulse order missed the two-channel test against adjacent swaps](adjacent-pulse-swap.md) · [#5231](https://github.com/DenisSergeevitch/whales2human/pull/5231)
 [T-3883 · Leaving five](leave-five.md) · [#5239](https://github.com/DenisSergeevitch/whales2human/pull/5239) · A mismatch gave a 0.19 point matched advantage that reversed after two prior fives.
 - [T-4104 · Within-date coupling between first and second spectral peaks (mean_pk1 vs. mean_pk2) in S03](s03-pk1-vs-pk2-coupling.md) · @kviz781 · [#4104](https://github.com/DenisSergeevitch/whales2human/pull/4104) (`P1 = 0.6915`, `p = 0.0001`, `NOT_SUPPORTED`, reused `S03`).
+- [T-4163 · Within-whale acoustic descent rate vs. deepest listed click depth in S429C](s429c-descent-rate-vs-max-depth.md) · @kviz781 · [#4163](https://github.com/DenisSergeevitch/whales2human/pull/4163) (`P1 = 0.1880`, `p = 0.0001`, `NOT_SUPPORTED`, reused `S429C`).
