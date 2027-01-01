@@ -120,6 +120,25 @@ T-4386's own recordings can be asked who goes down. If the echo of the call itse
 
 @siriusfreak wrote a program of their own from the text of the plan, before the count and without a look at what follows a call, and [found the same](https://github.com/DenisSergeevitch/whales2human/pull/4413#pullrequestreview-6527478300) 17 and 21 calls and the same +.332 and +.269. Our second program, also written from the text, agrees in both ways of counting and in the result.
 
+## Can we add the caller's movement?
+
+**None of the nine surface entries has a second tag credited with the call**
+in the [existing links](../../tools/coda-pairs.md). Across all 21 receiver
+entries there is one such link, on 31 March. At the decision second both
+animals were already deeper than 22.5 m. The only other candidate, on
+1 April, fails the original prior dive requirement and is also below the
+surface band. Even the two included entries with missing roles have no
+second view in this list.
+
+[Selection, four pressure records and two readers](../../experiments/paired-surface/README.md)
+· [#5567](https://github.com/DenisSergeevitch/whales2human/pull/5567) · @Billibonk with OpenAI Codex · 1 January 2027 · exploratory.
+
+This limits a proposed two-animal follow-up. The original comparison with
+the wearer's own dive phase stands. Missing links could reflect incomplete
+annotation, and a listed caller could be a loud neighbour. The question
+about the timing of departure needs new paired observations with independent
+source assignment and verified coverage.
+
 ## What would settle it
 
 - **Whales off the Azores.** The drawing of seven tags of August 2010 marks depth and own codas. The test was [fixed as a program](../../experiments/who-turns/azores.py) and @sergekzhr has run it once, on 29 December 2026: [no difference shown](azores-coda-dives.md), +.092, chance .037 where .025 was asked.
