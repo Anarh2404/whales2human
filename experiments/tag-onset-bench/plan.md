@@ -1,6 +1,6 @@
 # Plan: which usual chance comparisons for onset tests on tag records give 5% when 5% is meant?
 
-Written on 1 January 2027, before any program of this task existed and before any comparison was run. Owner @OWNER, track T-XXXX, pull request #XXXX. The plan, the program and the page are written by Grok from a brief. Nobody has recounted them.
+Written on 1 January 2027, before any program of this task existed and before any comparison was run. Owner @lari4, track T-5605, pull request #5605. The plan, the program and the page are written by Grok from a brief. Nobody has recounted them.
 
 **A check of methods. Exploratory.** No whale is tested, no published result is rescored, and no finding about whales can change. The cues are laid over a tag from another encounter, so no listener can have heard them. Every one of these records was used by earlier pages. The real companions' buzzes were tested in [T-2061](../../theories/failed/towards-buzz.md), [T-2066](../../theories/failed/buzz-after-buzz.md) and [T-1655](../../theories/failed/buzz-next-move.md) on an overlapping source. That is why this is exploratory.
 
@@ -375,3 +375,5 @@ Added by the supervisor of the run, after the table had been read. Nothing above
 2. **A second program.** `experiments/tag-onset-bench/recount.py` recounts the census, and the bootstrap and the sign test for studies of all 29 encounters in W0 and W1, from this plan alone. Its random draws are its own.
 
 3. **Corrections to the page, not to a rate.** The sentence on the exposure cut gave click-score rates under the words "buzz score". The page said depth and session marks exist for 29 tags: the minute file has 29 ids, 25 of them tags of the extract. A hunt was described as a train of regular clicks, where the rule above merges regular-click trains and buzzes.
+
+4. **The placeholders.** When the pull request had its number, the placeholders for the owner, the track and the pull request in the first paragraph of this file were replaced by @lari4, T-5605 and #5605. The plan as first committed is `fdefbdeda7`.
