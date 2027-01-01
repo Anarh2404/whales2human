@@ -138,6 +138,23 @@ class TargetSearch(unittest.TestCase):
             for phrase in ("earlier use", " used ", "same sound was used", "use not written down"):
                 self.assertNotIn(phrase, text)
 
+    def cli(self, *flags):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(ao.main(self.args + list(flags)), 0)
+        return out.getvalue()
+
+    def test_count_questions_for_disjoint_ambiguous_search(self):
+        for size in (1, 2):
+            self.tables(["either,20,30,search,read,,x,0"],
+                        ["A,0,10,X,d,a,target,0", "C,0,10,Y,e,b,target,0"][:size],
+                        ["either,A", "either,B"])
+            summary = self.cli("--summary", "target:search")
+            self.assertIn("? no unambiguous record", summary)
+            self.assertIn(f"with an open question: {size} encounters on {size} dates", summary)
+            self.assertNotIn("no unambiguous record", self.cli())
+            if size == 1:
+                self.assertNotIn("with an open question", self.cli())
+
     def test_empty(self):
         self.assertEqual(self.groups([], []), (set(), set(), set()))
         self.assertEqual(self.groups([], ["A,0,10,x,d,b,target,0"]), (set(), {"x"}, set()))
