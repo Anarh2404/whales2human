@@ -40,6 +40,10 @@ A search ending when a target starts shares no time if both clocks are exact. A 
 
 The summary uses every logged evidence level, including planned intervals. For example, a planned search on A from 2 to 3 seconds overlaps a target on A from 0 to 10 seconds at exact times. The known overlap is between intervals in the table. The plan cannot confirm that someone read the sound. With the summary enabled, window durations and role counts describe nominal logged overlaps. Only the known group requires overlap at every allowed shift.
 
+Within no match, the second count is the fraction of these encounters where at least one target stream has no unambiguous timed search row anywhere in the supplied table. A score-only stream qualifies. A disjoint planned search on the stream counts as a row. A search on another day cannot rule out a missing day of logging. Establishing completeness would need explicit coverage intervals by stream and purpose. Each encounter counts once even with several blocks.
+
+The optional summary counts questions from unresolved aliases even when the candidate search is disjoint. It displays six decimal places when a positive duration would round to zero, including per-purpose details. Running without the summary keeps the previous display.
+
 The optional summary was implemented and tested by @eugeneasib with OpenAI Codex using invented rows.
 
 An unambiguous entry for another purpose establishes that a stream has a record, but gives no guarantee that the search log is complete. One pair has to overlap under every allowed shift to count as known. The tool does not combine several uncertain pairs to prove an overlap.
@@ -70,7 +74,7 @@ Python 3.9 or later, no other packages.
 
 ```sh
 python3 -I tools/test_audio_overlap.py        # 12 tests on invented rows
-python3 -I tools/test_target_search.py        # 12 tests on invented rows
+python3 -I tools/test_target_search.py        # 15 tests on invented rows
 ```
 
 For the example, get four files of #5023 and run three commands. `O` is an empty folder outside the repository.

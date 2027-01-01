@@ -164,6 +164,22 @@ class TargetSearch(unittest.TestCase):
         self.tables(["A,0,1,search,read,,x,0"], ["A,0,0.0005,X,d,a,target,0"])
         self.assertIn("0.000500 of 0.000500 s", self.cli("--summary", "target:search"))
 
+    def test_search_coverage_among_misses_only(self):
+        rows = ["A,0,10,score,scored,,x,0", "B,20,30,search,planned,,x,0",
+                "C,0,1,search,read,,x,0", "either,30,40,search,read,,x,0"]
+        self.tables(rows, ["A,0,10,X,d,a,target,0", "B,0,10,X,d,a,target,0",
+                           "A,0,10,X,d,b,target,0", "B,0,10,Y,d,a,target,0",
+                           "C,0,10,Z,d,a,target,0", "A,0,10,Z,d,b,target,0",
+                           "D,0,10,W,d,a,target,0"], ["either,A", "either,E"])
+        summary = self.cli("--summary", "target:search")
+        self.assertIn("no match in supplied logs: 2/4", summary)
+        self.assertIn("of these, 1/2 lack an unambiguous timed search", summary)
+        self.assertNotIn("of these,", self.cli())
+        self.tables(rows[:1], ["A,0,10,X,d,a,target,0"])
+        self.assertIn("of these, 1/1 lack", self.cli("--summary", "target:search"))
+        self.tables(rows[2:3], ["C,0,10,Z,d,a,target,0"])
+        self.assertNotIn("of these,", self.cli("--summary", "target:search"))
+
     def test_empty(self):
         self.assertEqual(self.groups([], []), (set(), set(), set()))
         self.assertEqual(self.groups([], ["A,0,10,x,d,b,target,0"]), (set(), {"x"}, set()))

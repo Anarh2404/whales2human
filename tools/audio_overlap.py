@@ -121,6 +121,8 @@ def compare(used: list[dict], windows: list[dict], names: dict[str, set[str]], *
         streams = names.get(u["stream"], {u["stream"]})
         for s in streams:
             (doubtful if len(streams) > 1 else by_stream if "a" in u else unwritten)[s].append(u)
+    search_streams = {s for s, rows in by_stream.items()
+                      if any(u["purpose"] == "search" for u in rows)} if logged else set()
     out = {}
     for w in windows:
         key = w["encounter"], w["block"]
@@ -131,6 +133,8 @@ def compare(used: list[dict], windows: list[dict], names: dict[str, set[str]], *
             raise Fault(f"{w['where']}: encounter {w['encounter']} block {w['block']} has two dates or two roles")
         e["length"].append((w["a"], w["b"]))
         streams = names.get(w["stream"], {w["stream"]})
+        if logged and w["role"] == "target" and not search_streams.issuperset(streams):
+            e["missing_search"] = True
         if len(streams) > 1:
             note(e, f"{w['stream']} may be " + " or ".join(sorted(streams)))
         for s in sorted(streams):
@@ -254,6 +258,11 @@ def report(used, windows, names, rules=(), everything=False, summary=None) -> li
         out.append(f"  known logged overlap at all allowed clock shifts: {group(known)}")
         out.append(f"  unresolved (including missing target): {group(unresolved)}")
         out.append(f"  no match in supplied logs: {group(no_match)}")
+        missing = {e["encounter"] for e in entries if e.get("missing_search")} & no_match
+        if no_match:
+            out.append(f"    of these, {len(missing)}/{len(no_match)} lack an unambiguous timed "
+                       "search row on at least one target stream.")
+        out.append("  A row on the stream does not certify coverage on the target day.")
         out.append("  This checks logged intervals only. It cannot establish independence.")
         out.append("\nOverlap refers to logged intervals. A planned entry does not confirm actual use. "
                    "Overlap does not show that anyone saw the test result.")
