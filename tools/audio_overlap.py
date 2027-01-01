@@ -209,6 +209,12 @@ def report(used, windows, names, rules=(), everything=False, summary=None) -> li
     def count(some) -> str:
         return f"{len(some)} encounters on {day_count(some)} dates"
 
+    def duration(n):
+        short = seconds(n)
+        if logged and n > 0 and short == "0.000":
+            return f"{Decimal(n) / TICKS:.6f}"
+        return short
+
     unit = "log entries" if logged else "rows of earlier use"
     label = "nominal logged overlap" if logged else "used"
     out = [f"{len(entries)} windows, {count(dates)}. {len(used)} {unit}."]
@@ -222,9 +228,9 @@ def report(used, windows, names, rules=(), everything=False, summary=None) -> li
             notes.append("no unambiguous record for a candidate stream")
         if not (parts or notes or everything):
             continue
-        out.append(f"  {e['encounter']}  {e['block']}  {e['role']}  {e['date']}  {label} {seconds(union([h[:2] for h in e['hits']]))} of {seconds(union(e['length']))} s")
+        out.append(f"  {e['encounter']}  {e['block']}  {e['role']}  {e['date']}  {label} {duration(union([h[:2] for h in e['hits']]))} of {duration(union(e['length']))} s")
         for (purpose, evidence), some in sorted(parts.items()):
-            out.append(f"      {seconds(union([x[:2] for x in some]))} s  {purpose}, {evidence}  ({', '.join(dict.fromkeys(x[2] for x in some))})")
+            out.append(f"      {duration(union([x[:2] for x in some]))} s  {purpose}, {evidence}  ({', '.join(dict.fromkeys(x[2] for x in some))})")
         out += [f"      ? {n}" for n in notes]
     roles = list(dict.fromkeys(e["role"] for e in entries))
     out.append("\nencounters with any nominal logged overlap, by role of the window:" if logged else

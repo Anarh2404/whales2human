@@ -155,6 +155,15 @@ class TargetSearch(unittest.TestCase):
             if size == 1:
                 self.assertNotIn("with an open question", self.cli())
 
+    def test_preserve_positive_ticks_in_both_display_lines(self):
+        self.tables(["A,9.999999,11,search,planned,,x,0"], ["A,0,10,X,d,a,target,0"])
+        summary = self.cli("--summary", "target:search")
+        self.assertIn("nominal logged overlap 0.000001 of 10.000 s", summary)
+        self.assertIn("0.000001 s  search, planned", summary)
+        self.assertIn("used 0.000 of 10.000 s", self.cli())
+        self.tables(["A,0,1,search,read,,x,0"], ["A,0,0.0005,X,d,a,target,0"])
+        self.assertIn("0.000500 of 0.000500 s", self.cli("--summary", "target:search"))
+
     def test_empty(self):
         self.assertEqual(self.groups([], []), (set(), set(), set()))
         self.assertEqual(self.groups([], ["A,0,10,x,d,b,target,0"]), (set(), {"x"}, set()))
