@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T01 · Two-tag coverage](tag-coverage/README.md) · [Plan](tag-coverage/plan.md) · [Gaps](tag-coverage/gaps.txt) · Seven same-day flight pairs. Common recording time remains unknown.
+
 [T-5356 · SB02 coverage](stellwagen-flanks/README.md) · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · All 56 extended windows cross a file boundary.
 
 [T-5356 · Whole train loss](train-loss/README.md) · [Plan](train-loss/plan.md) · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · Run `python3 -I experiments/train-loss/replay.py` with NumPy. Expect INCONCLUSIVE.
