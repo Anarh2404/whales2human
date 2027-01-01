@@ -29,6 +29,9 @@ FULL_AUC = .557                      # what the printed .607 would leave inside 
 FULL_GAP = .571 - .384               # .187
 
 
+def key(r): return tuple(v for k, v in r.items() if k != "TsTo")
+
+
 def load(data):
     data = Path(data)
     for f, sha in SHA.items():
@@ -37,7 +40,7 @@ def load(data):
     numbers = lambda f: [a for o, a, _ in pickletools.genops((data / f).read_bytes()) if o.name == "BININT1"]
     R, O = numbers("rhythms.p"), numbers("ornaments.p")
     rows = [dict(line=i + 2, rec=r["REC"], tag=r["REC"][:6], whale=r["Whale"], t=float(r["TsTo"]), d=float(r["Duration"]), n=int(r["nClicks"]),
-                 g=[float(r[f"ICI{k}"]) for k in range(1, 29)], R=R[i], O=O[i])
+                 g=[float(r[f"ICI{k}"]) for k in range(1, 29)], R=R[i], O=O[i], key=key(r))
             for i, r in enumerate(csv.DictReader(open(data / "sperm-whale-dialogues.csv")))]
     assert len(rows) == len(R) == len(O) == 3840
     marks = defaultdict(list)                          # conversations: the column Bout of S19A, since caller numbers restart in four files
@@ -171,11 +174,14 @@ def turned(data, folder, count_only):
     """The printed forecast and the long codas on tables in which the calls of the other whales were turned round inside their exchange."""
     old, out = load(data), []
     for f in sorted(Path(folder).glob("turned*/sperm-whale-dialogues.csv")):
-        new = [float(r["TsTo"]) for r in csv.DictReader(open(f))]
-        rows = [dict(r, t=new[r["line"] - 2]) for r in old]
+        new = defaultdict(list)                        # no_answer.py sorts its rows anew, so a coda is found again by all its entries but the time
+        for r in csv.DictReader(open(f)): new[key(r)].append(float(r["TsTo"]))
+        rows = [dict(r, t=new[r["key"]].pop()) for r in old]
+        assert not any(new.values())
         rows.sort(key=lambda r: (r["rec"], r["t"], r["line"]))
         for a, b in zip(rows, rows[1:] + [None]): a["next"] = b if b and a["rec"] == b["rec"] else None
-        moved, rows = sum(new[r["line"] - 2] != r["t"] for r in old), [r for r in rows if r["next"]]
+        was = {r["line"]: r["t"] for r in old}
+        moved, rows = sum(was[r["line"]] != r["t"] for r in rows), [r for r in rows if r["next"]]
         if count_only: print(f.parent.name, "codas with a successor", len(rows), "· moved", moved); continue
         y = np.array([r["whale"] != r["next"]["whale"] for r in rows], int)
         s, fold = forecast(table(rows, "timing without R"), y, np.array([r["rec"] for r in rows]))

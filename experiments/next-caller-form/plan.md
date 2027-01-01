@@ -103,6 +103,12 @@ The preprint and its numbers. Of the table: the counts above, the share of chang
 - **Attack 3 in numbers.** *Before the end:* changed codas whose next coda begins before `TsTo + Duration`, against all unchanged codas. *After the end:* the other changed codas, against the same unchanged ones. Scores and weights as in rules 6 and 7. The program is [more.py](more.py).
 - **Attack 2 in numbers.** The inside mean of `--turned` against the real inside mean, one for the forecast and one for the long codas.
 
+## Added after the score
+
+2 January 2027. The planned score and attacks 1 and 3 had been run and read.
+
+- **A fault in the program of attack 2, no change of its rule.** no_answer.py writes its rows in a new order. score.py gave the new times to the old lines, and all 100 tables came out equal to the real one. Now a coda is found again by all its entries but the time. Only then was attack 2 run again.
+
 ```sh
 python3 -I experiments/next-caller-form/score.py DATA            # counts only
 python3 -I experiments/next-caller-form/power.py DATA 300
