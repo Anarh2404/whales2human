@@ -3398,6 +3398,10 @@ per-call columns and the summary header for the aggregate rows.
 
 [T-3139 · Close bearings on two recorders](id-bandnull-approach.md) · [Open question](../theories/current/id-bleclose.md)
 
+## Mauritius single-name replay
+
+[T-2856 · Single-name replay](id-bandnull-solo.md) · [Masked comparison](id-bandcopy-solo.md)
+
 ## Paired horizon
 
 [T-2668 result](../theories/failed/paired-horizon.md) · [Frozen plan](paired-horizon-plan.md) · [Regional archive replay](paired-horizon-archive.md)
@@ -3509,8 +3513,10 @@ per-call columns and the summary header for the aggregate rows.
 
 Use the locally obtained [ledger-pinned S19A CSV](../SOURCES.md#s19a-retagged-deployment) as RETAG.csv. Both commands require Python 3 and its standard library. Run from the repository root.
 
-    python -I experiments/recheck-paired-spacing-prefix/score.py RETAG.csv
-    python -I experiments/recheck-paired-spacing-prefix/check.py RETAG.csv
+```bash
+python -I experiments/recheck-paired-spacing-prefix/score.py RETAG.csv
+python -I experiments/recheck-paired-spacing-prefix/check.py RETAG.csv
+```
 
 Expect 600 opportunities, 123 full-record links, 57 matched-position cases, and five divergences that survive every admitted cutoff, all on 1 April 2015. The independent replay checks 1,848 cutoff evaluations in each of three variants. Add the score command option --private-cases PATH only with a path outside the public tree to save a local audit trail. No audio or movement input is needed.
 
@@ -4130,8 +4136,10 @@ Expect 1,143 of 1,903 pressure responses retained and +0.055588 pp selection shi
 
 Use the same original clall.txt as above. Python 3.11+ and NumPy, tested with NumPy 1.26.4. Both scripts verify the pinned SHA-256. No manual scoring.
 
-    python -I experiments/recheck-next-rhythm-availability/score.py PATH_TO_CLALL
-    python -I experiments/recheck-next-rhythm-availability/check.py PATH_TO_CLALL
+```bash
+python -I experiments/recheck-next-rhythm-availability/score.py PATH_TO_CLALL
+python -I experiments/recheck-next-rhythm-availability/check.py PATH_TO_CLALL
+```
 
 Expect 7,990 releases, 7,802 available widths, 164 with too few marks and 24 with too few qualifying gaps. Equal-group Brier loss is .015205265 to .015215292. To verify individual releases locally, run the first command with --local-releases PATH_TO_NEW_PRIVATE_CSV and the second with --compare-releases PATH_TO_SAME_PRIVATE_CSV. Do not include that CSV in the repository.
 
@@ -25667,7 +25675,7 @@ Counting actual bins corrected the inventory without changing scores.
 [T-2494 · Blue whale partner motion](recheck-blue-partner-motion-vs-local-phase-decoy/README.md) · Nominal gain failed the clock robustness gate. [Plan](recheck-blue-partner-motion-vs-local-phase-decoy/plan.md). With Python 3.11, NumPy and SciPy, run `python -I -X utf8 experiments/recheck-blue-partner-motion-vs-local-phase-decoy/score.py INPUT_DIRECTORY` and the corresponding `check.py`.
 [T-2494 · Lunges in step](lunge-together/README.md)
 
-[T-2447 · Are calls marked while a sperm whale rests?](silent-sleep/README.md)
+[T-2447 · Are calls marked while a sperm whale rests?](silent-sleep/README.md) · [Which marks survive an interruption?](rest-interruption/README.md)
 
 [Neighbour clicks](../theories/failed/neighbour-clicks.md) needs Python 3.11, numpy, scipy, numba and soundfile. Tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take two minutes.
 
@@ -31736,6 +31744,20 @@ gain, guarded count and gain, losses to history and ties. Each local
 case line gives delay, ordered tags, one-based mtab positions A and B,
 regular time, absolute pitch, joint and extended predictions and
 squared error saved. Negative savings mark all misses.
+
+## T-480 Search clicks and heading
+
+[Question and results](../theories/failed/search-heading.md) ·
+[Plan](search-heading/plan.md) · [Download, commands and checks](search-heading/README.md)
+· [Hashes](search-heading/files.sha256). With [Marques's click table](../SOURCES.md#s480c-dominica-search-clicks)
+and [Jacobs et al.'s paired tags](../SOURCES.md#s06-depth-and-posture),
+predict whether B turns toward A's fixed earlier heading. The match
+raised Brier loss on 2,425 development forecasts and 506 April 1
+forecasts on the original clocks. In the [post hoc clock replay](search-heading/README.md#post-hoc-clock-replay),
+development still loses with every March clock tested. On April 1,
+aligning 091a alone gives 521 forecasts and a 0.10% saving. The two
+[119b repairs](search-heading/README.md#retest-with-the-compass-correction)
+give small losses instead.
 
 ## First to 30 m
 
@@ -62502,7 +62524,9 @@ python3 -I experiments/unanswered_turn_latency.py "$D/S19A/dswp-2014-2016-retagg
 
 Measured run times: about 2 s for the scorer, 35 s for the recount, which also reruns every sensitivity, and 20 s for the latency script. Expect 497 wearer codas, 74 used (36 unanswered) in 9 episodes, `F +2.12 deg [-2.72, +10.13]`, `D +4.93`, held-out error rising on every date (575.3 -> 586.1, 608.6 -> 729.1 and the extrapolated 2015-03-31), criteria all `False` and `VERDICT: NOT SUPPORTED`. The recount prints the same counts, `F` and verdict; its bootstrap interval (−2.70 to +9.84) differs by resampling only. `POST HOC` sections were added after the result, sections 0 and 7–12 after the pre-publication review, and the latency script (POST HOC 13) after the independent review. Expect a leak-free rival at `F +2.12 CI [-2.82, +9.90]` and a pre-coda rival at `F -4.82 CI [-9.19, +1.73]`. The latency script prints 16 answers that began during the wearer's coda and 16 at 2–3 s; of the 36 unanswered codas, 18 had a reply within 10 s (9 at 3–4 s) and 16 none within 30 s. Its descriptive `F` with no reply within 10 s or 30 s, +7.09 and +9.61, uses information after the prediction time.
 
+```bash
 python3 -I experiments/unanswered_turn_hour.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --out experiments/unanswered-turn/hour-output.txt
+```
 
 **Input errors, post hoc, 26 December 2026.** The first three read a clock hour that is one hour early for 078a and a heading of 119b with a wrong sign. `unanswered_turn_hour.py` runs them on corrected inputs through [tools/s06.py](../tools/s06.md), stops if a run on the published inputs differs from the saved output, and takes about 5 minutes. With both errors corrected expect `F +0.61 deg [-2.53, +10.17]`, `D +4.54`, pooled held-out error `15614.52 -> 61665.95`, no criterion met and `VERDICT: NOT SUPPORTED`, with the same from the recount. With only the hour or only the compass corrected criterion (c) is met, so it is no result.
 ## A partner's identity coda and the listener's turn
@@ -62817,8 +62841,10 @@ Cross-ocean follow-up to [T-1427](../theories/current/weber.md) and [T-1843](../
 
 Supply the pinned S782M analyzed-coda CSV separately. The replay and verifier use Python 3.11+ and its standard library.
 
-    python -I experiments/recheck-weber-timestamp-bounds/score.py /path/to/S782M.csv
-    python -I experiments/recheck-weber-timestamp-bounds/check.py /path/to/S782M.csv
+```bash
+python -I experiments/recheck-weber-timestamp-bounds/score.py /path/to/S782M.csv
+python -I experiments/recheck-weber-timestamp-bounds/check.py /path/to/S782M.csv
+```
 
 Expect 8,460 gaps across 77 reused dates, a zero-error fixed-percent minus fixed-ms score of +0.34815 nats/gap and a 1 ms timestamp enclosure of [−0.099699, +0.959123]. The independent check recounts 56 panels and the corner cases where a sign remains uncertified.
 
@@ -62872,8 +62898,10 @@ Expect `Pacific 104 130 72` and `Mediterranean 77 31 29`: dates with four-click 
 
 Place the pinned S19A retag.csv and 12 S06 v2 MAT files in INPUTS. The scorer checks the input hashes in the plan and reads the tracked S1639B wear windows. Use Python 3.11+, NumPy and SciPy. These commands were checked with Python 3.11.9, NumPy 1.26.4 and SciPy 1.16.2. Choose a private output path.
 
-    python -I experiments/heading-dwell/score.py --inputs INPUTS --rows PRIVATE-ROWS.csv
-    python -I experiments/heading-dwell/check.py --inputs INPUTS --rows PRIVATE-ROWS.csv
+```bash
+python -I experiments/heading-dwell/score.py --inputs INPUTS --rows PRIVATE-ROWS.csv
+python -I experiments/heading-dwell/check.py --inputs INPUTS --rows PRIVATE-ROWS.csv
+```
 
 Expect ten scheduled cases and one dwell, an earlier date-mean history and sound Brier of .070100 in both models and a later .00708469 versus .00674761. The independent recount verifies primary eligibility, endpoints and losses. The dated panels are exploratory reuse.
 
@@ -62904,7 +62932,7 @@ keys. Keep the case lists and fitted model outputs private.
 
 Across 3,197 eligible five-click S01 codas in 82 unit/date cells, date-balanced macro type-recovery accuracy was 98.7825% for `date_held` and 98.8372% for `unit_held` training (paired difference −0.0547 percentage points; 95% date bootstrap −0.8496 to +0.5137 points). The result is inconclusive: no same-unit advantage was demonstrated, which is not evidence of equivalence. The high accuracy ceiling and 26 changed predictions leave little power. All five classes were supported in all folds. This is exploratory catalogue-label recovery, not independent validation or population transfer. The output field names were corrected to identify the two held-out arms; numeric results and the metric definition are unchanged. Post-score sensitivities are documented separately and were not used to alter the frozen comparison.
 
-```text
+```bash
 python -I experiments/dominica-unit-date-transfer/score.py ../private/DominicaCodas.csv
 python -I experiments/dominica-unit-date-transfer/check.py ../private/DominicaCodas.csv
 ```
@@ -67674,7 +67702,7 @@ The [adult-roster audit](recheck-dive-return-rosters/result.md) reconstructs the
 
 [T02 · Reciprocal start order](../theories/current/reciprocal-start-order.md) uses the pinned S19A retagged CSV and reads the S06 attachment metadata from its pinned Git blob. Run from the repository root with the standard library.
 
-```text
+```bash
 python -I experiments/recheck-reciprocal-start-order/score.py /path/to/retag.csv
 python -I experiments/recheck-reciprocal-start-order/check.py /path/to/retag.csv
 ```
@@ -74541,3 +74569,40 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 [T-5356 · SB02 audio edges](sb02-pcm/README.md) · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · 0/56 exact overlaps versus 56/56 injected.
 
 [T-5356 · SB02 sample steps](sb02-jump/README.md) · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · 0/112 real joins flagged versus 68/112 half-second omissions.
+
+## T03 · Head or tail: short calls of other whales
+
+[Result](../theories/current/head-tail.md) · [Plan](head-tail/plan.md) · [Main scorer](head_tail.py) · [Post hoc](head_tail_posthoc.py) · [Recount](head_tail_check.py) · [After the first review](head_tail_review.py) · [After the second review](head_tail_second.py). Inputs: the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV and the 27 launch [S04](../SOURCES.md#s04-may-recordings) May 2018 sheets, both checked by the main scorer. Put them in `$D/S19A` and `$D/S04` outside the checkout.
+
+```sh
+python3 -I experiments/head_tail.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --may-dir "$D/S04" --out experiments/head-tail/results.txt
+python3 -I experiments/head_tail_posthoc.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --may-dir "$D/S04" --out experiments/head-tail/posthoc.txt
+python3 -I experiments/head_tail_check.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --may-dir "$D/S04" --main experiments/head-tail/results.txt --posthoc experiments/head-tail/posthoc.txt --out experiments/head-tail/check.txt
+python3 -I experiments/head_tail_review.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/head-tail/review.txt
+python3 -I experiments/head_tail_second.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/head-tail/second.txt
+```
+
+All but the first and third line are post hoc. The fourth expects `plants still 'ruled out' 50/50`. The fifth expects `181/200` for the perfect rule with 61 added calls and `with a second view: 4`. From the others expect `tau ... = 0.5310`, `VERDICT (plan): INCONCLUSIVE` with `plants still meeting 'ruled out' ...: 200/200`, post hoc `observed non-wearer H = 2` against `about 35.4`, and `ALL MATCH`. The 35.4 uses the recall over all dates and is withdrawn on the [result page](../theories/current/head-tail.md#corrected-on-26-december-2026). Seeds are fixed. All five take under a minute. No manual step. Dates used: all 14 S19A dates (sw133b has no `Focal` and serves only as a second view) and 20 and 23 May 2018; none is new.
+
+## Shape template against the counting rival
+
+[Result](../theories/current/shape-template.md) · [Plan](shape-template/plan.md) (committed before any fit) · [Addendum plan](shape-template/addendum-plan.md) (post hoc design, committed before S03 was scored).
+
+Inputs: `S01/DominicaCodas.csv`, `pacific_coda_data.csv` (or `S02/pacific_coda_data.csv`) and `S03/codasp.galapagos.20260423.csv`. `score.py`, `addendum.py` and `posthoc_rival.py` stop if a file's SHA-256 differs from `inputs.sha256`; the others do not check. Each program writes its own output file.
+
+```sh
+python3 -I experiments/shape-template/score.py <data-dir> --out experiments/shape-template/score.txt
+python3 -I experiments/shape-template/check.py <data-dir> --out experiments/shape-template/check.txt
+python3 -I experiments/shape-template/posthoc.py <data-dir> --out experiments/shape-template/posthoc.txt
+python3 -I experiments/shape-template/addendum.py <data-dir> --out experiments/shape-template/addendum.txt
+python3 -I experiments/shape-template/addendum_check.py <data-dir> --out experiments/shape-template/addendum_check.txt
+python3 -I experiments/shape-template/posthoc_rival.py <data-dir> --out experiments/shape-template/posthoc_rival.txt
+python3 -I experiments/shape-template/posthoc_rival_check.py <data-dir> --out experiments/shape-template/posthoc_rival_check.txt
+```
+
+`score.py` takes about 45 s and ends `VERDICT: INCONCLUSIVE`. `check.py` is the separate recount of H1 and H2. `posthoc.py` (post hoc, about 75 s) decides nothing. `addendum.py` takes about 3.5 min and ends `ADDENDUM VERDICT: INCONCLUSIVE`; `addendum_check.py` recounts it. Expected: H1 gain +0.38978 (95% +0.22817 to +0.57195), H2 −0.04978 (−0.18018 to +0.08892), S03 addendum +0.16088 (−0.01647 to +0.31422).
+
+`posthoc_rival.py` (post hoc, about 4 min) decides nothing. It runs the template's neighbour step on R2's own information in two versions, F and M, splits H1 by social unit and year, and rescores H3 with dates in one format. Expected in H1: `R2 - F` +0.34418, `R2 - M` +0.39199, `M - T` -0.00221; on S03 `R2 - M` +0.17962; units absent from development 892 of 2888 codas, `R2 - T` +0.04592. It repeats the R2 and T losses of the other programs; S03 at K = 20 differs by 0.00001 because tied neighbours are broken differently. `posthoc_rival_check.py` (about 4 min) recounts the K = 50 rows for H1, H2, S03, inside S02 and the unit split without importing `score.py`.
+
+No manual step. Rows used: DominicaCodas 2005–2009 (fit), 2010–2012 (H1, now spent for this question), 2014–2016 (secondary); all S02 dates; all S03 dates.
+
