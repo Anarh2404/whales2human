@@ -73,7 +73,7 @@ If a verdict changes with `once` but also with one of the three shams, the study
 
 ## Added on 1 January 2027, after all results were known
 
-*[#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000).* The draws `sham1` to `sham3` are a weaker control than this plan meant them to be. For the block of 14 rows it took 14 neighbours of another file, whatever their number of clicks. So they hold no clean coda of five clicks or more, and the second rows hold eight.
+*[#5559](https://github.com/DenisSergeevitch/whales2human/pull/5559).* The draws `sham1` to `sham3` are a weaker control than this plan meant them to be. For the block of 14 rows it took 14 neighbours of another file, whatever their number of clicks. So they hold no clean coda of five clicks or more, and the second rows hold eight.
 
 [fair.py](fair.py) draws twenty new sets. Each second row gets a stand-in: a row of the same region with the same number of clicks and the same mark of contamination, from a recording that holds none of the 66 rows. Python's `random.Random(n)` with n from 1 to 20 takes it by `choice`, no row twice in one set.
 

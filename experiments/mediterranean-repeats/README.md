@@ -71,7 +71,7 @@ In 22 commands the change moves a word such as "fails", a p across a limit or a 
 
 ### A control that was too weak
 
-*Added on 1 January 2027 ([#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000)), after all results were known.* @lebedevilya used our changed tables again in [#5526](https://github.com/DenisSergeevitch/whales2human/pull/5526), and a look at three of those studies showed a gap in our control. The three draws of other rows (`sham1` to `sham3`) hold no clean coda of five clicks or more. The repeats hold eight. For the stretch of 14 rows we had put in 14 neighbours from another file, and nearly all of these have four clicks. A study that reads only longer codas saw nothing of this control, and "it takes the repeats" was more than we could say.
+*Added on 1 January 2027 ([#5559](https://github.com/DenisSergeevitch/whales2human/pull/5559)), after all results were known.* @lebedevilya used our changed tables again in [#5526](https://github.com/DenisSergeevitch/whales2human/pull/5526), and a look at three of those studies showed a gap in our control. The three draws of other rows (`sham1` to `sham3`) hold no clean coda of five clicks or more. The repeats hold eight. For the stretch of 14 rows we had put in 14 neighbours from another file, and nearly all of these have four clicks. A study that reads only longer codas saw nothing of this control, and "it takes the repeats" was more than we could say.
 
 [fair.py](fair.py) draws twenty new sets. Here every second row has a stand-in of its own, with the same region, number of clicks and mark of contamination, from a recording without repeats. We ran the 7 commands on them and counted how often the same printed line gets one of its marks again ([every line](fair.csv)):
 
