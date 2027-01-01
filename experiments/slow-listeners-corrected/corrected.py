@@ -1039,7 +1039,7 @@ def stage_b_text(results, blob, stage_a):
         reason,
         "A later page should trust the corrected directions." if trust == "corrected" else "A later page should trust neither extraction.",
     ]
-    return "\n".join(lines) + "\n", case_rows(common, only_a, only_b), scored
+    return "\n".join(lines) + "\n", case_rows(common, only_a, only_b)
 
 
 def h2_modules():
