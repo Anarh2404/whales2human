@@ -57,7 +57,7 @@ def main(lst, folder):
     print(" each region by itself"); W = {}
     for g in regions: print(f" {g}"); W[g] = find(F, G[g, "whales"]); best(F, G[g, "whales"])
     print(" without one region"); [print(f"   without {g}: more {c.say(find(F, whales - G[g, 'whales'], loud=False)['net'], True)}") for g in regions]
-    print("\n2 TAKE OUT, all regions together (vote)"); V["2 take out"] = c.take_out(F, whales); X = {}
+    print("\n2 TAKE OUT as first counted, with the half-minutes of ships still in it. That is not what the plan says, the right count is in count_clean.txt"); V["2 take out"] = c.take_out(F, whales); X = {}
     for g in regions: print(f" {g}"); X[g] = c.take_out(F, G[g, "whales"])
     print("\n3 DISTANCE, no vote"); [(print(f" {g}"), distance(F, G[g, "whales"])) for g in regions]
     print("\n4 WAVES, the tail of the echo against the steepness of the waves, days of one recorder against each other (vote)"); V["4 waves"] = c.waves(F, whales)
@@ -66,7 +66,7 @@ def main(lst, folder):
     for k in ("first", "new"):
         R = [r for r in c.table(F / f"ground-{k}.csv")]
         for g in regions: o = [r for r in R if r.get("file", r.get("recording", "")).removesuffix(".npz") in G[g, "whales"]]; print(f"   {g}, lines of {'version 1' if k == 'first' else 'the newest version'}: {len(o)} whales followed, {sum(not r['no'] for r in o)} can be used")
-    print("\nVERDICTS"); print("1 find:", "yes" if all(V["1 find"]) else "no", dict(zip(("more", "half confirmed", "few when shaken", "more at equal reliability"), V["1 find"]))); print("2 take out:", V["2 take out"]); print("4 waves:", V["4 waves"]); [print(f"   {g}: find {word(W[g])}, take out {X[g]}") for g in regions]
+    print("\nVERDICTS"); print("1 find:", "yes" if all(V["1 find"]) else "no", dict(zip(("more", "half confirmed", "few when shaken", "more at equal reliability"), V["1 find"]))); print("2 take out, as first counted:", V["2 take out"]); print("4 waves:", V["4 waves"]); [print(f"   {g}: find {word(W[g])}, take out as first counted {X[g]}") for g in regions]
 
 
 if __name__ == "__main__": main(*sys.argv[1:3])

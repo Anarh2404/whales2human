@@ -16,4 +16,12 @@ if [ -n "$WEATHER" ]; then
   $P $U/echo-and-waves/weather.py new/weather_in.csv new/weather.csv
   $P count_six.py test.csv new > new/count.txt
   $P recount_six.py test.csv new > new/recount.txt
+  # after the count: the half-minutes of ships out of steps 2 and 4, too, as plan.md says (about fifteen minutes of reading)
+  $P clean_again.py read test.csv new "$S/again" 4
+  $P clean_again.py table "$S/again" new/clicks.csv.gz
+  $P count_clean.py test.csv new/clicks.csv.gz > new/count_clean.txt
+  $P recount_clean.py test.csv new/clicks.csv.gz > new/recount_clean.txt
+  $P waves_clean.py test.csv new > waves_clean.txt
+  $P beats_clean.py new > beats_check.txt
+  $P figure_six.py test.csv new six-regions.png
 fi

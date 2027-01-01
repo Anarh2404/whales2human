@@ -55,7 +55,7 @@
    without Onslow Bay: more +56.4 (+33.9 to +86.6)
    without Point Sur: more +80.0 (+51.1 to +121.6)
 
-2 TAKE OUT, all regions together (vote)
+2 TAKE OUT as first counted, with the half-minutes of ships still in it. That is not what the plan says, the right count is in count_clean.txt
   89 recordings with three lines or more, one piece of each
    gone at a confirmed line, 18 dB or more        of  25265: old 27.4 (21.2 to 42.7), new 31.1 (24.5 to 47.4), difference +3.8 (+1.1 to +7.8)
    gone 40 ms later, 18 dB or more                of   2118: old 2.7 (1.2 to 3.8), new 3.4 (1.4 to 4.8), difference +0.7 (-0.5 to +1.4)
@@ -168,9 +168,9 @@
 
 VERDICTS
 1 find: yes {'more': True, 'half confirmed': True, 'few when shaken': True, 'more at equal reliability': True}
-2 take out: yes
+2 take out, as first counted: yes
 4 waves: no
-   American Samoa: find more, sure, take out no
-   Blake Plateau: find more, sure, take out no
-   Onslow Bay: find more, sure, take out no
-   Point Sur: find not sure, take out no
+   American Samoa: find more, sure, take out as first counted no
+   Blake Plateau: find more, sure, take out as first counted no
+   Onslow Bay: find more, sure, take out as first counted no
+   Point Sur: find not sure, take out as first counted no
