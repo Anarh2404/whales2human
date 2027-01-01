@@ -62,7 +62,7 @@ def after():
     sp=np.where(s2&T.clear&(abs(T.sp-T.sp2)<=.15),T.sp,np.nan); L('R, both spacings agree',zc,near(T,sp))
     L('T2, limits 0.5 and 0.15',zs,T.third(a,b,.5)); L('T2, limits 1.0 and 0.10',zs,T.third(a,b,1.,.10))
     # T2 pairs: does Y add to X?
-    yx={}; 
+    yx={};
     for x,y in list(zip(a,b))+list(zip(b,a)):
         if T.clear[x] and T.clear[y] and abs(T.sp[x]-T.sp[y])>=.5: yx.setdefault(y,[]).append(x)
     if len(t2[0])<20: t2=T.third(a,b,.5)

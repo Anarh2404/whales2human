@@ -71,7 +71,7 @@ def like(T,z,p,q=None,unit=None,reps=4000,off=None):
     """likeness of the pairs p (less that of q, less `off`: a value and its draws): value, 95% interval, pairs, trains, weeks, equal weeks, draws' standard error"""
     u=T.week if unit is None else unit; e=lambda p:np.where(T.h[p[0]]<=T.h[p[1]],p[0],p[1]); ids=np.unique(np.r_[u[e(p)],u[e(q)] if q else []].astype(int)); m=len(ids); D=draws(m,reps)
     def f(p):
-        a,b,w=parts(z,p[0],p[1],np.searchsorted(ids,u[e(p)]),m); 
+        a,b,w=parts(z,p[0],p[1],np.searchsorted(ids,u[e(p)]),m);
         with np.errstate(invalid='ignore',divide='ignore'): return a.sum()/b.sum(),(D@a)/(D@b),w
     v,V,w=f(p)
     if q: a,A,_=f(q); v,V=v-a,V-A
