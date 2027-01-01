@@ -67,6 +67,24 @@ class Overlap(unittest.TestCase):
                 self.assertEqual(ao.ticks(stamp + sign + "00:59:59", "offset"),
                                  expected + int(suffix == ".0000009"))
 
+    def test_clock_error_is_a_duration_before_rounding(self):
+        for value in ("-0.0000001", "-0.0000005", "-1", "NaN", "Infinity",
+                      "1970-01-01T00:00:01Z", "one"):
+            for side in ("used", "windows"):
+                u = value if side == "used" else ""
+                w = value if side == "windows" else ""
+                code, out, err = self.run_it(
+                    [f"A,0,1,search,read,,x,{u}"], [f"A,1,2,X,d,b,target,{w}"],
+                    head=USED + ",clock_s", whead=WINDOWS + ",clock_s")
+                self.assertNotEqual(code, 0)
+                self.assertIn(f"{side}.csv line 2: clock_s", err)
+                self.assertEqual(out, "")
+        for value, uncertain in (("", False), ("0", False), ("-0", False),
+                                 ("5e-7", False), ("0.00000051", True)):
+            output = self.text([f"A,0,1,search,read,,x,{value}"],
+                               ["A,1,2,X,d,b,target"], "--all", head=USED + ",clock_s")
+            self.assertEqual("clock or name decides" in output, uncertain)
+
     def test_a_short_look_inside_the_target(self):
         out = self.text([f"A,{DAY}15:20:09.058Z,{DAY}15:21:09.058Z,search,planned,,x"],
                         [f"A,{DAY}15:16:36.807Z,{DAY}15:21:36.807Z,6,2018-06-04,B+1,target"])

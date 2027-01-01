@@ -104,9 +104,18 @@ def table(path: Path, need: tuple[str, ...]) -> list[dict]:
             rows.append(r)
             if "start" not in need:
                 continue
-            r["clock"] = ticks(r.get("clock_s") or "0", where)
-            if r["clock"] < 0:
-                raise Fault(f"{where}: clock_s is below zero")
+            # A clock error is a duration. Check its sign before rounding to ticks.
+            try:
+                error = Decimal(r.get("clock_s") or "0")
+                if not error.is_finite():
+                    raise ValueError
+                if error < 0:
+                    raise Fault(f"{where}: clock_s is below zero")
+                r["clock"] = rounded_us(error)
+            except Fault:
+                raise
+            except (DecimalException, ValueError, OverflowError):
+                raise Fault(f"{where}: clock_s must be finite numeric seconds") from None
             if r["start"] and r["end"]:
                 r["a"], r["b"] = ticks(r["start"], where), ticks(r["end"], where)
                 if r["b"] <= r["a"]:

@@ -14,6 +14,8 @@ Both decimal seconds and ISO timestamps round once to the nearest microsecond. A
 
 For fractional ISO times, write hours, minutes and seconds with a zone, for example `1970-01-01T01:00:00.0000009+01:00`. Use a whole-second zone offset. Minutes and seconds in that offset must be below 60, even if the local time has no fractional digits. An offset of +00:60 is rejected rather than silently interpreted as +01:00. Before Python 3.11 the old parser could reject seven fractional digits instead of truncating them. On Python 3.12 the old parser disagreed with numeric seconds for two of four test instants. Across 16 combinations of formats this gave two false hits and two gaps. The corrected parser gives 16 exact contacts. @eugeneasib with OpenAI Codex tested invented rows only. Rounding cannot establish the accuracy of the recording clock.
 
+The optional `clock_s` column gives a duration in seconds. Use a finite nonnegative number, or leave it empty for zero. Timestamps and negative values are rejected even when the latter would round to zero. A valid duration uses the same nearest-microsecond grid. A tolerance of 0.5 microseconds rounds to zero. If a smaller nonzero uncertainty matters, choose a conservative bound on this grid before comparing the logs.
+
 ## Use it before you score
 
 ```sh
