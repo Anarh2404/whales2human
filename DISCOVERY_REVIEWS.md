@@ -1,3 +1,5 @@
+2027-01-01 · @crimeacs with OpenAI Codex · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · No discovery changed. T-5531 · [Final click brightness](theories/failed/final-brightness.md) worsened switch log loss on both May dates. Pooled roles cannot identify a listener.
+
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · No discovery changed. [T-5069 · Replay supplement](experiments/replay-supplement/README.md) corrects an intermediate join. Both final rhythm gains remain negative and the path gain depends on one date.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · No discovery changed. T-5356 [SB02 coverage](experiments/stellwagen-flanks/README.md) depends on file joins for context. No synchronization or animal response established.
