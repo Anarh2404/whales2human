@@ -65,6 +65,22 @@ fall outside the possible window. These fits can badly overstate certainty.
   most common training class, yet log loss was worse than that baseline.
   [Both channels](../../experiments/final-brightness/march.txt) heard the same calls.
 
+## Was the next rhythm already predictable?
+
+After scoring, we tested the apparent March gain over the most common
+class against a closer comparison. Given a switch, repeat the last
+completed rhythm of the role about to call. Use the May mode for the
+three missing histories. [This rule](../../experiments/final-brightness/history.txt)
+got **29/45** right against **24 and 25** for five. With both histories
+observed it got 28/42 against 22 and 23. Omitting the largest bout gave
+23/34 against 18 and 19.
+
+When the next role was the wearer, five got **0 and 1 of 10** right.
+For the pooled other role it got **24 of 35** on each channel, against
+28 for the last rhythm. That role can include several animals. This
+comparison cannot establish an individual copying a partner or repeating
+its own call.
+
 These are date contrasts on reused recordings, too few for a population
 interval. [S04](../../SOURCES.md#s04-may-recordings) and
 [S07](../../SOURCES.md#s07-wham-clips) with [S19A](../../SOURCES.md#s19a-retagged-deployment)

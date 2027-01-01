@@ -70,3 +70,17 @@ and raised spectral centres and silence check the measurement path.
 These checks share the data and agent. They do not supply independent
 field evidence. The prior private comparison motivated the test and is
 not required for reproduction.
+
+## March rhythm control added after scoring
+
+Run `python "$X/history.py" "$D"` with the same files. Compare
+[output](history.txt). After channel and subset, columns give switches,
+missing target history, and correct guesses for the May mode, four, five
+and most recent completed target-role rhythm. Use the May mode if missing.
+Restrict history to valid marks in that bout completed by cue onset.
+The two sensitivity rows require both roles' histories or drop the bout
+with the most eligible switches from scoring. Break a size tie by first
+appearance. The check reconstructs March adjacency, clipping file order
+(skipping 1390), gap bins and preceding marks directly from the CSV
+using listed durations. It shares the original pulse gate and verifies
+both history bins and the outcome against the feature vectors.
