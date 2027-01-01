@@ -4,6 +4,8 @@
 
 This is a good first project for someone who has access to a new, independently annotated collection. The [fourth-click result](../../discoveries/fourth-click.md) is vulnerable to the same problem when two voices overlap.
 
+A [forecast after three clicks](../failed/hearing-the-middle.md) tested later sound directly. In 243 of 936 hits the marked fourth fell outside the window or was missing. The two gaps fell short of the planned gain over total duration (@wargoblin with OpenAI Codex · [#5039](https://github.com/DenisSergeevitch/whales2human/pull/5039)).
+
 The [May waveform audit](may-boundaries.md) found no clear contradiction but missed one of three marked continuations in matched windows. The boundary question remains open.
 
 The [W01 advance-warning sensitivity](w01-tail-omission.md) finds that at least 41 of 354 targeted Pacific endpoint corrections would erase its difference from Dominica. The calculation uses spent date summaries. Continuous audio is needed to measure omitted marks.
@@ -21,6 +23,8 @@ A [one-click omission replay](../failed/w04-first-mark.md) created two new sharp
 The same sheets hold 162 seven-click rows (155 without the repeats of two second annotation passes) and no eights. [A seven-click ceiling?](seven-ceiling.md) On the audio, an unannotated click with the row's pulse interval followed 28 of 92 sevens and 31 of 83 sixes, and was at least as common before the first click. The frozen verdict is inconclusive (D −0.069, 95% −0.20 to +0.31). The test has little power. Post hoc, the matches on both sides often keep the row's rhythm, so comparing after with before cannot separate a cut train from a same-rhythm copy. Whether sevens are cut, or long codas were dropped whole, remains open.
 
 Does the view far from the credited caller lose a call's last clicks? On two reused two-tag days off Dominica, [77 calls linked across two tags](tail-views.md) differed once at the end and once at the start. In 62 calls credited to one wearer the far view ended first once. The plan required 100 calls, more than these dates hold with one clock per tag pair, so there is no verdict.
+
+On the S19A tags other whales have more four-click rows per 1+1+3 row than the wearers, most of them on one tag and day. [Head or tail?](head-tail.md) asked whether they are 1+1+3 calls that lost a faint last click. The planned test is inconclusive for two reasons: its rule read only 2% of planted losses as such, and its planted check would have failed even a perfect rule. Post hoc, four of the 312 four-click rows have a second view on another tag, and each second view has five clicks. In two the last click is missing, by the caller labels once on another whale's tag and once on the caller's own. Distance is not shown as the reason: on both tag pairs, calls credited to either whale reached the two tags with nearly the same delay ([T-297](pair-range.md), [T-208](own-tag-reply.md)). In two the extra mark is entered for two overlapping calls, so the count stays open. A four-click label is therefore no proof of a four-click call. Few rows look like a cut 1+1+3 (2 of 239, or 0 to 6 by other rules), with no larger share than among wearers. Regular calls cannot be checked by shape.
 
 ## Proposed test
 
@@ -202,10 +206,12 @@ the whole call would make it. Take the floor as the 5th percentile of
 marked interior levels in a file. One ordinary click-to-click drop
 would then take the next click below it at 7.6% of endings (95%
 7.1–9.1% over groups). The figure is 6.3% at the first click and 7.8%
-at a click the whale did follow. The frozen plan reads this as the
-faint tail **ruled out on S62R**, but its 0.10 limit sat close to that
-null. Post hoc, planted fades were caught behind 15% or more of
-endings when planted as a driftless walk of the pooled interior steps,
+at a click the whale did follow. The frozen rule in
+[#3258](https://github.com/DenisSergeevitch/whales2human/pull/3258)
+excluded fades only within the sensitivity of the level test. Its
+0.10 limit sat close to that null. Post hoc, fades were caught when
+planted behind 15% or more of endings as a driftless walk of the
+pooled interior steps,
 and behind 10% or more when they fall steadily by 1 to 3 dB per click;
 5% is not reliably caught. The 64 slowed endings, the W01-like case,
 score 10.4% (3.9–16.5%) and are too few to tell; they are quieter rows
@@ -219,8 +225,18 @@ merged. [#1592](https://github.com/DenisSergeevitch/whales2human/pull/1592)
 (merged) found unmarked same-pulse-interval clicks of at least half the
 row's median amplitude no more often after the end than before the
 first click. An unmarked next click between the floor and that
-threshold (a median 3.5 dB band, present in 70% of rows) is covered by
-neither test.
+threshold (a median 3.5 dB band, present in 70% of rows) fell outside
+both tests.
+
+A [follow-up on the same recordings](../../experiments/s62r-offaxis-blindband/results.md)
+found compatible pulses after 70 rows and before 55 in that band (500 of
+687 paired rows had room for a match). The wider search gave 122 after
+and 127 before and recovered only 361 of 606 planted weak pulses.
+Hidden continuations remain unresolved. At fixed row lengths the level
+test detected the simulated fades chiefly through the last visible drop.
+[#3823](https://github.com/DenisSergeevitch/whales2human/pull/3823)
+examines a related problem. A source can leave a fixed angular sector
+while still clicking. These S62R measurements cannot establish a change in direction.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
 
