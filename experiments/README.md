@@ -31096,6 +31096,29 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 
 [The 5–<15° follow-up](t2331-near-bearing-sideways/README.md) compares recent and older candidate motion on the same minutes and did not meet the coverage rule. Run `python -I experiments/t2331-near-bearing-sideways/check.py` from the repository root. Expect agreement on 336 matched issues across both bearing bands and partitions.
 
+## T-5544 · A whale that follows the true gap
+
+[Page](../theories/current/true-gap.md), [plan](true-gap/plan.md), [#5544](https://github.com/DenisSergeevitch/whales2human/pull/5544). An audit of the planted reactions of [T-2331](#one-table-of-forecasts). From the repository root with Python 3.11 or later and NumPy, no download, under a minute:
+
+```sh
+python3 -I experiments/true-gap/score.py replay
+python3 -I experiments/true-gap/score.py score experiments/true-gap/both.csv.gz
+python3 -I experiments/true-gap/after.py experiments/true-gap/both.csv.gz
+```
+
+Expect the published 9.0% for a fifth of the measured gap in the sideways speed, **3.0% (2.5 to 4.4) for a fifth of the true one**, CANNOT TELL, and 2.5% (2.2 to 3.1) for a tenth, COULD HAVE HIDDEN ([replay](true-gap/replay.txt), [score](true-gap/score.txt), [after the score](true-gap/after.txt)). The printed range of the depth is cut at a limit that was wrong. The page says so and has the right one.
+
+**From the click lists.** `CLICKS` is a folder with `BLE2018-384.parquet` and `BLE2019-705.parquet` of [this release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes), 122 MB, [SHA-256](true-gap/inputs.sha256). Needs pyarrow, and for the recount duckdb and pandas. Half a minute each, and no step needs a manual decision:
+
+```sh
+python3 -I experiments/true-gap/both.py CLICKS make both.csv.gz
+python3 -I experiments/true-gap/link.py CLICKS link.csv
+python3 -I experiments/true-gap/after.py clicks CLICKS
+python3 -I experiments/true-gap/recount.py CLICKS
+```
+
+Expect 289 tracks on both landers, and from the recount the same errors, gains and eight verdicts ([output](true-gap/recount.txt)). `link.py` also needs scipy. What the design could find before the score: `score.py world` and `score.py design` ([world](true-gap/world.txt), [design](true-gap/design.txt)). The learner of T-2331 with the errors put in once more needs scikit-learn and over half an hour on one core: `after.py learner both.csv.gz` ([output](true-gap/after-learner.txt)).
+
 ## T-5100 · Whose depth do other click tracks predict?
 
 [Result](../theories/failed/depth-and-identity.md) · [Plan](depth-and-identity/plan.md) · [Inputs and commands](depth-and-identity/README.md). Run `python3 -ISB -Werror experiments/depth-and-identity/verify.py` from the repository root with Python 3.12. Expect 2,085 outcomes, 115 links and 167 file bounds. The exact calculation uses the repository tables. Full replay adds two public click lists, NumPy, SciPy and DuckDB.
