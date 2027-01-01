@@ -19,7 +19,7 @@ The four questions in one line each. After El Niño the line was not reached: 6.
 | `rows`, and from it `whales` | That of the study: six distances or more in a row, from one find to the next, are the same to a quarter of a second and lie between 0.5 and 2 s | Days with whales |
 | `trains` | Ours, [T-1651](../monterey_pace.py): 20 clicks or more at a distance of 0.35 to 2.5 s that may drift slowly. Some other finds may lie between them, but no second row, and the beat is not as even as a machine's | Pace and spacings |
 
-Of the 3,799 days 1,275 have both and 1,954 neither. 567 have a row and no train that can be followed. **Three have a train and no row, so `whales` is 0 there and `trains` is 1:** 19 July 2018 (24 clicks, 2.09 s apart, at most three distances alike in a row), 7 May 2023 (31 clicks, 0.93 s, drifting, at most five) and 24 August 2023 (45 clicks, 0.39 s, too fast for the first rule). We changed neither rule after the count.
+Of the 3,799 days 1,275 have both and 1,954 neither. 567 have a row and no train that can be followed. **Three have a train and no row, so `whales` is 0 there and `trains` is 1:** 19 July 2018 (24 clicks, 2.09 s apart, at most three distances alike in a row), 7 May 2023 (31 clicks, 0.93 s, drifting, at most five) and 24 August 2023 (45 clicks, 0.39 s, too fast for the first rule). We changed neither rule after the count ([output](rules.txt)).
 
 ## The four questions
 
@@ -88,6 +88,7 @@ Without sound, in the folder `experiments/monterey-2026`, with numpy, pandas, sc
 ```sh
 python3 replay.py days                       # El Niño, from every-day.csv
 python3 replay.py quiet                      # the other loud sounds
+python3 replay.py rules                      # on which days the two rules agree
 python3 replay.py pace                       # from new-pace.csv
 python3 replay.py lengths                    # from trains.csv.gz
 python3 replay.py stay                       # the same, four minutes
