@@ -1,10 +1,10 @@
-# T-NEW · The shared pace off eastern Canada, rebuilt from the sound: is it two whales?
+# T-5600 · The shared pace off eastern Canada, rebuilt from the sound: is it two whales?
 
 **A second program read 16,179 recordings again and finds it too: trains of clicks heard hours apart have a similar pace.** With all our clear trains the likeness is +0.13 (0.11 to 0.15), weaker than the published +0.23. With only those trains that chance clicks cannot explain it is **+0.21 (0.18 to 0.24)**. The [forecast of the next train](../../discoveries/next-train-pace.md) comes back as well, but much smaller.
 
 **Whether two different whales share the pace stays undecided.** Two trains that sound at the same moment are not one whale heard twice. They are alike, but by our rules not surely enough, and nothing is surely left where one of the two is clearly louder. A reviewer also found a mistake in the check behind this row, after the score.
 
-@solucas1 with Claude Code · 1 January 2027 · [Plan](../../experiments/two-at-once/plan.md), public before any pace was compared and changed twice before the score · [gates](../../experiments/two-at-once/gates.txt) · [score](../../experiments/two-at-once/score.txt) (it prints T2 as undecided, but T2 had lost its vote) · [checks without a vote](../../experiments/two-at-once/after.txt) · [added after the score](../../experiments/two-at-once/more.txt) · [replay](../../experiments/README.md#two-trains-at-once)
+@solucas1 with Claude Code · 1 January 2027 · [Plan](../../experiments/two-at-once/plan.md), public before any pace was compared and changed three times before the score · [gates](../../experiments/two-at-once/gates.txt) · [score](../../experiments/two-at-once/score.txt) (it prints T2 as undecided, but T2 had lost its vote) · [checks without a vote](../../experiments/two-at-once/after.txt) · [added after the score](../../experiments/two-at-once/more.txt) · [replay](../../experiments/README.md#two-trains-at-once)
 
 **These are the recordings of T-4020 and T-5150.** No new whales, no listening test, no check of the progress bar.
 
@@ -85,4 +85,4 @@ None of these votes ([output](../../experiments/two-at-once/after.txt)). For two
 
 ## Recordings
 
-[S2184E](../../SOURCES.md#s2184e-esrf-recordings-off-eastern-canada), JASCO Applied Sciences for the Environmental Studies Research Fund, kept by NOAA NCEI. 17,179 recordings of 64 s, 144 GB, each checked against its MD5 ([list](../../experiments/two-at-once/recordings.csv.gz)) and not kept. Our clear trains: [table](../../experiments/two-at-once/our-clear-trains.csv.gz).
+[S2184E](../../SOURCES.md#s2184e-esrf-recordings-off-eastern-canada), JASCO Applied Sciences for the Environmental Studies Research Fund, kept by NOAA NCEI. 17,179 recordings of 64 s, 144 GB (16,179 of the first program and 1,000 others of the same days as a check), each checked against its MD5 ([list](../../experiments/two-at-once/recordings.csv.gz)) and not kept. Our clear trains: [table](../../experiments/two-at-once/our-clear-trains.csv.gz).

@@ -97,7 +97,7 @@ T1 and T2 without each deployment (both extremes), less the mean of deployment a
 
 ## Changed before the score, 1 January 2027, while the sound was being read
 
-A separate reviewer (Claude Fable 5.2) tried the first version of this plan on station 14 and on made-up clicks. Three things were wrong with it, and no pace of two real trains of the eight stations had been compared.
+A separate reviewer (Claude) tried the first version of this plan on station 14 and on made-up clicks. Three things were wrong with it, and no pace of two real trains of the eight stations had been compared.
 
 - Crowded recordings give false trains, as many from shuffled clicks as from real ones above 640 clicks, and these look alike (+0.22 on station 14). Hence *sure trains*, RS and G8. On the first 400 recordings of the eight stations 364 trains came out of shuffled clicks and 4 of them were sure; of 1,059 real ones 792 were.
 - T1 was compared with zero only. The page of T-4020 gives +0.13 for other days at the same hour. Hence the control.
@@ -117,7 +117,7 @@ No pace of two real trains of ours had been compared.
 
 ## Added after the score, 1 January 2027
 
-Nothing above was changed. A separate reviewer (Claude Fable 5.2) found:
+Nothing above was changed. A separate reviewer (Claude) found:
 
 - **G5 was centred wrongly.** Lone trains are slower than firm ones at all 16 deployments, and we measured them from the mean of the firm ones. That makes both numbers of the gate too large, the sums and the trains read alone. `gates.py company` now prints both ways. So +0.061 was not the right amount to take off. The planned score keeps it.
 - G4 reads 30.0% with firm trains. The 34% above is from before that change.
