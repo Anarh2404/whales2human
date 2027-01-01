@@ -1,4 +1,5 @@
 2027-01-01 · @rashevskiivv with Claude Code (Claude Opus 5.6) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) · No discovery changed and the progress bar is unchanged. [T-5543](theories/failed/own-last-type.md) repeats a published link between the types of calls that two whales make in turn. Most of it is each whale repeating itself, and the rest is not seen once the conversation is held fixed. The dates are reused and no listener check is claimed. [Evidence](experiments/own-last-type/output.txt).
+
 2027-01-01 · @crimeacs with OpenAI Codex · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · No discovery changed. T-5531 · [Final click brightness](theories/failed/final-brightness.md) worsened switch log loss on both May dates. Pooled roles cannot identify a listener.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · No discovery changed. T-5521 [PM01 and PM02 starts](theories/failed/pm-pairs.md) test a filename lookup only. No physical synchronization or behavior inferred.
