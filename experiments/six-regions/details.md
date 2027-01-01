@@ -60,7 +60,7 @@ At Blake Plateau the ground is taken 20 m under the microphone (941 m). All 140 
 
 ## Taking out, each cut
 
-Clicks of 18 dB or more in one piece of each recording with three lines or more, without the half-minutes of ships. "Net" is the gain at a confirmed line less the gain 40 ms later, which is the mark.
+Clicks of 18 dB or more in one piece of each recording, without the half-minutes of ships. Of the 120 recordings 89 were cleaned: those where version 3 or the newest version has five lines or more, ships' lines included (`LINES` in [read4.py](../echo-version-4/read4.py)), and the piece is the one with the most lines. In two of them every line of this piece is in a half-minute of a ship: American Samoa, 21 July 2023, 22:00, and Onslow Bay, 1 December 2011, 00:20. They have nothing to say here, so 87 recordings are left, in 75 weeks of a recorder. Step 1 uses all 120, in 96 weeks. "Net" is the gain at a confirmed line less the gain 40 ms later, which is the mark.
 
 | Recordings | Clicks at confirmed lines | Gone, old | New | Net | Lost at no line, old | New | By chance at a line |
 | --- | ---: | --- | --- | --- | --- | --- | ---: |
@@ -81,18 +81,18 @@ The recording that is left out by name has the most such clicks. "By chance" cou
 
 ## Waves
 
-Days of one recorder are compared with each other. The plan gives one number a vote: all lines, newest version, steepness.
+Days of one recorder are compared with each other. The plan gives one number a vote: all lines, newest version, steepness, without the half-minutes of ships. A [second program](recount_waves.txt) gives the same for all lines. The rows with ships still in are the first public count and stand here only as history.
 
 | Lines | Version | Recorder-days | Steepness | Chance | Height | Chance |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| all lines, as first counted | old | 53 | +0.17 | 0.127 | +0.14 | 0.181 |
-| all lines, as first counted | new | 50 | +0.32 | 0.020 | +0.16 | 0.151 |
-| confirmed lines only, as first counted | old | 46 | +0.24 | 0.073 | +0.28 | 0.048 |
-| confirmed lines only, as first counted | new | 48 | +0.26 | 0.054 | +0.18 | 0.139 |
 | all lines, without ships | old | 49 | +0.24 | 0.065 | +0.15 | 0.173 |
 | all lines, without ships | new | 48 | +0.26 | 0.050 | +0.22 | 0.089 |
 | confirmed lines only, without ships | old | 42 | +0.31 | 0.039 | +0.32 | 0.031 |
 | confirmed lines only, without ships | new | 45 | +0.25 | 0.066 | +0.21 | 0.101 |
+| all lines, as first counted, ships still in | old | 53 | +0.17 | 0.127 | +0.14 | 0.181 |
+| all lines, as first counted, ships still in | new | 50 | +0.32 | 0.020 | +0.16 | 0.151 |
+| confirmed lines only, as first counted, ships still in | old | 46 | +0.24 | 0.073 | +0.28 | 0.048 |
+| confirmed lines only, as first counted, ships still in | new | 48 | +0.26 | 0.054 | +0.18 | 0.139 |
 
 ## Distance and ground, without a vote
 

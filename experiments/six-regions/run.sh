@@ -22,6 +22,7 @@ if [ -n "$WEATHER" ]; then
   $P count_clean.py test.csv new/clicks.csv.gz > new/count_clean.txt
   $P recount_clean.py test.csv new/clicks.csv.gz > new/recount_clean.txt
   $P waves_clean.py test.csv new > waves_clean.txt
+  $P recount_waves.py test.csv new > recount_waves.txt
   $P beats_clean.py new > beats_check.txt
   $P figure_six.py test.csv new six-regions.png
 fi
