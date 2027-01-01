@@ -2,7 +2,7 @@
 
     python3 after.py both.csv.gz              checks 1 to 3 and 5 to 8, no download
     python3 after.py clicks CLICKS            check 4, with the click lists of both.py
-    python3 after.py learner both.csv.gz      check 9, needs scikit-learn, some minutes"""
+    python3 after.py learner both.csv.gz      check 9, needs scikit-learn, half an hour on one core. With depth, pace, always, close or above behind it only that"""
 import csv
 import gzip
 import sys
@@ -10,11 +10,12 @@ from pathlib import Path
 
 import numpy as np
 
-import both as B
-import score as S
-from score import F
-
 HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "forecast")]
+import both as B                                                                                  # noqa: E402
+import score as S                                                                                 # noqa: E402
+from score import F                                                                               # noqa: E402
+
 two = lambda V, how: np.sqrt(V * (4 if how == "far" else 1))
 
 
@@ -168,10 +169,14 @@ def learner(path):
         return v + np.sqrt(size[kind]) * far * g.normal(size=v.shape), b, e, rec, site
 
     for kind, upper in (("depth", .1), ("pace", .9)):
+        if {"depth", "pace"} & set(sys.argv[3:]) and kind not in sys.argv[3:]:
+            continue
         names = F.FILES["development"][kind == "pace"]
         for share, rule in ((.2, "always"), (.4, "close"), (.4, "above")):
+            if {"always", "close", "above"} & set(sys.argv[3:]) and rule not in sys.argv[3:]:
+                continue
             out = []
-            for noisy in (False, True):
+            for noisy in (False, True) if kind == "depth" else (True,):            # the first takes long for the pace, and is published in ../forecast/corrected/learn-development.txt
                 F.table = plain
                 c = L.cases(kind, names, (share, rule))
                 if noisy:
@@ -179,7 +184,7 @@ def learner(path):
                     c = dict(L.cases(kind, names), y=c["y"])
                 g = L.cross(c)
                 out.append(L.more(c, g["true"], g["strange"]))
-            print(f"9. {kind}, {share:.0%} {rule}: as published {out[0]} | error once more {out[1]} | found at most {upper}%", flush=True)
+            print(f"9. {kind}, {share:.0%} {rule}: {'as published ' + out[0] + ' | ' if len(out) > 1 else ''}error once more {out[-1]} | found at most {upper}%", flush=True)
 
 
 if __name__ == "__main__":
