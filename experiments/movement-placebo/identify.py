@@ -41,3 +41,24 @@ def support(d):
     print('support', len(cells), total, int(n.sum()),
           'retained %.12f excluded %.12f' % (w.sum(), 1 - w.sum()))
     return w / w.sum(), p, a, b
+
+
+def interval(cells, delta):
+    w, p, a, b = cells
+    values = []
+    for sign in (-1, 1):
+        y1 = p * a + (1 - p) * np.clip(a + sign * delta, 0, 1)
+        y0 = (1 - p) * b + p * np.clip(b - sign * delta, 0, 1)
+        values.append(w @ (y1 - y0))
+    return tuple(values)
+
+
+def sensitivity(d):
+    endpoints(d)
+    matched = support(d)
+    grid = [interval(matched, i / 100) for i in range(101)]
+    assert np.all(np.diff(np.array(grid), axis=0) * [-1, 1] >= -1e-14)
+    first = next(i for i, (l, h) in enumerate(grid) if l <= 0 <= h)
+    for i in sorted({0, 5, 10, 100, max(0, first - 1), first}):
+        print('sensitivity %.2f %.12f %.12f' % (i / 100, *grid[i]))
+    print('first grid value including zero %.2f' % (first / 100))
