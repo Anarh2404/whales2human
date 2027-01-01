@@ -167,13 +167,7 @@ for p in sorted(P("fifth").glob("*.gz")):
         if "out.gz" in p.name and hashlib.sha256(b).hexdigest() not in reports:
             reports.add(hashlib.sha256(b).hexdigest())
             lines = b.decode().splitlines()
-            emit(
-                19,
-                p,
-                lines
-                if len(b) < 40000
-                else lines[:12] + ["[middle omitted]"] + lines[-12:],
-            )
+            emit(19, p, lines)
             continue
         emit(
             5 if "weights" in p.name else 19,

@@ -49,4 +49,9 @@ for k, v in data[8].items():
             v[2][2],
             statistics.mean(data[8][k.replace("matched", "substitution")]),
         )
+reports = {k: v for k, v in data[19].items() if k.endswith(".out.gz")}
+assert len(reports) == 39
+assert len(reports["fifth/1047first.out.gz"]) == 832
+assert len(reports["fifth/350retry.out.gz"]) == 2584
+assert all("[middle omitted]" not in v for v in reports.values())
 print("archive records", sum(map(len, data.values())))

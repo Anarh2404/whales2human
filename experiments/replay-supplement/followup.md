@@ -69,7 +69,7 @@ The [ledger](ledger.jsonl) uses [category, relative source label, SHA-256 of sou
 |16|ID 63 expected 8048/8294/9321. Clicks, both and exact give 8055/8289/9325, 8085/8361/9313 and 8069/8361/9313. Retain the failed assertions and ID 64 cell diagnostics.|
 |17|IDs 109, 119 and 51 directional, selection and calibration output.|
 |18|IDs 26/27 and 31. Pair counts by tag, scalar scores, invariant checks and foreign-history logs. Eligible pairs 374 original, 381 clicks, 382 both and exact.|
-|19|ID 841 interval counts by phase/date, donor diagnostics and 39 recovered output files. Duplicate outputs use digests. For logs over 40 kB only the first and last 12 lines appear. Partial logs do not establish successful replication.|
+|19|ID 841 interval counts by phase/date, donor diagnostics and 39 recovered output files. Duplicate outputs use digests. Every distinct output is included in full, including the two previously truncated reports. Partial logs do not establish successful replication.|
 |20|ID 2729. All 278 predictions, 463 deletions and 16 score rows. See [review.py](review.py) for refits.|
 |21|2,149 inventory entries by category including 418 code entries. Technical receipts, drafts, repeated files and failure traces are provenance. No additional biological test is inferred.|
 
@@ -95,4 +95,54 @@ bash experiments/rhythm-repair/run.sh "$DATA" "$FIX"
 python3 -IB "$p/clock.py" "$DATA/retag.csv" "$FIX/rows.csv" "$p/inputs.jsonl" | diff - "$p/times.jsonl"
 ```
 
-For provenance only, from the historical archive root use `python3 -IB "$p/archive.py" "$p" | python3 -IB "$p/verify.py" "$p"` and `python3 -IB "$p/extra.py" | diff - "$p/additional.json"`. The latter exports N, summed gain and focal gain for strict and output. These extraction commands require the original archive. The offline checks use the shipped derived extracts. They do not reconstruct every input, model weight or donor assignment. Raw recordings, raw source tables, fitted objects and private working files are excluded. See the [original credit and input links](README.md).
+For provenance only, from the historical archive root use `python3 -IB "$p/archive.py" "$p" | python3 -IB "$p/verify.py" "$p"` and `python3 -IB "$p/extra.py" | diff - "$p/additional.json"`. The latter exports N, summed gain and focal gain for strict and output. These extraction commands require the original archive. The offline checks use the shipped derived extracts. The commands below recover the derived tables, assignments and ID 1070 fits without access to the private archive. Raw recordings, raw source tables, fitted objects and private working files are excluded. See the [original credit and input links](README.md).
+
+## Row-level recovery after the first export
+
+The first export kept only the outer 24 lines of two reports. The size rule has been removed. [verify.py](verify.py) now checks the full lengths, 832 and 2,584, and rejects the omission marker. The ledger contains each distinct report once and identifies repeated output by its decompressed digest.
+
+* **ID 1047** ([third-click transfer](../../theories/failed/third-click.md)). Across 750 cases on four dates, the reported saving was 0.558 ms. Without July 8 2023 it was −0.376 ms on 106. On the 84 May trials it was −0.915 ms, on 44 focal B trials +0.529 ms, and on 29 audio passes −0.240 ms. Substituting the alternate May tag gave −0.793 ms over 719 cases. The 716 rotatable trials lost 0.850 ms. The hindsight maximum saving of 0.859588 ms used the answers. These overlapping contrasts do not establish transfer.
+* **ID 350** ([early entry](../../theories/failed/early-entry.md)). The 2,513 case lines include 433 development, 108 transfer, 1,011 July 8 and 961 synthetic cases. The reported loss reductions in that order were −0.0009315, +0.0004855, −0.0002464 and +0.0000357. Only two transfer cases were flagged. Omitting April 12, May 20 or May 23 gives +0.0005967, +0.0001435 or +0.0007163. The rotation tail is 0.167. Synthetic cases and repeated views do not add independent encounters.
+
+### Recover the derived tables without the author's tree
+
+From the repository root, use a fresh directory outside the checkout. The first command after setup needs only Python 3.12. To check hashes in memory, omit the output argument. Use pandas 2.2.3 for the joins.
+
+```bash
+p="$PWD/experiments/replay-supplement"
+work=$(mktemp -d)
+python3 -IB "$p/rows.py" check "$work/export"
+mkdir "$work/joins"
+python3 -IB "$p/joins.py" "$work/export" "$work/joins"
+(cd "$work/export" && python3 -IB "$p/extra.py") | diff - "$p/additional.json"
+```
+
+[rows.py](rows.py) verifies all 206 relative paths against their SHA-256 digests, including 62 exact copies. It checks both log probability ratios on 22,394 predictions. [design](design.jsonl) indexes 2,035 unique case descriptions by zero-based position. In [motion](motion.jsonl), [strict](strict.jsonl), [output](output.jsonl) and [retrospective](retrospective.jsonl), that index precedes the original score columns. The reconstruction retains decimal text and row order. Four complete-case tables add 2,475 selection rows. The totals count stored variants.
+
+[controls](controls.jsonl) includes 659 group rows, 5,725 donor assignments and controls, 2,600 substitutions, 1,158 combination predictions, nested losses, 58 timing labels, 1,645 case and 570 event lines across distinct first-study tables, plus diagnostic traces. [links](links.jsonl) includes the four distinct nested score reports, three distinct invariant checks and 1,827 pair rows. [aliases](aliases.jsonl) restores identical copies by digest. To rebuild an extract from the original working tree run `python3 -IB "$p/rows.py" pack motion` or replace motion with another file stem.
+
+The five reconstructed joins must contain 587, 602, 587, 602 and 597 rows respectively. The last is explicitly obsolete. The resulting CSVs matched the historical files byte for byte, including the 602-row corrected retrospective table. The code reconstructs recorded forecasts and contributions. It does not retrain 38 models.
+
+### Recreate restricted working files locally
+
+Use the original S19A retag.csv from the DATA directory above. No May audio is needed for these steps. The pinned source scripts come from the upstream Git history. Use the same NumPy and SciPy versions as above.
+
+```bash
+rev=df7d0d72aa0d155ad5e4bab115cdb4a3984901b5
+git show "$rev:experiments/two-back/run.py" > "$work/run.py"
+for f in quietjoin_donor quietjoin_transfer; do
+    git show "$rev:experiments/$f.py" > "$work/$f.py"
+done
+python3 -IB "$p/support.py" "$work/run.py" "$DATA/retag.csv" "$work"
+python3 -IB "$p/windows.py" "$work" "$DATA/retag.csv" "$work/windows.tsv"
+```
+
+The optional output argument on [support.py](support.py) writes all 3,560 held-out rows (four training-prior configurations × 890) plus the original full development fit. [windows.py](windows.py) regenerates the 278 ID 841 windows. Expected SHA-256 values for the uncompressed files on the tested platform follow. Optimizer or BLAS differences can affect the first two.
+
+```text
+ace8595d5f2a66074b6ae4c7569047a0364d1a01475498123f51a9bb252a0265  cases.csv
+2d5c0b17815eac37785e030f760f31d95085d08dd2debf02678c327ae83f387c  weights.json
+d0fc7d3bd43e34a2db86c07178c659011a9bf0c6dfa5ac1c1d5c7960eeaefaee  windows.tsv
+```
+
+The private archive is still needed to audit original collection provenance and regenerate the entire ledger directly from its historical file paths. No source recordings, fitted objects or full private archive are included.

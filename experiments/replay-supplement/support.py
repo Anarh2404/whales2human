@@ -4,7 +4,10 @@ import os
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import collections
+import csv
 import hashlib
+import io
+import json
 import runpy
 import sys
 from pathlib import Path
@@ -12,7 +15,24 @@ from pathlib import Path
 import numpy as np
 from scipy.special import log_softmax
 
-code, raw = sys.argv[1:]
+code, raw, *output = sys.argv[1:]
+detail = io.StringIO(newline="")
+writer = csv.writer(detail)
+writer.writerow(
+    [
+        "penalty",
+        "tight",
+        "day",
+        "test_index",
+        "rec",
+        "row",
+        "target",
+        "train_count",
+        "base",
+        "cue",
+        "bits",
+    ]
+)
 if (
     hashlib.sha256(Path(code).read_bytes()).hexdigest()
     != "a6471233952b5c84c3a12c582c030d53efa417194bb0b03a4d1b26987e04c1ed"
@@ -42,6 +62,28 @@ def tight(*args, **kw):
     return s["minimize"](*args, **kw)
 
 
+if output:
+    pi = counts(dev) + 0.5
+    pi /= pi.sum()
+    yd = np.array([c["y"] for c in dev])
+    a, b = [s["fit"](s["design"](dev, pi, True, k), yd) for k in (None, "t2")]
+    names = [f"{prefix}{c}" for prefix in ("b", "g") for c in s["CLASSES"][1:]] + [
+        "x1_repeat",
+        "x2_repeat_x_z",
+        "x3_repertoire",
+        "x4_recent5",
+        "theta_t2",
+    ]
+    model = json.dumps(
+        {
+            "classes": s["CLASSES"],
+            "pi": list(pi),
+            "R": list(a),
+            "C": list(b),
+            "names": names,
+        },
+        indent=1,
+    ).encode()
 print("intercepts tolerance prior N pooled supported886 unseen4 dateMean march19")
 for penalized in [False, True]:
     for high in [False, True]:
@@ -57,6 +99,28 @@ for penalized in [False, True]:
                 pi = counts(tr if prior == "train" else dev) + 0.5
                 pi /= pi.sum()
                 g, r, w = s["gains"](tr, te, pi, True)
+                if output and prior == "train":
+                    y = np.array([c["y"] for c in te])
+                    probs = [
+                        np.exp2(s["logp2"](s["design"](te, pi, True, key), y, weight))
+                        for key, weight in [(None, r), ("t2", w)]
+                    ]
+                    for j, c in enumerate(te):
+                        writer.writerow(
+                            [
+                                int(penalized),
+                                int(high),
+                                d,
+                                j,
+                                c.get("rec", ""),
+                                c.get("row", ""),
+                                s["CLASSES"][c["y"]],
+                                int(counts(tr)[c["y"]]),
+                                probs[0][j],
+                                probs[1][j],
+                                g[j],
+                            ]
+                        )
                 mask = counts(tr)[[c["y"] for c in te]] > 0
                 gains.append(g)
                 valid.extend(mask)
@@ -101,3 +165,13 @@ for penalized in [False, True]:
                 np.mean([g.mean() for g in gains]),
                 march,
             )
+
+if output:
+    for name, payload in [
+        ("weights.json", model),
+        ("cases.csv", detail.getvalue().encode()),
+    ]:
+        print(name, hashlib.sha256(payload).hexdigest())
+        if output[0] != "-":
+            with (Path(output[0]) / name).open("xb") as file:
+                file.write(payload)
