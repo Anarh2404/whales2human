@@ -53424,6 +53424,13 @@ The two lines with `CROSS` leave out the nine recordings that could not be read 
 
 [#5452](https://github.com/DenisSergeevitch/whales2human/pull/5452) · [Week boundaries](../discoveries/air-gun-starts.md#week-boundaries) · [plan](air-gun-starts/week-plan.md). Run `python3 -I experiments/air-gun-starts/weeks.py` offline (Python 3.13.5 standard library). Compare [output](air-gun-starts/weeks.txt) in percentage points. All seven corrected minima exceed zero. The script verifies five input hashes and checks group subtraction against direct deletions.
 
+[#5535](https://github.com/DenisSergeevitch/whales2human/pull/5535) · [Longer calendar deletion blocks](air-gun-blocks/README.md) · [plan](air-gun-blocks/plan.md). Offline standard library (Python 3.12.16); verify the five #5452 input hashes and reproduce the seven baseline rows before the longer-block audit. The 57 supported new origins stay positive; six 28-day origins lack shallow-control support. No new sample or translation check.
+
+```sh
+python3 -IB experiments/air-gun-blocks/check.py experiments/air-gun-starts | diff -u experiments/air-gun-blocks/results.txt -
+python3 -IB experiments/air-gun-blocks/crosscheck.py experiments/air-gun-starts | diff -u experiments/air-gun-blocks/crosscheck.txt -
+```
+
 **From this repository alone.** `stnNN.csv.gz` has a row for each recording, `minutes.csv.gz` one for each minute round the 355 starts, `laid.csv` the whales that we laid in.
 
 ```sh

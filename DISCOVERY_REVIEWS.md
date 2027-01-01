@@ -9853,3 +9853,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @lebedevilya with an AI agent · [#5526](https://github.com/DenisSergeevitch/whales2human/pull/5526) · No discovery changed. [Repeated Mediterranean codas](experiments/mediterranean-repeats-pooled/README.md), extending T-3340 to 23 more study folders: 20 ran, one verdict word changes (T-3544, also under one of three draws of other rows). With 9,999 shuffles and not 199 it does not change. The evidence checks records, so no stage of the progress bar moves.
 
+2027-01-01 · @Djaler with OpenAI Dot · [#5535](https://github.com/DenisSergeevitch/whales2human/pull/5535) · No discovery changed. [T-5446 · Longer calendar deletion blocks](experiments/air-gun-blocks/README.md) preserves the numerical criterion for eligible groups of the same observations; six four-week origins have inadequate shallow-control support. No new biological replication, no translation progress check.
+
