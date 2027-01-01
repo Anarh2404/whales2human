@@ -40,7 +40,7 @@ import math
 import random
 import sys
 from collections import defaultdict
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
 
@@ -1256,29 +1256,36 @@ def run_cells(cells, jobs):
             owners.append(_key(cell))
     if not specs:
         return acc
+    # Fill the fixed bootstrap and sign-flip lists once. Later readers only look them up.
+    for m in range(1, 30):
+        boot_index(m)
+        flip_index(m)
     print(f"running {len(specs)} studies on {jobs} workers", file=sys.stderr, flush=True)
 
-    def take(seed, payload, owner):
+    def take(seed, owner, payload):
         acc[owner].add(payload)
 
-    if jobs <= 1:
-        for i, (spec, owner) in enumerate(zip(specs, owners), 1):
-            seed, payload = _run(spec)
-            take(seed, payload, owner)
-            if i % 20 == 0 or i == len(specs):
-                print(f"progress {i}/{len(specs)}", file=sys.stderr, flush=True)
-        return acc
-    ctx = get_context("fork")
-    ensure()
-    done = 0
-    with ProcessPoolExecutor(max_workers=jobs, mp_context=ctx, initializer=_worker_init) as pool:
-        for payload in pool.map(_run, specs, chunksize=8):
-            # map yields in order, which is the cell order.
-            owner = owners[done]
-            take(payload[0], payload[1], owner)
+    def consume(mapper):
+        done = 0
+        for payload in mapper:
+            take(payload[0], owners[done], payload[1])
             done += 1
             if done % 100 == 0 or done == len(specs):
                 print(f"progress {done}/{len(specs)}", file=sys.stderr, flush=True)
+
+    if jobs <= 1:
+        consume(_run(spec) for spec in specs)
+        return acc
+    ensure()
+    try:
+        pool = ProcessPoolExecutor(max_workers=jobs, mp_context=get_context("fork"), initializer=_worker_init)
+    except (PermissionError, OSError) as exc:
+        # Some sandboxes refuse the semaphore a process pool needs. Threads run the same
+        # pure functions of the seeds. They do not change a p.
+        print(f"process pool unavailable ({exc.__class__.__name__}); using threads", file=sys.stderr, flush=True)
+        pool = ThreadPoolExecutor(max_workers=jobs)
+    with pool:
+        consume(pool.map(_run, specs, chunksize=8))
     return acc
 
 

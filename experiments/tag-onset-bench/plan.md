@@ -361,3 +361,7 @@ These rules were settled in the program. They do not change a threshold, a windo
 9. Under the union in rule 2, the fewest busy-then-quiet seconds on a tag is 249. The 254 named above was counted before this program. 249 is not a stopping count. Every tag still has more than the 40 seconds the check draws. The stop remains the Wilson limit of Zb on the click score.
 
 Numpy builds the score arrays and the chance sets. The counts, the hashes, the binomial test and the Wilson limits stay in the standard library. The table does not depend on the number of processes. Workers are forked from a parent that has already loaded the records.
+
+### 2027-01-01, still before any table
+
+The process pool could not start: creating its semaphore raised `PermissionError`. The studies then run on threads. Each study is still a function of its seed, and the fixed bootstrap lists and sign-flip lists are built once before the workers start. A run with `--jobs 1` does not use a pool. No rate had been read when this was added.
