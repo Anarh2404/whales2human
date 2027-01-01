@@ -1,4 +1,5 @@
 """Independent arithmetic, edge, omission and end-to-end checks on synthetic inputs."""
+from decimal import Decimal
 from pathlib import Path
 import copy
 import json
@@ -281,6 +282,30 @@ class FailClosed(unittest.TestCase):
             self.assertFalse(c.report(d)["studies"])
             rows[1:5]=original[1:5]
             self.assertTrue(c.report(d)["studies"])
+
+    def test_support_at_exact_per_window_change(self):
+        for field, base, size in [
+            ("sse_0_all", "sse_1_all", "n_all"),
+            ("sse_2_sound", "sse_1_sound", "n_sound"),
+        ]:
+            d = only("P5")
+            rows = d["studies"][0]["groups"]
+            for row in rows:
+                row[field] = Decimal(str(row[base])) + Decimal("1e-12") * row[size]
+            # Every literal is different, no difference exceeds the threshold.
+            self.assertTrue(c.report(d)["studies"])
+            for i, row in enumerate(rows[:5], 1):
+                row[field] += Decimal("1e-20")
+                self.assertEqual(bool(c.report(d)["studies"]), i == 5)
+
+    def test_support_at_exact_quiet_complement_threshold(self):
+        d = only("P5")
+        rows = d["studies"][0]["groups"]
+        for r in rows:
+            r["sse_1_all"] = Decimal(str(r["sse_1_sound"])) + r["retained"] * Decimal("0.999999999999")
+        self.assertTrue(c.report(d)["studies"])
+        rows[0]["sse_1_all"] -= Decimal("1e-20")
+        self.assertFalse(c.report(d)["studies"])
 
     def test_loss_literals_before_float_rounding(self):
         d = only("P5")
