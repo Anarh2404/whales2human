@@ -1323,6 +1323,8 @@ the full precision audit including link exclusions, windows and fold fits.
 
 **T-3854 · Missing neighbours on paired tags** · @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) · Both rules caught 642/642 single deletions on one S19A recorder, rejected 0/738 intact pairs and missed all 642 shared losses. Equal-date gain was zero. [Report and replay](missing-neighbour/README.md) · [Plan](missing-neighbour/plan.md) · [Output](missing-neighbour/result.txt). Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
 
+[T-5590 · First-click calibration on another array](receiver-correction/README.md) · [#5590](https://github.com/DenisSergeevitch/whales2human/pull/5590) · T-1043 reproduced on 19 series and 65 later clicks (median gains −0.069 and +4.039 dB). On 133 blocks and 408 later clicks in Mauritius, local corrections beat borrowed ones by 1.650 and 0.924 dB but raised median paired error by 0.755 and 1.491 dB relative to leaving the spectrum unchanged.
+
 [T-4936 · Paired rhythm selection](rhythm-selection/README.md) · [Plan](rhythm-selection/plan.md) · [Counts](rhythm-selection/results.txt) · [#4936](https://github.com/DenisSergeevitch/whales2human/pull/4936). From this directory run `python3 -IB rhythm-selection/check.py` for the arithmetic or `python3 -IB rhythm-selection/replay.py` to rebuild both detectors. All signals are synthetic.
 
 ## Paired travel
