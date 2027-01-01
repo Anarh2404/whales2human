@@ -187,17 +187,14 @@ def estimates(scores):
     columns = list(zip(*ordered))
     means = [math.fsum(c)/n for c in columns]
     rng = random.Random(SEED)
-    gaps = [[a-b, c-d] for a,b,c,d in ordered]
+    # Form each paired contrast before conversion to binary floating point.
+    gaps = [(float(a-b), float(c-d)) for a,b,c,d in ordered]
     gain = [math.fsum(x[j] for x in gaps)/n for j in (0,1)]
     samples = [[], []]
     for _ in range(REPS):
-        a = b = 0.0
-        for _ in range(n):
-            x = gaps[rng.randrange(n)]
-            a += x[0]
-            b += x[1]
-        samples[0].append(a/n)
-        samples[1].append(b/n)
+        draw = [gaps[rng.randrange(n)] for _ in range(n)]
+        for j in (0, 1):
+            samples[j].append(math.fsum(pair[j] for pair in draw)/n)
     result = {}
     for j, name in enumerate(("M0_minus_M1_all", "M1_minus_M2_sound")):
         v = sorted(samples[j])
@@ -249,8 +246,8 @@ def p5(block):
         if t:
             # Keep M1 fixed in both contrasts. Treat numerical ties as ties
             # in both the group averages and the paired bootstrap.
-            scores.append([float((sums[0] if changed_all else sums[1])/n), float(sums[1]/n),
-                           float(sums[2]/k), float((sums[3] if changed_sound else sums[2])/k)])
+            scores.append([(sums[0] if changed_all else sums[1])/n, sums[1]/n,
+                           sums[2]/k, (sums[3] if changed_sound else sums[2])/k])
     if not protected(protected_cells) or (not flow_only and len(scores)<MIN_GROUPS):
         return None
     counts = dict(zip(fields, colsum(rows)))

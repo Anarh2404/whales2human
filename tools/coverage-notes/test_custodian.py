@@ -132,6 +132,19 @@ class Recount(unittest.TestCase):
             self.assertAlmostEqual(a["descriptive_interval_95"][t],.015+.001*x)
             self.assertAlmostEqual(b["descriptive_interval_95"][t],.01+.002*x)
 
+    def test_paired_difference_before_rounding(self):
+        d = only("P5")
+        for r in d["studies"][0]["groups"]:
+            r["sse_1_all"] = Decimal("0.5") * r["n_all"]
+            r["sse_0_all"] = Decimal("0.500000005000000001") * r["n_all"]
+            r["sse_1_sound"] = Decimal("0.5") * r["n_sound"]
+            r["sse_2_sound"] = Decimal("0.500000005000000001") * r["n_sound"]
+        brier = vals(d)["brier"]
+        self.assertEqual(brier["M0_minus_M1_all"]["gain"], 1e-8)
+        self.assertEqual(brier["M1_minus_M2_sound"]["gain"], -1e-8)
+        for contrast in brier.values():
+            self.assertIsNone(contrast["descriptive_interval_95"])
+
     def test_degenerate_gain(self):
         d=only("P5")
         for r in d["studies"][0]["groups"]:r["sse_2_sound"]=r["sse_1_sound"]
