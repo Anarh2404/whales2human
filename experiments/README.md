@@ -1,5 +1,9 @@
 # Reproduce the findings
 
+[T-4240 · Learned count weights](../theories/failed/count-blend.md#replay) · [#5574](https://github.com/DenisSergeevitch/whales2human/pull/5574) · [Plan](count-blend/plan.md) · [Output](count-blend/result.txt) · [Second calculation](count-blend/check.txt). Expect −0.00410 bits per return.
+
+[T-2331 · Size of the next vertical move](../theories/failed/vertical-distance.md#replay) · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · [Plan](vertical-distance/plan.md) · [Date scores](vertical-distance/scores.txt) · Run `python3 -I experiments/vertical-distance/score.py` and `python3 -I experiments/vertical-distance/check.py` with NumPy. The latest step lost to memory on 1,096 comparisons pooled.
+
 [T-5531 · Final click brightness](final-brightness/README.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · Adding brightness raised caller switch log loss on both May dates and both channels in March.
 
 [T-5521 · PM01 and PM02 starts](../theories/failed/pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.
@@ -112,6 +116,8 @@ T-5122 · [PM05 schedule](../theories/failed/pm05-joins.md#missing-whole-cycles-
 [T-5072 follow-up · A fixed descent on a still tag](still-bouts/README.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · [Plan](still-bouts/plan.md) · [Loss and coverage limit](../theories/failed/still-bouts.md). Repeat the 38 forecasts, alternative schedules and maximum of 15 active pairs.
 
 [T-5072 · Which side of the projected depth?](depth-components/README.md) · [#5240](https://github.com/DenisSergeevitch/whales2human/pull/5240) · Split 15 published pairs into upward and downward deviations.
+
+[T-5072 · Training or target selection?](still-screen/README.md) · [#5565](https://github.com/DenisSergeevitch/whales2human/pull/5565) · Crossed the screens from [#5242](still-median/README.md). [Plan](still-screen/plan.md) · [All errors](still-screen/result.txt)
 
 [T-5072 · Earlier still references](still-reference/README.md) · Six pairs on three dates. A single alternative reference reverses the adjusted depth difference.
 
@@ -364,6 +370,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 [T-4530 · Does received acoustic density distinguish projected visual overlap?](multimodal-overlap/README.md) · [#4530](https://github.com/DenisSergeevitch/whales2human/pull/4530) · [Plan](multimodal-overlap/plan.md) · [Results](multimodal-overlap/result.json) · [Independent check](multimodal-overlap/check.py). Under-supported: 29 eligible windows in two camera groups; 16 + 1 matched pairs; equal-group rank fraction 0.28125, shuffle p=.68. Projection is not contact or source identity.
 
 [T-4531 · Named-peer catalogue history](catalogue-same-unit-named-partner-history/README.md). [Plan](catalogue-same-unit-named-partner-history/plan.md) · [Results](catalogue-same-unit-named-partner-history/result.json) · [Independent check](catalogue-same-unit-named-partner-history/check.py). On 38 focal-dates over 22 past dates, peer weighting gave 1.950874 against unit 1.960545 and reassigned weights 1.964032 nats. The gain missed the planned threshold. See the study page for pinned inputs and commands.
+
+[T-5578 · Repeated events across annotation files](encounter-leakage/README.md) · [#5578](https://github.com/DenisSergeevitch/whales2human/pull/5578) · For 2,884 of 2,886 fifth-click queries the nearest prefix in the second file belonged to the same possible event. Equal-date error at matched training size rose from 0.858% to 7.219% after event exclusion, a 6.36-point penalty that remained 5.28–7.30 points on block deletion but fell to 3.51 with 10 ms rounding.
 
 [T-4531 · Within-form peer rhythm](recheck-within-form-peer-rhythm/README.md) · [#5280](https://github.com/DenisSergeevitch/whales2human/pull/5280). Earlier co-cataloguing weights gave 0.195618 absolute log-ratio error against 0.178939 for own timing and 0.195211 for equally weighted peers on 23 caller/form/day profiles.
 
@@ -68465,9 +68473,10 @@ python3 -I $E/repeats.py write "$D/S782M.csv" "$FIX/S782M.csv"                  
 python3 -I $E/repeats.py write "$D/IDcallR_SpermWhaleCodas.csv" "$FIX/IDcall.csv"
 python3 -I $E/control.py "$D/sperm-whale-dialogues.csv" "$FIX/IDcall.csv"              # with scipy: T-44's numbers without the block
 python3 -I $E/answered.py five-six "$FIX/S782M.csv"                                    # #3043 without the second rows
+python3 -I $E/fair.py tables "$D/S782M.csv" "$D" "$FIX"                                # twenty tables without 33 other rows like them
 ```
 
-Expect 26 sure pairs and 7 by place, 0.38 and 0.17 pairs by chance, 0.23 and 0.69 by place in recording 161 if its other codas are dealt out anew (6 seen), 0 of 108560 pairs in two recordings of one day, tables of 5,258 and 32,261 rows, and in the control 126 openings with 66.71, 61.08 and 61.09 ms and 94.10 against 81.09. #3043 then has 13 pairs of recordings on five dates and stays `coverage_only`. The run of all published commands takes six and a half hours of computing and is described [there](mediterranean-repeats/README.md#repeat-it).
+Expect 26 sure pairs and 7 by place, 0.38 and 0.17 pairs by chance, 0.23 and 0.69 by place in recording 161 if its other codas are dealt out anew (6 seen), 0 of 108560 pairs in two recordings of one day, tables of 5,258 and 32,261 rows, and in the control 126 openings with 66.71, 61.08 and 61.09 ms and 94.10 against 81.09. #3043 then has 13 pairs of recordings on five dates and stays `coverage_only`. `fair.py` writes twenty Mediterranean tables of 5,258 rows each, in `fair01` to `fair20`. The run of all published commands takes six and a half hours of computing and is described [there](mediterranean-repeats/README.md#repeat-it).
 
 ## T-2793 One day under two names
 
@@ -71061,6 +71070,13 @@ python3 -I experiments/s19a-coda-ipi-vs-duration/check.py --data-dir "$D" --scor
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `+0.0441`, exact `p = 0.6860`, `13` days), and `CHECK_PASS max_diff=7.105e-15`.
 
 ## After a call, who goes down
+
+**Can a second tag supply the caller's movement?** [T-4413 coverage audit](paired-surface/README.md) · [#5567](https://github.com/DenisSergeevitch/whales2human/pull/5567) · @Billibonk with OpenAI Codex. One candidate in 21 receiver entries, none among the nine surface entries. Use the same `T` and `D` as below, with only 090a/b and 091a/b required from S06.
+
+```sh
+python3 -IB experiments/paired-surface/audit.py "$T" "$D" | cmp - experiments/paired-surface/result.txt
+python3 -IB experiments/paired-surface/recount.py "$T" "$D" | cmp - experiments/paired-surface/result.txt
+```
 
 T-4413. [Result](../theories/failed/who-goes-down.md) · [plan](who-turns/plan.md) · [program](who-turns/turns.py) and [a second one](who-turns/second.py) · recorded [count](who-turns/score.txt) with its [sums at all draws](who-turns/sums.csv) and [figure](who-turns/after-a-call.png), [points of the dives](who-turns/states.txt), [test with exchanged data](who-turns/known.txt), [rehearsal](who-turns/rehearse.txt) and [grid of the Azores drawing](who-turns/grid.txt)
 
@@ -75128,6 +75144,8 @@ python3 -IB experiments/rise-clock/test.py
 python3 -IB experiments/rise-clock/forecast.py "$D" | diff -u experiments/rise-clock/results.txt -
 python3 -IB experiments/rise-clock/audit.py "$D" experiments/rise-clock/results.txt | diff -u experiments/rise-clock/audit.txt -
 ```
+
+[T-5480 · Repeated codas](repeated-rise/README.md) · [#5568](https://github.com/DenisSergeevitch/whales2human/pull/5568) · [Plan](repeated-rise/plan.md) · Recount from S19A on the published forecasts. Expect 74 changes and no common reduction beating all rivals.
 
 ## The opening gap at click two, over every coda
 
