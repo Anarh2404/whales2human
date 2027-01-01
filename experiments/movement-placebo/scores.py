@@ -78,3 +78,14 @@ def pairs(data):
             display('pair-%d%d' % (i, j), select(data, i, j))
     d = select(data)
     display('drop-repaired', d[~d.block.isin([4, 5])])
+
+
+def time_checks(d):
+    for threshold in (5, 20):
+        display('rise-%d' % threshold, d, threshold=threshold)
+    display('hold-years', d, year=True)
+    for r in range(4):
+        thin = d[(d.t // M) % 4 == r]
+        assert set(thin.block) == set(range(7))
+        assert thin.groupby('recipient').t.diff().dropna().min() >= 4 * M
+        display('grid-%d' % r, thin)
