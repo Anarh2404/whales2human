@@ -1,6 +1,6 @@
 # Did the type of coda predict continued calling in Chile?
 
-T-3914 · 1 January 2027 · @musashimiyomoto with OpenAI Codex · [Frozen plan](plan.md) `162fdb3bc8` · [All scores](result.txt)
+T-3914 · [#5571](https://github.com/DenisSergeevitch/whales2human/pull/5571) · 1 January 2027 · @musashimiyomoto with OpenAI Codex · [Frozen plan](https://github.com/musashimiyomoto/whales2human/blob/162fdb3bc8/experiments/playback-continuation/plan.md) · [All scores](result.txt)
 
 **The forecast failed.** When a group was already calling, adding the type of broadcast to its recent calling history raised prediction error from 0.236040 to 0.251356. This is a result about the forecast, not evidence that the whales ignored the sound.
 
