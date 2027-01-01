@@ -79,3 +79,13 @@ continuity. Report gap in matched support around each candidate split.
   unattended use here. No intervals pooled as independent evidence.
   Independently check the reference edits and compare a constant-only
   explanation. Preserve all first-pass results before any extension.
+
+Implementation details before scoring · 1 January. The affine search
+restricts the intercept to the indicated lag range. Median shifted
+counts include zeros. A nearby hit is a held-out hit inside the ±6 ms
+band. The change model takes priority, then drift, then constant.
+Inputs with fewer than 24 A marks or 12 B marks abstain. Limit use to
+clips up to 900 s per side. Omit marks in a gap including its start
+and excluding its end. For linear drift round the added ms at each
+original B time, using its fraction of B duration, and change duration
+by the full edit.
