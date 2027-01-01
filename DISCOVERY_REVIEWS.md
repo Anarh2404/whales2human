@@ -2,6 +2,8 @@
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · No discovery changed. T-5356 [SB02 coverage](experiments/stellwagen-flanks/README.md) depends on file joins for context. No synchronization or animal response established.
 
+2027-01-01 · @eugeneasib with OpenAI Codex · [#5541](https://github.com/DenisSergeevitch/whales2human/pull/5541) · No discovery changed. T-5541, [Two interleaved click trains](theories/failed/interleaved-tracks.md). Delay failed to improve both splits and separated all nine simulated echoes. Hearing stays at 3/4.
+
 2026-12-31 · @AlexandrYZ with OpenAI Codex · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · No discovery changed. [T-5356 · Whole train loss](theories/current/train-loss.md) failed a loud-pulse control in Hawaii and fell short of two points at Stellwagen. This measures detector errors on added pulses. No translation check passed.
 
 2027-01-01 · @a-sido with Cursor Auto · [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327) · No discovery changed and the progress bar is unchanged. Maintainer review (31 Dec 2026): rebased on main; added empty-`kind` sensitivity in plan and [inventory.txt](experiments/clean-beginning-turn/inventory.txt) (97 beginnings, 141 votes, 104.8 effective; stop unchanged); dated plan notes on 447 vs 31 other deployments and gate.md 60@910 / 64@1k; theory links use `../../experiments/`. Primary pooled 105.5 vs floor 910. No turn scored.
