@@ -1,7 +1,9 @@
 """Independent SQL recount of the headline counts, then boundary tests."""
 import csv
+import hashlib
 import sqlite3
 import sys
+from decimal import Decimal
 from pathlib import Path
 from runpy import run_path
 
@@ -48,6 +50,48 @@ def recount(data):
     print("Raw ABA and consecutive subset:", chains, direct)
 
 
+def labels(data):
+    """Post-score challenge: different annotation, same animals and seconds."""
+    verify = run_path(str(HERE.parent / "check_inputs.py"))["verify"]
+    key = "S19A/dswp-2014-2016-retagged-maor-2025.csv"
+    verify(key, data / key)
+
+    def rows(path):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            return dict(enumerate(csv.DictReader(stream), 2))
+
+    original = rows(data / "S01/sperm-whale-dialogues.csv")
+    other = rows(data / key)
+    marks = HERE.parents[1] / "tools/shared-clicks.csv"
+    digest = hashlib.sha256(marks.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if digest != "6a8acf9fd0b114f3bc40c42ffb71ed519d95942727c7453dd05b74b033cffcc2":
+        raise ValueError("Check the shared-clicks.csv version against the plan revision")
+    shared = {int(r[k]) for r in rows(marks).values()
+              if r["table"] == "S19A" for k in ("line", "other_line")}
+    tol = Decimal("0.002")
+    for lines in ((2107, 2109, 2111, 2112, 2113, 2115), (2393, 2395, 2397, 2398, 2399, 2400)):
+        times = []
+        for i in lines:
+            a = original[i]
+            t = Decimal(a["TsTo"])
+            if i != lines[3]:
+                times.append(t)
+            matches = [j for j, b in other.items() if b["REC"][:6] == a["REC"][:6]
+                       and abs(Decimal(b["TsTo"]) - t) <= tol]
+            if len(matches) != 1:
+                print(i, "unresolved", matches)
+                continue
+            j, = matches
+            b = other[j]
+            gaps = [f"ICI{k}" for k in range(1, 5)]
+            same = (int(b["nClicks"]) == int(a["nClicks"]) == 5 and
+                    all(Decimal(b[g]) >= Decimal(".015") and
+                        abs(Decimal(a[g])-Decimal(b[g])) <= tol for g in gaps))
+            print(i, j, "shape", same, "label", Decimal(b["Focal"]) == (a["Whale"] == "1"),
+                  "shared", j in shared)
+        print("B intervals (s)", *(y-x for x, y in zip(times, times[1:])))
+
+
 def boundaries():
     scorer = run_path(str(HERE / "score.py"))
     call, predict, starts = (scorer[k] for k in ("Call", "predict", "starts"))
@@ -68,3 +112,4 @@ def boundaries():
 if __name__ == "__main__":
     recount(Path(sys.argv[1]))
     boundaries()
+    labels(Path(sys.argv[1]))

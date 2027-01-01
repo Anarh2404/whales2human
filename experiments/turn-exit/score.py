@@ -181,7 +181,8 @@ def run(data):
                   "61ef598949fd2ba1bf3dacbc674aa67f7cd0dfe9d4046959bfd87bea0fb45c8b")
     name = "S01/sperm-whale-dialogues.csv"
     verify(name, data / name)
-    calls = {i: read_call(i, row) for i, row in enumerate(table(data / name), 2)}
+    inputs = table(data / name)
+    calls = {i: read_call(i, row) for i, row in enumerate(inputs, 2)}
     copies = defaultdict(lambda: defaultdict(list))
     for pair in pairs:
         if pair["table"] == "dialogues":
@@ -196,6 +197,10 @@ def run(data):
     checks, second, reasons = defaultdict(Counter), [], []
     print("date tag line fast down away prior starts overlap v m0 m10 "
           "screened_AB ABA ABAB (* prior same number) reciprocal_pairs")
+    anchors = {int(row["dialogue_row"]) for row in events}
+    if any(other.line in anchors for i in anchors for group in copies[i].values() for other in group):
+        raise ValueError("Two selected openings describe one call")
+    later = set()
     for row in events:
         date, tag = row["date"], row["tag"]
         a = calls[int(row["dialogue_row"])]
@@ -206,6 +211,7 @@ def run(data):
             results[shift].append((date, predict(a, stream, shift), bool(starts(a, stream, shift))))
         prior = int(predict(a, stream)[0])
         outcome = starts(a, stream)
+        later.update(b.line for b in outcome)
         overlap = sum(b.role != 1 and b.start <= a.fifth <= b.end for b in stream)
         strata[tag, down, prior][fast].append(int(bool(outcome)))
         group = "fast-away" if fast and away else "fast-back" if fast else "slow"
@@ -249,6 +255,9 @@ def run(data):
         print(date, tag, a.line, fast, down, away, prior, len(outcome), overlap,
               fmt(speed(a, depth)), fmt(zv[2]), fmt(zv[3]), *selected, ",".join(linked) or "-")
 
+    print("index / later B rows and listed clicks", len(anchors),
+          sum(int(inputs[i-2]["nClicks"]) for i in anchors), len(later),
+          sum(int(inputs[i-2]["nClicks"]) for i in later))
     for shift, rows in results.items():
         scores(rows, "actual" if not shift else "30s earlier")
     diffs = []

@@ -44,6 +44,7 @@ date tag line fast down away prior starts overlap v m0 m10 screened_AB ABA ABAB 
 2015-03-31 sw090b 2398 1 1 1 1 2 0 0.93 174.36 185.24 2399* - - 2399,2400
 2015-03-31 sw090b 2472 1 0 1 0 0 0 0.86 48.31 57.94 - - - -
 2015-03-31 sw090b 2552 0 1 1 0 1 0 1.22 199.00 212.69 2554 - - 2554
+index / later B rows and listed clicks 45 273 37 191
 actual date n history_hits closing_hits gain_hits loss_hits ties
 2014-04-16 2 0 0 0 0 2
 2014-04-24 3 2 2 0 0 3
