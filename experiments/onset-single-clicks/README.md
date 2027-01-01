@@ -1,8 +1,13 @@
-# T-XXXX · Does H2 at a slow-click beginning, with p by F, find a change on the recorders that are independent of T-2038?
+# T-XXXX · Can the onset reading H2 be carried to other recorders from the single clicks of T-2986? Not yet: the check failed twice and the test would be too small
 
-@OWNER · [#XXXX](https://github.com/DenisSergeevitch/whales2human/pull/XXXX) · T-XXXX · 1 January 2027 · design count and made-up studies only · no real beginning outside `2022`, `2023` and `2024` was scored · version 2 of the plan, after version 1's check had failed · program, count and page by Grok from a brief · no person has recounted · [plan](plan.md) · [callers](callers.txt) · [check](check.txt) · [count](count.txt) · [sight](sight.txt) · [cases](cases.csv) · [attempts](attempts.md) · [first version](first/)
+@OWNER · [#XXXX](https://github.com/DenisSergeevitch/whales2human/pull/XXXX) · T-XXXX · 1 January 2027 · design count and made-up studies only · no real beginning outside `2022`, `2023` and `2024` was scored · version 2 of the plan, after version 1's check had failed · plans, program, counts and first page by Grok (grok-4.7-build) from two briefs by Claude Code (Fable 5.2), which reran every command of both versions with identical output, read the tool log of both runs for any scoring of a real beginning (none), found the faults of version 1 with separate programs, made the two counts of [after.txt](after.txt) and wrote the first paragraph and the section on why the check could not pass · no person has recounted · [plan](plan.md) · [callers](callers.txt) · [check](check.txt) · [count](count.txt) · [sight](sight.txt) · [cases](cases.csv) · [attempts](attempts.md) · [first version](first/)
 
-**No reading.** The pipeline check of version 2 failed the floors and the bands fixed in the [plan](plan.md), so rule 1 gives no reading on the primary set and none on Virginia Canyons. Each set would also have failed rule 1 because a made-up silence of one listener in ten is found in fewer than 1,000 of 2,000 studies in world U (809 and 305). The count below is from an unchecked pipeline. This page is no evidence about whales.
+**No reading was made, and by the rules fixed in the [plan](plan.md) none could be.** Two things stand in the way, and each is enough alone.
+
+- **The clicks and rows of T-2986 do not give back the cases of T-2038 on the recordings that both have read.** The plan asked for 943 of 1,047 published cases on `2022` with `2024` and 476 of 559 on `2023`. Found: 833 and 404. Counted after the check: the committed slow rows of T-2986 hold only 915 of the 1,069 published bouts, so no more than 881 and 451 cases had a beginning to be found at. On the cases that the pipeline does build there, H2 is −1.39 points with p = .0496 on `2023`, where the tables of T-2038 give −0.85 and p = .18, and −0.71 with p = .14 on `2022` with `2024`, where they give −0.66 and p = .20. These are recordings whose every outcome was known. It is no finding about whales. It says that the reading moves with the way clicks and rows are drawn from the same sound.
+- **The test would be too small.** The 25 independent deployments outside Virginia Canyons have 351 cases at 108 beginnings in 33 weeks, three times the 114 that T-5184 projected. A made-up silence of one listener in ten is found in 809 of 2,000 studies of that size (40.5%), and in 305 of 2,000 at Virginia Canyons (15.3%). The plan reads nothing below 50%.
+
+No real beginning outside `2022`, `2023` and `2024` was scored. The count below is from a pipeline that failed its check. This page is no evidence about whales.
 
 Version 2 was written after the check of version 1 had failed and after the counts of version 1 were seen. No real beginning outside the spent deployments was scored before it. A reader may weigh the check of version 2 as a second attempt. If it failed, the plan allows no version 3 in this pull request. It failed. Thresholds were not moved.
 
@@ -62,6 +67,23 @@ H2, on every case the pipeline builds on these three deployments, is −0.7053 p
 
 Recording screens remove one published case on `2022` and one on `2023`. Length mismatches are zero.
 
+## Why the check could not pass
+
+Counted after both checks had failed, from committed tables alone: [program](after.py), [output](after.txt). Nothing here was planned.
+
+**The slow rows of T-2986 are a second reading of the sound, not a copy of T-2038's.** Of the published bouts of T-2038, 380 of 439 on `2022`, 281 of 332 on `2023` and 254 of 298 on `2024` have a committed slow row in the same recording that begins within 2 s: **915 of 1,069**. [tools/whale-minutes.md](../../tools/whale-minutes.md#does-it-give-the-numbers-published-before) says that all 1,069 are there "with the directions used there", and its [check](../whale-minutes/check.txt) says how: with the array of the earlier page the clicks of T-2986 give every row. The committed tables and the release carry the corrected directions of T-2986, and with those about one bout in seven is not a row, and other rows appear. So the beginnings of 489, 451 and 392 published cases exist in this pipeline, of 591, 559 and 456. The floors of the plan, 943 of 1,047 and 476 of 559, lay above the 881 and 451 that could be reached at all. Where the beginning exists the listener is mostly found: 478 of 489, 404 of 451 and 355 of 392.
+
+**What this does to the reading.** Both versions built their cases from T-2986's clicks, and version 2 from its rows too. H2 on those cases, beside the published reading of [T-5134](../../tools/onset-level.md) on the tables of T-2038:
+
+| | T-2038's tables | Version 1 here | Version 2 here |
+| --- | --- | --- | --- |
+| `2022` with `2024` | −0.66 points, p = .20 (1,047 cases) | −0.77, p = .088 (1,099) | −0.71, p = .14 (1,035) |
+| `2023` | −0.85 points, p = .18 (559 cases) | −1.14, p = .11 (550) | −1.39, p = .0496 (565) |
+
+The six numbers of this page come from one program that failed its check twice, on recordings whose every outcome was known, and one of four lies at the line of .05. Nobody should read a response of whales in it. What it shows is that the p of the reading on one season moves from .18 to .05 with the extraction, and that the made-up studies of T-5134 and [T-5183](../../tools/onset-flip.md) could not see this, because all of them redraw the one set of tables.
+
+**The rows that the sounder screen drops begin just after the full hour.** All 57 rows with `scatter < 0.01` and a gap within 0.02 s of 6.00 s begin 0.8 to 8.1 minutes after a full hour, none in minutes 47 to 58, and all lie at Cape Hatteras, Jacksonville and Virginia Canyons. [T-4601](../../discoveries/sounder-beat.md) names these three places and says that after some three months the pings of the echosounder run into the first recording of the next hour. None of the 57 recordings is among the 425 that T-4601 tested, so this agrees with that page and is no test of it.
+
 ## What the study could detect, and rule 1
 
 Made-up studies use each set's own listener tables, on caller rows with examined rows removed, and then apply the beginning rule again. World U draws beginnings evenly. World R moves bouts onto other recordings, at their own times. A real beginning is never paired with its own listeners. Weeks are redrawn. The silence is the one from T-5183: each listener silent for 13 steps, with probability 5% or 10%. Null studies are 8,000 per world. Silence studies are 2,000 per world. Seeds start at 30,000,000. The 99.5% Wilson rule calls F too generous at 455 or more of 8,000, and too strict at 345 or fewer.
@@ -110,7 +132,13 @@ For each deployment, in the recordings that pass screens 1 to 6, [callers.txt](c
 - **What a comparison could not have excluded,** had a reading been made: distance is unknown, whether the listener heard the bout is unknown, silent whales are untested, a row can be chance, and one detector made the clicks. A state that the caller and the listeners share is the competing explanation named in the plan, together with rows that are no sperm whale. At Virginia Canyons that second explanation is the point of the separate set.
 - **Not checked:** the sound itself, a second detector, and any recount by a person. Another person can repeat the callers, the check, the count and the made-up studies. No person has recounted them.
 
-The comparisons that sent version 1 back — rebuilt rows against committed rows, the frame share, the mirrored bearings, the echosounder rows and the `low` column at 8 kHz — were recomputed by the supervisor's separate programs after version 1, on callers and on bearings, not on a listener's clicking. This run's own numbers are the files linked above. No person has recounted those either.
+The comparisons that sent version 1 back — rebuilt rows against committed rows, the frame share, the mirrored bearings, the echosounder rows and the `low` column at 8 kHz — were first made by Claude Code with separate programs after version 1, on callers and on bearings, not on a listener's clicking, and then again by the program of version 2, with the same numbers except one rebuilt row at Virginia Canyons (152 for 151). Every command of both versions was run a second time by Claude Code and gave the committed files byte for byte. That is a repeat of one program, not a second program. No person has recounted anything here.
+
+## What would have to come first
+
+- **A check that can pass.** Run the listener rule on the clicks of the release with the array that T-2038 used, as `check.py clicks` of T-2986 does for the rows, and ask for the published cases there. Then the loss that comes from the corrected directions is measured apart from a fault of the pipeline, and a floor can be set below what is reachable.
+- **The reading of T-2038 on the corrected directions, under a plan of its own.** The table above is the reason. It needs a rule, fixed before the run, for which of the two extractions a later page should trust.
+- **More recordings at 16 kHz.** The thirteen deployments where the low-frequency gate can act give 68 cases in 16 weeks, and a silence of one listener in ten is found in 295 of 2,000 studies of that size.
 
 ## Repeat it
 
@@ -129,7 +157,10 @@ python3 -I -B experiments/onset-single-clicks/single.py callers DATA --derived D
 python3 -I -B experiments/onset-single-clicks/single.py check DATA --derived DIR --jobs 3
 python3 -I -B experiments/onset-single-clicks/single.py count DATA --derived DIR --jobs 8
 python3 -I -B experiments/onset-single-clicks/single.py sight DATA --derived DIR --jobs 8
+python3 -I -B experiments/onset-single-clicks/after.py | diff experiments/onset-single-clicks/after.txt -
 ```
+
+The tests and the four lines with `single.py` need numpy and pyarrow, and scipy and numba because `slow.py` of T-2038 imports them (tested with Python 3.13, numpy 2.5.5, pyarrow 27.0.0, scipy 1.18.1 and numba 0.68.1). The four lines also need the release, 783 MB. `after.py` needs only the standard library.
 
 Expect the tests to pass, `pipeline pass=no` in the check, the deciding counts in the table above, `side set=primary16 decides=no`, and `rule1 set=primary reading=no` and `rule1 set=virginia reading=no`. `score` refuses to run unless it is given the plan commit and the confirmation sentence in the plan. This run did not execute it.
 
