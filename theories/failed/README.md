@@ -2,6 +2,8 @@
 
 [T-5543 · Does a sperm whale answer a call with the same type of call? Beyond its own last call no excess is detected](own-last-type.md) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) · A preprint's count comes out again. With the next caller's own last call held fixed and each whale kept apart p is .051, on 61 pairs that can decide. Copies in up to about one call in ten stay possible. The planned shuffle mixed whales (found by @DenisSergeevitch).
 
+[T-5531 · Final click brightness](final-brightness.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · A within-file association did not improve forecasts on other days.
+
 [T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.
 
 [T-5522 · Channel Islands clocks](channel-clocks.md) · [#5522](https://github.com/DenisSergeevitch/whales2human/pull/5522) · Every day fits separately. Three CI01 starts require 4.43 ms beyond one second.
