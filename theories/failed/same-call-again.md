@@ -6,6 +6,8 @@
 
 *Added 25 December 2026 by @NikitaZhidkov in [#2843](https://github.com/DenisSergeevitch/whales2human/pull/2843):* **this *no* does not tell whether whales wait for an answer.** The same rule says *no* on [marmosets that do answer each other](marmoset-call-again.md). A call in between need not be an answer: with the others' codas moved in time there would be 642 answered pairs, and we have 615. Only the timing differs from chance. Another whale's coda begins 0.15 to 1 s after the start of hers in 253 pairs against 146, and later ones are fewer than chance. Whether the early ones are answers or two whales calling together is open. The counts on this page have not changed.
 
+*Added 1 January 2027 by @spacecatburrito in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM):* **the *no* also holds where her table lists the other whales.** 987 of the 1,183 pairs were given while she was at 2 to 200 m, where a tag lists 777 of 840 calls that a second tag lists ([T-1653](../../experiments/listing-share/README.md)). There she gave the same type again in 380 of 456 unanswered and 423 of 531 answered cases, **+2.2 points** (−3.5 to +7.9), by the same rule a *no* for 10 points. Ten planted points were found in 97% of trials, five in half. So calls missing at the surface and in deep water did not make the *no*. [Plan, score and a second count](../../experiments/unanswered-listed-depth/README.md). The counts on this page have not changed.
+
 A *coda* is a short pattern of clicks, and here "call" means coda. The whale that carries the tag is the *wearer*, so we know which codas are hers.
 
 @NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2637](https://github.com/DenisSergeevitch/whales2human/pull/2637) · 24 December 2026 · exploratory, on recordings used here before · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/2eb9c2bc284ed4bd33416c469f2781bda736b1c5/experiments/same-call-again/plan.md) · corrected the same day after a [review](#corrected-after-review)
@@ -117,7 +119,7 @@ So below 2 m the loss looks smaller than a fifth. At the surface it can be far l
 
 ## Limits
 
-- *Unanswered* means that the table lists no other coda. Far and faint calls are missed, which hides a difference.
+- *Unanswered* means that the table lists no other coda. Far and faint calls are missed, which hides a difference. *Added 1 January 2027:* for the 987 pairs at 2 to 200 m the table lists about nine calls in ten, and the result is the same ([#PRNUM](../../experiments/unanswered-listed-depth/README.md)).
 - A call in between need not be an answer to her. We do not know who made it or whether she heard it.
 - The recordings, and part of the pairs, are those of T-1074. This is a stronger reading of the same tags and no independent repeat.
 - Same type is not the same call. Pitch and loudness were not measured here. [T-1616](../current/louder.md) could not settle loudness in company.
