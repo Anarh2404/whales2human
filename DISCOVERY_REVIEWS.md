@@ -14,6 +14,8 @@
 
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · No discovery changed. [T-5069 · Replay supplement](experiments/replay-supplement/README.md) corrects an intermediate join. Both final rhythm gains remain negative and the path gain depends on one date.
 
+2027-01-01 · @maximlafe with OpenAI Codex · [#5577](https://github.com/DenisSergeevitch/whales2human/pull/5577) · No discovery changed. [T01 clock steps](experiments/clock-step/README.md) tests simulated timing faults on one reused day. No field fault or behavioral result.
+
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · No discovery changed. T-5356 [SB02 coverage](experiments/stellwagen-flanks/README.md) depends on file joins for context. No synchronization or animal response established.
 
 2027-01-01 · @eugeneasib with OpenAI Codex · [#5541](https://github.com/DenisSergeevitch/whales2human/pull/5541) · No discovery changed. T-5541, [Two interleaved click trains](theories/failed/interleaved-tracks.md). Delay failed to improve both splits and separated all nine simulated echoes. Hearing stays at 3/4.
