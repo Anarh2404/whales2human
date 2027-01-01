@@ -104,7 +104,7 @@ def state(level, previous, buzz):
             int(buzz))
 
 
-def sample(folder):
+def sample(folder, prior_only=False):
     good = defaultdict(dict)
     for tag, stamp, depth in minutes(folder):
         if tag in TAGS and math.isfinite(depth):
@@ -135,7 +135,7 @@ def sample(folder):
                 if not all(covered(good[a], phase[a], u) for u in (prev, future)):
                     continue
                 cell = state(z[t], z[prev], prev in own)
-                pre = state(z[prev], z[first], first in own or prev in own)
+                pre = state(z[prev], z[first], first in own or (not prior_only and prev in own))
                 rows.append(Minute(t, cell, pre, int(prev in partner),
                                    int(future in partner), z[future] - z[t]))
             pairs[i, a, b] = rows

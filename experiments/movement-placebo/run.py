@@ -13,7 +13,9 @@ def main(folder):
     scores.primary(primary)
     scores.pairs(data)
     scores.time_checks(primary)
-    identify.sensitivity(primary)
+    identify.endpoints(primary)
+    identify.sensitivity(primary, 'written')
+    identify.sensitivity(primary, 'prior')
 
 
 if __name__ == '__main__':

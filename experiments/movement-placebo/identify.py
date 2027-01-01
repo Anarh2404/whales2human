@@ -24,10 +24,10 @@ def endpoints(d):
     return effects
 
 
-def support(d):
+def support(d, column):
     total = 0
     cells = []
-    for _, part in d.assign(w=weights(d)).groupby(['block', 'direction', 'pre']):
+    for _, part in d.assign(w=weights(d)).groupby(['block', 'direction', column]):
         total += 1
         n = len(part)
         m = part.past.to_numpy(bool)
@@ -53,9 +53,9 @@ def interval(cells, delta):
     return tuple(values)
 
 
-def sensitivity(d):
-    endpoints(d)
-    matched = support(d)
+def sensitivity(d, column):
+    print(column)
+    matched = support(d, column)
     grid = [interval(matched, i / 100) for i in range(101)]
     assert np.all(np.diff(np.array(grid), axis=0) * [-1, 1] >= -1e-14)
     first = next(i for i, (l, h) in enumerate(grid) if l <= 0 <= h)

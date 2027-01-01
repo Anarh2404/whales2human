@@ -77,7 +77,10 @@ def pairs(data):
         for j in range(3):
             display('pair-%d%d' % (i, j), select(data, i, j))
     d = select(data)
-    display('drop-repaired', d[~d.block.isin([4, 5])])
+    clean = d[~d.block.isin([4, 5])]
+    display('drop-repaired', clean)
+    for k in sorted(set(clean.block)):
+        display('clean-omit-%d' % k, clean[clean.block != k])
 
 
 def time_checks(d):

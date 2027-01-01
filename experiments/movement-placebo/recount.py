@@ -168,7 +168,10 @@ def main(folder):
     assert len(clean) == 10
     forecast("no-repairs", clean)
     deletion(clean, "no-repairs-omit-")
+    print("written")
     causal(panel)
+    print("prior")
+    causal(select(xdr.sample(folder, prior_only=True)))
 
 
 if __name__ == "__main__":

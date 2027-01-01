@@ -108,7 +108,8 @@ def rows(a, b):
     z2, z1, z, znext = (b.z[j:j+len(full)][full] for j in range(4))
     return pd.DataFrame(dict(t=t, rise=z-znext,
                              now=state(z, z1, b.buzz(t - M)),
-                             pre=state(z1, z2, b.buzz(t - 2*M)),
+                             prior=state(z1, z2, b.buzz(t - 2*M)),
+                             written=state(z1, z2, b.buzz(t - 2*M) | b.buzz(t - M)),
                              past=a.buzz(t - M).astype(int),
                              lead=a.buzz(t + M).astype(int))), counts
 
