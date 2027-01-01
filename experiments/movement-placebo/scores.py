@@ -24,3 +24,38 @@ def predict(now, past, lead, outcome, train, test):
         pred.append(np.where(fallback, base, prob[ids[test]]))
         back.append(fallback)
     return np.column_stack(pred), np.column_stack(back)
+
+
+def evaluate(sample, threshold=10, year=False, detail=False):
+    block = sample.block.to_numpy()
+    direction = sample.direction.to_numpy()
+    folds = YEAR[block] if year else block
+    outcome = sample.rise.to_numpy() >= threshold
+    now, past, lead = (sample[c].to_numpy() for c in ('now', 'past', 'lead'))
+    loss = np.zeros((len(sample), 3))
+    fallback = np.zeros((len(sample), 2), bool)
+    for k in sorted(set(folds)):
+        test = folds == k
+        pred, fallback[test] = predict(now, past, lead, outcome, ~test, test)
+        loss[test] = (outcome[test, None] - pred)**2
+    rows = []
+    for k in sorted(set(block)):
+        m = block == k
+        if not all((m & (direction == b)).any() for b in (0, 1)):
+            raise ValueError('empty direction')
+        both = np.mean([loss[m & (direction == b)].mean(axis=0) for b in (0, 1)], axis=0)
+        if detail:
+            print('block', k, m.sum(), outcome[m].sum(), past[m].sum(), lead[m].sum(),
+                  *fallback[m].sum(axis=0), *['%.10f' % v for v in both],
+                  '%.10f %.10f' % (both[0] - both[1], both[2] - both[1]))
+        rows.append(both)
+    return np.stack(rows)
+
+
+def display(label, sample, threshold=10, year=False, detail=False):
+    s = evaluate(sample, threshold, year, detail)
+    b, x, l = s.mean(axis=0)
+    wins = (s[:, 1] < s[:, 0]).sum()
+    print(label, len(sample), len(s), '%.10f %.10f %.10f %.10f %.10f' %
+          (b, x, l, b-x, l-x), wins)
+    return b-x, l-x, wins
