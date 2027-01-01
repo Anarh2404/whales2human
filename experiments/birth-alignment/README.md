@@ -78,3 +78,8 @@ raw endpoints and midpoints. Both agree per file and for the shared
 clock under both displays, both follow-up lengths tested on the key
 clock and every clip deletion. Equality, singleton intersections,
 clock ordering and deletion monotonicity are checked.
+
+## Follow-up on reused footage
+
+[Excluding shared camera seconds](disjoint.md) reduces the nominal 13
+windows to ten and the best separate-file total from 17 to 14.
