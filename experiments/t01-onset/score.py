@@ -38,8 +38,13 @@ def rows(file):
 
 def openings(root):
     path = "S01/sperm-whale-dialogues.csv"
-    records = rows(checked(root / path, PINS[path]))
-    edges = [r for r in rows(LINKS) if r["table"] == "dialogues"]
+    return linked(rows(checked(root / path, PINS[path])), "dialogues")
+
+
+def linked(records, table):
+    """Apply the same exclusions to either release and its own #3074 links."""
+    assert table in ("dialogues", "S19A")
+    edges = [r for r in rows(LINKS) if r["table"] == table]
     counts = Counter(int(r[k]) for r in edges for k in ("line", "other_line"))
     clicks = defaultdict(list)
     calls = {}
@@ -47,7 +52,7 @@ def openings(root):
         tag = r["REC"][2:6]
         if tag not in TAGS:
             continue
-        t = D(r["TsTo"]) - (D("7446.3355") if tag == "133a" else 0)
+        t = D(r["TsTo"]) - (D("7446.3355") if table == "dialogues" and tag == "133a" else 0)
         gaps = [D(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"]))]
         times = list(accumulate(gaps, initial=t))
         clicks[tag].extend((u, i) for u in times)
@@ -83,7 +88,14 @@ def openings(root):
             reasons["competing"] += 1
         else:
             keep.append((i, j) if ra == 1 else (j, i))
-    print("S01 rows", len(records), "edges", len(edges), "excluded", sorted(reasons.items()))
+    print(
+        "S01 rows" if table == "dialogues" else "S19A rows",
+        len(records),
+        "edges",
+        len(edges),
+        "excluded",
+        sorted(reasons.items()),
+    )
     print("Directed", len(keep))
     assert len(keep) + sum(reasons.values()) == len(edges)
     return {

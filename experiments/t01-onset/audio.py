@@ -107,6 +107,20 @@ def detect(root):
                     expected = marks[:5] + dt + shift * FS
                     result = search(x, e, m, expected)
                     tail = continuation(e, marks, dt, result[0]) if result and not shift else None
+                    # Post hoc review of a16:7. No change to detection.
+                    if a == "a16" and line == 7 and tail:
+                        pts = np.array([*result[0], *map(int, tail[0].split(","))])
+                        lags = pts - marks
+                        residual = lags - int(np.median(lags[:5]))
+                        wide = [np.argmax(e[u - 900 : u + 901]) - 900 for u in pts]
+                        print(
+                            "a16:7",
+                            band[0],
+                            "residual_samples",
+                            *residual,
+                            "wide_peak_shift",
+                            *wide,
+                        )
                     results.append((a, b, band[0], shift, line, expected, result, tail))
     return results
 
@@ -139,6 +153,14 @@ def compare(root, results, save):
         nearby = sum(int(min(abs(all_marks - u)) <= 120) for u in peaks)
         totals[3:] += (bool(match), fifth, clipped, not ref)
         if shift == 0:
+            if a == "a16" and line == 7 and tail:
+                pts = (*peaks, *map(int, tail[0].split(",")))
+                print(
+                    "a16:7",
+                    band,
+                    "closest_any_label_samples",
+                    min(int(abs(all_marks - u).min()) for u in pts),
+                )
             errors = [abs(v[4] - peaks[4]) for v in ref.values()]
             details.append(
                 (

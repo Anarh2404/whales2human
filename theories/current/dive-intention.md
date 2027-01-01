@@ -38,6 +38,12 @@ of 331 distinct eligible fifth-click times on the tag grid preceded the
 specified descent. This last check was added after the score. Checking
 A alone cannot fix that gap if B's listed arrivals stay fixed.
 
+[Repeating the screen with a second annotation table](../../experiments/t01-onset/recovery.md)
+kept the same four decisions. With A fixed, allowing any arrival on B
+within the observed offsets expanded by one second gives no eligible
+start either. Check continuous audio on both tags. Peaks recovered on
+20 May 2018 lack paired movement coverage for this test.
+
 A [20-minute stay check](calf-stay.md) found the potential recipients
 already 589 and 890 m deep in both cases where tempo beat their speed.
 The 12 outcomes also matched a forecast from prior depth and speed.

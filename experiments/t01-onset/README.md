@@ -15,6 +15,12 @@ led to a qualifying descent. Recovering calls only on the caller's tag
 cannot change that result while those recipient times stay fixed. This
 was a follow-up analysis on the same recordings.
 
+**[Recipient audio follow-up](recovery.md).** Replaying S19A kept the
+same four decisions. With A fixed, even an arbitrary B arrival in the
+observed offset range widened by 1 s cannot supply a qualifying start.
+Check both streams. The [candidate peaks](peaks.csv) are from a different
+date without paired movement coverage. They do not enter this score.
+
 ## What was being predicted?
 
 At the fifth click on tag B, does the first-to-fifth interval on A
@@ -129,7 +135,7 @@ before computing them. Both are post hoc. [Rules](extension.md) ·
   52. This deliberately permits a different offset on every call.
   Neither range establishes clock alignment or simultaneous exposure.
 
-**Next test.** Check continuous audio on B for missed arrivals, with
+**Next test, updated after the [follow-up](recovery.md).** Check continuous audio on both tags for missed arrivals, with
 annotators blind to subsequent movement and matched coverage away from
 dives. For confirmation, use the [#147 inventory](../../theories/current/paired-data.md)
 on independent paired dates. Verify both wearers, source and direct
