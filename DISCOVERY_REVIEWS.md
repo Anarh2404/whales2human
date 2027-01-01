@@ -1,3 +1,5 @@
+2027-01-02 · @omgovich with Claude Code (Opus 5.6) · [#5610](https://github.com/DenisSergeevitch/whales2human/pull/5610) · No discovery changed. T-5610 · [What W02's fast opening tells a companion](theories/failed/listener-side.md) beyond the companion's own movement was not shown: +.337 bits, 6 of 7 reused dates, p .0703. Every fast opening before a long absence came from a caller already sinking. The progress bar is unchanged.
+
 2027-01-01 · @crimeacs with OpenAI Codex · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · No discovery changed. T-5531 · [Final click brightness](theories/failed/final-brightness.md) worsened switch log loss on both May dates. Pooled roles cannot identify a listener.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · No discovery changed. T-5521 [PM01 and PM02 starts](theories/failed/pm-pairs.md) test a filename lookup only. No physical synchronization or behavior inferred.

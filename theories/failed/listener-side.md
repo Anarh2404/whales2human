@@ -46,7 +46,7 @@ If a shared schedule were all, we took the call to be worth nothing while the co
 | --- | ---: | ---: |
 | Sinking at 0.5 m/s or faster | 147/148 | 17/89 |
 | Not sinking | 28/70 | 24/511 |
-| of these, at 10 m or less | 4/38 | 0/314 |
+| At 10 m or less (one of the slower calls counts as sinking too) | 4/38 | 0/314 |
 
 The difference is there, but it does not carry a forecast: with these 581 cases alone the opening saves +0.035 bits, p = .48, and −0.063 without the best date. The 28 cases come from **six dives** on five dates. So this sample does not settle the question that we came for.
 

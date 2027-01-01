@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-5610 · What a fast opening tells a companion](listener-side.md) · [#5610](https://github.com/DenisSergeevitch/whales2human/pull/5610) · It improved on the companion's own movement on 6 of 7 dates, p .070. The call came from dives already begun.
+
 [T-5531 · Final click brightness](final-brightness.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · A within-file association did not improve forecasts on other days.
 
 [T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.

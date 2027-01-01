@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5610 · The listener's side of W02](listener-side/README.md) · [#5610](https://github.com/DenisSergeevitch/whales2human/pull/5610) · [Plan](listener-side/plan.md) · Expect 818 cases, +0.3370 bits, p .0703, `VERDICT: not shown`.
+
 [T-5531 · Final click brightness](final-brightness/README.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · Adding brightness raised caller switch log loss on both May dates and both channels in March.
 
 [T-5521 · PM01 and PM02 starts](../theories/failed/pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.
