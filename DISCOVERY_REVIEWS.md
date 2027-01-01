@@ -16,6 +16,8 @@
 
 2027-01-01 · @maximlafe with OpenAI Codex · [#5562](https://github.com/DenisSergeevitch/whales2human/pull/5562) · No discovery changed. [The timing screen](experiments/tag-sync/README.md) recovers a known hour discrepancy and two clip offsets. Absolute clocks and caller attribution remain unresolved.
 
+2027-01-01 · @AlexandrYZ with OpenAI Codex · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · No discovery changed. [T-2331 · Size of the next vertical move](theories/failed/vertical-distance.md) tested unsigned displacement on the same tracks. The latest step lost to memory and the seasons disagreed. The published depth and signed speed results stand.
+
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · No discovery changed. [T-5069 · Replay supplement](experiments/replay-supplement/README.md) corrects an intermediate join. Both final rhythm gains remain negative and the path gain depends on one date.
 
 2027-01-01 · @maximlafe with OpenAI Codex · [#5577](https://github.com/DenisSergeevitch/whales2human/pull/5577) · No discovery changed. [T01 clock steps](experiments/clock-step/README.md) tests simulated timing faults on one reused day. No field fault or behavioral result.
