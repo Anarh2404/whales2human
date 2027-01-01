@@ -55228,6 +55228,17 @@ With `--ended` a run of calls also ends with its conversation, because the numbe
 for what in check run after; do for d in "$D" "$M"; do python3 -IB $E/mended.py $what "$d" --ended --jobs 3; done; done
 ```
 
+## Shared activity clock and the whole-bout pause scan
+
+[T-5104/T-1268 synthetic calibration](quick-reply-shared-activity/README.md), [plan](quick-reply-shared-activity/plan.md), [program](quick-reply-shared-activity/run.py), [summary](quick-reply-shared-activity/summary.csv), [independent verifier](quick-reply-shared-activity/recovery_independent_check.py). Python 3.12.16 and NumPy 2.3.5; no input datasets. From the repository root:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B experiments/quick-reply-shared-activity/run.py --jobs 4
+python -B experiments/quick-reply-shared-activity/recovery_independent_check.py
+```
+
+The full run yields 26,200 world-method rows and 55 summary rows. Expected SHA-256s in [recovery note](quick-reply-shared-activity/RECOVERY.md). No field-data conclusion.
+
 ## Switches at every cutoff
 
 [T-1268 result](../theories/current/switch-distribution.md) · [Plan](switch-distribution-plan.md).
