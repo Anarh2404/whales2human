@@ -193,3 +193,5 @@ cannot. Shared tempo and drift within an exchange remain possible.
 To test copying of type labels, seek localized exchanges where the same
 wearer after the same call has several possible return types of one length
 and encounters several intervening types of one length in comparable bouts.
+
+*Added 1 January 2027 by @rashevskiivv ([#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543)):* [the same question on 1,095 pairs of all callers](own-last-type.md), most of them on the dates used here. A small link is left beyond the caller's own last type (p .0006) and is not seen once the conversation is held fixed (p .23). The largest share of copies not ruled out is 12 to 14%, by made-up worlds. The verdict here stands.

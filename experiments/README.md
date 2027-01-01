@@ -828,6 +828,22 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-5543 Does another whale's call tell the type of the next call beyond the caller's own last call?
+
+[Page](../theories/failed/own-last-type.md), [plan](own-last-type/plan.md), [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543). `$D` holds `sperm-whale-dialogues.csv` and `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `retag.csv`. Needs numpy 2.5.3 and scikit-learn 1.9.1, `check.py` only numpy. Run from the root of the repository.
+
+```bash
+python3 -IB experiments/own-last-type/score.py coverage "$D"
+python3 -IB experiments/own-last-type/score.py worlds "$D"
+python3 -IB experiments/own-last-type/score.py score "$D"
+python3 -IB experiments/own-last-type/after.py worlds "$D"
+python3 -IB experiments/own-last-type/after.py score "$D"
+python3 -IB experiments/own-last-type/after.py cases "$D"
+python3 -IB experiments/own-last-type/check.py "$D"
+```
+
+Expect 1,224 pairs and the planned reading `more` with p .0006 ([output](own-last-type/output.txt)), the [worlds before the score](own-last-type/worlds.txt) (about 20 minutes), the [checks chosen after it](own-last-type/after.txt) with [their worlds](own-last-type/after-worlds.txt), [26 single cases](own-last-type/cases.csv), and 1,223 pairs in the [second count](own-last-type/check.txt).
+
 ## T-5152 At the entrance of the Gulf of Maine pulse spacings of 4.3 ms and more in the clicks of sperm whales are shorter from August to October, in three seasons
 
 [Page](gulf-sizes/README.md), [plan](gulf-sizes/plan.md), [second plan](gulf-sizes/plan-inside.md), [104 measured sperm whales](gulf-sizes/catches.csv). In `experiments/gulf-sizes`, with numpy and pandas: `python3 -B sizes.py count` gives the count in five seconds, expect "BY THE PLAN: shorter from August to October".

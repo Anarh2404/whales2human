@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-5543 · Two whales that call in turn often use the same type of call. Mostly each repeats itself, and no answer in kind is shown](own-last-type.md) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) · A preprint's count comes out again. With the caller's own last call held fixed 30% of its excess is left (p .0006), with the conversation too it is no longer seen (p .23). Up to about one copy in ten stays possible.
+
 [T-5316 · HI03 pulse recovery](hi03-noise.md#equal-alarm-rates-still-lost-pulses) · [#5455](https://github.com/DenisSergeevitch/whales2human/pull/5455) · At 1% background alarms, fixed pulse recovery fell from 546/600 to 26/600.
 
 [T-5316 · Two stations](hi03-noise.md#hi01-did-not-share-the-rise) · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · HI01 missed the 3 dB rise in all three bands.

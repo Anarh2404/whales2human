@@ -40,6 +40,8 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 
 **Which gap came first?** At A’s third click, A’s observed order raised error from .04396 to .04691 against B’s own earlier order with the same cue magnitude. This [T-1887 follow-up](../failed/uneven-opening-order.md) used 65 listed returns on seven reused dates, with no final count required. The earlier unsigned forecast is identical under either order.
 
+**Is a published link between the two types an answer?** *Added 1 January 2027 ([#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543)).* [T-5543](../failed/own-last-type.md) repeats a preprint that found the type of one whale's call to go with the next whale's. With the next caller's own last type held fixed 30% of the excess is left, p .0006. With the conversation held too none is seen, p .23. Where the two differed it repeated its own 101 times and took the other's 14 times. Copies in up to about one call in ten stay possible.
+
 ## Which prediction are you testing?
 
 At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target. When [only marks visible on one recorder](sixth-selection.md) were used, adding A raised error by .002517. The sign depends on disputed credit and an incomplete interval series.

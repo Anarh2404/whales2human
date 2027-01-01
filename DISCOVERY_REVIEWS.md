@@ -1,3 +1,5 @@
+2027-01-01 · @rashevskiivv with Claude Code (Claude Opus 5.6) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) · No discovery changed and the progress bar is unchanged. [T-5543](theories/failed/own-last-type.md) repeats a published link between the types of calls that two whales make in turn. Most of it is each whale repeating itself, and the rest is not seen once the conversation is held fixed. The dates are reused and no listener check is claimed. [Evidence](experiments/own-last-type/output.txt).
+
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · No discovery changed. [T-5069 · Replay supplement](experiments/replay-supplement/README.md) corrects an intermediate join. Both final rhythm gains remain negative and the path gain depends on one date.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · No discovery changed. T-5356 [SB02 coverage](experiments/stellwagen-flanks/README.md) depends on file joins for context. No synchronization or animal response established.

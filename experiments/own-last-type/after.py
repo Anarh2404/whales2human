@@ -1,7 +1,8 @@
 """Checks chosen after the score of T-5543. What each one means: plan.md, "Added after the score".
 
 python3 -IB after.py worlds DATA    how often each check notices copies, on made-up worlds only
-python3 -IB after.py score DATA     the checks on the real pairs"""
+python3 -IB after.py score DATA     the checks on the real pairs
+python3 -IB after.py cases DATA     the single pairs behind check 7"""
 
 import csv
 import sys
@@ -200,7 +201,17 @@ def score(folder, rows):
     limit(rows, seen - mean, "own+talk")
 
 
+def cases(rows):
+    """Lines of sperm-whale-dialogues.csv, the header is line 1"""
+    print("date,second_whale,own_last,first,second,took_or_left,own_type,first_type,second_type,gap_s")
+    for p in pairs(rows):
+        if p["own"] < 4 and (p["own"] != p["a"] == p["b"] or p["own"] == p["a"] != p["b"]):
+            a, b = rows[p["i"] - 1], rows[p["i"]]
+            names = ",".join(s.TYPES[p[k]] for k in ("own", "a", "b"))
+            print(f"{p['date']},{p['whale']},{rows[p['j']]['line']},{a['line']},{b['line']},{'took' if p['a'] == p['b'] else 'left'},{names},{b['t'] - a['end']:.2f}")
+
+
 if __name__ == "__main__":
     what, folder = sys.argv[1:3]
     rows, _ = s.codas(folder)
-    worlds(rows) if what == "worlds" else score(folder, rows)
+    {"worlds": lambda: worlds(rows), "score": lambda: score(folder, rows), "cases": lambda: cases(rows)}[what]()
