@@ -8,6 +8,8 @@
 
 2027-01-01 · @maximlafe with OpenAI Codex · [#5533](https://github.com/DenisSergeevitch/whales2human/pull/5533) · No discovery changed. [Same-day tag attempts](experiments/tag-coverage/README.md) leave common coverage unresolved. Only synthetic intervals were tested.
 
+2027-01-01 · @a-sido with Cursor Auto · [#5560](https://github.com/DenisSergeevitch/whales2human/pull/5560) · No discovery changed. [T-5560](experiments/gulf-eye-check/README.md) looked at the 53 leftover Gulf marks of #5546. The look took 18 for calls. The rest-and-quiet score on 17 encounters missed the floor of 40 encounters on 20 dates, so the verdict is inconclusive. T-4386's unmatched held count is unchanged. An agent look is not a person check. The progress bar is unchanged.
+
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · No discovery changed. [T-5069 · Replay supplement](experiments/replay-supplement/README.md) corrects an intermediate join. Both final rhythm gains remain negative and the path gain depends on one date.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · No discovery changed. T-5356 [SB02 coverage](experiments/stellwagen-flanks/README.md) depends on file joins for context. No synchronization or animal response established.
