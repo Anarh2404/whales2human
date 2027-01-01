@@ -1,0 +1,90 @@
+# Plan: does one hunting whale's silence foretell another's within minutes, or only within the hour they share?
+
+Written on 1 January 2027 before two real ends were compared by this program. Owner @rashevskiivv, with Claude Code (Claude Opus 5.6), which chose the question, wrote the programs and read the results. Exploratory: every recording was scored before for the same lead. No progress check can pass.
+
+**Closest results, and what is shared.** Three planned tests asked whether two whales that hunt at once stop clicking together, and all three stayed undecided. We use their tables and no new encounter.
+
+| | Near ends | Beyond chance, in 100 pairs | How chance was made |
+| --- | ---: | --- | --- |
+| [T-2599](../../theories/current/joint-silence.md), Gulf of Mexico, @Anarh2404 | 87 of 254 within 5 min | +8.0 (-0.7 to +16.9) | lengths dealt within a file of 3.8 hours |
+| [T-2782](../../theories/current/oregon-ends.md), Oregon, @solucas1 | 301 of 1,267 within 5 min | +1.1 (-0.9 to +3.2) | lengths dealt within four hours |
+| [T-2686](../../discoveries/who-clicks.md#does-the-other-male-stop-too-not-decided), Norway, @gulldan | 14 of 84 within 10 min | +6 (p = .13) | visits swap nights |
+
+**Why again.** [T-2899](../../theories/current/beyond-clocks.md) (@Danikanik) lost its result when @DenisSergeevitch found that its chance leaves a surplus even if nobody follows anybody, and wrote of the first two: "We did not check these for the same fault." A second reason: all three chances let something that all whales of a place share for an hour (food, noise, a tracker that hears worse) pass for whales that stop together. Nobody has held them against a chance that keeps the hour.
+
+**What tells the explanations apart.**
+
+| If | then ends of two whales |
+| --- | --- |
+| each whale hunts by its own clock | are no nearer than lengths allow |
+| the hour is shared, and hunts get shorter or longer together over tens of minutes | are nearer than dealt hunts, as much so 5 to 15 minutes apart as 0 to 2, and no nearer than ends drawn anew inside the same quarter of an hour |
+| one stops when the other does, or one thing stops both at once | are nearer than that too, within two minutes |
+| the tracker loses two whales at once | look like the line above, but the clicks go on in the sound |
+
+No outcome shows that a whale listens. A shared alarm, a ship or a joint ascent would look the same.
+
+## Seen before this was written
+
+All published numbers of the three pages, among them the counts within 2, 5 and 10 minutes (Gulf 43, 87 and 133 with 29.9, 66.7 and 117.9 expected, Oregon 130, 301 and 548 with 117.3, 287.3 and 529.8). Also the Gulf under the six steps that we use, +6.3 (-1.9 to +15.6), 73 of 227 pairs within 5 minutes, 58.7 expected (T-5157). So we knew that near ends lean towards the shortest distance. The windows below were chosen on made-up worlds, but not in ignorance. Of the sound check we saw nine tracks that are in no pair.
+
+## Part 1. The count ([fast.py](fast.py))
+
+**Hunts and pairs** are those of the owners, by their programs.
+
+- *Gulf*: the tracks of T-2599 by the six steps of [T-5157](../slope-silence/plan.md) (uneven tracks, echoes, tracks that begin under 60 s after the file, that end under 600 s before its end, that another track continues at that angle, and ends in noise that rises by 3 dB are out). Pairs: sines .08 or more apart, heard at once for 300 s or more. Group: UTC day.
+- *Oregon*: `tracks.csv` of T-2782, delays .06 ms or more apart, heard at once for 300 s or more. Group: one of 15 stays.
+- *Norway*: visits by rule 19 and pairs by rule 21 of [T-2686](../who-clicks/plan.md). Group: night.
+
+**Together**: ends at most 120 s apart. Norway 600 s, because a voice is read there in only some of the minutes.
+
+**Local chance.** Cut the clock into cells of 15 minutes (Norway 30). Draw every end anew inside its own cell, each whale by itself, with a weight for each moment: the density of hunt lengths of that collection at the length that it would give (all its hunts, a Gaussian of .25 over the logarithm of the length). Moments every 15 s (Norway 60) counted from the real end. Not allowed: a hunt under 8 minutes (Norway 3), a moment at which the owners' rules would have dropped the end (Gulf: under 600 s before the end of the file; Oregon: `allowed()` of T-2782; Norway: 03:15 UTC or later), and in Norway a moment before both males of a pair were read in the same minute. Pairs are formed anew in every draw, in Norway they stay. 3,000 draws, 500 for each of six positions of the cells (moved by a sixth of a cell). This is the interval jitter of [Amarasingham et al.](../../SOURCES.md#s1028j-timing-resolution), weighted by length. It keeps when a whale began, its hunt length to within a cell, and every change that takes longer than a cell.
+
+**Score.** Share of pairs that end together less the share in the draws, in 100 pairs. Range: groups drawn with replacement, 4,000 times, and its standard deviation is the error. *Pooled*: the three weighted by 1 / error², ± 1.96 errors. Beside it a pooled value that allows a spread between collections (DerSimonian and Laird).
+
+**The sides.** Gulf and Oregon together, pairs beyond *dealt* hunts (the owners' chance) for each minute of distance: 0 to 2 minutes and 5 to 15 minutes.
+
+| Verdict | If |
+| --- | --- |
+| **Faster than the shared hour** | pooled range above 0, all three collections above 0, the pooled range still above 0 without the heaviest group of each, and the sides at 5 to 15 minutes under half of those at 0 to 2 |
+| **No fast habit of 10 in 100** | pooled upper end below 1.5 in 100 |
+| **Undecided** | anything else |
+
+## What could it detect?
+
+Made-up worlds, 200 a line, in which no two real ends are compared ([count.txt](count.txt)). Lengths are dealt over the real beginnings as the owners did. *Slow*: all clocks of a block run faster and slower together by exp(size × u), u a random walk that forgets in about that many minutes. At size 1 they run between a third and three times the usual pace most of the time, which is a strong shared hour. *Joint*: a whale still clicking when another stops follows within three minutes in that share of cases. *Half false*: in the Gulf and off Oregon half of the ends are made by the tracker and follow nobody, as T-2782 measured for Oregon (49%).
+
+| World | Faster | No fast habit | Pooled score, middle (95% of worlds) | Owners' chance, 5 min, Gulf: score, first condition met | Oregon |
+| --- | ---: | ---: | --- | ---: | ---: |
+| nobody follows, own clocks | 0% | 72% | -0.1 (-1.1 to +1.3) | +0.2, 2% | +0.2, 2% |
+| slow .5, 60 min | 0% | 71% | +0.0 (-1.1 to +1.2) | +2.1, 12% | +1.7, 34% |
+| slow 1, 60 min | 16% | 52% | +0.6 (-0.4 to +1.5) | +6.9, 62% | +5.8, 100% |
+| slow 1, 120 min | 2% | 87% | +0.2 (-0.6 to +1.0) | +4.5, 42% | +3.5, 99% |
+| slow 1, 30 min | 38% | 14% | +1.2 (+0.3 to +2.3) | +8.8, 82% | +8.4, 100% |
+| joint .05 | 56% | 1% | +2.2 (+0.6 to +3.6) | +3.1, 17% | +3.6, 73% |
+| joint .1 | 96% | 0% | +4.6 (+3.0 to +6.5) | +7.1, 48% | +7.3, 100% |
+| joint .2 | 100% | 0% | +9.5 (+7.4 to +11.9) | +14.0, 96% | +15.5, 100% |
+| joint .1, half false | 68% | 0% | +2.3 (+0.8 to +4.1) | +3.4, 18% | +3.4, 72% |
+| joint .2, half false | 97% | 0% | +4.6 (+2.6 to +6.8) | +6.0, 44% | +6.4, 99% |
+
+- **A perfect answer passes** (joint .2). **Nothing there passes** in the first line. The smallest habit worth knowing is 10 in 100.
+- **The published kind of chance fails where the hour is shared.** See the last two columns. With a strong shared hour the first condition of the two owners, p .05 and a range above 0, is met in 62% and 100% of worlds although nobody follows, and the score it gives, about +7, is the size that the Gulf reported.
+- **Our own weak side:** a strong shared change as quick as half an hour can still pass as fast. So the verdict "faster" excludes changes over an hour or so, not a gust of a few minutes.
+- We tried six pairs of window and cell on such worlds (60 a line) before fixing this one: 5 minutes in 30, 20, 15 and 2 minutes in 30, 15, 10. Five minutes called a strong shared hour (size 1, 60 minutes) "fast" in 37 to 62% of worlds, two minutes in 15 in 13%, with 98% of habits of 10 in 100 found. The condition on the sides was added after that.
+
+## Part 2. Do the clicks stop? ([sound.py](sound.py))
+
+T-2782 compared its ends with the sound and could not confirm 49%. For the Gulf nobody has. We read 14 minutes of sound around each of the 234 Gulf ends that are in a pair, from NOAA's archive, with the click finder of T-2560. For every minute we count the steady intervals (that page's rule, .35 to 1.6 s) at the sine of the track (middle of its last three readings) ± .03. **An end is confirmed if the middle count of minutes 2 to 6 after it is a third or less of that of minutes 2 to 6 before it.** Under 6 before, or under three minutes to compare, cannot be told. The rule is the same for all ends and the program does not know which are near another.
+
+- *Control*: the same with an angle from which nobody is followed (.07 to .2 beside the track, .06 or more from every track) in place of the track afterwards. If that is not "confirmed" in 80% or more, the rule cannot tell and we say so.
+- *Without a vote*: a beam of ± .015.
+- We then make the count of part 1 for the Gulf with confirmed ends alone.
+
+**How it bears on part 1.** If the verdict is "faster", we call it a habit of whales only if at least half of the ends with another end within two minutes are confirmed and the Gulf count with confirmed ends alone stays above 0. Otherwise the page says that tracks end together and the whales are open. Whatever comes out, the share of confirmed ends is reported with its range.
+
+## Without a vote
+
+Each collection left out; windows of 1, 2 and 5 minutes in cells of 10, 15 and 30; the distance of two ends in seven classes against both chances; beginnings in place of ends; a third whale, 10 minutes or more into its hunt and clicking when the first of two joint ends comes, and whether it goes on for 5 minutes after the second (a tracker or a noise that loses two would lose the third as well).
+
+## Known limits
+
+No whale was seen. A track is a direction (Gulf, Oregon) or a voice (Norway). Distances are unknown, so close companions cannot be picked out. The same males, and the same groups, may be there on many days. Known faults looked up for S1812G, S-OOI and S09: two, a weak hydrophone at the Slope array of 2018, which is not used here, and swapped coordinates, which we do not use.
