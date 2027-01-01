@@ -366,6 +366,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
 
+[T-5589 · Earlier motion in the W02 dive forecast](dive-lead-audit.md) · @eugeneasib with OpenAI Codex · [#5589](https://github.com/DenisSergeevitch/whales2human/pull/5589) · The original benchmark reproduced. The loss from earlier motion remains unresolved at the planned five-point tolerance. Freeze both lags on new synchronized tags, count shared descents once and compare tempo within similar speed histories around turns.
+
 [T-4472 · Timing between incomplete detections](time-inversion.md) Exact mean gaps recover the true change rate with a known one-end rule. With additive timing, the sharp separation at half coverage is 2/3 as a supremum. · @weals-theater · [#4472](https://github.com/DenisSergeevitch/whales2human/pull/4472)
 
 [T-4441 · Other callers on paired tags](shared-arrivals.md) Two outside voices can reverse the sign of excess switching without changing any wearer assignment, clock or missed call. · @weals-theater · [#4441](https://github.com/DenisSergeevitch/whales2human/pull/4441)
