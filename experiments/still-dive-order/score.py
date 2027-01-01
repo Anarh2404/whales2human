@@ -13,6 +13,7 @@ from scipy.sparse import csc_matrix
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "still-matches"))
 import pool  # #5300, including input pins, screening and original matching
+sys.path.pop(0)
 
 
 def bridge(rec, a, b, tail=0):

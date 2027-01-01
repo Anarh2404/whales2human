@@ -11,6 +11,7 @@ from scipy.io import loadmat
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "still-matches"))
 import audit  # independent CSV and MAT reader, with separate fault and tag-end checks
+sys.path.pop(0)
 
 
 def runs(folder, rows):
@@ -153,6 +154,27 @@ def verify(label, tag, edges, k, output, rows, bounds=None):
     assert not expected
 
 
+def leverage(folder, both, fixed, options, gaps):
+    """Post-score checks. This one file has no skipped clock or pressure faults."""
+    path = folder / "S06/sw15_085aprh10.mat"
+    mat = loadmat(path, squeeze_me=True, variable_names=["fs", "p"])
+    f, z = mat["fs"], mat["p"]
+    minima, durations = [], []
+    for p, q in both:
+        a, b = min(p+q, key=lambda x: x.t), max(p+q, key=lambda x: x.t)
+        assert a.tag == b.tag == "sw085a" and gaps[a] == gaps[b]
+        depths = z[int(f*a.t):int(f*b.t)+1]
+        minima.append(float(depths.min()))
+        durations.append(np.count_nonzero(depths < 10)/f)
+    print("largest minimum depth (m)", f"{max(minima):.6f}")
+    print("least time shallower than 10 m (s)", f"{min(durations):.1f}")
+    pair, = fixed
+    assert (pair[0].line, pair[1].line) == (1779, 1805)
+    print("forced R (m)", f"{values(pair)[0]/1e6:.6f}")
+    count, v, *_ = enumerate_sets([p for p in options if p != pair])[(2, 2)]
+    print("balanced four without forced pair", count, f"{v[0]/4e6:.6f}", f"{-v[1]/4e6:.6f}")
+
+
 def main(folder):
     rows = audit.recount(folder)
     assert len(rows) == 328
@@ -202,6 +224,7 @@ def main(folder):
                         print("common ends", *sorted(x.line for x in common))
                         print("common pairs", *sorted((a.line, b.line) for a, b in fixed))
                         print("later failing extension", *sorted(x.line for x in later if ids[x] != follow[x]))
+                        leverage(folder, both, fixed, options, gaps)
     print("both orders on", len(dates), "dates", *sorted(dates))
     print("All capacities, optimization bounds and saved witnesses verified.")
 
