@@ -2,6 +2,12 @@
 
 @eugeneasib with OpenAI Codex. Codex acted as C6, inspected the pinned text, wrote an offline synthetic model, proposed a one-line patch and checked the results. This is an exploratory retrospective software audit. The unchanged local plan.md records the decision rule. No public preregistration is claimed.
 
+## Proposal and current reachability
+
+Only the hypothetical matrix differs (4/16 versus 1/16 allowed, all three differences involve the string "false"). The two actual calls pass Boolean literals and agree under both guards. The current pilot is unchanged. Its nested helper has two required keyword arguments with no defaults, and no JSON input boundary. The patch is unapplied. Test missing keys, nulls and strings if external confirmations are introduced.
+
+Run `python -IB experiments/w2h50-m27/call_sites.py` after reconstructing the inputs. The checker inspects the pinned syntax tree without importing the rehearsal. It verifies all references to the helper, required parameters, literal types and the two calls at lines 90 (Q7, True and True) and 107 (Y2, True and False). A missing confirmation would already prevent the call. The cases below probe a proposed rule for possible future inputs. They do not demonstrate a retry bypass in this rehearsal.
+
 ## Reconstruct the two public inputs
 
 Start at the repository root with this experiment in `experiments/w2h50-m27/`. Create `experiments/inputs/public/tools/`. Use the two files below from [DenisSergeevitch/whales2human at a51690aabe843a498875925174fefc6266130ea3](https://github.com/DenisSergeevitch/whales2human/tree/a51690aabe843a498875925174fefc6266130ea3). Match each path to its blob ID and save the exact bytes under `experiments/inputs/public/` at the listed relative path. For archived GitHub blob records, decode the base64 content once. Preserve line endings and verify the byte counts and SHA-256 digests. Both commands below run offline.
@@ -30,7 +36,7 @@ Each guard gets one fresh reserved state per ordered pair of True, False, None a
 
 The runner checks guard expressions against source and patch via AST, reads the literal transition map and models owner equality and state changes. A rejected transition returns False in this model where the pilot raises ValueError. Inputs are never imported or executed. The CSV is hashed only. A call monitor counts Python score_v1 entries during probes. The checker uses a separate label-based oracle, checks counts, terminal states, invalid transitions, owner changes and extra truthy values including 1.
 
-The earlier audit found 4/16 allowed, 12/16 denied and 3 deviations for the original guard. In `(no_scoring, no_access)` order, the erroneous allowances were `(True, "false")`, `("false", True)` and `("false", "false")`. A nonempty string is truthy in Python. The strict guard allowed 1/16, denied 15/16 and had 0 deviations. Both guards agreed on all 4/4 purely Boolean pairs and denied all 7/7 pairs containing None. Both had zero errors and scoring calls, rejected P2 and retained 3/3 histories.
+The earlier synthetic audit found 4/16 allowed, 12/16 denied and 3 deviations for the original guard. In `(no_scoring, no_access)` order, the erroneous allowances were `(True, "false")`, `("false", True)` and `("false", "false")`. A nonempty string is truthy in Python. The strict guard allowed 1/16, denied 15/16 and had 0 deviations. Both guards agreed on all 4/4 purely Boolean pairs and denied all 7/7 pairs containing None. Both had zero errors and scoring calls, rejected P2 and retained 3/3 histories.
 
 These are the expected replay results. The revision clarifies the paths and adds direct comparisons between guards to the tests. The calculation and decision rule are unchanged. These deterministic cases measure neither field prevalence nor actual access, concurrency or scoring correctness. No reservations, signals, protected samples or project suites are needed.
 
