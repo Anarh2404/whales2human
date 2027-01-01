@@ -64,7 +64,7 @@ Or in Python, for the samples of one trace: `sound, places = mend.mend(samples)`
 
 *Drawn by [`figure.py`](figure.py) from OOI's [spectrogram of HYDBBA302](https://ooi-hmb-data.s3.us-west-2.amazonaws.com/hmb/2022/HYDBBA302/HYDBBA302_20220210.nc). At 134 Hz the medians are 113.2 and 51.9 dB re 1 µPa²/Hz, near 5,000 Hz 81.6 and 51.0. The lines are those that 135 false samples a second must give. The sea can have changed as well between the two hours, so the difference is no measure of the fault alone.*
 
-**So it is on every day of the fault.** *(Added on 1 January 2027, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Before, we had looked at this one day only.)* For HYDBBA102, 105 and 302 the archive has spectrograms of all 15 days from 27 January to 10 February. For each minute we took the mean level at 134, 269 and 403 Hz, less the mean level at 202 and 336 Hz between them:
+**At two of three hydrophones it is so on every day of the fault.** *(Added on 1 January 2027, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Before, we had looked at this one day only.)* For HYDBBA102, 105 and 302 the archive has spectrograms of all 15 days from 27 January to 10 February. For each minute we took the mean level at 134, 269 and 403 Hz, less the mean level at 202 and 336 Hz between them:
 
 | Hydrophone | Days with the fault | With lines more than 20 dB above the levels between | Daily median on these days | Days before and after, 23 January to 15 February | With such lines |
 | --- | ---: | --- | --- | ---: | ---: |
