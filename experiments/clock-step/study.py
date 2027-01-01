@@ -50,7 +50,7 @@ def trials(files):
             if ref is not None:
                 cases.extend(edits(b,na,nb,ref))
             for kind,pct,size,true_t,z,n in cases:
-                r = analyze(a,z,na,n)
+                r = analyze(a,z,na,n,first_pass=True)
                 row = dict(pair=pair,kind=kind,pct=pct,edit_ms=size,true_a_ms=true_t)
                 if true_t is not None:
                     dt = r["time_a_ms"]-true_t if r["status"]=="step" else None

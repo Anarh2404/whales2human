@@ -53,12 +53,16 @@ class Fit:
     right: int
 
 
-def fit(train, b, na, nb):
+def coarse(train, b, na, nb):
     # Coarse histogram over all lags without a matrix of all pairs.
     raw = np.zeros(na+nb+101, dtype=np.int64)
     for t in train:
         raw[t+nb+50-b] += 1
     center = int(windows(raw, 50).argmax())-nb
+    return center, windows(raw[50-W:len(raw)-(50-W)], W)
+
+
+def fit(train,b,na,nb,center):
     start, stop = max(0, center), min(na, center+nb)
     if stop-start < 30000:
         return None
@@ -114,7 +118,18 @@ def evidence(t,b,lag):
     return selected, chance, bool(supported)
 
 
-def analyze(a,b,na,nb):
+def bracket(u,v,b,left,right):
+    # Exclusive support protects against a single accidental match near a gap.
+    x = u[hits(u,b,left) & ~hits(u,b,right)]
+    y = v[hits(v,b,right) & ~hits(v,b,left)]
+    last = x[2:][x[2:]-x[:-2]<=2000]
+    first = y[:-2][y[2:]-y[:-2]<=2000]
+    if not len(last) or not len(first):
+        return None, None
+    return int(last[-1]), int(first[0])
+
+
+def analyze(a,b,na,nb,first_pass=False):
     a,b = (np.unique(np.asarray(v,dtype=np.int64)) for v in (a,b))
     if na <= 0 or nb <= 0 or na>900000 or nb>900000:
         raise ValueError("Use positive durations up to 900000 ms per clip")
@@ -122,7 +137,20 @@ def analyze(a,b,na,nb):
         return dict(status="insufficient",reason="few_marks")
     if a[0]<0 or b[0]<0 or a[-1]>=na or b[-1]>=nb:
         raise ValueError("Peak time outside clip")
-    f = fit(a[::2],b,na,nb)
+    center, narrow = coarse(a[::2],b,na,nb)
+    out = classify(a,b,na,nb,center,narrow,first_pass)
+    if first_pass:
+        return out
+    sharp = int(narrow.argmax())-nb
+    retry = out["reason"] in ("no_supported_model","short_overlap") and sharp!=center
+    if retry:
+        out = classify(a,b,na,nb,sharp,narrow,False)
+    out["retry"] = retry
+    return out
+
+
+def classify(a,b,na,nb,center,narrow,first_pass):
+    f = fit(a[::2],b,na,nb,center)
     if f is None:
         return dict(status="insufficient",reason="short_overlap")
     test = a[1::2]
@@ -138,6 +166,15 @@ def analyze(a,b,na,nb):
     gain = n-max(len(c),len(d))
     jump = f.left-f.right
     nearby = bool(len(l) and len(r) and f.cut-l[-1]<=10000 and r[0]-f.cut<=10000)
+    lower = upper = None
+    point = f.cut
+    if not first_pass:
+        k = f.fixed+nb
+        rival = max(narrow[:max(0,k-100)].max(initial=0), narrow[k+101:].max(initial=0))
+        cok = cok and narrow[k] >= 1.5*rival
+        lower,upper = bracket(u,v,b,f.left,f.right)
+        nearby = lower is not None and 0 < upper-lower <= 30000
+        point = (lower+upper)//2 if nearby and upper-lower<=6000 else None
     if abs(jump)>=20 and gain>=max(10,.05*n):
         if lok and rok and min(lg,rg)>=6 and nearby:
             status, reason = "step","both_sides"
@@ -149,9 +186,9 @@ def analyze(a,b,na,nb):
         status, reason = "constant","dominant_lag"
     else:
         status, reason = "insufficient","no_supported_model"
-    return dict(status=status,reason=reason,
+    out = dict(status=status,reason=reason,
                 step_ms=jump if status=="step" else None,
-                time_a_ms=f.cut if status=="step" else None,
+                time_a_ms=point if status=="step" else None,
                 lag_ms=f.fixed if status=="constant" else None,
                 b_drift_ms=-f.change if status=="drift" else None,
                 constant_hits=len(c),line_hits=len(d),step_hits=n,
@@ -162,6 +199,12 @@ def analyze(a,b,na,nb):
                 last_left_ms=int(l[-1]) if len(l) else None,
                 first_right_ms=int(r[0]) if len(r) else None,
                 line_start_ms=f.intercept,line_change_ms=f.change)
+    if not first_pass:
+        out.update(support_start_ms=lower if status=="step" else None,
+                   support_end_ms=upper if status=="step" else None)
+        if status=="step" and point is None:
+            out["reason"]="interval_only"
+    return out
 
 
 def main():
@@ -169,6 +212,7 @@ def main():
     parser.add_argument("a",type=Path,help="A audio or a CSV with side,time_ms")
     parser.add_argument("b",type=Path,nargs="?",help="B audio")
     parser.add_argument("--durations",type=int,nargs=2,metavar=("A_MS","B_MS"))
+    parser.add_argument("--first-pass",action="store_true",help="Reproduce the original detector")
     opt = parser.parse_args()
     if opt.b is None:
         if not opt.durations:
@@ -182,13 +226,13 @@ def main():
                 if side not in times:
                     parser.error("Expected side A or B")
                 times[side].append(int(value))
-        result = analyze(times["A"],times["B"],*opt.durations)
+        result = analyze(times["A"],times["B"],*opt.durations,first_pass=opt.first_pass)
     else:
         if opt.durations:
             parser.error("Audio inputs already supply duration")
         a,na = peaks(opt.a)
         b,nb = peaks(opt.b)
-        result = analyze(a,b,na,nb)
+        result = analyze(a,b,na,nb,first_pass=opt.first_pass)
     print(json.dumps(result,indent=2))
 
 
