@@ -27,3 +27,18 @@ Before further calculation, resolve two ambiguities in that comparison.
    endpoint and which later ends fail the extension. Treat all choices
    as overlapping, with no interpretation of their frequency as a
    probability. Keep the planned estimates and verdict regardless.
+
+## After recounting the choices
+
+The recount found 6,812 compatible choices, none within one submergence,
+and one pair (1779/1805) common to all 774,960 balanced six-pair selections.
+Two descriptive checks follow, with the original test unchanged.
+
+* To see how close the 6,812 spans came to qualifying, take the largest
+  of their minimum native depths and the shortest total time shallower
+  than 10 m (sample count divided by rate, closed span). Verify full
+  coverage first. This measures interruptions on these choices only.
+* Report the forced pair's R and the bounds for balanced four-pair
+  selections on sw085a with that pair forbidden, using the same scoring
+  rule. Compare with the extended rule at equal size. This does not
+  require dropping other pairs that contain just one of those ends.
