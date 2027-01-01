@@ -2,8 +2,8 @@
 
   python3 -I experiments/mediterranean-repeats-pooled/answered.py TABLE INPUTS
 
-recheck-tempo-shape-architecture-transfer/score.py compares the count of uneven rows of S782M with the published one. Only that comparison,
-for S782M only, and the hash of the table are changed. TABLE is the published S782M or a copy. INPUTS is the folder of pooled.py.
+recheck-tempo-shape-architecture-transfer/score.py compares the uneven calls of S782M with the published ones: the counts of dates, groups and
+rows, and the score. Both parts of that comparison, for S782M only, and the hash of the table are changed. TABLE is the published S782M or a copy. INPUTS is the folder of pooled.py.
 It needs numpy. Start it in the root of a checkout.
 """
 import hashlib

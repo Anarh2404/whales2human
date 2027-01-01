@@ -24,7 +24,8 @@ The main program of 20 studies gave a result on the published table and on the c
 
 ## Verdicts, limits and signs
 
-- **T-3544.** In `S782M`, p of the planned test of the four ratios goes from 0.060 to 0.040. The limit is 0.05. With 33 other rows it is 0.065, 0.030 and 0.095. Without the 26 sure pairs it stays 0.060, and without the first rows it is 0.040. The result is sensitive to any 33 rows.
+- **T-3544.** In `S782M`, p of the planned test of the four ratios goes from 0.060 to 0.040. The limit is 0.05. With 33 other rows it is 0.065, 0.030 and 0.095. Without the 26 sure pairs it stays 0.060, and without the first rows it is 0.040. Only one of the three draws crosses the limit. So leaving out other rows can change the printed verdict too, but these draws are no like-for-like control: the codas with uneven gaps that this test uses fall from 4,363 to 4,358 without the second rows, and to 4,333, 4,335 and 4,333 in the draws.
+- **T-3544 with more shuffles** *(added in review, after the outcomes, from a [review by @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/5526) and repeated here)*. The p values above use the 199 planned shuffles. With the 9,999 shuffles and the seed of section 7 of its page, p is 0.0448 with the copies and 0.0489 without the second rows, 0.0448 without the sure pairs, 0.0480 without the first rows, and 0.0469, 0.0346 and 0.0532 in the three draws. So the program would print `MIXED` with the copies and without them. The change of the word hangs on the small number of shuffles.
 - **[Gap entropy](../../theories/failed/gap-entropy-scaling.md)** keeps `HETEROGENEOUS_OR_NULL` without the copies. One of the three draws of other rows gives `CONSISTENT_NEGATIVE`. Its page already said that the verdict is close to the random seed.
 - **[Turn order](../../theories/failed/coda-transition-irreversibility.md):** in the set `S782M_BAL`, one of its two p values goes from 0.043 to 0.054 across 0.05. It crosses in two draws of other rows too. The verdict stays.
 - **Signs.** In `within-type-tempo-bimodality`, two statistics of one cell of a single date turn sign. They also turn in draws of other rows. In turn order, another pair of coda types takes ninth place in a list of pairs. We found no other turned sign in the JSON that the main programs print or write. [commands.csv](commands.csv) has the word `sign` on more commands. Those that we read paired lines that do not belong together.
@@ -42,7 +43,7 @@ Two numbers that readers may look up: the gain in [interior jitter](../../theori
 
 All of these were settled after outcomes had been seen.
 
-- [answered.py](answered.py): the main program of `recheck-tempo-shape-architecture-transfer` stops, because it compares the count of uneven rows of `S782M` with the published one. We switched off that one comparison, for `S782M` only, and answered the hash. Its numbers here come from these runs.
+- [answered.py](answered.py): the main program of `recheck-tempo-shape-architecture-transfer` stops, because it compares the uneven calls of `S782M` with the published ones. That comparison has two parts: the counts (52 dates, 95 groups, 2,261 rows) and the score (-0.1946, within .000051). We switched off **both**, for `S782M` only, and answered the hash. Without the second rows the dates and groups stay, the rows go to 2,244 and the score to -0.196194 ([commands.csv](commands.csv)), so each part would have stopped it. Still in force: both parts for `S02` and `S01`, the hashes of these two, the self-test of the program and its checks that the parts of a score add up. Its numbers here come from these runs.
 - Second programs (`check.py` of a study) that stop on a number written in them were not answered. Running them without `assert` statements helped for two. They give no second route for those studies. [commands.csv](commands.csv) lists them with their message.
 - `collect` of our runner did not fill in `$INPUTS_DIR`, took one folder only and wrote a local path into the table. All three are fixed. The runs themselves did not change.
 - One command of `within-type-tempo-bimodality` stands on two pages. One run of it took more than 600 seconds and one did not. [read.py](read.py) uses the run that finished.
@@ -56,7 +57,7 @@ The plan lists `balearic-extension` as "cannot run" for lack of the table of [S1
 ## Limits
 
 - **Not every later study.** Folders that name the repeated rows themselves were left out by the plan and not run, and we have not checked how they treat them. Work merged after commit `a51690aabe` is not covered.
-- "No other verdict changes" is about the 19 studies named above that ran. It does not cover the three that did not, or the three folders that still lack a file.
+- "No other verdict changes" is about the 19 studies named above that ran. It does not cover the three that did not, or the three folders that still lack a file. @sergey-nechaev has the files and reports in a [review](https://github.com/DenisSergeevitch/whales2human/pull/5526) that no verdict changes in these (`slowdown-heldout`, `bout-menzerath-compression` and, without its decoys, refits and sensitivities, `fifth-click-ending`). We have not repeated these runs, and they are not in our counts.
 - Where a page replaced its printed verdict by a reading added later, we compared what the programs print. We did not redo such corrections by hand.
 - The copies are the 33 rows of T-3340's list. Other copies with other gaps would not be found this way.
 
