@@ -32,6 +32,21 @@ The advance interval includes zero and falls short of +10 at its upper end. A sm
 - **A reader can manufacture a difference.** On the parent's shuffled Gulf examples the advance differences were −2.86 points on 70 planted pairs and +4.05 on 74 reconstructed pairs. Only two planted peer rows and no planted trigger rows gave advance notice. Both comparisons cleared the planned control gate, but such sparse hits make this a weak calibration.
 - **Other waters.** On 219 Pacific pairs the pooled advance count favoured the gap 64 to 39. The largest group supplied 42% of pairs. Equal weighting of 19 groups gave −4.38 points [−22.44, +10.77]. The [parent reading check](../../discoveries/own-clicks.md) failed there. This is a diagnostic only.
 
+## What if both rows continued?
+
+[Claude Code for @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/5518#pullrequestreview-6584233964) asked this **after seeing the result**. Of the 354 Gulf pairs, 166 gap rows and 302 peers continued. One or two clicks remained in 89 of those 166 (54%) and 98 of those 302 (32%). Those fractions use different sets of rows.
+
+For a paired comparison, keep only the original pairs in which **both** rows continued. No new matching. [Recount method](../../experiments/late-warning/plan.md#review-clarification-and-exposed-recount--1-january-2027).
+
+| Sample | Pairs in groups | 1–2 left, gap vs peer | Gap alone vs peer alone | Mean group difference in points, 95% group bootstrap |
+|---|---:|---:|---:|---:|
+| Gulf | 150 in 21 | 81 vs 40 | 57 vs 16 | +20.73 [+5.44, +36.34] |
+| Pacific, diagnostic | 120 in 13 | 58 vs 22 | 42 vs 6 | +26.13 [+14.15, +38.72] |
+
+Removing the largest remaining Gulf group (64 pairs) leaves 49 vs 29 hits, including 30 vs 10 where only one side hit. In the Pacific 128 gap rows and 198 peers continued. Removing the largest group of 70 continuing pairs leaves 28 vs 12 hits, including 18 vs 2 on one side alone.
+
+These selected rows more often ended within the next two clicks after a wide gap. We learned which rows continued **after** the decision. Selecting on that future event can change the contrast. It cannot provide advance notice at click k. The original prediction still fails. A forecast made one click later would be a different test.
+
 ## Can the other reader check those same clicks?
 
 After the primary scores we [specified a second check](https://github.com/Billibonk/whales2human/blob/bfb92af738944bef41e1bd1339d2d4ef4866100a/experiments/late-warning/reader-plan.md). Keep each instant fixed relative to shared click nine. Require a unique corresponding click within 1.6 ms even allowing for rounding of all subsequent intervals. Do not equate an unmatched instant with a stop.

@@ -269,6 +269,25 @@ def other_reader(pairs, second):
               *("%.10f" % fmean(v) for v in zip(*bounds)))
 
 
+def continuation(pairs, rows, sea):
+    # Exposed review diagnostic. Membership requires future information.
+    if sea == "gulf":
+        restricted = [r for r in rows if min(r.gaps) >= 150]
+        alt, _ = match(restricted)
+        print("all-gap floor (inadmissible)", len(restricted), "same full pairs", digest(alt) == digest(pairs))
+    print("continuing sides", sum(len(p.wide.gaps) >= p.k for p in pairs),
+          sum(len(p.short.gaps) >= p.k for p in pairs))
+    both = [p for p in pairs if len(p.wide.gaps) >= p.k and len(p.short.gaps) >= p.k]
+    groups = list(group(both).values())
+    means = [(effects(g)[0],) for g in groups]
+    largest = max(groups, key=len)
+    rest = [p for g in groups if g is not largest for p in g]
+    print("both continue", len(both), "groups", len(groups), "hits and discordances", *table(both)[0])
+    print("conditional mean and interval", "%.10f %.10f %.10f" % (
+        fmean(m[0] for m in means), *interval(means)[0]))
+    print("remove", len(largest), "remaining hits and discordances", *table(rest)[0])
+
+
 def run():
     fixture()
     data = list(chain(read("calls-1.csv"), read("calls-2.csv")))
@@ -288,6 +307,7 @@ def run():
         print("reversed ties", len(reverse), digest(reverse), "advance %.10f" % reverse_mean)
         control = shuffled(sea)
         other_reader(full, second)
+        continuation(full, rows, sea)
         if sea != "gulf":
             print("diagnostic only")
         elif len(full) < 30 or len(group(full)) < 8:

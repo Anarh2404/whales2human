@@ -35,7 +35,7 @@ def view(g):
     return g, pace, first
 
 
-def assign(records, cells, times, mode):
+def assign(records, cells, times, mode, report=True):
     # Generate every edge independently, even ones later blocked by a prior match.
     edges = []
     for ids in cells.values():
@@ -69,7 +69,8 @@ def assign(records, cells, times, mode):
             taken[i], taken[j] = (k, i, j), None
     picks = sorted(v for v in taken.values() if v)
     key = "".join("%d,%d,%d\n" % point for point in picks).encode()
-    print("pairs", len(picks), hashlib.sha256(key).hexdigest())
+    if report:
+        print("pairs", len(picks), hashlib.sha256(key).hexdigest())
     return picks
 
 
@@ -158,6 +159,37 @@ def identify(picks, labels, first, second, strict):
     print("limits", *("%.10f" % x for x in limits))
 
 
+def recount(sea, picks, rec, cells, times, labels):
+    if sea == "gulf":
+        allowed = {i for i in rec if all(t >= 300 for t in rec[i][0])}
+        trimmed = {c: [i for i in ids if i in allowed] for c, ids in cells.items()}
+        alt = assign(rec, trimmed, times, "full", report=False)
+        print("all-gap floor (inadmissible)", len(allowed), "same full pairs", alt == picks)
+    left = right = 0
+    kept, sizes = [], defaultdict(int)
+    for k, i, j in picks:
+        x, y = (len(rec[t][0][k-1:]) for t in (i, j))
+        left += x > 0
+        right += y > 0
+        if x and y:
+            kept.append((k, i, j))
+            sizes[labels[i]] += 1
+    print("continuing sides", left, right)
+    print("both continue", len(kept), "groups", len(sizes))
+    audit(kept, rec, labels, True)
+    remove = max(sorted(sizes), key=sizes.get)
+    wins = [0, 0]
+    hits = [0, 0]
+    for k, i, j in kept:
+        if labels[i] != remove:
+            x, y = (len(rec[t][0]) <= k+1 for t in (i, j))
+            hits[0] += x
+            hits[1] += y
+            wins[0] += x and not y
+            wins[1] += y and not x
+    print("remove", sizes[remove], "remaining hits and discordances", *hits, *wins)
+
+
 def run():
     data = load("calls-1.csv")+load("calls-2.csv")
     others = load("others-1.csv")+load("others-2.csv")
@@ -184,6 +216,7 @@ def run():
             if mode == "full":
                 for strict in (True, False):
                     identify(pairs, labels, rec, second, strict)
+                recount(sea, pairs, rec, cells, times, labels)
         lot = load("made-"+sea+".csv")
         for field in ("gaps_true_ms", "gaps_ms"):
             rec = {}
