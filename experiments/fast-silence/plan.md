@@ -111,3 +111,18 @@ Check 3 found the click finder deaf: at the 12 joint moments the clicks from eve
 
 6. **The same for every end.** Background and clicks from elsewhere, minutes 2 to 6 after against 2 to 6 before, now for all 234 Gulf ends that are in a pair. Background: the level of the finder at the 200 m hydrophone. We report how many ends with and without another end within two minutes lie in a rise of 1 dB or more, and make the count of part 1 without such ends (1, 2 and 3 dB), drawn on 30 s, for all ends and for confirmed ends alone. Leaving out ends with a near end lowers the score whatever the cause, so as many such ends and as many others are also left out at random, 300 times.
 7. **The same off Oregon,** from the noise of 2 to 7.4 kHz that T-2782 published every 10 s: middle of minutes 2 to 6 after against before.
+
+### Third addition, after the maintainer's review of 1 January 2027
+
+@DenisSergeevitch found three faults in checks 2 and 3, and @solucas1 a second mark that a shared hour should leave. All of it is written down here before we ran it ([review.py](review.py)). We had seen the numbers in their two comments.
+
+- **Check 3 used the middle direction of a whole track.** A whale drifts. At its end it may be .05 or more away from there, and then its own clicks counted as "elsewhere".
+- **Two whales can be too close at the end.** Their tracks lie .08 apart or more over the hunt. But we confirm an end by the clicks within .03 of the direction *at the end*. If two ends lie under .06 apart, the same clicks confirm both. Such a pair is *ambiguous*.
+- **Check 2 read five minutes before the end, and the plan says six.**
+
+8. **Deaf, once more.** The sound of the 12 pairs and the 30 single ends is read again. "Elsewhere" is now .05 or more from both directions at the end, the same numbers as in [ends-sound.csv](ends-sound.csv). Beside it two other ways: .05 or more from the directions at the end and from the middle ones, and .10 or more from those at the end. Same rule: deaf if the middle share left is under half of that at single ends, or if the background rises by 1 dB more. Once for all pairs and once without the ambiguous ones.
+9. **Without ambiguous pairs.** They count neither as near nor as heard at once, in the real ends and in chance. Then the count of confirmed ends again, on 30 s, with each day left out and with the labels dealt anew (checks 4 and 5), and without ends in a rise of 1 dB or more (check 6). Also the planned count, without a vote.
+10. **Echo, all six minutes,** with the directions at the end, and with the middle ones as before. Each excess is given with three digits. The limit stays .15. A pair that reaches it is taken out of the count in 9.
+11. **The second mark of a shared hour** (@solucas1). If all hunts of an hour run long or short together, ends should also lie 5 to 15 minutes apart more often than dealt hunts give. We count both distances in our made-up worlds and in the real ends, for each sea alone, with our own lines of code. If the real surplus at 5 to 15 minutes lies under 95% of the worlds of a strength, that strength is unlikely for these tracks.
+
+What the page says changes with these numbers, whichever way they fall. The verdict of part 1 does not depend on them.
