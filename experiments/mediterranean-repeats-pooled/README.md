@@ -6,7 +6,7 @@
 
 **One verdict word changes without the second copies, and we do not blame the copies for it.** [T-3544](../../theories/failed/rhythm-ratio-quantization.md) prints `MIXED` and not `ISOCHRONY_ONLY`. It also prints `MIXED` when 33 other rows are left out in one of three draws. Its page already called this test undecided at its limit.
 
-[T-3340](../mediterranean-repeats/README.md) (@sergey-nechaev) found 33 codas that stand twice in [S782M](../../SOURCES.md#s782m-mediterranean-dialects) and ran the programs published until 26 December without the second rows. Here we do the same for 23 study folders that it did not cover, with its list of rows and its programs.
+[T-3340](../mediterranean-repeats/README.md) (@sergey-nechaev) found 33 codas that stand twice in [S782M](../../SOURCES.md#s782m-mediterranean-dialects) and ran the programs published until 26 December without the second rows. Here we do the same for 23 study folders, with its list of rows and its programs. They are the runnable ones of 32 folders that name S782M, are not in T-3340's list and do not name the repeated rows.
 
 The main program of 20 studies gave a result on the published table and on the copy. In the other 19 of these the verdict stays. Three studies did not finish in 600 seconds, so nothing is said about their verdicts.
 
@@ -15,9 +15,9 @@ The main program of 20 studies gave a result on the published table and on the c
 | Class, as in the plan | Studies | Which |
 | --- | ---: | --- |
 | verdict changes | 1 | `rhythm-ratio-quantization` |
-| a number moves | 12 | `coda-profile-transfer`, `coda-transition-irreversibility`, `click-count-vs-tempo-cv`, `duration-cv`, `duration-kurtosis`, `duration-skewness`, `frequency-precision-law`, `gap-entropy-scaling`, `opening-tempo`, `recheck-interior-jitter-type`, `recheck-s782m-shared-type-regional-rhythm`, `recheck-tempo-shape` |
+| a number moves | 12 | `coda-profile-transfer-cross-ocean`, `coda-transition-irreversibility`, `cross-ocean-coda-click-count-vs-tempo-cv`, `cross-ocean-coda-duration-cv`, `cross-ocean-coda-duration-kurtosis`, `cross-ocean-coda-duration-skewness`, `frequency-precision-law`, `gap-entropy-scaling`, `opening-tempo-cross-ocean`, `recheck-interior-jitter-type`, `recheck-s782m-shared-type-regional-rhythm-block-transfer`, `recheck-tempo-shape-architecture-transfer` |
 | only counts move | 1 | `within-type-tempo-bimodality` |
-| nothing changes | 6 | `final-lengthening`, `first-vs-second-ici`, `interior-step-asymmetry`, `max-ici-position`, `penultimate-vs-final-ici`, `even-coda-first-vs-last` |
+| nothing changes | 6 | `cross-ocean-coda-final-lengthening`, `cross-ocean-coda-first-vs-second-ici`, `cross-ocean-coda-interior-step-asymmetry`, `cross-ocean-coda-max-ici-position`, `cross-ocean-coda-penultimate-vs-final-ici`, `cross-ocean-even-coda-first-vs-last-var` |
 | cannot run | 3 | `coda-copies-recount`, `marking-error-4click`, `null-bench` |
 
 [studies.csv](studies.csv) is the output of T-3340's `moves.py`. It counts moved numbers only, so it does not carry the classes of verdict and of "cannot run".
@@ -42,12 +42,12 @@ Two numbers that readers may look up: the gain in [interior jitter](../../theori
 
 All of these were settled after outcomes had been seen.
 
-- [answered.py](answered.py): the main program of `recheck-tempo-shape` stops, because it compares the count of uneven rows of `S782M` with the published one. We switched off that one comparison, for `S782M` only, and answered the hash. Its numbers here come from these runs.
+- [answered.py](answered.py): the main program of `recheck-tempo-shape-architecture-transfer` stops, because it compares the count of uneven rows of `S782M` with the published one. We switched off that one comparison, for `S782M` only, and answered the hash. Its numbers here come from these runs.
 - Second programs (`check.py` of a study) that stop on a number written in them were not answered. Running them without `assert` statements helped for two. They give no second route for those studies. [commands.csv](commands.csv) lists them with their message.
 - `collect` of our runner did not fill in `$INPUTS_DIR`, took one folder only and wrote a local path into the table. All three are fixed. The runs themselves did not change.
 - One command of `within-type-tempo-bimodality` stands on two pages. One run of it took more than 600 seconds and one did not. [read.py](read.py) uses the run that finished.
-- Of `duration-cv`, `shuffle.py` and `variance_ratio.py` are left out. They do not open `S782M`. The plan named only report and plot programs.
-- The commands of `recheck-tempo-shape` stand in an indented block, not in a fenced one. The runner reads that block.
+- Of `cross-ocean-coda-duration-cv`, `shuffle.py` and `variance_ratio.py` are left out. They do not open `S782M`. The plan named only report and plot programs.
+- The commands of `recheck-tempo-shape-architecture-transfer` stand in an indented block, not in a fenced one. The runner reads that block.
 
 ## Added after scoring: the Balearic extension
 
@@ -55,7 +55,7 @@ The plan lists `balearic-extension` as "cannot run" for lack of the table of [S1
 
 ## Limits
 
-- The 23 are folders of `experiments/` that name S782M at one commit. Work merged later is not covered.
+- **Not every later study.** Folders that name the repeated rows themselves were left out by the plan and not run, and we have not checked how they treat them. Work merged after commit `a51690aabe` is not covered.
 - "No other verdict changes" is about the 19 studies named above that ran. It does not cover the three that did not, or the three folders that still lack a file.
 - Where a page replaced its printed verdict by a reading added later, we compared what the programs print. We did not redo such corrections by hand.
 - The copies are the 33 rows of T-3340's list. Other copies with other gaps would not be found this way.
