@@ -19,6 +19,8 @@ def peaks(path):
     info = sf.info(path)
     if (info.samplerate, info.channels, info.subtype) != (60000, 1, "PCM_16"):
         raise ValueError("Expected 60 kHz mono PCM16")
+    if info.frames > 60000*900:
+        raise ValueError("Use clips up to 900 seconds")
     data, _ = sf.read(path, dtype="float32")
     return extract(data)
 
@@ -76,6 +78,8 @@ def fit(train,b,na,nb,center):
     pad = R+W+200
     lo = np.searchsorted(b, train-center-pad)
     hi = np.searchsorted(b, train-center+pad, side="right")
+    if (hi-lo).sum()>10000000:
+        raise ValueError("Too many nearby peak pairs, use a shorter clip")
     t = np.repeat(train, hi-lo)
     j = np.arange(len(t)) + np.repeat(lo-np.cumsum(hi-lo)+(hi-lo), hi-lo)
     d = t-b[j]-center
@@ -138,10 +142,12 @@ def analyze(a,b,na,nb,first_pass=False):
     a,b = (np.unique(np.asarray(v,dtype=np.int64)) for v in (a,b))
     if na <= 0 or nb <= 0 or na>900000 or nb>900000:
         raise ValueError("Use positive durations up to 900000 ms per clip")
+    if (len(a) and (a[0]<0 or a[-1]>=na)) or (len(b) and (b[0]<0 or b[-1]>=nb)):
+        raise ValueError("Peak time outside clip")
     if len(a)<24 or len(b)<12:
         return dict(status="insufficient",reason="few_marks")
-    if a[0]<0 or b[0]<0 or a[-1]>=na or b[-1]>=nb:
-        raise ValueError("Peak time outside clip")
+    if len(a)>60000 or len(b)>60000:
+        raise ValueError("Use sparse peak times, up to 60000 marks per clip")
     center, narrow = coarse(a[::2],b,na,nb)
     out = classify(a,b,na,nb,center,narrow,first_pass)
     if first_pass:
@@ -283,4 +289,7 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError, RuntimeError) as error:
+        raise SystemExit(str(error)) from error
