@@ -20,7 +20,7 @@ def checked(path, digest, normalize=False):
     return data
 
 
-def source(data, mask, pairs):
+def source(data, mask, pairs, split=None):
     raw = checked(
         data, "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
     )
@@ -40,6 +40,7 @@ def source(data, mask, pairs):
         bits.extend(chunk[2:-1:2])
         offset += len(chunk)
     assert flags[offset:] == b"." and set(bits) == {0, 1}
+    recording = split(raw) if split else {}
     calls = defaultdict(list)
     for line, (r, flag) in enumerate(
         zip(DictReader(raw.decode().splitlines()), bits, strict=True), 2
@@ -53,7 +54,7 @@ def source(data, mask, pairs):
             gaps = [D(r[f"ICI{k}"]) for k in range(1, n)]
             if not all(x.is_finite() and x >= D(".015") for x in gaps):
                 gaps = []
-        calls[r["REC"]].append((t, line, role, flag, tuple(gaps)))
+        calls[recording.get(line, r["REC"])].append((t, line, role, flag, tuple(gaps)))
     blocks = []
     for rec, rows in sorted(calls.items()):
         last = None
