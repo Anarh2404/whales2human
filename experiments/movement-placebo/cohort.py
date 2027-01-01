@@ -94,3 +94,20 @@ def screen(a, b):
     paired = mask & covers(a, t - M)
     full = paired & covers(a, t + M)
     return full, (len(t), int(mask.sum()), int(paired.sum()), int(full.sum()))
+
+
+def state(z, old, own):
+    level = (z >= 100).astype(int) + (z >= 500).astype(int)
+    velocity = np.where(z - old <= -10, 0, np.where(z - old >= 10, 2, 1))
+    return (3 * level + velocity) * 2 + own.astype(int)
+
+
+def rows(a, b):
+    full, counts = screen(a, b)
+    t = b.t[2:-1][full]
+    z2, z1, z, znext = (b.z[j:j+len(full)][full] for j in range(4))
+    return pd.DataFrame(dict(t=t, rise=z-znext,
+                             now=state(z, z1, b.buzz(t - M)),
+                             pre=state(z1, z2, b.buzz(t - 2*M)),
+                             past=a.buzz(t - M).astype(int),
+                             lead=a.buzz(t + M).astype(int))), counts
