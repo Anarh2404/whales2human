@@ -361,3 +361,155 @@ It does not score a real beginning on the primary set, on Virginia Canyons, or o
 **1 January 2027, while writing the program.** A recording that fails a recording screen is counted on that screen, and the clicks removed are the Parquet rows of those recordings. Rows, beginnings, listeners, cases and weeks are built only for recordings that passed every recording screen. On those recordings they are built after admission, again after the propeller drop, and again after the Virginia double-click drop. The Virginia scatter cut is applied on each of those three builds. The three readings and the examined-beginning filter use only the last build. Listeners are not rebuilt after an examined row is removed. `turn` is the lambda in `slow.py`, which maps 180 degrees to −180.
 
 **1 January 2027, after the count.** The printed `listeners` of a reading is the sum, over recordings that remain in that reading, of the listener centres on that recording. A recording with centres and no beginning is included, and so is a recording whose beginnings were all dropped. It is not the number of centres that sit on a counted beginning. The case count is the beginnings that have at least one centre, times the centres of that recording. In `cases.csv` the `listeners` column is that per-beginning number, and its sum over the rows of one reading equals that reading's case count.
+
+## Version 2, 1 January 2027, after the pipeline check of version 1 failed and before any real beginning was scored
+
+This section was written after the pipeline check of version 1 had failed and after the counts of version 1 were seen. No real beginning outside the spent deployments `2022`, `2023` and `2024` was scored before it. A reader may therefore weigh the check of version 2 as a second attempt. The text above this section's heading, including the notes that follow the plan commit, is the plan of version 1 and is not rewritten. The outputs of the program at `47f8ca0691` are `first/check.txt`, `first/count.txt`, `first/sight.txt`, `first/cases.csv` and `first/attempts.md`. Version 2 does not hide them.
+
+Nothing in version 1's thresholds moves. The recovery floors, the H2 bands, the F p bands, the level cuts 455 and 345, the sight floors 1,000 and 1,600, and rules 1 and 2 stay as written. What changes is where a caller comes from, the caller screens in C, and how a published listener is matched to a rebuilt one. If the check of version 2 fails, there is no version 3 in this pull request. The page then reports both failures, the counts are marked as coming from an unchecked pipeline, and rule 1 gives no reading.
+
+### Reasons, each found after the outputs of version 1 were seen
+
+**1. Found after the outputs of version 1 were seen.** The rows rebuilt from the release are mostly not the rows of T-2986. Version 1 ran `bouts` on the admitted clicks of the release. T-5184 and T-2986 use the committed tables `experiments/whale-minutes/slow/<deployment>.csv.gz`, and `tools/whale-minutes.md` says that all 1,069 rows of T-2038 are in them with the same beginning and the same number of clicks. In the recordings version 1 kept, on the 25 primary deployments: 284 committed rows, 306 rebuilt rows, and 115 pairs with beginnings within 2 s. At Virginia Canyons: 831 committed rows before any scatter cut, 151 rebuilt rows after the cut, 46 matched. On `AE22023-705`: 29, 32, 23. Examples: `HAT2018-501` 7 committed, 9 rebuilt, 0 matched; `JAX2018-494` 27, 36, 5; `WIL2018-379` 38, 37, 7. On the spent deployments the rebuilt beginnings exist for 485 of 591 published cases of `2022`, 426 of 559 of `2023` and 372 of 456 of `2024`. About a fifth of the published cases were lost before any listener was matched.
+
+**2. Found after the outputs of version 1 were seen.** The clicks of the committed rows are in the release, at the bearing of the row. For each committed row, the clicks of the release in `[begin − 0.3, end + 0.3]` within 6 degrees of the row's `bearing`, divided by the row's `clicks` and capped at 1, have mean 1.00 on `2022`, `2023`, `BLE2019-705` and `JAX2018-494`, and mean 0.99 on the admitted clicks of `HAT2018-501`, `WIL2018-379` and `JAX2020-495`. The first click of the row is an admitted click of the release in 96 to 100% of rows. The committed rows and the release share one frame of bearings, also on `2022` and `2023`. The rows can be taken from the committed tables. Why `bouts` does not find them again was not settled. The release holds 0.3 to 2.4 more admitted clicks from the same direction for each slow click, and the rule of 2.5 s of quiet around a slow click is sensitive to that.
+
+**3. Found after the outputs of version 1 were seen.** The published bearings of T-2038 are mirrored against the release on `2023` and `2024`, and rotated on `2022`. On row pairs matched in time (269, 242 and 378): on `2023` and `2024` the sums of the two bearings lie together (largest circular gap 355.0 and 350.0 degrees, 269 of 269 and 241 of 242 within 6 degrees of the median sum), and on `2022` the differences do (gap 351.5, 377 of 378 within 6 degrees). This is the documented fault `lander-mirrored` of `tools/known-faults.csv` together with the axes of T-2038. Version 1 forbade a reflection, so no listener of `2023` or `2024` could match. Given a found beginning, a published listener has a rebuilt listener within 6 degrees after that fitting transform in 467 of 485 cases on `2022` (rotation), 379 of 426 on `2023` (reflection) and 340 of 372 on `2024` (reflection).
+
+**4. Found after the outputs of version 1 were seen.** Two properties of the callers that version 1 did not screen.
+
+- The echosounder. `discoveries/sounder-beat.md` (T-4601): on ADEON frames at Cape Hatteras, Virginia Canyons and Jacksonville the recorder's own echosounder pings every 3 s in some recordings. Every second ping is a row with a gap of 6.00 s and almost no scatter. In the committed slow tables, rows with `scatter < 0.01` and `|gap − 6.00| <= 0.02`: 0 of 1,079 on `2022`, `2023` and `2024`; 41 of 369 on the other deployments outside Virginia Canyons (`HAT2018-501` 16 of 24, `HAT2019-378` 14 of 32, `JAX2018-511` 7 of 11, `HAT2017-509` 2 of 7, `HAT2018-381` 2 of 37); 16 of 871 at Virginia Canyons. Such a row is a machine, not a caller.
+- The gate `low > 0.55` does nothing at 8 kHz. On the admitted clicks of `WIL2018-379`, `HAT2018-381` and `JAX2018-494` the share with `low > 0.55` is 100.0% (median `low` 1.00). At 16 kHz it is 48 to 74% (`WIL2019-532`, `HAT2019-378`, `BLE2019-705`). At 8,000 samples a second all energy lies below 4 kHz. At 8 kHz a row was any isolated click at a steady pace of 4.3 to 8 s, and 360 of version 1's 454 deciding cases came from those twelve deployments.
+
+### A. Callers are the committed rows
+
+Rows, with `begin`, `end`, `clicks`, `gap`, `scatter` and `bearing`, come from `experiments/whale-minutes/slow/<deployment>.csv.gz`, as in T-5184. They are not rebuilt with `bouts`. The program records the SHA-256 of each slow table it reads and checks it against this list before any row is used. A mismatch stops the run. The same check is made for every deployment the command touches, including the three spent ones.
+
+| File | SHA-256 |
+| --- | --- |
+| `2022.csv.gz` | `b7fcd9d54edc153c152e2c20a80702ca43a23f6040ef965b215573fd75fa4bf7` |
+| `2023.csv.gz` | `b8f6e8d79e20839d797ba36c27a8e0dc342124aa1391c2de930de434b53c8a46` |
+| `2024.csv.gz` | `39181342d3873659dcbe44e20ec2690b48de3a44f3328665593ab44d67ee5114` |
+| `AE22023-705.csv.gz` | `cf077614ccbaad56d2d364c3f70068f0121443ea550265cbc9a4d9bce9ced911` |
+| `BLE2017-501.csv.gz` | `857c6dc30571c46299610ecdb29870cceeb2990cb6fb98ede02479314de1e26e` |
+| `BLE2018-384.csv.gz` | `41487f63827bbc4092d06928448cc1823d205c597b1c9613fbdf5dee2102a5c0` |
+| `BLE2018-508.csv.gz` | `7eaef47e2fd515f3b794acd465e94e3878a5b4f88b2133cde5c724c2f484383d` |
+| `BLE2019-705.csv.gz` | `890ff18415bfc69bcf95e30ec61183269e0153ec87763442ecd060267951652a` |
+| `CHB2017-507.csv.gz` | `b75abe37d9ce6491dab39ec50daff6b4ba079d0bedb967cd21e5cc5ff7f38d56` |
+| `CHB2018-493.csv.gz` | `aed044de9f423136e51c3a9bdd3c2788e52efbec15d7a637b26c482e7cba43f1` |
+| `CHB2018-507.csv.gz` | `65cc014e25a1c4a25b696197d486ab7d0fa62858a2255ad784e7c13217d570b5` |
+| `CHB2019-706.csv.gz` | `9c56d32e34360976b26faf6d41e87c85e4dd541582eb8501f825d451c69d8a84` |
+| `HAT2017-509.csv.gz` | `55b738bd190b2559d9bf4aca2edeaadf2a24dfd5d81cbba6d82b2e6df88c7474` |
+| `HAT2018-381.csv.gz` | `53c54b924165d38d9467c5c40b85a74e9b2508037f24b3afd585a69b36d48306` |
+| `HAT2018-501.csv.gz` | `626181132f25360074e741e4ec249cb81cec00c7ad98d9a03297e4c60ca604f7` |
+| `HAT2019-378.csv.gz` | `d62583859bb50b0e57570a9d1da97e8c4a2b0a6f9fda4b6301fff0ce4a4b0d1e` |
+| `JAX2017-504.csv.gz` | `384326edbbb0f8e64316e32b7faa740997aad9589074eb9c4b10d9506eac68a4` |
+| `JAX2018-494.csv.gz` | `276b8252d88f52e345e952b292ce00832637ebacaeb403a3781f091360136170` |
+| `JAX2018-511.csv.gz` | `67b5c891533330adad62bb58d045adbdc1c31e72cdca7c9d9b73f595370cfb68` |
+| `JAX2020-495.csv.gz` | `252ed8912cfada3eaea395c0ab72aa52d9db39599a534ecb543f384e0ded54f7` |
+| `SAV2017-510.csv.gz` | `afc5c429c3b4b9dd875850dddb3751249aa866f73357d7861881d40456d41452` |
+| `SAV2018-505.csv.gz` | `64ab7bda1816c9f3cf6aca390cdd0a96e7ffe03f73348229c07a285980b5ffb9` |
+| `SAV2018-509.csv.gz` | `389e93f606f9c9f316b9c6fd8607bf26978bc3780543496ce5bfc64b72021f22` |
+| `SAV2019-679.csv.gz` | `38e9357e4474c10b02ac1da87661ea83d1d438bcb563d613845c4e402959b745` |
+| `VAC2018-506.csv.gz` | `5c6dafd84e2e7fc9d87cd2647aaf6414885ec836e43f434f55292820f510e252` |
+| `VAC2018-510.csv.gz` | `12888a25e9aa3fa8eff3c5a81c848fd5651f78f5cc56599e18a1a03618fd2044` |
+| `VAC2019-510.csv.gz` | `960fb78a5e930635e7588f11a4959b650da24649b2a8928086c37d45d86d19de` |
+| `WIL2017-511.csv.gz` | `4e6a92f1e375d3c3d733ab998eb13f2f71ada65c87ae5aff7790d6b4703a3940` |
+| `WIL2018-379.csv.gz` | `5d829de759b7860c761fc8da090927c0f57729f888293b3ee33c3cc47fb597bd` |
+| `WIL2018-504.csv.gz` | `ba313e6587d4db4ba52d76a24b76560b774cfd3ed0aca61fd34f5ff01c8006aa` |
+| `WIL2019-532.csv.gz` | `62e8e522ee7757d15f471cb596f9d70d6cdf6008483bcdc0c9fcfbac30a9899e` |
+| `WIL2020-371.csv.gz` | `7eb9ed5a88d16d464769b7b6efd17db52dcb542974a1c057b10cf25cb170bc8e` |
+
+The recording screens 1 to 6 of version 1 are unchanged and act on the recording of a row. A row whose recording fails one of them is not a row of this pipeline. The click screens 7, 8 and 9 are unchanged. Screen 7 is the admission used by the frame check. Screens 8 and 9 still drop clicks before `listeners` is called. They also mark the whale ids used by caller screen 2.
+
+`bouts` is not the pipeline. The program may call it once, inside `callers`, to print the comparison in I. Those rebuilt rows are not stored as callers, are not beginnings, and are not an input of H2, of F, or of a listener.
+
+### B. The frame check, callers only, every deployment
+
+For each committed row in a kept recording, take the admitted release clicks (screen 7) whose `second` lies in the closed interval `[begin − 0.3, end + 0.3]` and whose bearing is within 6 degrees of the row's bearing (`abs(turn(click − row)) <= 6`). Divide that count by the row's `clicks` and cap the quotient at 1. The deployment's frame share is the unweighted mean of those capped quotients. A deployment whose mean is strictly below 0.90 is left out of every reading and named. A deployment with no committed row in a kept recording passes, and its mean is reported as none. A row with no admitted click in the window has share 0. Every committed row in these 32 tables has `clicks` at least 1, which was read off the tables before the program. This check replaces nothing of version 1. It is the licence for A.
+
+The same 0.90, the same 0.3 s and the same 6 degrees apply to the spent deployments. If one of them fails, it is named, it contributes no recovered case, and the pipeline check fails on that fact.
+
+### C. Caller screens
+
+Applied to committed rows in kept recordings, in this order. A row is counted at the first screen that drops it. The rows lost at each screen are printed by set and by deployment.
+
+1. **Sounder.** A row with `scatter < 0.01` and `|gap − 6.00| <= 0.02` is the echosounder and is no caller. Both have to hold. `scatter == 0.01` stays. `|gap − 6.00| == 0.02` goes. T-4601's committed rule, in `experiments/sounder-beat/plan.md` and `experiments/sounder-beat/test.csv`, classifies recordings (`beat` where the beat must be, `short` where it was told and had no vote, `none` where it must not be). It is a rule about a recording and about the sound, not about a slow row, so it is not used as a screen. The 4 s beat at `AE22023-705` in that page is not a slow-row rule either, and it is not added. The default row rule above is the one that is used. The program prints the cross-table of this rule against that file: every committed row of the 32 tables, by whether the rule marks it and by the recording's class (`beat`, `short`, `none`, or `unlisted` when the recording is not in `test.csv`), and the same split for recordings that contain at least one marked row. The rule is not tuned on that table, and not on any listener quantity. The screen applies to every set.
+2. **Propeller and Virginia double click.** A row is dropped when more than half of its own admitted release clicks, the clicks of the frame check, carry a whale id that screen 8 marks (propeller, every set) or that screen 9 marks (double click, Virginia set only). A click with `whale` −1 counts as unmarked: it is in the denominator and not in the numerator. Exactly half stays (`marked * 2 > total` is the test). A row with no admitted click in the window is not dropped by this screen. The two marks are one test. A click that carries either mark is marked once.
+3. **Virginia steady rows.** At Virginia Canyons only, `scatter < 0.06`, from the committed column, as in version 1. `scatter == 0.06` stays. The primary set, `AE22023-705` and the spent deployments do not use 0.06.
+
+A row that fails screen 1 or screen 2 is not a caller, but its direction still removes clicks within 15 degrees from the listeners of its recording, because what sounds there is not a hunting whale. The removal is the one already inside `listeners`: a click is kept only when `abs(turn(click − bearing)) > 15` for every such bearing. A Virginia row that fails only screen 3 does not remove listeners, as in version 1. A row that passes all three screens is a caller, and its bearing is passed to `listeners` with the others.
+
+### D. Beginnings
+
+The walk of version 1 (`60 <= begin <= length − 60`, strictly more than 90 s after the begin of the previous row, counted or not) runs over all committed rows of the recording, sorted by `(begin, end, gap)`, including rows that C drops. A beginning whose own row C drops is then removed.
+
+The examined-beginning rule of version 1 is then applied to what remains, matched on these committed begins: a beginning is examined when its begin is within 2.0 s of an examined slow-row begin in the same recording. The whole beginning is left out. The deciding count does not add a beginning that appears only after a dropped row, or an examined row, is taken out of the list. The recomputed count, and the made-up studies, do that second walk: they keep only the rows C keeps, remove the examined rows, and apply the walk again. `count` prints both numbers when they differ. This is the note of 1 January 2027 on the recomputed beginnings, applied to the rows C drops as well as to the examined rows.
+
+### E. Listeners and steps
+
+Unchanged from version 1. `listeners` of `slow.py` runs on the admitted clicks after click screens 8 and 9, with the bearings named in C: callers, plus rows that failed screen 1 or screen 2, and not rows that failed only screen 3. The five-second steps are the steps of version 1. No half second is deleted. No bearing is recomputed from `x`, `y` and `up`.
+
+### F. The pipeline check, version 2
+
+Thresholds unchanged. Recovery at least 943 of 1,047 on 2022 with 2024, and at least 476 of 559 on 2023. H2 inside [−1.16, −0.16] and [−1.35, −0.35]. F p inside [0.1529, 0.2529] and [0.1327, 0.2327]. All six have to hold. H2 and F are still computed on every case the pipeline builds on these three deployments, not only on the cases that match a published row. Bearings are still not an input of H2. The score function is still the one version 1 checked against the published strings.
+
+What changes is only how a published listener is matched.
+
+- **Beginnings.** The beginnings made by D from the committed slow tables of `2022`, `2023` and `2024`. Screens C1, C2 and C3 do not apply to the spent deployments, except that C1 and C2 are computed and their loss is printed. If either would remove a published row, the program prints that row and keeps it for the check. A published row, for this sentence, is a committed row in a kept recording that C1 or C2 would drop and whose begin is within 2 s of a published bout begin in the same recording. The program also prints how many published cases have a beginning within 2 s.
+- **One transform per deployment, fitted on callers only.** Pair each published bout of T-2038 with a committed row of the same recording whose begin is within 2 s. The pairing is the greedy one-to-one of version 1: candidate pairs sorted by `(abs(dt), stamp, published begin, committed begin)`, and a pair taken when neither row is already used. No listener enters the fit. At least 50 pairs are needed. With fewer, the deployment has no transform and recovers nothing. On the pairs, let the differences be `turn(published − committed)` and the sums be `turn(published + committed)`. If the differences have a largest circular gap of at least 180 degrees, the transform is the rotation by their circular median, the same median as version 1, added to every rebuilt listener bearing. Otherwise, if the sums have a largest circular gap of at least 180 degrees, the transform is the reflection `turn(c − bearing)` with `c` their circular median. Otherwise the deployment has no transform and recovers nothing. The gap test is the one `circular_median` already uses: a largest gap strictly under 180 degrees is no centre. A gap of 180 degrees is a centre. Differences are tried first. A deployment that has both is a rotation.
+- **A published case is recovered** when its beginning is found (a beginning from the paragraph above, within 2.0 s, in the same recording) and a rebuilt listener, after the transform, lies within 6 degrees of the published listener bearing (`abs(turn(difference)) <= 6`). Each published case is counted once.
+
+The reflection is the change version 1 refused. It is here because finding 3, read after that refusal, is the fault `lander-mirrored` on `2023` and `2024`, and a rotation on `2022`. It is fitted on caller rows only. It is not applied to a listener bearing when H2 is computed. It is not a new threshold.
+
+**If version 2 fails, there is no version 3 in this pull request.** The page then reports both failures, the counts are marked as from an unchecked pipeline, and rule 1 gives no reading. A miss is written into `attempts.md`. No floor, band, cut or screen is loosened to make the miss go away.
+
+### G. Unchanged from version 1
+
+The sets and their membership. The recording screens and the click screens. The examined beginnings, now matched on committed begins. The three readings and which of them decides. The `WIL2020-371` departure. The week. H2 and F. The worlds `R` and `U`. 8,000 null studies and 2,000 sight studies. The Wilson cuts 455 and 345. The guard of `score`. Rule 1 and rule 2, word for word:
+
+1. A set gets **no reading** if the pipeline check failed, if F is too generous in U or in R for that set (k ≥ 455 of 8,000), if the set has fewer than 8 weeks with a deciding case, or if a silence of one listener in ten is found in fewer than 50% of the made-up studies in world U (fewer than 1,000 of 2,000) at p ≤ .05. A set that cannot form a study has fewer than 8 weeks, or no study, and gets no reading.
+2. If a reading is made: **found** at p ≤ .05 by F, two-sided. **Nothing found, and the test speaks against a net silence of one listener in ten** only when that silence is found in 80% or more of the made-up studies (at least 1,600 of 2,000 in world U). Otherwise **open**.
+
+The twelve deployments at 8 kHz stay in the primary set that decides. Dropping them is not a way to reach a floor.
+
+### H. Fresh seeds
+
+New blocks, disjoint from every block of version 1 (20,000,000 through 23,301,999) and from every range of the onset-flip plan (those run through 15,704,999, plus the older ranges named there). World stride 100,000. Eight thousand null studies, two thousand sight studies. The seed is the start of the block plus the study's index, as in version 1.
+
+| Block | Set | Kind | World | Seeds |
+| --- | --- | --- | --- | --- |
+| 30,000,000 | primary | nothing | R | 30,000,000–30,007,999 |
+| 30,100,000 | primary | nothing | U | 30,100,000–30,107,999 |
+| 31,000,000 | Virginia | nothing | R | 31,000,000–31,007,999 |
+| 31,100,000 | Virginia | nothing | U | 31,100,000–31,107,999 |
+| 32,000,000 | primary | silence 5% | R | 32,000,000–32,001,999 |
+| 32,100,000 | primary | silence 5% | U | 32,100,000–32,101,999 |
+| 32,200,000 | primary | silence 10% | R | 32,200,000–32,201,999 |
+| 32,300,000 | primary | silence 10% | U | 32,300,000–32,301,999 |
+| 33,000,000 | Virginia | silence 5% | R | 33,000,000–33,001,999 |
+| 33,100,000 | Virginia | silence 5% | U | 33,100,000–33,101,999 |
+| 33,200,000 | Virginia | silence 10% | R | 33,200,000–33,201,999 |
+| 33,300,000 | Virginia | silence 10% | U | 33,300,000–33,301,999 |
+
+Side lines that decide nothing, for the thirteen 16 kHz deployments of the primary set alone. Those deployments are `BLE2018-384`, `BLE2019-705`, `HAT2018-501`, `HAT2019-378`, `JAX2018-511`, `JAX2020-495`, `SAV2018-509`, `SAV2019-679`, `CHB2018-507`, `CHB2019-706`, `WIL2018-504`, `WIL2019-532` and `WIL2020-371`. The program checks that `recorders.csv` gives each of them 16,000 samples a second and gives the other twelve primary deployments 8,000. A disagreement stops the run.
+
+| Block | Set | Kind | World | Seeds |
+| --- | --- | --- | --- | --- |
+| 34,000,000 | primary, 16 kHz only | nothing | R | 34,000,000–34,007,999 |
+| 34,100,000 | primary, 16 kHz only | nothing | U | 34,100,000–34,107,999 |
+| 34,300,000 | primary, 16 kHz only | silence 10% | U | 34,300,000–34,301,999 |
+
+No silence of 5%, and no silence of 10% in R, is drawn for this side line. The block 34,200,000 is not used. The side line is not pooled with the primary set, is not an input of rule 1, and is not a reason to drop the 8 kHz deployments. A deployment that fails the frame check is left out of the side line as well.
+
+### I. Printed, and deciding nothing
+
+- The share of admitted clicks with `low > 0.55`, by deployment and by sampling rate, with the sentence that the gate cannot act at 8 kHz: at 8,000 samples a second all energy lies below 4 kHz. Version 2 does not apply `low > 0.55` to a committed row. The share is a property of the column, not a screen.
+- The count, the level and the sight of the 16 kHz part of the primary set, from the seeds in H. They decide nothing.
+- Rebuilt rows against committed rows, the comparison of finding 1, as a record of why A was needed. For each deployment, in the recordings that pass screens 1 to 6: the committed rows before the caller screens and before the Virginia scatter cut; the rows `bouts` returns on the admitted clicks, and at Virginia Canyons only those of them with `scatter < 0.06`; and the greedy one-to-one pairs whose begins differ by at most 2 s. Totals by set, including the spent deployments. This comparison does not choose a screen.
+
+### What each command prints, version 2
+
+`callers DATA` prints the frame check, the caller-screen losses, the sounder cross-table, the `low` shares and the rebuilt comparison. It prints no residual and no after-minus-before. `check`, `count`, `sight` and `score` print what version 1 named, from the committed rows, and `check` also prints the transform, the published rows that C1 or C2 would have removed, and how many published cases have a beginning within 2 s. `count` prints the 8 kHz and 16 kHz lines of the deciding primary reading. `sight` prints the side line and marks it as deciding nothing. The derived folder is an argument. A derived table written by version 1 is not read: the program writes schema 2 and refuses any other schema. At most eight processes.
+
+`score` keeps the guard of version 1. It is not run on the release in this work.
