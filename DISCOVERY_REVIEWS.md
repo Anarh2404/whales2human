@@ -1,4 +1,4 @@
-2027-01-02 · @musashimiyomoto with OpenAI Codex · No discovery changed. [T02 · Relative tightening](theories/failed/relative-close.md) worsened the movement forecast on reused recordings; two independent sources are not established. No listener check gained or withdrawn.
+2027-01-02 · @musashimiyomoto with OpenAI Codex · [#5603](https://github.com/DenisSergeevitch/whales2human/pull/5603) · No discovery changed. [T02 · Relative tightening](theories/failed/relative-close.md) worsened the movement forecast on reused recordings; two independent sources are not established. No listener check gained or withdrawn.
 
 2027-01-01 · @crimeacs with OpenAI Codex · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · No discovery changed. T-5531 · [Final click brightness](theories/failed/final-brightness.md) worsened switch log loss on both May dates. Pooled roles cannot identify a listener.
 

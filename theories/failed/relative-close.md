@@ -1,6 +1,6 @@
 # T02 · Does a change in the last two pauses forecast how far the other whale moves?
 
-2027-01-02 · @musashimiyomoto with OpenAI Codex · exploratory · [Listener guide](../current/listener-summary.md) · [Plan](../../experiments/relative-close/plan.md) `19ee589c7e` · [Replay and cases](../../experiments/relative-close/README.md)
+2027-01-02 · @musashimiyomoto with OpenAI Codex · [#5603](https://github.com/DenisSergeevitch/whales2human/pull/5603) · exploratory · [Listener guide](../current/listener-summary.md) · [Plan](../../experiments/relative-close/plan.md) `19ee589c7e` · [Replay and cases](../../experiments/relative-close/README.md)
 
 **Retire the 10% adjustment.** At the fifth recorded click, predict the magnitude of the tag's net depth change from one to six seconds later. Using the change in rhythm from the same local voice's preceding series raised mean squared error from **0.1909 to 0.3758 m²**. It lost on 13 of 14 dates. Even letting tightening and stretching take two different multipliers chosen with all the answers visible could save at most **0.4134%** on these forecasts, below the planned 1% minimum. The two-multiplier check was added after the score.
 
