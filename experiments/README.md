@@ -26,6 +26,8 @@
 
 [T-5355 · Gulf burst recurrence](gulf-cycle/README.md) · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · [Frozen plan](gulf-cycle/plan.md) · [Result](../theories/current/gulf-cycle.md)
 
+[T-4240 · Choosing any visible count](any-visible/README.md) · [#5570](https://github.com/DenisSergeevitch/whales2human/pull/5570) · [Plan](any-visible/plan.md) · [Reproduce](any-visible/README.md#scope-and-reproduction) · Expect 261 possible matches on 547 cued returns and a ceiling of .000286 bits.
+
 [T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
 
 [T-5072 · Call order within submergences](still-dive-order/README.md) · [#5532](https://github.com/DenisSergeevitch/whales2human/pull/5532) · [Plan](still-dive-order/plan.md) · [Recount](still-dive-order/check.txt) · One date supplied both orders in disjoint pairs. No two disjoint pairs of opposite order fit one submergence.
