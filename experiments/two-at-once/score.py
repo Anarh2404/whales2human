@@ -9,15 +9,17 @@ def setup():
     T=P.Trains(P.load()); i,j,c=T.once(); cs=T.clear&T.sure; return T,i,j,c,np.where(T.firm,T.less(T.y,T.firm),np.nan),np.where(T.clear,T.less(T.y,T.clear),np.nan),np.where(cs,T.less(T.y,cs),np.nan)
 def near(T,sp,differ=.15,lags=P.NEAR):
     a,b=T.apart(lags,~np.isnan(sp)); k=abs(sp[a]-sp[b])>=differ; return a[k],b[k]
-def forecast(T):
+def forecast(T,use=None,keep=True):
     """T-5150's score.py, unchanged, on our table"""
+    use=T.clear if use is None else use
     root=Path(tempfile.mkdtemp()); (root/'experiments/next-train-pace').mkdir(parents=True); (root/'experiments/pace-hours-canada').mkdir()
     src=P.H.parent/'next-train-pace/score.py'; shutil.copy(src,root/'experiments/next-train-pace/score.py'); t=root/'experiments/pace-hours-canada/clear-trains.csv.gz'
     rows=['recorder,file,hour,start,end,clicks,pace,jitter,level,meanwhile,all_clicks,noise,spacing,peak,second']
-    for k in np.flatnonzero(T.clear):
+    for k in np.flatnonzero(use):
         r,o=T.row[k],T.files[T.file[k]]; a,b=r['t'][0],r['t'][-1]; q=o['q']*2e-4+1e-4
         rows.append(f"{T.names[T.rec[k]]},{o['path'].split('/')[-1]},{T.h[k]:.4f},{a:.1f},{b:.1f},{len(r['t'])},{r['pace']:.4f},{r['jit']:.4f},{np.median(r['a']):.1f},{((q>=a-1e-3)&(q<=b+1e-3)).sum()},{o['n']},{o['noise']:.1f},{r['r1'][0]:.3f},{r['r1'][1]:.1f},{r['r1'][2]:.1f}")
-    data=gzip.compress(('\n'.join(rows)+'\n').encode(),mtime=0); t.write_bytes(data); (P.H/'our-clear-trains.csv.gz').write_bytes(data)
+    data=gzip.compress(('\n'.join(rows)+'\n').encode(),mtime=0); t.write_bytes(data)
+    if keep: (P.H/'our-clear-trains.csv.gz').write_bytes(data)
     (root/'experiments/next-train-pace/inputs.sha256').write_text(hashlib.sha256(data).hexdigest()+'  experiments/pace-hours-canada/clear-trains.csv.gz\n')
     p=subprocess.run([sys.executable,'-I',str(root/'experiments/next-train-pace/score.py'),'--rows',str(root/'rows.csv')],capture_output=True,text=True); say(p.stdout[-6000:],p.stderr[-800:]); shutil.rmtree(root); return p.stdout
 def score():
@@ -32,7 +34,7 @@ def score():
     say('ROWS',v,'(a row whose gate failed has no vote, see gates.txt)')
 def forecast_rule(out):
     """saving S and its 95% interval as printed by T-5150's program"""
-    return out.strip().splitlines()[-1]
+    S=float(re.search(r'^test( \S+){6} (\S+) \S+$',out,re.M)[2]); lo,hi=map(float,re.search(r'intervals 7 \d+ \[\((\S+), (\S+?)\)',out).groups()); say(f'F   saving {S:.2%} ({lo:.2%} to {hi:.2%})'); return 'yes' if S>=.01 and lo>0 else 'no' if S<=0 else 'undecided'
 def after():
     T,i,j,c,z,zc,zs=setup(); k=~T.copies(i,j,c); a,b=i[k],j[k]; t2=T.third(a,b); L=lambda n,z,p,**q:show(n,P.like(T,z,p,**q)) if len(p[0])>=20 else say(f'{n:66s} only {len(p[0])} pairs')
     for lab,zz,p in (('T1',z,(a,b)),('T2',zs,t2),('R',zc,near(T,T.sp))):
@@ -72,4 +74,8 @@ def after():
     W=type('W',(),{})(); W.h=np.array([float(r['hour']) for r in R]); W.week=rec*1000+(W.h//168).astype(int); I=[(u,v) for g in by.values() for x,u in enumerate(g) for v in g[:x] if min(float(R[u]['end']),float(R[v]['end']))-max(float(R[u]['start']),float(R[v]['start']))>=10]; I=np.array(I); ds=np.array([abs(float(R[u]['spacing'])-float(R[v]['spacing'])) for u,v in I])
     for n,m in (('all',ds>=0),('1 ms or more apart',ds>=1)): show('first program: trains that overlap 10 s, copies not removed, '+n,P.like(W,y,(I[m,0],I[m,1])))
     day=np.unique(T.rec*10000+(T.h//24).astype(int),return_inverse=True)[1]; key=day*100000+np.round(T.pace*1e4); u,n=np.unique(key,return_counts=True); rep=np.isin(key,u[n>=5]); reg=np.array([r['jit']<.002 for r in T.row]); say('trains whose pace repeats five times in a day:',rep.sum(),'; step below 0.002:',reg.sum()); bad=rep|reg; L('T1 without them',z,q(~bad[a]&~bad[b]))
-if __name__=='__main__': {'score':score,'after':after}[sys.argv[1]]()
+def more():
+    """added after the score"""
+    T,i,j,c,z,zc,zs=setup(); say('F with sure trains only'); forecast_rule(forecast(T,T.clear&T.sure,False))
+    k=~T.copies(i,j,c); a,b=i[k],j[k]; show('T1 less the control, our own part not taken off',P.like(T,z,(a,b),T.otherday(np.r_[a,b],T.firm)))
+if __name__=='__main__': {'score':score,'after':after,'more':more}[sys.argv[1]]()
