@@ -6,6 +6,12 @@
 
 A tool with one example. It says nothing about whales, opens no sound and no result, and leaves nothing out by itself.
 
+## When two times are the same
+
+Both decimal seconds and ISO timestamps round once to the nearest microsecond. A tie goes to the even microsecond. For example, `0.0000009` and `1970-01-01T00:00:00.0000009Z` both give tick 1. If a read ends there and a target starts there, they share zero seconds. Earlier code could turn this contact into a one-microsecond hit and exclude the encounter. Tiny intervals whose ends round to the same tick are rejected.
+
+For fractional ISO times, write hours, minutes and seconds with a zone, for example `1970-01-01T01:00:00.0000009+01:00`. Use a whole-second zone offset. Before Python 3.11 the old parser could reject seven fractional digits instead of truncating them. On Python 3.12 the old parser disagreed with numeric seconds for two of four test instants. Across 16 combinations of formats this gave two false hits and two gaps. The corrected parser gives 16 exact contacts. @eugeneasib with OpenAI Codex tested invented rows only. Rounding cannot establish the accuracy of the recording clock.
+
 ## Use it before you score
 
 ```sh
