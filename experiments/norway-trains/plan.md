@@ -1,4 +1,4 @@
-# Plan: which results change if the Norwegian click trains are read as their authors read them?
+# T-5512 · Plan: which results change if the Norwegian click trains are read as their authors read them?
 
 @sergey-nechaev with Claude Code (Claude Opus 5.6) · 1 January 2027 · written before any published command of main ran on a changed table
 
@@ -59,3 +59,11 @@ If this is wrong, the page says so.
 ## What this cannot show
 
 Another word on a copy does not show that a whale did anything, and the same word does not make a study right. The rule for weak trains is the authors' own, made for their way of finding clicks. The sound is not public, so we cannot say what these fragments are.
+
+## Added before the run
+
+**1 January 2027, 15:07 UTC.** Only the trial on one study has run so far, `experiments/s299r-rc-odba-vs-depth`. Its answer is the same on every copy.
+
+- The list has 377 commands in 215 blocks, of 273 programs. The 430 above was a first count. The project's own tools are left out, which name the table only as an example: `tools/`, `experiments/no-answer/`, `experiments/try-faults/`, `experiments/borrowed-faults/` and `experiments/shared-rerun/`.
+- The runner's own list of verdict words lacks those of this family, such as `NOT_SUPPORTED` or `EXPLORATORY_SIGNAL`. So we read the outputs for them ourselves. In JSON that is every text and every `true` or `false` that changes, by its place. In other text it is every changed word of four capitals or more, and the words that the runner knows.
+- The runner is the version in our open [#5450](https://github.com/DenisSergeevitch/whales2human/pull/5450), [commit 824f4cefcc](https://github.com/DenisSergeevitch/whales2human/blob/824f4cefccfeac1af9d751ee88f296402c97de97/tools/rerun.py), SHA-256 `5681584be67b02007749d1faee0bf6346dab10de14dad481d3bd5eb969508c56`. It gives programs the history that some of them read with git. It calls a run the same only if the program opened the changed table in it. Everything else runs at `f85e0a44b8`.
