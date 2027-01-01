@@ -618,6 +618,17 @@ def prepare(data):
     busy = {name: busy_index(tag) for name, tag in data["tags"].items()}
     data["busy"] = busy
     data["census"]["busy_min"] = int(min(len(v) for v in busy.values()))
+    # Every study reads these arrays and none may write them. A test handed to false_alarm
+    # that edits one in place now raises, where it would have changed every later study.
+    shared = []
+    for made in list(data["tags"].values()) + list(data["prefix"].values()):
+        shared += [made.buzz, made.click, made.buzz_count, made.click_count]
+    for block in means.values():
+        shared += [block["buzz"], block["click"]]
+    shared += list(cache.values()) + list(busy.values())
+    for arr in shared:
+        if isinstance(arr, np.ndarray):
+            arr.flags.writeable = False
     return data
 
 
@@ -904,10 +915,13 @@ class Row:
 class Study:
     """What false_alarm hands to another person's comparison."""
 
-    def __init__(self, rows):
+    def __init__(self, rows, score="buzz"):
         self.rows = rows
+        self.score = score
 
-    def means(self, which="buzz"):
+    def means(self, which=None):
+        """Encounter means of the study's score, or of the score named."""
+        which = self.score if which is None else which
         return [row.mean(which) for row in self.rows if row.mean(which) is not None]
 
 
@@ -1134,9 +1148,28 @@ def _run(spec):
 def false_alarm(test, world="W0", size=7, studies=200, score="buzz", cue="buzz", seed=0, how=None, share=None, exposure=False):
     """Share of studies your test finds at .05 and at .10.
 
-    test(study, rng) returns one p. Study seeds are seed, seed+1, ... . The built-in table
-    does not go through this function: it uses the seed list in the plan.
+    test(study, rng) returns one p, a finite number from 0 to 1. Study seeds are seed,
+    seed+1, ... . The built-in table does not go through this function: it uses the seed
+    list in the plan.
+
+    score is "buzz" or "click". It is what study.score holds and what study.means() returns
+    when no score is named. It does not choose the cues.
+
+    how and share go together: how="silence" or how="end" with a share from 0 to 1. One
+    without the other is refused, because with share alone nothing would be planted and the
+    rate of false alarms would come back as a sight.
+
+    Returns {"p05": (share, low, high), "p10": (share, low, high), "entered": mean number of
+    encounters that had a cue}, with the 95% Wilson limits of each share.
     """
+    if score not in ("buzz", "click"):
+        raise ValueError(f"score is 'buzz' or 'click', not {score!r}")
+    if (how is None) != (share is None):
+        raise ValueError("how and share go together: how='silence' or 'end' with a share from 0 to 1")
+    if how is not None and how not in ("silence", "end"):
+        raise ValueError(f"how is 'silence' or 'end', not {how!r}")
+    if share is not None and not 0.0 <= float(share) <= 1.0:
+        raise ValueError(f"share lies from 0 to 1, not {share!r}")
     data = ensure()
     hits05 = hits10 = 0
     entered = []
@@ -1146,10 +1179,12 @@ def false_alarm(test, world="W0", size=7, studies=200, score="buzz", cue="buzz",
             "how": how, "share": share, "exposure": exposure, "n_sets": SETS, "busy": False,
         }
         rows = build_study(data, spec)
-        p = float(test(Study(rows), generator(seed + i, 99)))
+        p = float(test(Study(rows, score), generator(seed + i, 99)))
+        if not (math.isfinite(p) and 0.0 <= p <= 1.0):
+            raise ValueError(f"the test returned p = {p!r} for study {i} (seed {seed + i}); a p is a finite number from 0 to 1")
         hits05 += p <= 0.05
         hits10 += p <= 0.10
-        entered.append(sum(row.mean(score) is not None for row in rows))
+        entered.append(sum(len(row.cues) > 0 for row in rows))
 
     def pack(k):
         lo, hi = wilson(k, studies)

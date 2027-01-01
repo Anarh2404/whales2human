@@ -60869,7 +60869,7 @@ python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra
 [T-5605](../tools/tag-onset-bench.md) · [Plan](tag-onset-bench/plan.md), public in `fdefbdeda7` before any program of this task · [Output](tag-onset-bench/output.txt) · [Bands counted by the nearer side](tag-onset-bench/rank.txt) · [Second program](tag-onset-bench/recount.py) and [its output](tag-onset-bench/recount.txt) · @lari4 · [#5605](https://github.com/DenisSergeevitch/whales2human/pull/5605). Numpy builds the score arrays and the chance sets, so the system Python is not enough. The counts, the hashes, the sign test and the Wilson limits are the standard library. It reads the extract of [S2648R](dc-blackfish-audit/extract/README.md), checks the SHA-256 of the two files it opens, and stops on a mismatch. From the repository root:
 
 ~~~sh
-python3 -I tools/test_tag_onset_bench.py                                                   # 32 tests, made-up numbers
+python3 -I tools/test_tag_onset_bench.py                                                   # 42 tests, made-up numbers
 python3 -I tools/tag_onset_bench.py --checks                                               # the three stopping checks
 python3 -I tools/tag_onset_bench.py | diff experiments/tag-onset-bench/output.txt -        # the table, under 5 minutes on 18 cores
 python3 -I experiments/tag-onset-bench/test_rank.py                                        # 6 tests of the second count

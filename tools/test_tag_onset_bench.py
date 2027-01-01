@@ -414,5 +414,130 @@ class Studies(unittest.TestCase):
         self.assertEqual(tb.mix(3, 4), (3 * 1000003 + 4 * 9176) % 2**32)
 
 
+class RulesThatDefineAComparison(unittest.TestCase):
+    """Each chance comparison is told from its neighbour by one rule. These pin the rules."""
+
+    def test_circular_offsets_keep_their_distance_from_the_true_alignment(self):
+        length = 20000
+        for min_dist in (tb.NEAR, tb.SLIDE_2, tb.SLIDE_20):
+            off = tb.draw_circular(np.random.Generator(np.random.PCG64(min_dist)), length, 2000, min_dist)
+            around = np.minimum(off, length - off)
+            self.assertGreaterEqual(int(around.min()), min_dist)
+            self.assertLess(int(around.min()), min_dist + 200)  # the floor is reached, not overshot
+            self.assertTrue(((off >= 0) & (off < length)).all())
+        self.assertEqual((tb.NEAR, tb.SLIDE_2, tb.SLIDE_20), (60, 120, 1200))
+        # Every shift: nothing is refused, so some offsets lie inside the 60 s that Tn leaves out.
+        off = tb.draw_circular(np.random.Generator(np.random.PCG64(7)), length, 2000, 0)
+        self.assertLess(int(np.minimum(off, length - off).min()), tb.NEAR)
+
+    def test_clock_errors_are_two_to_twenty_minutes_either_way(self):
+        off = tb.draw_clock(np.random.Generator(np.random.PCG64(8)), 5000)
+        self.assertEqual(int(np.abs(off).min()), 120)
+        self.assertEqual(int(np.abs(off).max()), 1200)
+        self.assertTrue((off > 0).any() and (off < 0).any())
+
+    def test_a_turn_inside_the_hunt_never_leaves_the_segment(self):
+        made = tag("L", 0, 2000, [(200, 800), (1000, 1600)])
+        outside = np.ones(made.length)
+        outside[200:801] = 0.0
+        sets = tb.within_means(outside, [500, 260, 790], made, np.random.Generator(np.random.PCG64(9)), 300)
+        self.assertTrue(np.all(sets == 0.0))
+        inside = 1.0 - outside
+        sets = tb.within_means(inside, [500, 260, 790], made, np.random.Generator(np.random.PCG64(9)), 300)
+        self.assertTrue(np.all(sets == 1.0))
+
+    def test_matched_seconds_stay_in_the_cues_own_third(self):
+        # Hunt 200..1400 holds 1,201 seconds, so its thirds are cut at 600 and 1000. A cue at 700
+        # is in the middle third, and a control 120 s or more away can only lie in 820..999.
+        made = tag("L", 0, 2000, [(200, 1400)])
+        kept, idx = tb.sample_controls(made, [700], np.random.Generator(np.random.PCG64(10)), 2000)
+        self.assertEqual(list(kept), [700])
+        self.assertEqual(int(idx.min()), 820)
+        self.assertEqual(int(idx.max()), 999)
+
+    def test_an_early_hunt_end_stops_at_the_end_of_that_hunt(self):
+        # A ramp makes the score 120 * 121 at every second, and 0 where both windows were cleared.
+        length = 3000
+        ramp = np.arange(length, dtype=np.float64)
+        made = tag("L", 0, length, [(100, 900), (1500, 2500)], buzz=ramp, click=ramp)
+        new_b, new_c = tb.plant_counts(made, [500], np.random.Generator(np.random.PCG64(11)), "end", 1.0)
+        self.assertEqual(made.buzz[700], 120 * 121)
+        self.assertEqual(new_b[700], 0.0)          # both windows lie in the cleared 500..900
+        self.assertEqual(new_c[700], 0.0)
+        for later in (1100, 1600, 2000, 2400):     # windows wholly after second 900
+            self.assertEqual(new_b[later], made.buzz[later], later)
+            self.assertEqual(new_c[later], made.click[later], later)
+        self.assertEqual(new_b[300], made.buzz[300])  # and wholly before the cue
+
+
+class FalseAlarmContract(unittest.TestCase):
+    """false_alarm on a made-up record of one encounter. No extract is read."""
+
+    def setUp(self):
+        self.saved = tb.DATA
+        ramp = np.arange(2000, dtype=np.float64)
+        made = tag("L", 0, 2000, [(200, 800)], buzz=ramp, click=2 * ramp)
+        cues = np.array([500, 600], dtype=np.int64)
+        zeros = {"buzz": np.zeros(1), "click": np.zeros(1)}
+        data = {
+            "encounters": [(0.0, "L", ["L"])], "pool": {"L": ["S"]}, "tags": {"L": made}, "prefix": {},
+            "cache": {("L", "S", "W0", "buzz", False): cues}, "means": {("L", "W0", "buzz", False): zeros},
+        }
+        for arr in (made.buzz, made.click, made.buzz_count, made.click_count, cues):
+            arr.flags.writeable = False
+        tb.DATA = data
+
+    def tearDown(self):
+        tb.DATA = self.saved
+
+    def test_returns_shares_with_their_limits(self):
+        out = tb.false_alarm(lambda study, rng: 0.01, world="W0", size=1, studies=4)
+        share, low, high = out["p05"]
+        self.assertEqual(share, 1.0)
+        self.assertLess(low, 1.0)
+        self.assertEqual(out["p10"][0], 1.0)
+        self.assertEqual(out["entered"], 1.0)
+
+    def test_score_is_what_the_study_hands_over(self):
+        seen = {}
+
+        def test(study, rng):
+            seen[study.score] = study.means()
+            return 0.5
+
+        tb.false_alarm(test, world="W0", size=1, studies=1, score="buzz")
+        tb.false_alarm(test, world="W0", size=1, studies=1, score="click")
+        self.assertEqual(seen["buzz"], [120 * 121])
+        self.assertEqual(seen["click"], [2 * 120 * 121])
+        with self.assertRaises(ValueError):
+            tb.false_alarm(test, world="W0", size=1, studies=1, score="depth")
+
+    def test_how_and_share_go_together(self):
+        test = lambda study, rng: 0.5
+        with self.assertRaises(ValueError):
+            tb.false_alarm(test, world="W0", size=1, studies=1, share=0.5)
+        with self.assertRaises(ValueError):
+            tb.false_alarm(test, world="W0", size=1, studies=1, how="silence")
+        with self.assertRaises(ValueError):
+            tb.false_alarm(test, world="W0", size=1, studies=1, how="louder", share=0.5)
+        with self.assertRaises(ValueError):
+            tb.false_alarm(test, world="W0", size=1, studies=1, how="end", share=1.5)
+        out = tb.false_alarm(test, world="W0", size=1, studies=2, how="silence", share=1.0)
+        self.assertEqual(out["p05"][0], 0.0)
+
+    def test_a_p_that_is_no_p_is_refused(self):
+        for bad in (float("nan"), -1.0, 1.5, float("inf")):
+            with self.assertRaises(ValueError):
+                tb.false_alarm(lambda study, rng: bad, world="W0", size=1, studies=1)
+
+    def test_a_test_cannot_edit_the_shared_record(self):
+        def edits(study, rng):
+            study.rows[0].buzz *= -1
+            return 0.5
+
+        with self.assertRaises(ValueError):
+            tb.false_alarm(edits, world="W0", size=1, studies=1)
+
+
 if __name__ == "__main__":
     unittest.main()

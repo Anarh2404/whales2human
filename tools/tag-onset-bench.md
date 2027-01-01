@@ -22,7 +22,7 @@ The score is the mean of encounter means. One comparison, Mp, weights every cue 
 
 ### Buzz starts
 
-W0 keeps the stranger's time of day. W1 maps the stranger's k-th hunt onto the listener's k-th hunt and keeps the cue's fraction along the hunt. Extra hunts are dropped, not cycled. Size 7 draws 7 encounters with replacement, the size of the seven dates in [T-2061](../theories/failed/towards-buzz.md). Size 29 uses each qualifying encounter once. A study of 7 encounters has about 1,230 buzz cues by the clock and about 1,410 with hunts aligned. A study of all 29 has about 5,100 and about 5,850.
+W0 keeps the stranger's time of day. W1 maps the stranger's k-th hunt onto the listener's k-th hunt and keeps the cue's fraction along the hunt. Extra hunts are dropped, not cycled. Size 7 draws 7 encounters with replacement, the size of the seven dates in [T-2061](../theories/failed/towards-buzz.md). Size 29 uses each qualifying encounter once. A study of 7 encounters has about 1,230 buzz cues by the clock and about 1,410 with hunts aligned. A study of all 29 has about 5,100 and about 5,850. An encounter with no cue left abstains. By the clock 6.92 of 7 and 28.7 of 29 encounters have a cue on average, and with hunts aligned all of them do.
 
 | | Comparison | W0, 7 encounters | W0, all 29 | W1, 7 encounters | W1, all 29 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -66,7 +66,7 @@ The same studies and the same cue times. The score is seconds of regular clickin
 | Oh | Same point in the listener's other hunts | 5.9% (4.9–7.0) | **6.3%** (5.3–7.5) | **8.9%** (7.8–10.3) | **8.0%** (6.8–9.2) |
 | Rf | A fresh stranger | 5.5% (4.6–6.6) | 5.1% (4.2–6.2) | 5.0% (4.1–6.0) | 5.3% (4.4–6.4) |
 
-By the clock the click score follows the buzz score, with two additions. A turn inside the hunt and a matched third are too generous at both sizes. At size 29 a full turn of the record, and the slides that refuse the near shifts, are a little too strict (3.8 to 4.0%).
+By the clock the verdicts of the click score differ from those of the buzz score in several cells. A turn inside the hunt and a matched third are too generous at both sizes (7.3% to 8.3%). For buzzes the matched third was too, and the turn inside the hunt only at 29. At size 7 the small excesses that the buzz score showed for shifts within 60 s left out, a slide of 20 minutes or more, a short clock error and the other hunts are not there for clicks (4.8% to 5.9%, all hold), and sign flips and the pooled third hold where they were too strict for buzzes. At size 29 a full turn of the record, the same with the near shifts left out, and a slide of 20 minutes or more are a little too strict (3.8% to 4.0%). A slide of 2 minutes or more holds (4.25%), and so does the pooled third.
 
 With hunts aligned, the click score leans by 3.6 seconds. Anything that moves the cue off that place in the hunt, or that reads the lean against zero, calls it. A clock error of 2 to 20 minutes keeps the cue near its place and still calls it in 30.6% of studies of 7 encounters and in 98.1% of studies of all 29. The same fraction of the listener's other hunts is too generous as well (8.9% and 8.0%), so keeping the fraction is not enough for clicking. A fresh stranger holds. The lean is in every stranger's hunt, so a new stranger looks like the old one. That is the limit the plan named for the reference: it cannot see a pattern every stranger shares.
 
@@ -74,7 +74,7 @@ The strongest rival for the 99.8% is that locking hunt number to hunt number is 
 
 ### The end of a hunt
 
-The cue is the end of one of the stranger's hunts. No response is planted in these cells. About 82 cues enter a study of 7 encounters, and about 341 enter a study of all 29.
+The cue is the end of one of the stranger's hunts. No response is planted in these cells. About 82 cues by the clock and about 90 with hunts aligned enter a study of 7 encounters, and about 341 and about 374 enter a study of all 29.
 
 | | Comparison | W0, 7 encounters | W0, all 29 | W1, 7 encounters | W1, all 29 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -94,7 +94,7 @@ The cue is the end of one of the stranger's hunts. No response is planted in the
 
 Clicking at a hunt end follows this table. In W1 it is 100% except the other hunts' ends (0.2% and 0.0%) and a fresh stranger (4.8% and 5.2%). By the clock the bootstrap is too generous (13.0% and 7.5%), the other hunts' ends are 0.0%, and a fresh stranger holds.
 
-The plan expected a hunt end in W0 to hold for every comparison except the sign test at size 7. The bootstrap is too generous, sign flips are too strict at size 7 (2.1%), and the other hunts' ends find the cue in 0 of 2,000 studies at both sizes. Those controls are themselves hunt ends. An end has an empty two minutes after it, so the control scores sit far from zero. A clock-placed cue does not. A band that asks whether the cue is as far from zero as those ends almost never says yes.
+The plan expected a hunt end in W0 to hold for every comparison except the sign test at size 7. The bootstrap is too generous, sign flips are too strict at size 7 (2.1%), the sign test is too strict at 29 encounters as well as at 7 (3.0%), and the other hunts' ends find the cue in 0 of 2,000 studies at both sizes. Those controls are themselves hunt ends. An end has an empty two minutes after it, so the control scores sit far from zero. A clock-placed cue does not. A band that asks whether the cue is as far from zero as those ends almost never says yes.
 
 In W1 the cue sits on the listener's own hunt end. The mean buzz score is −0.63 and the mean click score is −89 seconds. The plan expected every comparison except the other hunts' ends and a fresh stranger to be too generous, and those two to hold. The first part is what printed. A fresh stranger holds. The other hunts' ends are too strict (about 1% for buzzes, at or under 0.2% for clicks), where the plan expected a hold. The observed score is the same large negative number the other comparisons use. The chance sets, which are the ends of the other hunts, rank farther from zero often enough that the observed score is the extreme one in only about 1 study in 100. The nearer-side count below gives 2.0% and 0.3%, so the count is not the reason. A likely one, which the bench did not test: under this mapping the cues are nearly all of the listener's own hunt ends, and each chance set draws again from those same ends, so the observed mean sits in the middle of sets that scatter around it.
 
@@ -125,13 +125,13 @@ Buzz starts, nothing there. Each cell gives the plan's count, then the nearer si
 
 **The click score** keeps its pattern. With hunts aligned, the moves of the whole record are called in 65% to 68% of studies of 7 encounters and in 99.7% to 99.9% of studies of all 29 under both counts. By the clock, a matched third goes from 8.15% and 7.85% to 18.05% and 18.25%, the pooled form from 5.35% and 5.60% to 13.95% and 13.85%, and a short clock error from 5.25% and 4.40% to 7.90% and 6.70%.
 
-**Hunt ends.** By the clock, the ends of the listener's other hunts call the cue in 0 of 2,000 studies under the plan's count and in 96.8% and 100% by the nearer side. A cue placed by the clock is not a hunt end and its controls are. It is nearer zero than every control, and outside all of them. That comparison tells a hunt end from an ordinary moment, which is not a response. With hunts aligned both counts stay at 2.1% or under for both scores.
+**Hunt ends.** By the clock, the ends of the listener's other hunts call the cue in 0 of 2,000 studies under the plan's count and in 96.8% and 100% by the nearer side. A cue placed by the clock is not a hunt end and its controls are. It is nearer zero than almost all of its controls, and it falls at or beyond their edge in 96.8% and 100% of studies. That comparison tells a hunt end from an ordinary moment, which is not a response. With hunts aligned both counts stay at 2.1% or under for both scores.
 
 The honest cuts of the planted table were taken under the plan's count and were not run again under this one.
 
 ## Responses put in
 
-1,000 studies in each cell. The brackets are the share found at the largest null p that still finds at most 5% of the studies with nothing there, the honest cut of [T-4217](onset-bench.md). A dash means no such p exists, because more than 5% of the null p-values already sit at the smallest p the comparison returns. That happens for the click score in W1, for the comparisons that are already near 100% with nothing planted. Those comparisons cannot be repaired by a stricter cut on these records.
+1,000 studies in each cell. The brackets are the share found at the largest null p that still finds at most 5% of the studies with nothing there, the honest cut of [T-4217](onset-bench.md). For some cells no such p exists, because more than 5% of the null p-values already sit at the smallest p the comparison returns, and the output prints `honest=missing`. That happens only for the click score in W1, which the tables below do not show: for every comparison except the other hunts and a fresh stranger at 7 encounters, and for the same comparisons except the sign test at 29. Their rates with nothing planted run from 31% to near 100%. Those comparisons cannot be repaired by a stricter cut on these records.
 
 Silence deletes buzz starts in the 120 seconds after the cue and leaves clicking as it was. Ending the hunt early deletes buzzes and clicking from the cue through the end of that hunt, and does nothing when the cue is outside a hunt. In W0 many buzz cues fall outside a hunt. In W1 the mapping puts them inside one, unless the image was dropped. The median gap between buzz starts on these tags is 66 seconds, so the after window often holds the next buzz and often does not. One cue in five is the size [T-429](../theories/current/heard-call.md) says a design of that page can miss. One cue in two is large, and still not every cue.
 
@@ -191,7 +191,7 @@ This is the size of T-2061. The honest column is the one to read beside a bootst
 | Oh | Same point in other hunts | 34.9% (28.5) | 70.8% (68.2) | 33.2% (26.4) | 49.8% (46.6) |
 | Rf | A fresh stranger | 39.9% (37.8) | 68.7% (71.1) | 35.5% (33.0) | 51.2% (56.1) |
 
-One cue in two is found more often. At 7 encounters a fresh stranger finds a silence in 85.7% of studies by the clock and in 98.9% with hunts aligned, at the honest cut (87.0% and 98.8% at p ≤ .05). An early hunt end at that share is found by a fresh stranger in 44.7% by the clock and in 67.4% with hunts aligned (46.9% and 64.1% at p ≤ .05). A long slide finds that clock-placed hunt-end plant less often than a short clock error (about 46% against 69% at the honest cut), because many clock-placed cues sit outside a hunt and the plant then changes nothing, while a short move stays near the cues that did change.
+One cue in two is found more often. At 7 encounters a fresh stranger finds a silence in 85.7% of studies by the clock and in 98.9% with hunts aligned, at the honest cut (87.0% and 98.8% at p ≤ .05). An early hunt end at that share is found by a fresh stranger in 44.7% by the clock and in 67.4% with hunts aligned (46.9% and 64.1% at p ≤ .05). A long slide finds that clock-placed hunt-end plant less often than a short clock error (about 46% against 69% at the honest cut). The bench did not test why. That many clock-placed cues sit outside a hunt, where the plant changes nothing, cannot be the whole reason: with hunts aligned no cue is outside a hunt and the gap is as large (54% against 87%).
 
 The click score under a silence stays near its rate with nothing there. A fresh stranger finds it in 3.7% to 5.3% of studies across the eight silence cells (honest cuts 3.2% to 5.3%). An early hunt end removes clicking as well as buzzes. A fresh stranger then finds the click score in 98.3% to 100% of studies (honest cuts 98.1% to 100%), including 98.3% at p ≤ .05 and 98.1% at the honest cut for 7 encounters, one cue in five, by the clock.
 
@@ -231,9 +231,9 @@ The main table uses the whole record, including minutes marked as an exposure. S
 
 **Time since the record began**, instead of time of day. Buzz score only. The rotations hold at both sizes (5.0% to 5.6% at size 7, 4.6% to 5.1% at size 29). The bootstrap is still too generous (15.2% and 7.1%). The sign test is still too strict (2.1% and 3.1%). A matched third is too generous (6.2% and 6.1%). A fresh stranger holds (4.8% and 5.0%). Lining the cues up by time of day is a slightly harsher clock for the slides. It is not what makes the bootstrap too generous.
 
-**Minutes before the first exposure mark**, size 29, buzz score. The bootstrap stays too generous (8.0% by the clock, 7.4% with hunts aligned). A fresh stranger holds (5.4% and 4.8%). By the clock, the same point in the other hunts rises to 12.2% (10.8–13.7). With hunts aligned, the moves of the whole record are 6.10% to 6.95% for the buzz score, a turn inside the hunt is 0.95%, and the other hunts are 7.65%. The click score with hunts aligned keeps its lean after the cut: the bootstrap, the sign readings and the moves of the whole record stay between 82% and 96%, a turn inside the hunt is 87.7%, a matched third is 61.6% by encounters and 87.3% with the cues pooled, the other hunts are 15.0%, and a fresh stranger is 4.4%. Cutting at the first session other than Baseline does not repair the bootstrap.
+**Minutes before the first exposure mark**, size 29, buzz score. The cut also makes the study smaller: by the clock 26.6 of the 29 encounters still have a cue, and about 3,160 cues enter a study where the whole records give about 5,090. The bootstrap stays too generous (8.0% by the clock, 7.4% with hunts aligned). A fresh stranger holds (5.4% and 4.8%). By the clock, the same point in the other hunts rises to 12.2% (10.8–13.7). With hunts aligned, the moves of the whole record are 6.10% to 6.95% for the buzz score, a turn inside the hunt is 0.95%, and the other hunts are 7.65%. The click score with hunts aligned keeps its lean after the cut: the bootstrap, the sign readings and the moves of the whole record stay between 82% and 96%, a turn inside the hunt is 87.7%, a matched third is 61.6% by encounters and 87.3% with the cues pooled, the other hunts are 15.0%, and a fresh stranger is 4.4%. Cutting at the first session other than Baseline does not repair the bootstrap.
 
-**Busy minutes.** The plan required one comparison with a known answer. The cues are 40 seconds on the listener's own record, each just after a stretch with at least 60 seconds of clicking and just before a stretch with at most 10. There is no stranger. The bootstrap on the click score calls this in 2,000 of 2,000 studies at both sizes. The lower limit is 99.8%. The buzz score at those same seconds decides nothing. It is called in 79.4% of studies of 7 encounters and in every study of all 29. The fewest such seconds on a listener is 249. The plan's note of 254 was counted before the program united the click intervals. 249 is not a stopping count. Every listener still has more than 40.
+**Busy minutes.** The plan required one comparison with a known answer. The cues are 40 seconds on the listener's own record, each just after a stretch with at least 60 seconds of clicking and just before a stretch with at most 10. There is no stranger. The bootstrap on the click score calls this in 2,000 of 2,000 studies at both sizes. The lower limit is 99.8%. The buzz score at those same seconds decides nothing. It is called in 79.4% of studies of 7 encounters and in every study of all 29. The fewest such seconds on a tag is 249. The plan's note of 254 was counted before the program united the click intervals. 249 is not a stopping count. Every tag still has more than 40.
 
 ## What a reader can use
 
@@ -289,15 +289,16 @@ def my_test(study, rng):
     return p                        # one number
 
 print(false_alarm(my_test, world="W0", size=7, studies=200))
-# {"p05": share, "p10": share, "entered": mean number of encounters that voted}
+# {"p05": (share, low, high), "p10": (share, low, high), "entered": mean number of encounters that had a cue}
+# low and high are the 95% Wilson limits of the share
 ```
 
-`world="W1"` aligns the hunts. `how="silence"` or `how="end"` puts a response in, with `share`. The built-in table does not go through this function. It uses the seeds in the plan.
+`world="W1"` aligns the hunts. `score="click"` makes `study.means()` return the click score. `how="silence"` or `how="end"` puts a response in, and needs a `share` from 0 to 1: one without the other is refused. A test that returns something other than a number from 0 to 1, or that edits a record in place, is refused too. The built-in table does not go through this function. It uses the seeds in the plan.
 
 ## Repeat it
 
 ```sh
-python3 -I tools/test_tag_onset_bench.py                                          # 32 tests, made-up numbers, no extract
+python3 -I tools/test_tag_onset_bench.py                                          # 42 tests, made-up numbers, no extract
 python3 -I tools/tag_onset_bench.py --checks                                      # the three stopping checks
 python3 -I tools/tag_onset_bench.py | diff experiments/tag-onset-bench/output.txt -   # the table
 python3 -I experiments/tag-onset-bench/test_rank.py                               # 6 tests of the second count
