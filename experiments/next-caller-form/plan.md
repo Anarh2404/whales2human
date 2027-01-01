@@ -109,6 +109,9 @@ The preprint and its numbers. Of the table: the counts above, the share of chang
 
 - **A fault in the program of attack 2, no change of its rule.** no_answer.py writes its rows in a new order. score.py gave the new times to the old lines, and all 100 tables came out equal to the real one. Now a coda is found again by all its entries but the time. Only then was attack 2 run again.
 
+- **Attack 2, read after the repair.** 12 of 100 turned tables give as much inside one caller as the real one. By the rule above the verdict on the forecast is now "more, but unrelated rhythms give as much".
+- **One more check, written before its run: the length alone.** We gave a reason for attack 2, that a long coda leaves others more time to come in first. [length.py](length.py) takes `Duration` as the score, without any fitting, and gives the inside AUC of rule 6 for the real table and for the 100 turned ones. If at least 95 of the 100 lie above .5, length makes an edge where nobody answers, and the reason stands. If not, the turned tables keep an edge for another reason, and the page says that we do not know it. It changes no verdict.
+
 ```sh
 python3 -I experiments/next-caller-form/score.py DATA            # counts only
 python3 -I experiments/next-caller-form/power.py DATA 300
