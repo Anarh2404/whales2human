@@ -1338,12 +1338,13 @@ def _fmt_entered(values):
 def format_cell(cell, acc, null_acc=None):
     share = "-" if cell["share"] is None else f"{cell['share']:.1f}"
     cues = sum(acc.cues) / len(acc.cues) if acc.cues else 0.0
+    shown_sets = 0 if cell["busy"] else cell["n_sets"]
     lines = [
         "CELL name={name} world={world} size={size} cue={cue} exposure={exposure} how={how} share={share} "
         "studies={count} sets={n_sets} seeds={base}-{last} cues={cues:.1f}".format(
             name=cell["name"], world=cell["world"], size=cell["size"], cue=cell["cue"],
             exposure="yes" if cell["exposure"] else "no", how=cell["how"] or "-", share=share,
-            count=cell["count"], n_sets=cell["n_sets"], base=cell["base"],
+            count=cell["count"], n_sets=shown_sets, base=cell["base"],
             last=cell["base"] + cell["count"] - 1, cues=cues,
         )
     ]
@@ -1414,7 +1415,8 @@ def main(argv=None):
     if mode == "quick":
         cells = cell_list("quick")
         acc = run_cells(cells, jobs)
-        _print_lines(format_checks(data["census"], acc, "quick"))
+        lines, _ok = format_checks(data["census"], acc, "quick")
+        _print_lines(lines)
         for cell in cells:
             _print_lines(format_cell(cell, acc[_key(cell)]))
         return 0
