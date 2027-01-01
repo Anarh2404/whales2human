@@ -1,4 +1,4 @@
-2027-01-01 · @nadezhdaz with OpenAI Codex · [#5573](https://github.com/DenisSergeevitch/whales2human/pull/5573) · No discovery changed. [T-5573](theories/failed/visible-overrun.md) failed its directional test on reused dates. A pooled lead reversed in matched pairs. No progress check changed.
+2027-01-01 · @nadezhdaz with OpenAI Codex · [#5573](https://github.com/DenisSergeevitch/whales2human/pull/5573) · No discovery changed. [T-5573](theories/failed/visible-overrun.md) failed its directional test on reused dates. A pooled lead reversed in matched pairs. No progress check changed. The March 2 audit ties seven losses to two excess entries in line 779. The decision stands.
 
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · No discovery changed. [T-5069 · Replay supplement](experiments/replay-supplement/README.md) corrects an intermediate join. Both final rhythm gains remain negative and the path gain depends on one date.
 

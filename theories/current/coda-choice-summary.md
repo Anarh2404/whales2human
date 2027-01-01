@@ -8,7 +8,7 @@
 
 **Does B leave five after a mismatch?** The [reverse test](../failed/leave-five.md) saw 13 changes in 99 returns after other counts and 13 in 153 after five. Matching within sections left a 0.19 percentage point difference, which reversed after two prior fives.
 
-**Will B go longer once A passes B’s previous count?** [T-5573](../failed/visible-overrun.md) saw 7 longer returns in 39 against 42 in 466. Within recorder, section and prior count, only 14 pairs favored the forecast and 28 went against it. Three flagged returns supplied every win. New recordings need comparable opportunities across more prior counts.
+**Will B go longer once A passes B’s previous count?** [T-5573](../failed/visible-overrun.md) saw 7 longer returns in 39 against 42 in 466. Within recorder, section and prior count, only 14 pairs favored the forecast and 28 went against it. Three flagged returns supplied every win. New recordings need comparable opportunities across more prior counts. [Two returns alone](../failed/visible-overrun.md#why-march-2-changes-the-sign) supplied 14 losses. Seven disappear after recounting the other role’s clicks.
 
 **How much can those 156 disagreements tell us?** [T-3092](../failed/count-roles.md) found that always guessing five got 104 right. When the same two counts traded places between A and B within recording sections, only 18 returns belonged to groups where the lead could change. In a stricter comparison just four did, all on one day. A common local count can favour whichever role usually offers it.
 

@@ -1,9 +1,18 @@
 import unittest
 
+from audit import bounds
+
 from score import compare, flags, summarize, section_returns
 
 
 class TestReturns(unittest.TestCase):
+    def test_one_use(self):
+        # Both flagged returns repeat. Choose two of three controls.
+        fixed = [(1, False), (2, False)]
+        choices = [(3, True), (4, True), (5, False)]
+        self.assertEqual(bounds([(choices, fixed)]), (2, -2, -1))
+        self.assertEqual(bounds([(fixed, choices)]), (2, 1, 2))
+
     def test_cutoff(self):
         own = [(0, 2, 3), (10, 4, 12)]
         marks = [(3, 3, 3), (5, 3, 4), (10, 3, 5)]
