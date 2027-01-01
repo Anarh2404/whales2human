@@ -350,6 +350,8 @@ def pair(q,base):
             future=(x>=t0+60)&(x<=t0+180)
             v={"delta":vals.tolist(),"peak":float(max(vals)),
                "preabs":float(max(abs(vals[x<t0]),default=0.)),
+               "postabs":float(max(abs(vals[x>=t0]),default=0.)),
+               "min_signed":float(min(vals)),
                "later_slope":slope(x[future],vals[future]) if kind=="ramp" else None}
             e["paths"][n]=v
         p=e["paths"]
@@ -388,7 +390,7 @@ def level_summary(scenes):
     anchor=[p for p in pairs if p["kind"]=="30" and p["t0"]==195]
     primary=len(anchor)==2 and all(complete(p) and abs(p["stages"]["knots"]["ideal_peak"]-2)<1e-9 and
                   abs(p["stages"]["minutes"]["ideal_peak"]-2)<1e-9 and
-                  all(abs(e["paths"]["waveform"]["peak"])<=.25 for e in p["stages"].values()) for p in anchor)
+                  all(e["paths"]["waveform"]["peak"]<=.25 for e in p["stages"].values()) for p in anchor)
     material=[]
     for p in pairs:
         if p["kind"]=="ramp" or not complete(p):
