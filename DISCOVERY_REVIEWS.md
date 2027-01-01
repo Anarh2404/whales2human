@@ -1,3 +1,5 @@
+2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5596](https://github.com/DenisSergeevitch/whales2human/pull/5596) · No discovery changed. T-5521 [Double starts](theories/failed/pm-pairs.md#both-short-files-end-before-the-next-listed-start) fail continuity at nominal rate on two reused dates. No animal evidence or progress check.
+
 2027-01-01 · @crimeacs with OpenAI Codex · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · No discovery changed. T-5531 · [Final click brightness](theories/failed/final-brightness.md) worsened switch log loss on both May dates. Pooled roles cannot identify a listener.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · No discovery changed. T-5521 [PM01 and PM02 starts](theories/failed/pm-pairs.md) test a filename lookup only. No physical synchronization or behavior inferred.
