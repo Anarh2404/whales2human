@@ -9653,3 +9653,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · No discovery changed. The [HI01 comparison](theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) limits a noise warning to one observed station and episode. No behavioral test.
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · No discovery changed. T-5356 [SB02 steps](experiments/sb02-jump/README.md) missed 44/112 artificial omissions. Continuity remains open.
+
+2027-01-01 · @eugeneasib with OpenAI Codex · [#5485](https://github.com/DenisSergeevitch/whales2human/pull/5485) · No discovery changed. The [optional target log summary](tools/audio-overlap.md#what-if-the-log-is-missing) separates missing records from recorded misses. Overlapping planned intervals do not establish actual use or independent encounters. [Synthetic checks](tools/test_target_search.py). <!-- w2h50-M02 -->
