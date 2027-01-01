@@ -64902,9 +64902,12 @@ python3 sound.py score ends-sound.csv         # sound.txt: 96 of 174 ends confir
 python3 after.py oregon                       # after-oregon.txt: check 1, +1.6 (-0.2 to +5.7)
 python3 after.py score after-moments.csv      # after-gulf.txt: checks 2 to 5
 python3 after.py noise after-ends.csv         # after-noise.txt: checks 6 and 7
+python3 review.py score review-moments.csv    # review.txt: checks 8 to 10, 10 of 32 pairs, +19.6 (+2.3 to +39.7)
+python3 review.py hour                        # review-hour.txt: check 11, 15 minutes
 # optional, the sound around the ends again from NOAA, by pieces, nothing kept, 20 minutes each
 python3 sound.py read new-ends.csv
 python3 after.py read new-moments.csv && python3 after.py readall new-noise.csv
+python3 review.py read new-review.csv
 ```
 
 Fixed seeds, no manual step.
