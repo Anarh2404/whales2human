@@ -1,0 +1,98 @@
+# Which gains survive a change of date or a missing class?
+
+T-5069 · @Grigory1606 with OpenAI Codex · [scope](plan-review.md) · [parent](README.md) · [review by Yevgeniy Movsesov](https://github.com/DenisSergeevitch/whales2human/pull/5457#pullrequestreview-6583755009)
+
+These are post hoc checks on the same encounters. We credit Movsesov for identifying the missing optimum, the single-start contribution, the metronome sensitivity and the decimal tie. His independent refit of 38 sets is reported in the review. Here we rechecked all 38 archived case tables and separately ran 51 metronome comparisons. No new discovery or change to the original May decision.
+
+## Correction to entry 2
+
+**Withdraw the interpretation of all four pooled free-intercept gains.** In the March 19 2015 fold, none of 807 training cases has the reference outcome (three clicks). Four of 83 test cases do. Adding c > 0 to all eight other intercepts changes each training loss in nats by log(1 − p₃ + p₃ exp(−c)) < 0 while leaving the slope penalty unchanged. There is no finite optimum. The two fits can approach their limiting training scores with different offsets, so their difference on those four cases can be arbitrary.
+
+[Full precision](support.txt), bits per outcome. Columns give the default and tight fits. “All” leaks test frequencies and is only a diagnostic.
+
+|Intercepts, prior|890 pooled|886 supported|4 unsupported|March 19|
+|---|---:|---:|---:|---:|
+|Free, train|.014664 / .021551|.012598 / .012587|.472411 / 2.007111|.035579 / .109563|
+|Free, all|.001202 / .003854|.013002 / .012973|−2.612620 / −2.016007|−.112889 / −.084175|
+|L2, train|.014238 / .014226|.013528 / .013516|.171463 / .171344|.021752 / .021754|
+
+Adding 80 to the baseline intercepts and 80 ± 83 ln(2)/4 to the cue intercepts gives March scores −0.890437 and +1.109563 without worsening either training fit. The supported-only +0.012587 conditions on the realized class. It does not evaluate the full task. Penalized intercepts define a different estimator. The tight penalized equal-date gain is +0.006503.
+
+## Entry 28 · One start on April 16 2014
+
+At sw106a 10013.6878 s, B's ten clicks fall in 6+ in both tables. A's 23 clicks become 9 + 7 + 7. Both histories and training data can change. For each table take g = log₂(P₂/P₁) for the observed class. The event contribution is g₀₁/N₀₁ − g₁₉/N₁₉. The last columns remove it from scoring and change each denominator, without refitting.
+
+|Mode|S01 minus S19A mean|Event contribution|Other S19A|Other S01|
+|---|---:|---:|---:|---:|
+|Retrospective|.017127|.015867|−.016153|−.014890|
+|Motion|.041665|.021793|−.021702|−.001795|
+|Strict|.014736|.016004|−.013674|−.014944|
+|Output|.065530|.026311|−.037972|.001316|
+
+The event accounts for about 93% of the retrospective difference and .026311 of .031846 from nine changed A starts in output. The archived total .01712690 differs from the review's refit .017125 by about two millionths. The [prefix](superseded.tsv) with 399 S01 rows remains superseded. No causal effect of punctuation follows.
+
+## Rhythm versus the padded uniform metronome
+
+At known B onsets predict the count class. Compare M2 with the same model using equal interval fractions within A and zeros after its end. Both retain length information. B here denotes the summed-clock repair and E the S01-clock repair. Gain in bits per onset, 95% percentile intervals over 10,000 resampled dates with seed 4241. Drop the date before training and testing, refitting all remaining folds.
+
+|Repair, mode|14 dates (N)|95% interval|Without April 12 2016 (N)|
+|---|---:|---:|---:|
+|B motion|.004728 (611)|[−.007528, .017744]|−.019191 (587)|
+|B strict|.002399 (626)|[−.009201, .016324]|−.021391 (602)|
+|B output|.003208 (611)|[−.008792, .015422]|−.021691 (587)|
+|E motion|.004724 (611)|[−.007521, .017682]|−.019134 (587)|
+|E strict|.002386 (626)|[−.009194, .016312]|−.021376 (602)|
+|E output|.003190 (611)|[−.008785, .015216]|−.021679 (587)|
+
+[All 51 comparisons](folds.txt) give repair, mode, omission, N, mean, lower and upper limits. E also turns negative in all modes without March 2 2015, in strict without March 31 2015 and in output without April 16 2014. No stable advantage. B only tests the specified April deletion.
+
+## Entry 14 · Three clocks
+
+S19A line 176 gives 7182.5412 + 1.1673235 = 7183.7085235 s. The binary export gives .708523 and decimal half-even gives .708524. At exact within-tag equality against S01, the stored B motion forecasts yield 581 matches (−.00391549 bits), the exact sums 580 (−.00386457), decimal six places 582 (−.00391765). [Nine affected starts](times.jsonl) include the tie omitted from the earlier eight-row lookup. The original stored-score comparison stands.
+
+## Archive reconciliation
+
+The [ledger](ledger.jsonl) uses [category, relative source label, SHA-256 of source file, derived payload]. Statistics arrays are [count, minimum, mean, maximum]. The source labels identify the original work tree. They are not download locations. Counts overlap across variants.
+
+|Category|Evidence and limits|
+|---|---|
+|01–02|[maxima.py](maxima.py) emits all 999 maxima for each panel. Model ID 120 relative gain .12335897 on 68 pairs and .11184993 on 70. All 999 maxima across 20,000 models meet each threshold (plus-one p = 1). This is a family maximum comparison. For winner ID 2729, 686 and 785 exceedances give .687 and .786. The two archived arrays agree within 9e−16.|
+|03–05|[support.py](support.py) and the correction above. 3,560 case scores grouped by penalty, tight tolerance, date and support, plus weight file digests. Both binary flags precede the date.|
+|06|Four versions of #4236/#4240/#4604. Counts by tag, opening, context, rhythm and weight logs. Original context has 225 changes, 991 gaps, 547 cues and −.01720235 gain.|
+|07|38 case files, 22,394 rows across variants. Ranges and means of observed-class probabilities and gains, checked against [models](models.tsv).|
+|08|13 matched files, 5,725 rows. Gain, donor control and paired difference summaries plus 200 substitution gains per file.|
+|09–10|All 13 nested loss rows and 54 logit contribution rows including scales and weights.|
+|11|Four archived joins grouped by membership and pairing. The retrospective CSV is the obsolete prefix (+.01798339). Use the full calculation above.|
+|12|5,735 date values in 475 study/version/specification groups, verified across three copies. The date omissions in [#5069](https://github.com/DenisSergeevitch/whales2human/pull/5069) already have public p-values.|
+|13|58 timing classifications and clock set comparisons.|
+|14–15|ID 81 calibration and mask diagnostics, IDs 136/137 exclusion and winning-position logs.|
+|16|ID 63 expected 8048/8294/9321. Clicks, both and exact give 8055/8289/9325, 8085/8361/9313 and 8069/8361/9313. Retain the failed assertions and ID 64 cell diagnostics.|
+|17|IDs 109, 119 and 51 directional, selection and calibration output.|
+|18|IDs 26/27 and 31. Pair counts by tag, scalar scores, invariant checks and foreign-history logs. Eligible pairs 374 original, 381 clicks, 382 both and exact.|
+|19|ID 841 interval counts by phase/date, donor diagnostics and 39 recovered output files. Duplicate outputs use digests. For logs over 40 kB only the first and last 12 lines appear. Partial logs do not establish successful replication.|
+|20|ID 2729. All 278 predictions, 463 deletions and 16 score rows. See [review.py](review.py) for refits.|
+|21|2,149 inventory entries by category including 418 code entries. Technical receipts, drafts, repeated files and failure traces are provenance. No additional biological test is inferred.|
+
+## Reproduce
+
+From the repository root, Python 3.12. The first two commands use only the standard library. The third uses NumPy 2.3.5. Expect the clock and event table above, 211 archive records and two ID120 lines ending in 999.
+
+```bash
+p="$PWD/experiments/replay-supplement"
+python3 -IB "$p/events.py"
+python3 -IB "$p/verify.py"
+python3 -IB "$p/maxima.py" "$p"
+```
+
+For refits use SciPy 1.17.0, pandas 2.2.3 and xlrd 2.0.2 with the parent dependencies. Follow [rhythm-repair](../rhythm-repair/README.md) for DATA (including original retag.csv) and FIX, keeping both and all scratch files outside the checkout. Use an absolute DATA path. Set REPLAY to the printed Replay directory. Compare floating output to [support.txt](support.txt) and [folds.txt](folds.txt) subject to solver and platform variation. Free-intercept scores are deliberately unstable.
+
+```bash
+tmp=$(mktemp -d)
+git show df7d0d72aa0d155ad5e4bab115cdb4a3984901b5:experiments/two-back/run.py > "$tmp/run.py"
+python3 -IB "$p/support.py" "$tmp/run.py" "$DATA/retag.csv"
+bash experiments/rhythm-repair/run.sh "$DATA" "$FIX"
+(cd "$REPLAY" && python3 -IB "$p/refit.py")
+python3 -IB "$p/clock.py" "$DATA/retag.csv" "$FIX/rows.csv" "$p/inputs.jsonl" | diff - "$p/times.jsonl"
+```
+
+For provenance only, from the historical archive root use `python3 -IB "$p/archive.py" "$p" | python3 -IB "$p/verify.py" "$p"` and `python3 -IB "$p/extra.py" | diff - "$p/additional.json"`. The latter exports N, summed gain and focal gain for strict and output. These extraction commands require the original archive. The offline checks use the shipped derived extracts. They do not reconstruct every input, model weight or donor assignment. Raw recordings, raw source tables, fitted objects and private working files are excluded. See the [original credit and input links](README.md).
