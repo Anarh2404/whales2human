@@ -85,3 +85,21 @@ def evaluate(x, parity):
               '%.8f %.8f %.8f' % (observed[j], product[j], gap[j]))
     print('equal mean %.8f %.8f %.8f' % (observed.mean(), product.mean(), gap.mean()))
     return gap
+
+
+def interval(x):
+    n = x.shape[1]
+    rng = np.random.default_rng(151009)
+    values = np.zeros(2000)
+    for first in (0, 2):
+        take = rng.integers(0, n, size=(len(values), n))
+        for start in range(0, len(values), 50):
+            s = slice(start, start + 50)
+            values[s] += excess(x[first:first+2, take[s]])[2].sum(axis=0) / 4
+    return np.quantile(values, [.025, .975], method='linear')
+
+
+def decision(x, gap):
+    low, high = interval(x)
+    ok = gap.mean() > .05 and np.all(gap > 0) and low > 0
+    print('bootstrap %.8f %.8f material %s' % (low, high, bool(ok)))
