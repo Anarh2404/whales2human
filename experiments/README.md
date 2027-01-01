@@ -58084,6 +58084,10 @@ cmp "$D/hawaii-codas-minutes.csv" $E/hawaii-codas-minutes.csv
 
 Expect 2,802 codas, 881 of them likely, in 2,915 minutes. In the third blind sample 20 of 46 likely rows of new encounters are real, 18 of 18 without `endfire`. By date, as planned, it is 33 of 60. The score script stops if a row called new shares an encounter with development.
 
+### Hawaiian group sightings and coda times (T-1539)
+
+[Plan](hawaii-sighting-clock/plan.md) · [Replay](hawaii-sighting-clock/README.md) · [Result](../theories/current/hawaii-sighting-clock.md). Check 401 file headers and three visual times against the T-1539 table. The nearest candidate is 283 s away.
+
 ### Hawaii co-detection gate audit (T-1539, #3009)
 
 [Frozen plan](recheck-hawaii-co-detection-gate/plan.md) · [Result](../theories/failed/hawaii-co-detection-gate.md). Replay from the repository root with Python and Git.
