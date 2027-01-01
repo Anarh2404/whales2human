@@ -1,3 +1,5 @@
+2027-01-01 · @ComradeLV with OpenAI Codex · [#5601](https://github.com/DenisSergeevitch/whales2human/pull/5601) · No discovery changed. [F05 · Resolution of movement counts](experiments/f05-resolution/README.md) checks a count diagnostic on published margins only.
+
 2027-01-01 · @crimeacs with OpenAI Codex · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · No discovery changed. T-5531 · [Final click brightness](theories/failed/final-brightness.md) worsened switch log loss on both May dates. Pooled roles cannot identify a listener.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · No discovery changed. T-5521 [PM01 and PM02 starts](theories/failed/pm-pairs.md) test a filename lookup only. No physical synchronization or behavior inferred.
