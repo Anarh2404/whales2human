@@ -63654,6 +63654,19 @@ python3 -I $E/check.py S19A.csv S06 listed  # the same by the second program, al
 
 Expect a gain of +0.0749 without phase and +0.0749 with it from both programs, +0.0658 with finer phases, and PASS for all eight worlds. Each world takes about a minute, the scores less than two. With the listed type names expect +0.1758 and +0.0676 from both programs.
 
+The repaired tables and the number of days. `$D` holds `S19A.csv`, `S06` and the two tables made here:
+
+```sh
+python3 -I experiments/s19a-rows/mend.py "$D/S19A.csv" "$D/clicks.csv" --clicks
+python3 -I experiments/s19a-rows/mend.py "$D/S19A.csv" "$D/both.csv"
+python3 -I $E/mended.py "$D" score                  # 1 minute
+python3 -I $E/mended.py "$D" vocabulary             # half a minute
+python3 -I $E/mended.py "$D" redraw                 # half a minute
+for n in "11 100" "22 60" "44 40"; do for w in phase mem0.1; do python3 -I $E/mended.py "$D" planted $w $n; done; done   # up to 5 minutes each
+```
+
+Expect +0.064 [-0.029, +0.157] without the changed rows, +0.133 [-0.021, +0.287] on `both`, +0.067 with line 3137 as published, and no answer in every row. With rare types pooled over the training days expect +0.058 [-0.044, +0.160] and -0.136 on `sw103` without the changed rows.
+
 ## Neighbour style
 [Finding](../theories/current/neighbour-style.md) · [plan](neighbour-style-plan.md). Needs Python 3.10 or later with NumPy and SciPy, `pacific_coda_data.csv` from
 [S02](../SOURCES.md#s02-pacific-codas) and `figures/figure_4.pdf` from the [arXiv source](https://arxiv.org/e-print/2307.05304v4) of Leitão et al. Run from the repository root with both files in `$D`.
