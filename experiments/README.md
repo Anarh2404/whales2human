@@ -26,6 +26,8 @@
 
 [T-2639 · Cross call clocks](cross-clock/README.md) · [#5442](https://github.com/DenisSergeevitch/whales2human/pull/5442) · Piece clocks recovered 23 starts versus one with continuous time.
 
+[T-5490 · Proposal for two explicit Boolean confirmations before a pilot retry](w2h50-m27/README.md) · [#5490](https://github.com/DenisSergeevitch/whales2human/pull/5490). Only the hypothetical matrix differs (4/16 versus 1/16 allowed, all three differences involve the string "false"). The two actual calls pass Boolean literals and agree under both guards. The patch is unapplied. <!-- w2h50-M27 -->
+
 [T-5278 · Cross A02 pause](cross-pause/README.md) · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · Four +100 µs matches around a 20-minute recorder gap.
 
 [T-4992 · A second channel pair at locked times](joint-rescue/held-result.md) · [#5470](https://github.com/DenisSergeevitch/whales2human/pull/5470) · At 131 alarms each, H missed 15,918 weak views versus 15,916 for B. The sole extra weak hit on an unchanged background at frozen cuts persisted without the target. [Sensitivity check](../experiments/joint-rescue/held-transfer.md). At a K cutoff selected on development backgrounds, check alarms fell from 131 to 102 and weak hits from 84 to 64. Every transferred decision matched E alone on 64,000 synthetic check views, leaving no extra hits for target removal.
@@ -37,6 +39,8 @@
 [T-5278 · PIPAN sample timing](pipan-align/README.md) · [#5278](https://github.com/DenisSergeevitch/whales2human/pull/5278) · [Plan](pipan-align/plan.md) · [Scores](pipan-align/scores.csv)
 
 [T-5436 · Fixed-score return coverage](match-coverage/README.md) · [Plan](match-coverage/plan.md) · [#5436](https://github.com/DenisSergeevitch/whales2human/pull/5436). With the pinned external S01 dialogue CSV, run the two original programs for 598 scores, 593 admissible synthetic inserts, three sign reversals and CHECK OK. The [recorded-onset reproduction](match-coverage/README.md#recorded-onset-reproduction) also uses pinned S19A: one scored and one unresolved target change; fixed gain -.00375730. Both implementations agree. The failed prediction and earlier outputs remain. The [full-history reproduction](match-coverage/README.md#full-history-replay) reuses only S01: run history_replay.py and history_replay_check.py for nine negative all-score/first-target comparisons, 596 common keys and CHECK OK. Common-key selection can change the mean sign.
+
+[T-5496 · One persistent false-positive label stays within the 5% synthetic risk limit](w2h50-m40/README.md) · [#5496](https://github.com/DenisSergeevitch/whales2human/pull/5496). The unchanged simulation yields 2.51373547%, 3.36521695%, 6.21661023%, 10.74348034% and 17.33628604% for k = 0–4, first exceeding 5% at k = 2. <!-- w2h50-M40 -->
 
 [T-5072 · Count versus prior movement](still-rank/README.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · [Plan](still-rank/plan.md) · [Scores](still-rank/result.txt)
 

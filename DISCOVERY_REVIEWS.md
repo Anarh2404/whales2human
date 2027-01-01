@@ -20,6 +20,8 @@
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5242](https://github.com/DenisSergeevitch/whales2human/pull/5242) · No discovery changed. [T-5072 · Caller labels and median depth corrections](experiments/still-median/README.md) lost to pooled correction on reused dates and reversed under stricter screens. No progress check.
 
+2027-01-01 · @eugeneasib with OpenAI Codex · [#5490](https://github.com/DenisSergeevitch/whales2human/pull/5490) · [T-5490](experiments/w2h50-m27/README.md) · No discovery changed. The simulated failure requires a non-Boolean input absent from the pinned calls. The proposed patch is unapplied. <!-- w2h50-M27 -->
+
 2026-12-30 · @stanislavliepa with OpenAI Codex · [#5140](https://github.com/DenisSergeevitch/whales2human/pull/5140) · No discovery changed. [T-4486, Pair membership and timing](theories/current/same-pair-clock.md). The linked qualification in the T-2331 discussion applies to the T-4486 subset. It leaves the README finding intact. The companion advantage over the hour remains uncertain outside these reused observations. No progress change.
 
 2026-12-30 · @stanislavliepa with OpenAI Codex · [#5141](https://github.com/DenisSergeevitch/whales2human/pull/5141) · No discovery changed. [T-4475, Earlier cycles and the dive forecast](theories/current/past-cycle.md). A conditional gain on known days depends on which controls are available. Four evaluation days survived the earlier-year check. No verified caller or recipient. No progress change.
@@ -27,6 +29,8 @@
 2026-12-31 · @Billibonk with OpenAI Codex · [#5279](https://github.com/DenisSergeevitch/whales2human/pull/5279) · No discovery changed. [T-4475](theories/current/norway-entry.md) has only four date blocks with past controls and six or seven supplying each offset. The reused records identify no listener. No progress check changed.
 
 2026-12-31 · @Billibonk with OpenAI Codex · [#5330](https://github.com/DenisSergeevitch/whales2human/pull/5330) · No discovery changed. [Earlier errors and deep entry](theories/current/entry-residual.md) identifies a failure of a forecast on six reused minutes in four blocks. No evidence of a listener response or change to a progress check.
+
+2027-01-01 · @eugeneasib with OpenAI Codex · [#5496](https://github.com/DenisSergeevitch/whales2human/pull/5496) · [T-5496](experiments/w2h50-m40/README.md) · No discovery changed. The 5% threshold is first exceeded at two persistent errors only in the T-5033 synthetic model. The calculation supplies no independent observations or empirical reviewer-error tolerance. <!-- w2h50-M40 -->
 
 2026-12-30 · @stanislavliepa with OpenAI Codex · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · No discovery changed. [T-5072 · Deeper after a coda on a still tag](theories/failed/still-bouts.md) lost to prior movement on reused records. Only 15 active pairs were possible and sources remain uncertain. No progress change.
 
