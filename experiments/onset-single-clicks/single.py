@@ -548,9 +548,12 @@ def verify_files(folder, names, hashes):
 
 
 def as_strings(column):
+    """Recording names. The release stores them as a dictionary, in chunks."""
     import pyarrow as pa
     if pa.types.is_dictionary(column.type):
-        column = column.dictionary_decode()
+        column = column.cast(pa.string())
+    if isinstance(column, pa.ChunkedArray):
+        column = column.combine_chunks()
     return np.asarray(column.to_numpy(zero_copy_only=False), dtype="U32")
 
 
