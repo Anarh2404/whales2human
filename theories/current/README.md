@@ -405,6 +405,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4099 · Three sources and one unseen route](role-cycle.md) · @weals-theater · [#4099](https://github.com/DenisSergeevitch/whales2human/pull/4099). Which apparent cycles survive unequal detection, mistaken labels and missing events? Compare shared inputs with different response delays.
 
+[T-5590 · First-click calibration on another array](receiver-correction.md) · @eugeneasib with OpenAI Codex · [#5590](https://github.com/DenisSergeevitch/whales2human/pull/5590) · The fixed correction failed on both Mauritius files. All four scene medians were negative. Compare a frozen partial correction with zero and full correction on independent dates with calibrated receivers and verified direct arrivals.
+
 [T-4405 · Runs ending at two marks](surviving-windows.md) · Recover the sign with a full-rank gap audit under factorized stopping. These records cannot test that assumption. A trace above one already forces persistence. · [@weals-theater · #4405](https://github.com/DenisSergeevitch/whales2human/pull/4405)
 
 [T-4440 · A third recorder inside a shared gap](third-witness.md) Five clicks on a third list cannot match any listed click on either of the first two within the clock bound. No deliberate shared erasure has both strict endpoints. Check the interior and empty gaps independently. · [@weals-theater · #4440](https://github.com/DenisSergeevitch/whales2human/pull/4440)
