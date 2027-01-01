@@ -1,0 +1,24 @@
+"""Assumption-indexed identification bounds, not sampling intervals."""
+import numpy as np
+
+
+def weights(d):
+    n = d.groupby(['block', 'direction']).t.transform('count').to_numpy()
+    assert d.groupby(['block', 'direction']).ngroups == 14
+    w = 1 / (14 * n)
+    assert np.isclose(w.sum(), 1)
+    return w
+
+
+def endpoints(d):
+    w = weights(d)
+    x, y = d.past.to_numpy(bool), (d.rise.to_numpy() >= 10)
+    effects = []
+    for missing1 in (0, 1):
+        y1 = np.where(x, y, missing1)
+        y0 = np.where(x, 1 - missing1, y)
+        assert np.array_equal(np.where(x, y1, y0), y)
+        effects.append(w @ (y1 - y0))
+    assert np.isclose(effects[1] - effects[0], 1)
+    print('full bounds %.12f %.12f' % tuple(effects))
+    return effects
