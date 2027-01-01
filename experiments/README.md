@@ -447,6 +447,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-4408 · Equal Pacific delays](pacadj/README.md) · @alitsvin · [#4408](https://github.com/DenisSergeevitch/whales2human/pull/4408) · Adding adjacency lowered Brier error by 0.48% on 39 dates.
 
+[T-5580 · What range tells us about bearing](location-bounds/README.md) · [#5580](https://github.com/DenisSergeevitch/whales2human/pull/5580) · For ranges ≥1 km at ±0.5 sample, 18,323 of 19,847 synthetic patterns fit a one-degree span with four receivers versus two patterns with endpoints alone. At exactly 1 km, 4,528 of 4,562 compatible patterns meet the cutoff versus 4,037 for those same patterns with range free.
+
 [T-3632 · Opening pitch and regular search duration](../theories/current/s299r-opening-pitch-search-persistence.md) ([#4938](https://github.com/DenisSergeevitch/whales2human/pull/4938)) · [Plan](s299r-opening-pitch-search-persistence/plan.md). Run `python -I experiments/s299r-opening-pitch-search-persistence/check.py CSV` on the pinned external S299R supplement. Expect `CHECK PASS: INCONCLUSIVE, 2678 primary forecasts`.
 
 

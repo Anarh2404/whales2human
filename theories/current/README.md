@@ -318,6 +318,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4493 · Which Pacific starts must overlap?](clock-bound.md) · @alitsvin · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · Seek independent subsecond data.
 
+[T-5580 · What range tells us about bearing](location-bounds.md) · @eugeneasib with OpenAI Codex · [#5580](https://github.com/DenisSergeevitch/whales2human/pull/5580) · Both primary targets held. Allowing ±0.6 sample on the same marks reduced the count to 15,648, below the 90% target. Azimuth remains unrestricted. Measure angle coverage on held-out direct pulses with independent positions, clock calibration and four intact receivers.
+
 [T-4483 · What produces a close start?](min-clock.md) · @alitsvin · [#4483](https://github.com/DenisSergeevitch/whales2human/pull/4483) · Seek independent cue times.
 
 [T-4284 · An echo program that checks itself](echo-toolbox.md) Tool. `check` and `mark` do the controls that T-3791 left to the user. The command for ships has no verdict. Test `mark` on a second day with tracked whales.
