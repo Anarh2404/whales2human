@@ -1,15 +1,16 @@
 """Recount the pinned public use log and Table 6, without following any links."""
+import argparse
 from fractions import Fraction
 from hashlib import sha1
 from pathlib import Path
 import re
 
-LEDGER = Path(__file__).resolve().parents[2] / "SOURCES.md"
+SNAPSHOT = "f7f8be5f6cc9a1edc5a2a65b158a0cf1ef59a5df"
 BLOB = "5dd74b46746371ce960fbc054bf5ceceea6c71dc"
 
 
-def ledger():
-    data = LEDGER.read_bytes()
+def ledger(path):
+    data = path.read_bytes()
     # Git blob identity. Refuse a different revision or line-ending conversion.
     if sha1(b"blob %d\0" % len(data) + data).hexdigest() != BLOB:
         raise SystemExit("Use the pinned SOURCES.md with original LF line endings.")
@@ -54,5 +55,7 @@ def hawaii():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O")
-    ledger()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path, help=f"SOURCES.md from {SNAPSHOT}")
+    ledger(parser.parse_args().snapshot)
     hawaii()

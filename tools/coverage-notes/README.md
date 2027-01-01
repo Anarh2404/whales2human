@@ -1,6 +1,6 @@
 # How many new paired encounters could support a listener test?
 
-29 December 2026 · @eugeneasib with OpenAI Codex · [Data coordination thread](https://github.com/DenisSergeevitch/whales2human/issues/1062) · Contributor's working note and optional offline checks
+29 December 2026, checked 1 January 2027 · [T-5556](https://github.com/DenisSergeevitch/whales2human/pull/5556) · @eugeneasib with OpenAI Codex · [Data coordination thread](https://github.com/DenisSergeevitch/whales2human/issues/1062) · Contributor's working note and optional offline checks
 
 **The first useful number is how many independent encounters survive matching before anybody looks at the response.** If the holder cannot share a number, confirmation that the required channels overlap would already narrow the search. No contact, release, access or reservation is implied by these notes.
 
@@ -28,14 +28,42 @@ The [WhaleSonic documentation](https://www.research-collection.ethz.ch/server/ap
 
 ## Reproduce the checks
 
-This contributor branch is based on the ledger revision used above. Run inside this folder with Python 3.12 and no added dependencies.
+[The original note](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8179905259)
+used a fixed snapshot. The current ledger already includes later work.
+Use a repository with the snapshot in its history or obtain the exact
+[earlier ledger](https://github.com/DenisSergeevitch/whales2human/blob/f7f8be5f6cc9a1edc5a2a65b158a0cf1ef59a5df/SOURCES.md)
+separately. Never replace the live ledger. Run inside this directory
+with Python 3.12 and the standard library.
 
 ```sh
-python3 -I -B audit.py
+work=$(mktemp -d)
+git show f7f8be5f6cc9a1edc5a2a65b158a0cf1ef59a5df:SOURCES.md > "$work/snapshot.md"
+python3 -I -B audit.py "$work/snapshot.md"
 python3 -I -B test_custodian.py
-python3 -I -B custodian.py flow_example.json new-flow-draft.json
+python3 -I -B custodian.py flow_example.json "$work/flow.json"
+diff -u flow_expected.json "$work/flow.json"
+python3 -I -B custodian.py example.json "$work/all.json"
+diff -u expected.json "$work/all.json"
 ```
 
-The ledger and published row are used only by the first command. The other two work with invented numbers. Expect 26 tests to pass. The [feasibility example](flow_expected.json) retains 200 of 360 artificial candidate triples across 16 groups. The [guide](GUIDE.md) describes the optional joint detection, calibration and scoring modes. P3, P4 and P5 are local schema names.
+The ledger and published row are used only by the first command. The 30 regression tests and both examples work with invented numbers. Both diffs should be empty. The [feasibility example](flow_expected.json) retains 200 of 360 artificial candidate triples across 16 groups. The [guide](GUIDE.md) describes the optional joint detection, calibration and scoring modes. P3, P4 and P5 are local schema names.
 
 This is an optional prototype for **already prepared, approved aggregates**. It cannot determine whether records are independent, perform signal detection, establish causality or guarantee anonymity. No network access or automatic release. Small slices can be omitted. An omission is not a zero. Keep actual inputs and outputs local. Only a separate, explicitly public summary approved by the holder belongs in the discussion.
+
+
+## Scope and credit
+
+[Jacobs et al.](../../SOURCES.md#s06-depth-and-posture) and
+[Assayag et al.](../../SOURCES.md#s19a-retagged-deployment) are counted by
+explicit ledger links, with one vote per PR. No encounter count follows
+from this citation audit. [WhaleSonic](../../SOURCES.md#s09-whalesonic)
+motivates grouping by emission. The [HRC EAR report](../../SOURCES.md#s5556h)
+used for the denominator example had SHA-256
+`5a514bdefccd252d502293e9a0d3314d4db0cb423744f4ffd6b6a77552432348`.
+Only the four published counts enter the arithmetic. No recordings,
+individual annotations, private correspondence or real group records
+are included. The [paired inventory](../../theories/current/paired-data.md)
+and [#5533](https://github.com/DenisSergeevitch/whales2human/pull/5533)
+address the earlier question of simultaneous coverage. Here a holder
+summarizes losses after that check. These are different protocols and
+the example's time limits do not qualify a window for #5529.

@@ -2,6 +2,7 @@
 Uses only Python's standard library. See GUIDE.md for scientific assumptions.
 """
 import argparse
+from decimal import Decimal
 import json
 import math
 import os
@@ -15,6 +16,7 @@ REPS = 5000
 SEED = 29122026
 MIN_CELL = 5
 MIN_GROUPS = 10
+SCORE_TOL = 1e-12  # per-window squared loss, well below displayed precision
 MAX_N = 10_000_000
 MAX_ROWS = 10000
 MAX_BYTES = 16_000_000
@@ -229,13 +231,23 @@ def p5(block):
             need(type(x) in (float,int) and 0 <= x <= lim and math.isfinite(x))
         need(0 <= sums[1] - sums[2] <= t + 1e-10)
         cells.extend([z,k-z,y-z,t-(y-z)])
-        for x, bound in zip(sums, (n,n,k,k)):
-            cells.extend([x>0,x<bound])
-        cells.extend([sums[1]>sums[2],sums[1]-sums[2]<t,
-                      sums[0]!=sums[1],sums[2]!=sums[3]])
+        # Check both literal and material support. Four rounding differences
+        # must not turn a single changed group into five contributors.
+        # Compare the derived quiet complement in decimal to avoid creating
+        # a fictitious rare cell, for example when 8.2 - 0.2 should be 8.
+        quiet = Decimal(str(sums[1])) - Decimal(str(sums[2]))
+        for x, bound in zip([*sums, quiet], (n,n,k,k,t)):
+            cells.extend([x>0, x<bound, x>SCORE_TOL*bound, bound-x>SCORE_TOL*bound])
+        changed_all = abs(sums[0]-sums[1]) > SCORE_TOL*n
+        changed_sound = abs(sums[2]-sums[3]) > SCORE_TOL*k
+        cells.extend([sums[0]!=sums[1], sums[2]!=sums[3],
+                      changed_all, changed_sound])
         protected_cells.append(cells)
         if t:
-            scores.append([x/lim for x,lim in zip(sums, (n,n,k,k))])
+            # Keep M1 fixed in both contrasts. Treat numerical ties as ties
+            # in both the group averages and the paired bootstrap.
+            scores.append([(sums[0] if changed_all else sums[1])/n, sums[1]/n,
+                           sums[2]/k, (sums[3] if changed_sound else sums[2])/k])
     if not protected(protected_cells) or (not flow_only and len(scores)<MIN_GROUPS):
         return None
     counts = dict(zip(fields, colsum(rows)))

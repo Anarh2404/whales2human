@@ -268,6 +268,44 @@ class FailClosed(unittest.TestCase):
             r["sse_0_all"]=r["sse_1_all"]
         self.assertFalse(c.report(d)["studies"])
 
+    def test_rounding_cannot_supply_extra_changed_groups(self):
+        for field,ref in [("sse_0_all","sse_1_all"),("sse_2_sound","sse_1_sound")]:
+            d=only("P5")
+            rows=d["studies"][0]["groups"]
+            original=copy.deepcopy(rows)
+            for i,r in enumerate(rows[1:],1):
+                r[field]=math.nextafter(r[ref],math.inf) if i<=4 else r[ref]
+            self.assertFalse(c.report(d)["studies"])
+            rows[1:5]=original[1:5]
+            self.assertTrue(c.report(d)["studies"])
+
+    def test_decimal_quiet_complement(self):
+        d=only("P5")
+        rows=d["studies"][0]["groups"]
+        for r in rows:
+            r["sse_1_sound"]=0.2
+            r["sse_1_all"]=r["retained"]+0.2
+        self.assertTrue(c.report(d)["studies"])
+        rows[0]["sse_1_all"]-=0.5
+        self.assertFalse(c.report(d)["studies"])
+
+    def test_numerical_ties_have_no_bootstrap_gain(self):
+        d=only("P5")
+        for r in d["studies"][0]["groups"]:
+            r["sse_0_all"]=math.nextafter(r["sse_1_all"],math.inf)
+            r["sse_2_sound"]=math.nextafter(r["sse_1_sound"],0.0)
+        for result in vals(d)["brier"].values():
+            self.assertEqual(result["gain"],0.0)
+            self.assertEqual(result["base"],result["extended"])
+            self.assertIsNone(result["descriptive_interval_95"])
+
+    def test_quiet_support_cannot_be_padded_with_tiny_complements(self):
+        d=only("P5")
+        for i,r in enumerate(d["studies"][0]["groups"]):
+            r["sse_1_sound"]=0.2
+            r["sse_1_all"]=r["retained"]+0.2-(0.5 if i==0 else 1e-13)
+        self.assertFalse(c.report(d)["studies"])
+
     def test_cli_rejects_bad_json_and_silent_private_input(self):
         with tempfile.TemporaryDirectory() as td:
             a,b=Path(td)/"test",Path(td)/"draft"
