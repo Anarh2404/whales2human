@@ -70,3 +70,11 @@ def primary(d):
         x, y, _ = display('omit-%d' % i, d[d.block != i])
         ok &= x > 0 and y > 0
     print('forecast', 'PASS' if ok else 'FAIL')
+
+
+def pairs(data):
+    for i in range(3):
+        for j in range(3):
+            display('pair-%d%d' % (i, j), select(data, i, j))
+    d = select(data)
+    display('drop-repaired', d[~d.block.isin([4, 5])])
