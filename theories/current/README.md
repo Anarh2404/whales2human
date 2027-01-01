@@ -2,6 +2,8 @@
 
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
+[Does a change of type follow the other voice or the caller's own run?](coherent-dialogues.md) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) follow-up. At fixed cues and histories only eight answer slots can move the score. Test switches on new encounters.
+
 [Can two unused WAV columns supply an independent path?](spare-columns.md) · Times align at shifted offsets. A delay test fails.
 
 [After a leftover Gulf mark that a person takes for a call](gulf-leftover-call.md) · [#5560](https://github.com/DenisSergeevitch/whales2human/pull/5560) · Agent look left 17 scored encounters; floor missed; a person look is still open.

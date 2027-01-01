@@ -191,4 +191,4 @@ def panels(dialogues, catalogue, retag):
           len(rows) - len(direct), sum(c.bout is None for c in calls))
     print('adjacent, primary, either-secondary excluded, screened:',
           len(initial), len(primary), len(single), len(clean))
-    return calls, primary, single, clean
+    return calls, primary, single, clean, bad

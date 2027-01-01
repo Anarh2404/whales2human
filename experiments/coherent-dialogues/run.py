@@ -12,6 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from events import TYPES, panels
 from recount import recount
 from strings import challenge
+from paths import check_paths
+
+BLOCKS = ('061', '078', '085', '090+091', '097+100', '106', '114', '115', '119', '133+134')
 
 
 def multiplicity(counts):
@@ -55,7 +58,7 @@ def power(cells):
     return prod(n ** n for n in cells if n > 1)
 
 
-def exact(groups, locked, observed):
+def exact(groups, locked, observed, report_max=False):
     full = mass = 1
     fixed = []
     variable = []
@@ -81,7 +84,13 @@ def exact(groups, locked, observed):
     threshold = power(observed)
     support = distribution.total()
     assert mass % support == 0
-    numerator = sum(w for t, w in distribution.items() if power(t) >= threshold) * (mass // support)
+    scores = Counter()
+    for cells, count in distribution.items():
+        scores[power(cells)] += count
+    numerator = sum(w for s, w in scores.items() if s >= threshold) * (mass // support)
+    if report_max:
+        print('  post-score: distinct information values, mass at maximum, observed maximal:',
+              len(scores), scores[max(scores)] * (mass // support), threshold == max(scores))
     matches = Counter()
     for cells, w in distribution.items():
         matches[sum(cells[::5])] += w
@@ -90,16 +99,15 @@ def exact(groups, locked, observed):
     return (numerator, mass, len(distribution), full), ids, (min(matches), mean, max(matches))
 
 
-def witness(groups, pairs, locked):
+def witness(groups, pairs, locked, role):
     for group in groups:
         if not varies(group):
             continue
         for x, y in product(group, repeat=2):
             if x.b.line in locked and x.b.kind != y.b.kind and x.a.kind != y.a.kind:
-                z = next(p for p in pairs if x.b in (p.a, p.h))
-                context = 'A' if x.b == z.a else 'H'
+                z = next(p for p in pairs if x.b == (p.a if role == 'A' else p.h))
                 print(f'Swap B lines {x.b.line} and {y.b.line}: {x.b.line} changes from '
-                      f'{TYPES[x.b.kind]} to {TYPES[y.b.kind]} but is fixed as {context} for {z.b.line}.')
+                      f'{TYPES[x.b.kind]} to {TYPES[y.b.kind]} but is fixed as {role} for {z.b.line}.')
                 return
 
 
@@ -125,7 +133,7 @@ def audit(pairs, name, *, details=True):
     for key, locked in [('free', set()), ('A', a), ('H', h), ('both', a | h)]:
         if not details and key in ('A', 'H'):
             continue
-        result, ids, (lo, avg, hi) = exact(groups, locked, observed)
+        result, ids, (lo, avg, hi) = exact(groups, locked, observed, name == 'primary' and key == 'both')
         top, total, tables, full = result
         if name == 'primary' and key == 'free' and (top, total, tables) != (4405440, 89413632, 140):
             raise ArithmeticError(f'Parent exact distribution not recovered: {result}')
@@ -133,7 +141,8 @@ def audit(pairs, name, *, details=True):
         if details:
             print(f'{key:4} {len(ids):3} {tables:4} {top}/{total} {top/total:.8f} {full} [{lo} {avg:.5f} {hi}]')
         if name == 'primary' and key == 'both':
-            witness(groups, pairs, locked)
+            witness(groups, pairs, h, 'H')
+            witness(groups, pairs, a, 'A')
             for day in sorted({p.b.day for p in pairs}):
                 calls = {p.b.line for p in pairs if p.b.day == day}
                 print('day, pairs, variable before/after:', day, len(calls), len(calls & active), len(calls & ids))
@@ -149,15 +158,16 @@ def main():
     for key in ('dialogues', 'catalogue', 'retag'):
         parser.add_argument(key, type=Path)
     args = parser.parse_args()
-    calls, primary, single, clean = panels(args.dialogues, args.catalogue, args.retag)
-    audit(primary, 'primary')
-    audit(single, 'either secondary excluded')
-    audit(clean, 'screened')
+    calls, primary, single, clean, bad = panels(args.dialogues, args.catalogue, args.retag)
+    samples = [('primary', primary), ('either secondary excluded', single), ('screened', clean)]
+    for name, pairs in samples:
+        audit(pairs, name)
     print('\nOmit block, remaining pairs, free and both tails (tables)')
-    for block in ('061', '078', '085', '090+091', '097+100', '106', '114', '115', '119', '133+134'):
+    for block in BLOCKS:
         days = block.split('+')
         audit([p for p in primary if p.b.day not in days], block, details=False)
-    challenge(calls, primary)
+    support = challenge(calls, primary)
+    check_paths(calls, samples, bad, BLOCKS, support)
 
 
 if __name__ == '__main__':

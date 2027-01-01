@@ -153,7 +153,10 @@ def challenge(calls, pairs):
     for preserve, name in ((True, 'First type + transitions'), (False, 'Within-string shuffle')):
         support, varying, labels = _sample(strings, preserve)
         affected, mi, matches = _scores(pairs, labels)
+        if preserve:
+            path_count = support
         print(f"{name}: {support} distinct orderings; possible variation in "
               f"{varying} strings, {len(labels)} rows, {affected}/{len(pairs)} A-B pairs")
         _report('MI (nats)', mi, 1e-12)
         _report('Matches', matches, 0)
+    return path_count
