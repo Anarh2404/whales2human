@@ -157,14 +157,14 @@
    confirmed lines only, new: 12 days of 5 recorders; steepness +0.43, chance 0.14857; height -0.13, chance 0.67495; wind -0.43
 
 5 THE TWO NUMBERS of the ground, no vote
-   American Samoa, lines of version 1: 5 whales that can be used
-   Blake Plateau, lines of version 1: 14 whales that can be used
-   Onslow Bay, lines of version 1: 0 whales that can be used
-   Point Sur, lines of version 1: 13 whales that can be used
-   American Samoa, lines of the newest version: 6 whales that can be used
-   Blake Plateau, lines of the newest version: 5 whales that can be used
-   Onslow Bay, lines of the newest version: 2 whales that can be used
-   Point Sur, lines of the newest version: 13 whales that can be used
+   American Samoa, lines of version 1: 5 whales followed, 3 can be used
+   Blake Plateau, lines of version 1: 14 whales followed, 3 can be used
+   Onslow Bay, lines of version 1: 0 whales followed, 0 can be used
+   Point Sur, lines of version 1: 13 whales followed, 8 can be used
+   American Samoa, lines of the newest version: 6 whales followed, 2 can be used
+   Blake Plateau, lines of the newest version: 5 whales followed, 0 can be used
+   Onslow Bay, lines of the newest version: 2 whales followed, 1 can be used
+   Point Sur, lines of the newest version: 13 whales followed, 8 can be used
 
 VERDICTS
 1 find: yes {'more': True, 'half confirmed': True, 'few when shaken': True, 'more at equal reliability': True}

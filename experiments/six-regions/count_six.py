@@ -65,7 +65,7 @@ def main(lst, folder):
     print("\n5 THE TWO NUMBERS of the ground, no vote")
     for k in ("first", "new"):
         R = [r for r in c.table(F / f"ground-{k}.csv")]
-        for g in regions: o = [r for r in R if r.get("file", r.get("recording", "")).removesuffix(".npz") in G[g, "whales"]]; print(f"   {g}, lines of {'version 1' if k == 'first' else 'the newest version'}: {len(o)} whales that can be used")
+        for g in regions: o = [r for r in R if r.get("file", r.get("recording", "")).removesuffix(".npz") in G[g, "whales"]]; print(f"   {g}, lines of {'version 1' if k == 'first' else 'the newest version'}: {len(o)} whales followed, {sum(not r['no'] for r in o)} can be used")
     print("\nVERDICTS"); print("1 find:", "yes" if all(V["1 find"]) else "no", dict(zip(("more", "half confirmed", "few when shaken", "more at equal reliability"), V["1 find"]))); print("2 take out:", V["2 take out"]); print("4 waves:", V["4 waves"]); [print(f"   {g}: find {word(W[g])}, take out {X[g]}") for g in regions]
 
 
