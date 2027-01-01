@@ -25,7 +25,7 @@ A claim that one whale's clicks change another's pace has to beat the pace they 
 
 1 is the same pace, 0 that of strangers. All three planned rows say yes. All 16 deployments are above zero in R, 11 of them surely.
 
-**False trains hide the likeness.** In a crowded recording a program can string clicks of several whales into a steady train. We moved every click by up to 3 s at random and looked at how good the best chance train was. The trains that are not clearly better are alike by only +0.05, and no more than on other days. Without them R comes back close to the published size. F does too, but that was tried after the score.
+**False trains hide the likeness.** In a crowded recording a program can string clicks of several whales into a steady train. We moved every click by up to 3 s at random and looked at how good the best chance train was. The trains that are not clearly better are alike by only +0.05, and not surely more than on other days (+0.03, -0.01 to 0.06). Without them R comes back close to the published size. F does too, but that was tried after the score.
 
 **F is weak with all trains.** At station 19 the earlier pace makes the forecast worse (-1.9%), and without station 5 the saving is 0.7%.
 
