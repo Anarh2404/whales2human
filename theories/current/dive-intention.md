@@ -47,6 +47,11 @@ of 12 reference sequences survived intact under that rule. Neither
 file pair passed the timing check against the click-depth list. Seek
 paired sound with continuous pressure, pitch and verified clocks.
 
+[Checking all 27 S06 records](../../experiments/t01-onset/bundle.md)
+identified a partial case on 2 March 2015. The 061b clips project onto
+both movement tracks for 84 candidate prefixes. No 061c recording
+could verify the arrivals. Stereo channels belong to one recorder.
+
 A [20-minute stay check](calf-stay.md) found the potential recipients
 already 589 and 890 m deep in both cases where tempo beat their speed.
 The 12 outcomes also matched a forecast from prior depth and speed.

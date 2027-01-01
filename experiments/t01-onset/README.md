@@ -29,6 +29,12 @@ be placed on the depth clock. For the original dates the updated
 is 168 possible comparisons under generous assumptions, 117 without
 19 March. There are still zero observed comparisons.
 
+**[Complete-record search](bundle.md).** We checked all 27 S06
+movement files. The closest new alignment is 2 March 2015. Of 140
+prefixes supported by audio on 061b, 84 project onto motion histories
+on both tags. No 061c waveform was available to check the arrival.
+The original results reproduced. No additional date qualified.
+
 ## What was being predicted?
 
 At the fifth click on tag B, does the first-to-fifth interval on A
