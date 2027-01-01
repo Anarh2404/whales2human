@@ -2,6 +2,7 @@
 
 python3 -I mended.py DATA score > results/mended.txt           # every table and naming, 1 minute
 python3 -I mended.py DATA redraw > results/redraw.txt          # days needed, from the real gains of the 11 days
+python3 -I mended.py DATA vocabulary > results/vocabulary.txt  # rare kinds pooled without the day that is forecast
 python3 -I mended.py DATA planted WORLD DAYS RUNS              # days needed, planted answers. WORLD: phase or mem0.1
 
 DATA holds S19A.csv (the published table), clicks.csv and both.csv (made by ../s19a-rows/mend.py) and the folder S06.
@@ -126,13 +127,39 @@ def costs(table):
     print(f"\n{table}, sw103, bits by coda: " + " ".join(f"{rows[j]['line']}:{rows[j]['kind']} {u:.1f}/{v:.1f}" for j, u, v in zip(lay.tgt[lay.day == i], *both)))
 
 
+def trained(rows, lay, state):
+    """Gains when the rare kinds are pooled without the day that is forecast: a kind stays if it has ten codas on the other days."""
+    out = []
+    for i, e in enumerate(lay.days):
+        c = Counter(r["kind"] for r in rows if r["day"] != e)
+        k = [r["kind"] if c[r["kind"]] >= 10 else "other" for r in rows]
+        code = np.unique(k, return_inverse=True)[1]
+        out.append([S.gain(S.losses(lay, code, state, u))[1][i] for u in (False, True)])
+    out = np.array(out)                                 # day, phase unknown or known, last coda only or with older codas
+    return out[:, 0, 0] - out[:, 0, 1], out[:, 1, 0] - out[:, 1, 1]
+
+
+def vocabulary():
+    for table in ("published", "without the changed rows", "clicks", "both", "both but line 3137"):
+        rows, d, lay, names, state, _ = setup(table)
+        code, kinds = S.encode(rows)
+        old = S.gain(S.losses(lay, code, state, True))[0]
+        g0, g1 = trained(rows, lay, state)
+        c = Counter(r["kind"] for r in rows)
+        f = lambda g: "%+.3f [%+.3f, %+.3f]" % S.interval(g)
+        print(f"{table}: 9R {c['9R']} codas, {sum(r['kind'] == '9R' and r['day'] == 'sw103' for r in rows)} of them on sw103")
+        print(f"  rare kinds pooled over all days: phase known {f(old)}")
+        print(f"  rare kinds pooled over the training days: phase unknown {f(g0)}, phase known {f(g1)}, {(g1 > 0).sum()}/{len(g1)} days; the rule of the plan: {S.verdict(g0, g1)}")
+        print("  phase known, by day, all days/training days:", " ".join(f"{e} {x:+.3f}/{y:+.3f}" for e, x, y in zip(lay.days, old, g1)))
+
+
 def redraw():
     """Gains of the real days, moved to a chosen true mean and drawn again with replacement, 20,000 studies each."""
     rng = np.random.default_rng(1)
-    for table in ("published", "without the changed rows", "both", "both but line 3137"):
+    for table, own in (("published", 0), ("without the changed rows", 0), ("both", 0), ("both but line 3137", 0), ("without the changed rows", 1), ("both", 1)):
         rows, d, lay, names, state, _ = setup(table)
-        g = S.gain(S.losses(lay, S.encode(rows)[0], state, True))[0]
-        print(f"{table}: gain with the phase known {g.mean():+.3f}, spread between days {g.std(ddof=1):.3f}")
+        g = trained(rows, lay, state)[1] if own else S.gain(S.losses(lay, S.encode(rows)[0], state, True))[0]
+        print(f"{table}{', rare kinds pooled over the training days' if own else ''}: gain with the phase known {g.mean():+.3f}, spread between days {g.std(ddof=1):.3f}")
         for true in (0., .05, .07, .1, .13):
             line = []
             for n in (11, 16, 22, 33, 44, 66, 88, 132, 200):
@@ -174,6 +201,8 @@ def planted(world, n, runs):
 if __name__ == "__main__":
     if sys.argv[2] == "redraw":
         redraw()
+    elif sys.argv[2] == "vocabulary":
+        vocabulary()
     elif sys.argv[2] == "planted":
         planted(sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
     else:
