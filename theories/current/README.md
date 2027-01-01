@@ -371,6 +371,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4231 · Calf listener after a companion coda](calf-listener-depth.md) · @a-sido · [#4231](https://github.com/DenisSergeevitch/whales2human/pull/4231). Zero cues scored on 12 May 2016 because the match step removed every cue during joint wear. Three windows qualify without that step, too few to ask. Seek new synchronized pairs.
 
+[T-5588 · Fifth-click probabilities across periods](fifth-risk.md) · @eugeneasib with OpenAI Codex · [#5588](https://github.com/DenisSergeevitch/whales2human/pull/5588) · The fixed probability forecast failed across periods. The older gain is inconclusive. Test fixed probabilities on new dated encounters with blinded boundaries and independently assigned sources.
+
 [T-4103 · Can two close clicks come from one source?](ray-direction.md) · @weals-theater · [#4103](https://github.com/DenisSergeevitch/whales2human/pull/4103). Which apparent exchanges can a single source and missed paths explain at all four buoys?
 [T-4120 · Selection among constructed mergers](selective-merges.md) · @weals-theater · [#4120](https://github.com/DenisSergeevitch/whales2human/pull/4120). Which marked sevens come from a single source? Check complete lengths before comparing repeated endings.
 
