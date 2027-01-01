@@ -38,3 +38,39 @@ def inputs(folder):
     events, _ = archive(folder / ARCHIVE, all_years=True)
     assert (len(a), len(b), len(events)) == (26165, 17710, 53567)
     return a, b, events[events.label == 'BUZZ']
+
+
+def millis(v):
+    x = np.asarray(v, float)
+    assert np.isfinite(x).all()
+    return np.rint(x * 1000).astype(np.int64)
+
+
+class Track:
+    def __init__(self, ticks, depth, quality, starts):
+        self.t, self.z, self.valid = ticks, depth, quality & np.isfinite(depth)
+        self.starts = np.sort(starts)
+        assert np.all(np.diff(ticks) >= M)
+
+    def buzz(self, ticks):
+        return (np.searchsorted(self.starts, ticks + M) > np.searchsorted(self.starts, ticks))
+
+
+def read(folder):
+    a, b, events = inputs(folder)
+    tracks = {}
+    for block in BLOCK:
+        for name in block:
+            data = b if name.startswith('sw19') else a
+            g = data[data.tag == name].sort_values('utc')
+            e = events[events.Deploy == name]
+            flag = g.flag.to_numpy(float)
+            track = Track(millis(g.utc), g.depth_first.to_numpy(float),
+                          np.asarray(g.ok, bool) & np.isfinite(flag), millis(e.GMTtime))
+            diff = (track.buzz(track.t) != (flag > 0)) & np.isfinite(flag)
+            assert not flag[diff].any()
+            assert diff.sum() == {'sw19_244a': 140, 'sw19_255b': 117}.get(name, 0)
+            tracks[name] = track
+            print(name, 'bins / valid / repaired / valid repairs', len(g), track.valid.sum(),
+                  diff.sum(), (diff & track.valid).sum())
+    return tracks
