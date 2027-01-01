@@ -3,6 +3,7 @@
     score.py test
     score.py count S19A.csv S06_DIR S06_MORE_DIR CLALL.txt GULF_PACE_DIR     who qualifies, no result
     score.py score S19A.csv S06_DIR S06_MORE_DIR CLALL.txt GULF_PACE_DIR
+    score.py after S19A.csv S06_DIR S06_MORE_DIR CLALL.txt GULF_PACE_DIR     parts of three measures, added after the score
 
 NumPy and SciPy. S19A, S06 and S429C are described in SOURCES.md. GULF_PACE_DIR is experiments/gulf-pace of this repository.
 """
@@ -38,6 +39,7 @@ def calls(path):
                 gaps = np.array([float(e or 0) for e in x[c["ICI1"]:c["ICI1"] + 40]])
                 T[tag].append(dict(t=t, end=t + float(x[c["Duration"]]), length=float(x[c["Duration"]]), own=x[c["Focal"]], whale=x[c["Whale"]], n=int(float(x[c["nClicks"]])), type=x[c["guy_coda_type"]],
                                    gaps=gaps, clicks=t + np.r_[0, np.cumsum(gaps[gaps > 0])]))
+    double = []
     for a in T:
         for b in T:
             if a < b and a[:-1] == b[:-1]:
@@ -47,9 +49,9 @@ def calls(path):
                     o = np.array([d for *_, d in m])
                     best = max(o, key=lambda d: (np.abs(o - d) < 3).sum())
                     if (np.abs(o - best) < 3).sum() >= 3:
-                        for x, y, d in m:
-                            if abs(d - best) < 3:
-                                x["own"] = y["own"] = ""
+                        double += [z for x, y, d in m if abs(d - best) < 3 for z in (x, y)]
+    for x in double:                                                           # after all pairs of tags, so that a day with three tags is read as in way-down
+        x["own"] = ""
     return {k: sorted(v, key=lambda x: x["t"]) for k, v in T.items()}
 
 
@@ -119,12 +121,12 @@ def repair(A, col=1):
     return num / den if den else np.nan
 
 
-def gas_cases(T, Z):
+def gas_cases(T, Z, keep=lambda x: True):
     out = collections.defaultdict(list)
     for tag, C in T.items():
         if tag in Z:
             fs, z = Z[tag]
-            R = np.array([[np.log2(1 + max(z[int(x["t"] * fs)], 0) / 10), x["n"], x["length"]] for x in C if x["own"] == "1.0" and int(x["t"] * fs) < len(z)])
+            R = np.array([[np.log2(1 + max(z[int(x["t"] * fs)], 0) / 10), x["n"], x["length"]] for x in C if x["own"] == "1.0" and int(x["t"] * fs) < len(z) and keep(x)])
             if len(R):
                 out[tag[:3]] += list(R - R.mean(0))
     return out
@@ -238,12 +240,12 @@ def memory(A):
     return A[:, 0].mean() - 1
 
 
-def verdict(name, cases, stat, plus, minus, enough, rng, note=""):
+def verdict(name, cases, stat, plus, minus, enough, rng, vote=True, only=None):
     days = sorted(d for d in cases if len(cases[d]))
     A = {d: np.array(cases[d], float) for d in days}
     n = sum(len(A[d]) for d in days)
     if not enough(n, len(days)):
-        return print(f"{name}: no verdict, too few: {n} cases on {len(days)} days {note}")
+        return print(f"{name}: no verdict, too few: {n} cases on {len(days)} days")
     value = stat(np.concatenate([A[d] for d in days]))
     boot = np.array([stat(np.concatenate([A[days[i]] for i in rng.integers(0, len(days), len(days))])) for _ in range(DRAWS)])
     boot = boot[np.isfinite(boot)]
@@ -252,8 +254,43 @@ def verdict(name, cases, stat, plus, minus, enough, rng, note=""):
     without = stat(np.concatenate([A[d] for d in days if d != heavy]))
     side = plus if value > 0 else minus
     word = f"DECIDED, {side}" if (slo > 0 or shi < 0) and without * value > 0 else f"lead, {side}" if lo > 0 or hi < 0 else "undecided"
-    print(f"{name}: {value:+.3f} ({lo:+.3f} to {hi:+.3f}; strict {slo:+.3f} to {shi:+.3f}), {n} cases, {len(days)} days, without the heaviest day ({heavy}, {len(A[heavy])}) {without:+.3f}: {word} {note}")
+    if only and word != "undecided" and side != only:
+        word = f'no vote, this line speaks only for "{only}"'                 # plan, pair 5: each line votes for one reading
+    print(f"{name}: {value:+.3f} ({lo:+.3f} to {hi:+.3f}; strict {slo:+.3f} to {shi:+.3f}), {n} cases, {len(days)} days, without the heaviest day ({heavy}, {len(A[heavy])}) {without:+.3f}" + (f": {word}" if vote else ""))
     return value, lo, hi, slo, shi, without
+
+
+def after(K, T, Z):
+    """Added on 2 January 2027, after the score. The parts of three measures, without a vote"""
+    g = np.array([r[0] for v in K[0].values() for r in v])
+    rate = lambda a, b: -np.log(1 - ((g >= a) & (g < b)).sum() / (g >= a).sum()) / (b - a)
+    print("1 chance per second that the wearer's next call starts, by seconds since the start of its last one:", ", ".join(f"{a} to {b} s {rate(a, b):.3f}" for a, b in ((1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 8), (8, 10))), f"; no call within 10 s after {(g >= 10).mean():.0%} of {len(g)} calls")
+    print(f"1 the measure of the plan with the spans moved, 4 to 6 s over 2 to 4 s: {np.log(rate(4, 6) / rate(2, 4)):+.2f}")
+    print(f"1 the measure of the plan without the last call of each tag, which the program kept as a call with no next one: {kinetics(g[np.isfinite(g)][:, None]):+.3f}, {int(np.isfinite(g).sum())} calls")
+    R = np.array([r for v in K[1].values() for r in v], float)
+    print(f"2 calls again within 10 s: after an overlap {R[R[:, 0] == 1, 1].mean():.0%} of {int((R[:, 0] == 1).sum())}, after a clean answer {R[R[:, 0] == 0, 1].mean():.0%} of {int((R[:, 0] == 0).sum())}, before the sorting by its own earlier calls")
+    P = np.array([r for v in K[4].values() for r in v], float)
+    for screen in (1, 0):
+        Q = P[P[:, 0] >= screen]
+        print(f"5 {'with' if screen else 'without'} the echo screen: of the moments within 5%, {Q[:, 2].sum() / Q[:, 5].sum():.1%} are within 0.5% at once and {Q[:, 7].sum() / Q[:, 10].sum():.1%} shifted")
+    Q = P[P[:, 0] == 0]
+    print(f"5 the {len(Q)} pairs that the echo screen removes: {Q[:, 2].sum() / Q[:, 5].sum():.1%} at once and {Q[:, 7].sum() / Q[:, 10].sum():.1%} shifted")
+    own = [(x, Z[tag][1][int(x["t"] * Z[tag][0])], tag) for tag, C in T.items() if tag in Z for x in C if x["own"] == "1.0" and int(x["t"] * Z[tag][0]) < len(Z[tag][1])]
+    longest = max(x["n"] for x, *_ in own)
+    for word, keep in (("as planned", lambda x: True), ("without the one longest call", lambda x: x["n"] < longest), ("without calls of 13 clicks or more", lambda x: x["n"] < 13)):
+        A = np.array([r for v in gas_cases(T, Z, keep).values() for r in v])
+        print(f"3 clicks per doubling of the pressure, {word}: {gas(A):+.3f}, {len(A)} calls")
+    long = collections.Counter(tag for x, _, tag in own if x["n"] >= 13)
+    print(f"3 calls of exactly 5 clicks: {sum(x['n'] == 5 for x, *_ in own)} of {len(own)}. Calls of 13 clicks or more: {sum(long.values())}, by tag {dict(long.most_common())}, the longest has {longest} clicks. Depth readings of 0 m or less, counted as 0 m: {sum(z <= 0 for _, z, _ in own)}")
+    with np.errstate(all="ignore"):
+        for name, cases, stat in (("1", K[0], kinetics), ("2", K[1], repair), ("3", K[2], gas), ("5 with the echo screen", K[4], lambda A: pace(A, True)), ("6", K[5], memory)):
+            v = [stat(np.array(c, float)) for c in cases.values() if len(c)]
+            print(f"{name} the measure day by day: above 0 on {sum(x > 0 for x in v)} days, below on {sum(x < 0 for x in v)}, no value on {sum(not x > 0 and not x < 0 for x in v)}")
+    from scipy.signal import lfilter
+    e = np.random.default_rng(2).normal(size=(3, 200, 400))
+    for word, x in (("held to a set point and back in 5 clicks", lfilter([1], [1, -np.exp(-1 / 5)], e[0], axis=1)), ("held to a set point and back in 50 clicks", lfilter([1], [1, -np.exp(-1 / 50)], e[0], axis=1)),
+                    ("a random walk whose every interval also jitters by 3.3 steps", np.cumsum(0.3 * e[1], 1) + e[2])):
+        print(f"6 made-up pace, {word}: exponent {alpha(list(x)):.2f}")
 
 
 def test():
@@ -288,17 +325,19 @@ if __name__ == "__main__":
         P = np.array([r for d in K[4].values() for r in d])
         print("pace: pairs", len(P), "pass the echo screen", int(P[:, 0].sum()), "moments within 5%", int(P[:, 5].sum()), "shifted", int(P[:, 10].sum()))
         sys.exit()
+    if sys.argv[1] == "after":
+        sys.exit(after(K, T, Z))
     print("1 kinetics of calling. + the chance of the next call rises with the silence (clock), - it falls (one call brings the next)")
     verdict("  chance per second at 6 to 10 s over that at 2 to 4 s, logarithm", K[0], kinetics, "clock", "one call brings the next", lambda n, d: n >= 200 and d >= 8, rng)
     print("2 after another whale calls over the wearer's call. + it calls again (repair), - it falls silent (yields)")
     verdict("  share that call again within 10 s, overlapped less cleanly answered", K[1], repair, "repair", "yields", lambda n, d: n >= 80 and d >= 8, rng)
-    verdict("  without a vote, the same type again", K[1], lambda A: repair(A, 3), "repair", "yields", lambda n, d: n >= 80 and d >= 8, rng)
+    verdict("  without a vote, the same type again", K[1], lambda A: repair(A, 3), "repair", "yields", lambda n, d: n >= 80 and d >= 8, rng, vote=False)
     print("3 clicks in a call and pressure. + more clicks deeper, - fewer (air is short)")
     verdict("  clicks per doubling of the pressure, within a tag", K[2], gas, "more clicks deeper", "fewer clicks deeper", lambda n, d: n >= 300 and d >= 8, rng)
-    verdict("  without a vote, seconds of the call per doubling", K[2], lambda A: gas(A, 2), "longer deeper", "shorter deeper", lambda n, d: n >= 300 and d >= 8, rng)
+    verdict("  without a vote, seconds of the call per doubling", K[2], lambda A: gas(A, 2), "longer deeper", "shorter deeper", lambda n, d: n >= 300 and d >= 8, rng, vote=False)
     print("4 the last call before a deep dive. + a longer call before a longer dive (the sign is like the thing), - a shorter one")
     verdict("  rank correlation of the length of the call with the time below 30 m", K[3], icon, "longer call, longer dive", "shorter call, longer dive", lambda n, d: n >= 15 and d >= 6, rng)
-    verdict("  without a vote, clicks of the call with the depth of the dive", K[3], lambda A: icon(A, 2, 3), "more clicks, deeper", "fewer clicks, deeper", lambda n, d: n >= 15 and d >= 6, rng)
+    verdict("  without a vote, clicks of the call with the depth of the dive", K[3], lambda A: icon(A, 2, 3), "more clicks, deeper", "fewer clicks, deeper", lambda n, d: n >= 15 and d >= 6, rng, vote=False)
     print("5 two hunting whales at nearly the same pace. + they stay on it (lock), - they keep off it (avoid)")
     for screen, word in ((True, "with the echo screen, the reading for lock"), (False, "without the echo screen, the reading for avoid")):
         P = {d: [r for r in v if r[0] or not screen] for d, v in K[4].items()}
@@ -306,7 +345,7 @@ if __name__ == "__main__":
         enough = lambda n, d: d >= 15 and moments >= 300
         print(f"  {word}: {sum(len(v) for v in P.values())} pairs, moments within 5% {moments}, shifted {int(sum(r[10] for v in P.values() for r in v))}")
         for k, x in enumerate(NEAR[:-1]):
-            verdict(f"    share within {x:.1%} of the moments within 5%, at once less shifted{'' if k == 1 else ', without a vote'}", P, lambda A: pace(A, False, k), "lock", "avoid", enough, rng)
+            verdict(f"    share within {x:.1%} of the moments within 5%, at once less shifted{'' if k == 1 else ', without a vote'}", P, lambda A: pace(A, False, k), "lock", "avoid", enough, rng, vote=k == 1, only="lock" if screen else "avoid")
     print("6 memory of the pace of hunting clicks. + it wanders like a random walk (above 1), - it is held to a set point (below 1)")
     verdict("  exponent less 1, mean of the tags", K[5], memory, "wanders", "held", lambda n, d: n >= 30 and d >= 15, rng)
     a = np.array([r[0] for v in K[5].values() for r in v])
