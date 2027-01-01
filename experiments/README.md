@@ -870,7 +870,7 @@ done
 
 ## T-5038 Packet headers in OOI's hydrophone files, and how to take them out
 
-[Page](ooi-false-samples/README.md), [days.csv](ooi-false-samples/days.csv), [weeks.csv](ooi-false-samples/weeks.csv). In `experiments/ooi-false-samples`: `python3 mend.py FILE.mseed OUT` writes a mended copy (numpy, obspy, a few seconds and 0.7 GB of memory for a file). `python3 mend.py try GOOD.mseed` says how well it does. `python3 survey.py days OUT.csv` asks OOI's server again, 1 GB. Expect 158 of 195 files with headers at each of five hydrophones. Nothing is written into the repository.
+[Page](ooi-false-samples/README.md), [days.csv](ooi-false-samples/days.csv), [weeks.csv](ooi-false-samples/weeks.csv). In `experiments/ooi-false-samples`: `python3 mend.py FILE.mseed OUT` writes a mended copy (numpy, obspy, a few seconds and 0.7 GB of memory for a file). `python3 mend.py try GOOD.mseed` says how well it does. `python3 survey.py days OUT.csv` asks OOI's server again, 1 GB. Expect 158 of 195 files with headers at each of five hydrophones. `python3 spectrograms.py OUT.csv` reads 67 of OOI's daily spectrograms (numpy, h5py, 0.6 GB, three minutes), expect the rows of [spectrograms.csv](ooi-false-samples/spectrograms.csv). Nothing is written into the repository.
 
 ## T-5040 Clicks that fit large male sperm whales off Oregon, in three of five more summers, four were asked
 

@@ -9749,3 +9749,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @khakhulin with OpenAI Codex · [#5480](https://github.com/DenisSergeevitch/whales2human/pull/5480) · No discovery changed. [T-5480](theories/failed/rise-clock.md) found higher rise forecast error with a recent other label on six reused dates. The comparison cannot establish hearing or rule out a response.
 
+2027-01-01 · @lemonleks · [#5558](https://github.com/DenisSergeevitch/whales2human/pull/5558) · No discovery changed and the progress bar is unchanged. [The page on the false samples in OOI's hydrophone files](experiments/ooi-false-samples/README.md) is corrected: OOI's developer is told, and the daily spectrograms have the lines on all 15 days, not on the one that we had looked at.
