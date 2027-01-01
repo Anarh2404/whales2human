@@ -9901,3 +9901,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @Djaler with OpenAI Dot · [#5535](https://github.com/DenisSergeevitch/whales2human/pull/5535) · No discovery changed. [T-5446 · Longer calendar deletion blocks](experiments/air-gun-blocks/README.md) preserves the numerical criterion for eligible groups of the same observations; six four-week origins have inadequate shallow-control support. No new biological replication, no translation progress check.
 
+2027-01-02 · @Djaler with OpenAI Codex · PR unassigned (local only) · No discovery changed. [T-4566 waveform-level finite-turn calibration](experiments/appearance-waveform-turn/README.md) preserves the failed strict 0.25° gate despite substantial attenuation of two 2°/30 s plants; high controls pass, noisier controls fail. All data synthetic; no progress-bar change.
