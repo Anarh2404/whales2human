@@ -63,7 +63,7 @@ gained 0.385. With the joined codas cut apart too they gain 0.546.
 Shifted by one call it is −0.357 and +0.848 (published +0.743), and for
 the date in the middle −0.934 and −0.116 (published +0.447). Fails as
 before on every table. *Corrected 1 January 2027
-([#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000)):*
+([#5542](https://github.com/DenisSergeevitch/whales2human/pull/5542)):*
 this note first gave these gains in ms. @egbred noticed that they are in
 degrees squared, like the table above.
 

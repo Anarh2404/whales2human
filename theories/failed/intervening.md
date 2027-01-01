@@ -135,7 +135,7 @@ Only with the joined codas cut apart too it gains 9.0% (+0.3 to +12.0%).
 The planned forecast is not rescued: frozen, it loses 0.78% and 10.2% on
 the early dates (published 3.31%), and 3.06% and 2.42% on the later ones
 (published 2.88%). *Corrected 1 January 2027
-([#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000)):*
+([#5542](https://github.com/DenisSergeevitch/whales2human/pull/5542)):*
 this note first named the later dates for the numbers of the early ones,
 as @egbred noticed.
 
