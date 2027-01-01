@@ -121,3 +121,13 @@ python3 -I experiments/opposites/score.py score S19A.csv S06_DIR S06_MORE_DIR cl
 ```
 
 NumPy 2.5.5, SciPy 1.18.1, Python 3.13. Expected output: [`results.txt`](results.txt), added with the score.
+
+## Added on 2 January 2027, after the score
+
+The text above is as it stood at `26abd59147`. The [result](../../theories/failed/opposites.md) lists what a review found afterwards. In short:
+
+- The promise that one reading of every pair is retired was wrong for pairs 1, 3 and 6. Their measures could not tell the two readings apart.
+- All recordings had been read before, so the whole battery is exploratory.
+- Rules the program used and this plan does not state: the last call of a tag counts as a call with no next one (21 calls, pair 1 reads −0.33 without them). A depth reading of 0 m or less counts as 0 m (1 call). Readings with an interval of 0 and whales with fewer than two readings are left out of pair 5. Of a depth file that lies in both folders the first in the order of full paths is taken, and all 23 such files are the same.
+- A "case" is a call in pairs 1 to 3, a dive in pair 4, a pair of whales in pair 5 and a tag in pair 6.
+- [`score.py after`](score.py) prints the [lines added after the score](after.txt). They have no vote.
