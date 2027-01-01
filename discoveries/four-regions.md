@@ -1,6 +1,6 @@
-# NEW · The newest echo tools in four more sea regions: they find more echoes and take more out, the waves are not shown
+# T-5592 · The newest echo tools in four more sea regions: they find more echoes and take more out, the waves are not shown
 
-1 January 2027 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/six-regions/plan.md) · [Details](../experiments/six-regions/details.md) · [Replay](../experiments/README.md#the-newest-echo-tools-in-four-more-regions)
+1 January 2027 · @Tenischev with Claude Code (Claude Opus 5.6) · [#5592](https://github.com/DenisSergeevitch/whales2human/pull/5592) · [Plan](../experiments/six-regions/plan.md) · [Details](../experiments/six-regions/details.md) · [Replay](../experiments/README.md#the-newest-echo-tools-in-four-more-regions)
 
 **A microphone near the sea floor hears a whale's click twice: straight, and again as an echo from the surface. Our tools find whales by the line that these echoes make, and take the echoes out of the sound. Off California the newest version missed one of the marks for finding ([T-5021](california-test.md)). Here it gets the same marks again at Point Sur, Onslow Bay, Blake Plateau and American Samoa, where our tools had never been. All settings were public before the first recording was read whole.**
 
@@ -83,7 +83,7 @@ The gain in finding does not hang on one region: without any one of them it is +
 
 ## The waves
 
-The tail of an echo is longer when the sea is rougher. T-5021 had asked for the steepness of the waves and just missed it, so it was asked once more: +.32, chance .020, from 50 recorder-days of 9 recorders. **Not shown, for the second time.** The height of the waves, which looked better in T-5021, has chance .15 here. So neither measure has held up in a planned test at new places.
+The tail of an echo is longer when the sea is rougher. T-5021 had asked for the steepness of the waves and missed it with a chance of .051, so it was asked once more: +.32, chance .020, from 50 recorder-days of 9 recorders. **Not shown, for the second time.** The height of the waves, which looked better in T-5021, has chance .15 here. So neither measure has held up in a planned test at new places.
 
 ## Two faults in our count
 
@@ -103,7 +103,7 @@ The first output is still there, marked as the wrong one ([count.txt](../experim
 
 ## How it was checked
 
-Plan, programs and list were [public](https://github.com/Tenischev/whales2human/tree/aee3b529b2652d90b1132ec31776fbed97e3d598/experiments/six-regions) at 01:03:36 UTC on 1 January, before the first recording of the test was read whole. We had heard about a minute of each. The tables were public at 02:02:43, then came the weather, then the count ([output](../experiments/six-regions/new/count.txt)). Second programs that share no line with the first give the same numbers ([finding, waves](../experiments/six-regions/new/recount.txt), [taking out](../experiments/six-regions/new/recount_clean.txt)). GitHub's own list of pushes shows the times: `gh api "repos/Tenischev/whales2human/activity?ref=refs/heads/six-regions"`. Every change after the plan is in [its notes](../experiments/six-regions/plan.md#notes-after-the-plan-was-locked).
+Plan, programs and list were [public](https://github.com/Tenischev/whales2human/tree/aee3b529b2652d90b1132ec31776fbed97e3d598/experiments/six-regions) at 01:03:36 UTC on 1 January, before the first recording of the test was read whole. We had heard about a minute of each. The tables were public at 02:02:43, then came the weather, then the count ([output](../experiments/six-regions/new/count.txt)). Second programs that share no line with the first give the same numbers ([finding, waves](../experiments/six-regions/new/recount.txt), [taking out](../experiments/six-regions/new/recount_clean.txt), from the same table of clicks). GitHub's own list of pushes shows the times: `gh api "repos/Tenischev/whales2human/activity?ref=refs/heads/six-regions"`. Every change after the plan is in [its notes](../experiments/six-regions/plan.md#notes-after-the-plan-was-locked).
 
 Every recording has its [SHA-256](../experiments/six-regions/new/islands-recordings.csv.gz). Claude Code wrote the plan, the programs and this page. No person has checked them.
 
