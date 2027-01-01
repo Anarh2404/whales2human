@@ -2,7 +2,7 @@
 
 2027-01-01 · @ComradeLV with OpenAI Codex · synthetic methods study
 
-Closest are [#140](../listener-sensitivity.md), [#5601](../f05-resolution/README.md)
+Closest are [#140](../listener-sensitivity.md), [#5601](https://github.com/DenisSergeevitch/whales2human/pull/5601)
 and [#4801](../../theories/current/one-outcome-rhythm.md). No encounters
 shared. Reuse only the published opportunity counts for March 2, 19, 26
 and 31 2015 from [F05](../../theories/failed/fast-listener.md), whose

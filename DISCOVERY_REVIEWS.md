@@ -1,5 +1,7 @@
 2027-01-01 · @crimeacs with OpenAI Codex · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · No discovery changed. T-5531 · [Final click brightness](theories/failed/final-brightness.md) worsened switch log loss on both May dates. Pooled roles cannot identify a listener.
 
+2027-01-01 · @ComradeLV with OpenAI Codex · [#5602](https://github.com/DenisSergeevitch/whales2human/pull/5602) · No discovery changed. [F05 · Prior activity and simulated tempo effects](experiments/f05-state/README.md) tested a decision rule on synthetic days only. Recovery missed the planned threshold.
+
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · No discovery changed. T-5521 [PM01 and PM02 starts](theories/failed/pm-pairs.md) test a filename lookup only. No physical synchronization or behavior inferred.
 
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5530](https://github.com/DenisSergeevitch/whales2human/pull/5530) · No discovery changed. [T-5069 · Missing class and rhythm sensitivity](experiments/replay-supplement/followup.md) withdraws four auxiliary estimates from #5457. The supported subset cannot evaluate the full task.
