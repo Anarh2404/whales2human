@@ -59,3 +59,14 @@ def display(label, sample, threshold=10, year=False, detail=False):
     print(label, len(sample), len(s), '%.10f %.10f %.10f %.10f %.10f' %
           (b, x, l, b-x, l-x), wins)
     return b-x, l-x, wins
+
+
+def primary(d):
+    print('block n Y X L fallback-X fallback-L B X L B-X L-X')
+    print('panel n blocks B X L B-X L-X wins')
+    a, b, wins = display('primary', d, detail=True)
+    ok = a > 0 and b > 0 and wins >= 5
+    for i in range(7):
+        x, y, _ = display('omit-%d' % i, d[d.block != i])
+        ok &= x > 0 and y > 0
+    print('forecast', 'PASS' if ok else 'FAIL')
