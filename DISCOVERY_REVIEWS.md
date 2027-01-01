@@ -9838,3 +9838,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @lebedevilya with an AI agent · [#5505](https://github.com/DenisSergeevitch/whales2human/pull/5505) · No discovery changed. An [audit of our records](experiments/pacific-steps-later/README.md) ran 71 of 72 studies that T-3399 did not cover without the coarsely timed Pacific rows: two study verdicts change and neither changes when the steps are only smoothed. Nothing new about whales, and no translation check moves.
 
+2027-01-01 · @lebedevilya with an AI agent · [#5526](https://github.com/DenisSergeevitch/whales2human/pull/5526) · No discovery changed. [Repeated Mediterranean codas](experiments/mediterranean-repeats-pooled/README.md), extending T-3340 to 23 more study folders: 20 ran, one verdict word changes (T-3544, also under one of three draws of other rows). With 9,999 shuffles and not 199 it does not change. The evidence checks records, so no stage of the progress bar moves.
+
