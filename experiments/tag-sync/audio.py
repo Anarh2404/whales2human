@@ -43,9 +43,11 @@ def residuals(a, b, lag):
     return len(np.unique(ts[keep]//5000)), abs(err[keep])
 
 
-def align(a, b, na, nb):
+def align(a, b, na, nb, swap=False):
     even = a[(a//5000)%2 == 0]
     odd = a[(a//5000)%2 == 1]
+    if swap:
+        even, odd = odd, even
     h = histogram(even,b,na,nb)
     i = int(np.argmax(h))
     lag = i-nb
@@ -57,12 +59,12 @@ def align(a, b, na, nb):
     control = max(len(residuals(odd,b,lag+k)[1]) for k in range(-2000,2001,100) if k)
     ok = best >= max(15,2*rival) and blocks >= 2 and len(test) >= max(10,2*control) and hold >= 2
     return dict(status="candidate" if ok else "abstain",lag_ms=lag if best else None,
-                fit=best,rival=rival,even_blocks=blocks,test=len(test),shift_control=control,
-                odd_blocks=hold,median_abs_ms=float(np.median(test)) if len(test) else None,
+                fit=best,rival=rival,fit_blocks=blocks,test=len(test),shift_control=control,
+                test_blocks=hold,median_abs_ms=float(np.median(test)) if len(test) else None,
                 max_abs_ms=int(test.max()) if len(test) else None)
 
 
-def replay(root, dest):
+def replay(root, dest, swap=False):
     files = {"a":{}, "b":{}}
     for line in Path(__file__).with_name("audio.sha256").read_text().splitlines():
         sha, name = line.split()
@@ -75,7 +77,7 @@ def replay(root, dest):
     for ia,(a,na) in sorted(files["a"].items()):
         for ib,(b,nb) in sorted(files["b"].items()):
             for rev in (0,1):
-                r = align(a,nb-1-b[::-1] if rev else b,na,nb)
+                r = align(a,nb-1-b[::-1] if rev else b,na,nb,swap)
                 rows.append(dict(A=ia,B=ib,reversed=rev,**r))
                 if r["status"]=="candidate" or (ia,ib) in {(15,19),(16,21)}:
                     print(ia,ib,rev,r)
@@ -90,10 +92,11 @@ if __name__ == "__main__":
     parser.add_argument("first",type=Path)
     parser.add_argument("second",type=Path)
     parser.add_argument("--replay",action="store_true",help="input directory and output CSV instead of two clips")
+    parser.add_argument("--swap",action="store_true",help="fit on odd blocks, check on even")
     args = parser.parse_args()
     if args.replay:
-        replay(args.first,args.second)
+        replay(args.first,args.second,args.swap)
     else:
         a,na = peaks(args.first)
         b,nb = peaks(args.second)
-        print(align(a,b,na,nb))
+        print(align(a,b,na,nb,args.swap))
