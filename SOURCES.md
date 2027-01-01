@@ -14397,6 +14397,7 @@ What [T-5038](experiments/ooi-false-samples/README.md) read, each list with the 
 
 - **SHA-256** `8d9beecfd015381e41e23dabe3e724ac648ba051e8d7f9fd9bd721f6767aea52`, checked by [figure.py](experiments/ooi-false-samples/figure.py) before it reads
 - **Used** by [T-5038](experiments/ooi-false-samples/README.md#it-stands-in-oois-spectrograms-too) for one picture: the median levels from 18:00 to 19:00 with the headers, and from 20:00 to 21:00 without them as the control
+- **66 more of these files,** read on 1 January 2027: HYDBBA102, 105 and 302, each day from 23 January to 15 February 2022 that has one. 45 of the 67 are from days with the fault, the 22 others are the control. Names, sizes and SHA-256 in [spectrograms.csv](experiments/ooi-false-samples/spectrograms.csv), read by [spectrograms.py](experiments/ooi-false-samples/spectrograms.py). Makers and terms in the header are the same in the three that we opened for it, one of each hydrophone
 - **Terms:** the header of the file says "CC 4.0" and names no variant. The picture is ours, the file is not in the repository. OOI's acknowledgement stands under [S-OOI](#s-ooi-oregon-offshore-hydrophones)
 
 ## S5004N Wind off Oregon
