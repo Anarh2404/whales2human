@@ -1,6 +1,6 @@
 # Plan: the onset reading H2 on other recorders, from the single clicks
 
-Written on 1 January 2027, before any program of this page existed and before any clicking after a slow-click beginning was compared with the clicking before it, except where that comparison is already published for `2022`, `2023` and `2024`. Owner @OWNER. Pull request #XXXX, track T-XXXX. No person has recounted the numbers this plan asks for.
+Written on 1 January 2027, before any program of this page existed and before any clicking after a slow-click beginning was compared with the clicking before it, except where that comparison is already published for `2022`, `2023` and `2024`. Owner @lari4. Pull request #5538, track T-5538. No person has recounted the numbers this plan asks for.
 
 **A count, and a check of whether a test of that size could see anything.** The verdict on the whales is not in this plan. No real beginning outside `2022`, `2023` and `2024` is scored here. Those three deployments are spent: they are used only to check that the pipeline still does what the published pages did.
 
@@ -521,3 +521,5 @@ No silence of 5%, and no silence of 10% in R, is drawn for this side line. The b
 **1 January 2027, while writing the version 2 program, before any run.** A deployment that fails the frame check is stored with its committed rows and its caller screens, and with no listeners. Every case reading of it is empty, including the 16 kHz side line. `score`, which this run does not run, uses the deciding walk of section D: the walk over every committed row, then drop a beginning whose row is not a caller, then drop an examined beginning. It does not add a beginning that appears only after a dropped row is removed. The made-up studies keep doing the second walk, on caller rows with examined rows removed.
 
 **1 January 2027, after both pipeline checks had failed.** Two counts were made that no version of this plan names, by a separate program, [`after.py`](after.py), on committed tables alone: how many published bouts of T-2038 have a committed slow row of T-2986 that begins within 2 s in the same recording (915 of 1,069), and in which minute of the hour the rows of caller screen 1 begin (all 57 between 0.8 and 8.1 minutes after a full hour). They change no rule, no count and no verdict of this plan. They are on the page as counted afterwards.
+
+**1 January 2027, when the pull request had its number.** The placeholders for the owner, the pull request and the track in the first paragraph of this file were replaced by @lari4, #5538 and T-5538. Nothing else of the text above was changed; the plan as first committed is `553f975021`, and version 2 is `6667fd499c`.
