@@ -77,12 +77,12 @@ In 22 commands the change moves a word such as "fails", a p across a limit or a 
 
 | Study | What moves without the repeats | On how many of the 20 draws |
 | --- | --- | ---: |
-| [T-1298](../../theories/current/longer-faster.md), second program | p of the slope in Greece without one unit, .0270 → .0247 | 15 |
+| [T-1298](../../theories/current/longer-faster.md), second program | p of the slope in Greece with one of 17 social units left out (2 of 40 dates), .0270 → .0247 | 15 |
 | [T-1374](../../theories/current/inner-clock.md), second program of the follow-up | p of the model "Sections", .063 → .047 | 14 |
-| [T-1139](../../theories/failed/coda-1139.md) | The lowest value when one date is left out, +.008 → −.039 | 14 |
+| [T-1139](../../theories/failed/coda-1139.md) | In the check that keeps copies, the lowest gain over the alternative neighbours with one whole year of scores left out (9 years, 24 cases in all), +.008 → −.039 | 14 |
 | [T-2631](../../theories/current/cross-ocean-gap-elasticity.md) | p of a shuffled control, .010 → .012, and the signs of two means near zero | 11 |
-| [T-938](../../theories/failed/choice-pairs.md) | A mean, +.00015 → −.00018, and the lowest value of another when one date is left out | 14 and 8 |
-| [T-893](../../theories/failed/crossings.md) | The upper end of a range, +.0003 → −.0005 | 2 |
+| [T-938](../../theories/failed/choice-pairs.md) | A mean over 47 dates, +.00015 → −.00018, and the lowest value of another with one of the 47 dates left out | 14 and 8 |
+| [T-893](../../theories/failed/crossings.md) | The upper end of a range over 47 dates, drawn anew as whole dates, +.0003 → −.0005 | 2 |
 | [T-858](../../theories/failed/yield-diversity.md) | The side check, +2.31 → −0.48 points | **0** |
 
 **Five of the seven are touchy as well.** Other rows like the repeats move them in 8 to 15 of 20 draws. T-893 moves in two, so the repeats may have a part there. Only the side check of T-858 never does, and there we know why (above). None of these lines decides a verdict, so "no page changes its verdict" stands.
