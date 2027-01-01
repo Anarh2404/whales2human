@@ -164,6 +164,81 @@ class Recount(unittest.TestCase):
         self.assertNotIn("9821",json.dumps(expected))
 
 
+class SuppressionBoundaries(unittest.TestCase):
+    """Use exactly 0..5 contributing groups, independently of event counts."""
+
+    def check_target(self, kind, target, alter):
+        for n in range(6):
+            with self.subTest(kind=kind, target=target, groups=n):
+                d = only(kind)
+                for i, row in enumerate(d["studies"][0]["groups"]):
+                    alter(row, i < n)
+                output = c.report(d)
+                self.assertEqual(len(output["studies"]), int(n in (0, 5)))
+
+    def test_p3_joint_cells(self):
+        for arm in ("present", "absent"):
+            for i in range(3):
+                for j in range(3):
+                    def change(r, active):
+                        r[arm][i][j] = 100 if active else 0
+                    self.check_target("P3", (arm, i, j), change)
+
+    def test_p4_bins_and_complements(self):
+        for field, bins in (("position_m", 6), ("direction_deg", 6), ("clock_ms", 7)):
+            for j in range(bins):
+                def change(r, active):
+                    total = sum(r[field])
+                    r[field] = [0] * bins
+                    r[field][j] = int(active)
+                    r[field][(j + 1) % bins] = total - int(active)
+                self.check_target("P4", (field, j), change)
+
+        def unresolved(r, active):
+            abstain = r["empty"] + int(active)
+            correct = sum(r["order"]) - abstain - 1
+            r["order"] = [correct, 1, abstain]
+
+        def outside(r, active):
+            r["inside"] = r["single"] + r["multiple"] - int(active)
+
+        self.check_target("P4", "abstain minus empty", unresolved)
+        self.check_target("P4", "resolved outside", outside)
+
+    def test_p5_selection_and_outcomes(self):
+        stages = ("candidates", "synced", "assigned", "covered", "quiet")
+        for stage in stages[:-1]:
+            def change(r, active):
+                # Build back from quiet so every other loss stays positive.
+                for j in range(3, -1, -1):
+                    r[stages[j]] = r[stages[j+1]] + int(active or stages[j] != stage)
+            self.check_target("P5", stage, change)
+
+        for edge in (1, 3):
+            def early(r, active):
+                r["early_windows"] = edge * r["early_triples"] + (2 - edge) * int(active)
+            self.check_target("P5", ("early", edge), early)
+
+        for arm in ("sound", "quiet"):
+            for complement in (False, True):
+                def outcome(r, active):
+                    bound = r["n_sound"] if arm == "sound" else r["retained"]
+                    count = bound - int(active) if complement else int(active)
+                    sound = count if arm == "sound" else 1
+                    quiet = count if arm == "quiet" else 1
+                    r["dives_sound"] = sound
+                    r["dives_all"] = sound + quiet
+                self.check_target("P5", (arm, complement), outcome)
+
+        def no_retention(r, active):
+            if active:
+                r["surface_lost"] += r["retained"]
+                for key in c.P5COUNTS[8:] + c.SSE:
+                    r[key] = 0
+
+        self.check_target("P5", "zero retention", no_retention)
+
+
 class FailClosed(unittest.TestCase):
     def test_row_mutations(self):
         bad=[

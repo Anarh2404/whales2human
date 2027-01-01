@@ -46,7 +46,9 @@ python3 -I -B custodian.py example.json "$work/all.json"
 diff -u expected.json "$work/all.json"
 ```
 
-The ledger and published row are used only by the first command. The 30 regression tests and both examples work with invented numbers. Both diffs should be empty. The [feasibility example](flow_expected.json) retains 200 of 360 artificial candidate triples across 16 groups. The [guide](GUIDE.md) describes the optional joint detection, calibration and scoring modes. P3, P4 and P5 are local schema names.
+The ledger and published row are used only by the first command. The 39 regression tests and both examples work with invented numbers. Both diffs should be empty. The [feasibility example](flow_expected.json) retains 200 of 360 artificial candidate triples across 16 groups. The [guide](GUIDE.md) describes the optional joint detection, calibration and scoring modes. P3, P4 and P5 are local schema names.
+
+[Numerical and suppression checks](validation.md) cover the M1 quiet subset, decimal score thresholds, paired gain rounding and 300 cases at the boundary between a structural zero and a small nonzero cell. Both demonstration drafts are unchanged.
 
 This is an optional prototype for **already prepared, approved aggregates**. It cannot determine whether records are independent, perform signal detection, establish causality or guarantee anonymity. No network access or automatic release. Small slices can be omitted. An omission is not a zero. Keep actual inputs and outputs local. Only a separate, explicitly public summary approved by the holder belongs in the discussion.
 
