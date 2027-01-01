@@ -4,7 +4,7 @@
   python3 -I experiments/mediterranean-repeats-pooled/pooled.py layout SOURCES INPUTS      the five files under every name that a command uses
   python3 -I experiments/mediterranean-repeats-pooled/pooled.py tables INPUTS FIX          the copies of S782M
   python3 -I experiments/mediterranean-repeats-pooled/pooled.py run WORK INPUTS FIX [--limit 600] [--jobs 4] [--bare]
-  python3 -I experiments/mediterranean-repeats-pooled/pooled.py collect OUT.csv WORK
+  python3 -I experiments/mediterranean-repeats-pooled/pooled.py collect OUT.csv WORK...
   python3 -I experiments/mediterranean-repeats-pooled/pooled.py show WORK NAME PART        the lines that differ on copy NAME
   python3 -I experiments/mediterranean-repeats-pooled/pooled.py test                       self-test, no data needed
 
@@ -14,6 +14,7 @@ New here: the list of folders, what to fill in for their placeholders, and that 
 import contextlib
 import hashlib
 import io
+import re
 import sys
 import tempfile
 import threading
@@ -42,6 +43,9 @@ FILL = {"experiments/coda-copies-recount/": {"WORK": "/tmp/recount"},
         "experiments/recheck-interior-jitter-type/": {"/private/path/cases.json": CASES, "PRIVATE_CASES.json": CASES,
                                                         "/path/to/S782M.csv": "$D/S782M.csv"},
         "experiments/recheck-s782m-shared-type-regional-rhythm-block-transfer/": {"INPUT/med.csv": "$D/med.csv", "PRIVATE/cases.json": CASES},
+        "experiments/rhythm-ratio-quantization/": {"INPUTS_DIR": "$D"},
+        "experiments/frequency-precision-law/": {f"INPUTS_DIR/{x}": f"$D/{x}" for x in ("S01/DominicaCodas.csv", "S02/pacific_coda_data.csv",
+                                                                                  "S782M/data_MedSpermWhales_AnalysedCodas.csv")},
         SHAPE: {"INPUT/pacific_coda_data.csv": "$D/pacific_coda_data.csv", "INPUT/DominicaCodas.csv": "$D/DominicaCodas.csv",
                 "INPUT/S782M.csv": "$D/S782M.csv", "OUTPUT/cases.json": CASES}}
 
@@ -111,6 +115,12 @@ def layout(sources, inputs):
         print(source, len(asked), "names")
 
 
+def clean(table):
+    """T-3340's collect keeps the interpreter's path out of the notes but not out of the columns of the copies."""
+    text = re.sub(r"(stops subprocess\.CalledProcessError)[^,\n\"]*(\"[^\"]*\")?[^,\n]*", r"\1", table.read_text())
+    table.write_text(text)
+
+
 def run(work, inputs, fix, bare, options):
     setup()
     rerun.HERE = again.HERE                                      # the programs are started by again.py, as in T-3340
@@ -177,9 +187,10 @@ def main():
         again.tables(*rest)
     elif what == "run" and len(rest) == 3:
         run(*rest, bare, options)
-    elif what == "collect" and len(rest) == 2:
+    elif what == "collect" and len(rest) >= 2:
         setup()
         again.collect(rest[0], rest[1:])
+        clean(Path(rest[0]))
     elif what == "show" and len(rest) == 3:
         setup()
         rerun.show(Path(rest[0]), *rest[1:])
