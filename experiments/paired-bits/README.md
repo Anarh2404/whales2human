@@ -11,6 +11,11 @@ Counting March 31 and April 1 as one block leaves no training block.
 The stricter comparison is inconclusive. The original prediction still
 fails on its original sample.
 
+[A sweep of 41 symmetric control distances](offsets.md) finds at most
+eleven triplets. None of the distances from 8 to 12 seconds on the
+10 Hz grid restores the third date block. Exact selection cannot
+improve on the chronological counts here.
+
 ## Where the controls overlap
 
 The [earlier analysis](https://github.com/eugeneasib/whales2human/blob/90aec1cffc73b767e22e4eff3895a8b7971a9b82/theories/failed/paired-bits.md)
