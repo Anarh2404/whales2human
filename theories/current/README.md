@@ -259,6 +259,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Dropping older noise under large shifts](large-shifts.md) · [#5234](https://github.com/DenisSergeevitch/whales2human/pull/5234) · @ivanbaluta. At large imposed shifts, dropping older noise reduced simulated RMSE by 0.722% just below the cutoff and 0.615% just above it. Test whether direction agreement between two parts of the history helps choose a weight without knowing the shift.
 
+[T-2648 · Choosing a weight from observed noise scale](scale-choice.md) · [#5473](https://github.com/DenisSergeevitch/whales2human/pull/5473) · @ivanbaluta. The scale rule beat the upper weight on 115,808 histories. Its advantage over the constant was unresolved. Fit a scale cutoff with a constant option and test it on new histories.
+
 [T-2648 · Two shifts on the same histories](shared-histories.md) · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · @ivanbaluta. The difference persisted when membership stayed fixed. Allowing each shift its own eligible histories increased it. At 0.50 test whether dropping helps more on histories newly above the RMS threshold than on those passing twice.
 
 [T-2648 · Matching histories above 0.580 on their current RMS gap](rms-paired.md) · [#5464](https://github.com/DenisSergeevitch/whales2human/pull/5464) · @ivanbaluta. At matched gaps the constant did better relative to the upper weight for crossings. The upper weight won for histories that stayed high. The winner for crossings was unresolved. Test the tighter match as the primary comparison on new histories.
@@ -277,11 +279,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Agreement between two directions](split-direction.md) · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · @ivanbaluta. The two rules differed on 5,062 of 65,536 test histories. A gain over RMS alone remains unresolved. On new histories compare the locked angle rule with shuffled agreement at similar RMS gaps.
 
+[T-2648 · Noise scale at matched RMS gaps](scale-paired.md) · [#5471](https://github.com/DenisSergeevitch/whales2human/pull/5471) · @ivanbaluta. In 6,451 pairs, balancing noise scales increased the difference in gains by 7.01%. The upper weight won for histories that stayed high. Crossings had no clear winner. Test a weight choice based on observed residual RMS alone in this range.
+
 [T-2648 · Two weights trained at 0.45](local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. Repeat both fits on independent training samples.
 
 [T-2648 · Averaging the other 29 lower weights](other-lower.md) · [#5407](https://github.com/DenisSergeevitch/whales2human/pull/5407) · @ivanbaluta. Using the other 29 lower weights reduced mean RMSE against both the halfway rule and the full switch. The gain was under one millionth of a correlation unit. Test averaging the upper weights with the lower rule held fixed.
 
 [T-2648 · Choosing a weight from the current RMS gap](gap-choice.md) · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · @ivanbaluta. The switch at 0.580 beat the two specified constants at a shift of 0.50. Can it also beat a single weight chosen on development data?
+
+[T-2648 · A tighter match on twice as many noise histories](tight-paired.md) · [#5468](https://github.com/DenisSergeevitch/whales2human/pull/5468) · @ivanbaluta. The groups differed in 6,361 pairs within 0.00001. The upper weight won for histories that stayed high. The winner for crossings was unresolved. Compare residual noise scales within pairs.
 
 [T-2648 · Fitting weights on both sides of 0.580](two-weights.md) · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · @ivanbaluta. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. Test whether changing only the upper weight captures the benefit.
 

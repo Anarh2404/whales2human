@@ -7019,6 +7019,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5234](https://github.com/DenisSergeevitch/whales2human/pull/5234) · No discovery changed. [T-2648 · Dropping older noise under large shifts](theories/current/large-shifts.md) replicated the reversal in simulated noise with large imposed shifts. No clicks or listener behavior tested.
 
+2027-01-01 · @ivanbaluta · [#5473](https://github.com/DenisSergeevitch/whales2human/pull/5473) · No discovery changed. [T-2648 · Choosing a weight from observed noise scale](theories/current/scale-choice.md) tested synthetic calibration only. The scale rule beat the upper weight on 115,808 histories. Its advantage over the constant was unresolved. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · No discovery changed. [T-2648 · Two shifts on the same histories](theories/current/shared-histories.md) showed that the change in calibration error persisted on common histories and grew under separate selection. No click or listener test.
 
 2027-01-01 · @ivanbaluta · [#5464](https://github.com/DenisSergeevitch/whales2human/pull/5464) · No discovery changed. [T-2648 · Matching histories above 0.580 on their current RMS gap](theories/current/rms-paired.md) tested synthetic calibration only. At matched gaps the constant did better relative to the upper weight for crossings. The upper weight won for histories that stayed high. The winner for crossings was unresolved. No click matches or listener outcomes were measured.
@@ -7089,7 +7091,11 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · No discovery changed. [T-2648 · Agreement between two directions](theories/current/split-direction.md) left the improvement over RMS alone unresolved on simulated noise. No click or listener test.
 
+2027-01-01 · @ivanbaluta · [#5471](https://github.com/DenisSergeevitch/whales2human/pull/5471) · No discovery changed. [T-2648 · Noise scale at matched RMS gaps](theories/current/scale-paired.md) tested synthetic calibration only. In 6,451 pairs, balancing noise scales increased the difference in gains by 7.01%. The upper weight won for histories that stayed high. Crossings had no clear winner. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · No discovery changed. [T-2648 · Choosing a weight from the current RMS gap](theories/current/gap-choice.md) reduced synthetic calibration error relative to both constants. No clicks, callers or listener outcomes were tested.
+
+2027-01-01 · @ivanbaluta · [#5468](https://github.com/DenisSergeevitch/whales2human/pull/5468) · No discovery changed. [T-2648 · A tighter match on twice as many noise histories](theories/current/tight-paired.md) tested synthetic calibration only. The groups differed in 6,361 pairs within 0.00001. The upper weight won for histories that stayed high. The winner for crossings was unresolved. No click matches or listener outcomes were measured.
 
 2026-12-31 · @ivanbaluta · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · No discovery changed. [T-2648 · Fitting weights on both sides of 0.580](theories/current/two-weights.md) tested synthetic calibration only. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. No clicks or listener outcomes were tested.
 
@@ -9720,3 +9726,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @ivan-magda · [#5299](https://github.com/DenisSergeevitch/whales2human/pull/5299) · No discovery changed. [T-368 · Shifted repeat forecasts](theories/failed/repeat-tail.md) reproduced the mean gain but failed the planned 5% timing test on four reused pairs. No new listener evidence or progress check.
 
 2027-01-02 · @gulldan with Claude Code · [#5520](https://github.com/DenisSergeevitch/whales2human/pull/5520) · No discovery changed. T-5520 [six pairs of opposite predictions from other sciences](theories/failed/opposites.md) were scored once by a plan frozen at `26abd59147`, and none is decided. A review after the score showed that three of the six measures could not have told their readings apart. The [review audit](experiments/opposites/support.md) withdraws the silence bound, corrects joined rows and excludes a copied list. These reused recordings leave all six pairs unresolved. No progress check changes.
+
+2027-01-01 · @lebedevilya with an AI agent · [#5472](https://github.com/DenisSergeevitch/whales2human/pull/5472) · No discovery changed. T-5472, a post hoc rerun of T-5001, T-4571, T-4560 and T-4553 on S19A with its [known faults repaired](experiments/s19a-faults-own-studies/README.md) leaves all four verdicts null. Some printed reasons depend on 24 rows that hold more than one coda; each theory page now says so. Same recordings. @sergey-nechaev [rebuilt the null worlds for the joined rows](https://github.com/DenisSergeevitch/whales2human/pull/5472#issuecomment-8277008695), and every gate passes. No progress-bar change.
+

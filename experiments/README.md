@@ -12108,9 +12108,17 @@ The main test recovered 17/96 offsets within 100 ms.
 
 [T-2648 · Agreement between two directions](../theories/current/split-direction.md) · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · @ivanbaluta. The two methods differed on 7,265 test views. The RMSE interval included zero. [Plan](noise-borrow/heading-plan.md), [fitted rules](noise-borrow/heading-fit.txt), [summary](noise-borrow/heading.txt) and [replay and checksum](../theories/current/split-direction.md#replay).
 
+## Noise scale at matched RMS gaps
+
+[T-2648 · Noise scale at matched RMS gaps](../theories/current/scale-paired.md) · [#5471](https://github.com/DenisSergeevitch/whales2human/pull/5471) · @ivanbaluta. In 6,451 pairs, balancing noise scales increased the difference in gains by 7.01%. The upper weight won for histories that stayed high. Crossings had no clear winner. [Plan](noise-borrow/scale29-plan.md), [figure](noise-borrow/scale29.svg), [results](noise-borrow/scale29.txt) and [replay](../theories/current/scale-paired.md#checks-and-replay).
+
 ## Choosing a weight from the current RMS gap
 
 [T-2648 · Choosing a weight from the current RMS gap](../theories/current/gap-choice.md) · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · @ivanbaluta. At a shift of 0.50, the frozen switch reduced RMSE by 0.063% versus constant zero and 0.450% versus constant 24.691%. [Plan](noise-borrow/choice-plan.md), [summary](noise-borrow/choice.txt) and [replay and checksum](../theories/current/gap-choice.md#replay).
+
+## A tighter match on twice as many noise histories
+
+[T-2648 · A tighter match on twice as many noise histories](../theories/current/tight-paired.md) · [#5468](https://github.com/DenisSergeevitch/whales2human/pull/5468) · @ivanbaluta. The groups differed in 6,361 pairs within 0.00001. The upper weight won for histories that stayed high. The winner for crossings was unresolved. [Plan](noise-borrow/tight29-plan.md), [figure](noise-borrow/tight29.svg), [results](noise-borrow/tight29.txt) and [replay](../theories/current/tight-paired.md#checks-and-replay).
 
 ## Fitting a weight on each side of the RMS cutoff
 
@@ -12142,6 +12150,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 ## Does dropping older noise help under large shifts?
 
 [T-2648 · Dropping older noise under large shifts](../theories/current/large-shifts.md) · [#5234](https://github.com/DenisSergeevitch/whales2human/pull/5234) · @ivanbaluta. For shifts from 0.30 through 0.50, using only ten seconds reduced RMSE by 0.722% just below the cutoff and 0.615% just above it. [Plan](noise-borrow/large-plan.md), [summary](noise-borrow/large.txt) and [replay and table checksum](../theories/current/large-shifts.md#replay).
+
+## Choosing a weight from observed noise scale
+
+[T-2648 · Choosing a weight from observed noise scale](../theories/current/scale-choice.md) · [#5473](https://github.com/DenisSergeevitch/whales2human/pull/5473) · @ivanbaluta. The scale rule beat the upper weight on 115,808 histories. Its advantage over the constant was unresolved. [Plan](noise-borrow/select29-plan.md), [figure](noise-borrow/select29.svg), [results](noise-borrow/select29.txt) and [replay](../theories/current/scale-choice.md#checks-and-replay).
 
 ## Applying two noise shifts to the same histories
 
@@ -74762,4 +74774,15 @@ python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/check.py --data-
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3859`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### [#5472](https://github.com/DenisSergeevitch/whales2human/pull/5472) · Known faults of S19A and four of our merged studies
+
+[Result](s19a-faults-own-studies/README.md) · [Plan](s19a-faults-own-studies/plan.md) · [Rerun](s19a-faults-own-studies/score.py) · [Second route](s19a-faults-own-studies/check.py) · [Results](s19a-faults-own-studies/results.json). Post hoc, reused [S19A](../SOURCES.md#s19a-retagged-deployment). `$S19A` is the published table.
+
+```bash
+python3 -I experiments/s19a-faults-own-studies/score.py --data "$S19A" --check
+python3 -I experiments/s19a-faults-own-studies/check.py --data "$S19A"
+```
+
+Expected: the first ends with `CHECK PASS`, the second with `405 comparisons, 0 differ`.
 
