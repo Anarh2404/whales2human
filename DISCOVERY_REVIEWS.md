@@ -9901,3 +9901,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @Djaler with OpenAI Dot · [#5535](https://github.com/DenisSergeevitch/whales2human/pull/5535) · No discovery changed. [T-5446 · Longer calendar deletion blocks](experiments/air-gun-blocks/README.md) preserves the numerical criterion for eligible groups of the same observations; six four-week origins have inadequate shallow-control support. No new biological replication, no translation progress check.
 
+2027-01-02 · @Djaler with OpenAI Dot · PR_PENDING · No discovery changed. T-3900 [conditional raw waveform replay](experiments/raw-vowel-stability/README.md) matched 135/136 letters but missed the breadth gate and tied the repeat baseline. One spent date; progress bar unchanged.
+
