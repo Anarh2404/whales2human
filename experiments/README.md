@@ -66308,6 +66308,8 @@ Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: und
 
 [T-4566 · Appearance-minute recovery](appearance-minute-recovery/README.md) replays 1,930 pairs from the pinned catalogue. The original score recovers 1.502°/min from a 2°/min ramp and separated slopes recover 2.000°/min.
 
+[T-4566 · Finite synthetic bearing turns before tracking](appearance-finite-turn/README.md) · [plan](appearance-finite-turn/tracking-plan.md) · [replay](appearance-finite-turn/tracking.py) · [summary](appearance-finite-turn/summary.txt) · [independent review](appearance-finite-turn/verification/independent-review.txt). 440 synthetic scenes, 400 paired plants; a clean 2°/30 s peak at the ideal grid is ~0.0167° at the actual knot and 0° at minute export; all eight clean persistent controls pass. No biological sample.
+
 ## T-3642 The way of the neighbours at other places
 
 [Result](../theories/current/next-way-elsewhere.md) · [plan](next-way-elsewhere/plan.md) · [program](next-way-elsewhere/live.py) · [second program](next-way-elsewhere/second.py) · [looks after the score](next-way-elsewhere/after.py) · [every forecast](next-way-elsewhere/forecasts) · [odd click trains](next-way-elsewhere/odd-trains.csv) · [which of them are double clicks](next-way-elsewhere/double-clicks.csv) · [closed dates left out](next-way-elsewhere/closed-days.csv) · [outputs](next-way-elsewhere/results)
