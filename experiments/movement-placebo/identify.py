@@ -22,3 +22,22 @@ def endpoints(d):
     assert np.isclose(effects[1] - effects[0], 1)
     print('full bounds %.12f %.12f' % tuple(effects))
     return effects
+
+
+def support(d):
+    total = 0
+    cells = []
+    for _, part in d.assign(w=weights(d)).groupby(['block', 'direction', 'pre']):
+        total += 1
+        n = len(part)
+        m = part.past.to_numpy(bool)
+        if not (m.any() and (~m).any()):
+            continue
+        y = part.rise.to_numpy() >= 10
+        cells.append((n, part.w.sum(), m.mean(), y[m].mean(), y[~m].mean()))
+    if not cells:
+        raise ValueError('no support')
+    n, w, p, a, b = np.asarray(cells).T
+    print('support', len(cells), total, int(n.sum()),
+          'retained %.12f excluded %.12f' % (w.sum(), 1 - w.sum()))
+    return w / w.sum(), p, a, b
