@@ -25519,6 +25519,20 @@ and one transfer case. Primary mean errors (repeat/baseline/full):
 .034541/.037825/.035491. The direct Decimal recount matches every
 primary row set. No manual labels or unscored cases treated as silence.
 
+## Horizontal distance on the Norwegian pair
+
+[T-401 follow-up](horizontal-gap/README.md) · [Plan](horizontal-gap/plan.md).
+Follow the [input links and versions](horizontal-gap/README.md#replay).
+With Python 3.12, NumPy 2.2.6 and PyMuPDF 1.26.7 run from the root.
+
+```sh
+python -I experiments/horizontal-gap/test_method.py &&
+python -I experiments/horizontal-gap/run.py "$APPENDIX" "$ARCHIVE"
+```
+
+Expect eight tests, a map margin of 937.100 m and no required
+spread from dive positions at 3 m/s and 100 m per whale.
+
 ## T-401 Norwegian paired-tag separation audit
 
 [Plan](norway-pair-separation-plan.md) - [Results](../theories/failed/norway-pair-separation.md)
@@ -74701,4 +74715,28 @@ python3 -I experiments/s03-pk1-vs-closing-ici-last/check.py --data-dir "$D" --sc
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0250`, `p = 0.5539`), and `CHECK_PASS max_diff=6.939e-18`.
+
+### T-4152 · Within-date first-peak dispersion ratio of 'a'-vowel vs. 'i'-vowel codas in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-a-vs-i-pk1-dispersion.md) · [plan](s03-a-vs-i-pk1-dispersion/plan.md) · [scorer](s03-a-vs-i-pk1-dispersion/score.py) · [stdlib verifier](s03-a-vs-i-pk1-dispersion/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/score.py --self-test
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/score.py --data-dir "$D" --json-out "$D/t4152.json"
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/check.py --data-dir "$D" --score-json "$D/t4152.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-1.3456`, `p = 0.0006`), and `CHECK_PASS max_diff=2.220e-16`.
+
+### T-4165 · Within-whale deepest click depth vs. bottom-zone click fraction in S429C (Exploratory)
+
+[Result](../theories/current/s429c-bottom-click-fraction-vs-max-depth.md) · [plan](s429c-bottom-click-fraction-vs-max-depth/plan.md) · [scorer](s429c-bottom-click-fraction-vs-max-depth/score.py) · [stdlib verifier](s429c-bottom-click-fraction-vs-max-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/score.py --self-test
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t4165.json"
+python3 -I experiments/s429c-bottom-click-fraction-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t4165.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3859`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
