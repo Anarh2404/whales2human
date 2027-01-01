@@ -3,6 +3,7 @@
     python3 -I tools/test_audio_overlap.py
 """
 import contextlib
+from fractions import Fraction
 import io
 import sys
 import tempfile
@@ -37,6 +38,23 @@ class Overlap(unittest.TestCase):
         code, out, err = self.run_it(*args, **more)
         self.assertEqual((code, err), (0, ""))
         return out
+
+    def test_exact_grid_across_the_epoch_and_zone_changes(self):
+        # The integer-ratio oracle shares no decimal parsing or datetime arithmetic.
+        cases = [
+            (0, "1970-01-01T00:00:00", "Z"),
+            (-1, "1969-12-31T23:59:59", "+00:00"),
+            (0, "1970-01-01T05:30:00", "+05:30"),
+            (-1, "1969-12-31T19:59:59", "-04:00"),
+        ]
+        for sec, clock, zone in cases:
+            for fraction in [*range(200), *range(9999800, 10000000)]:
+                units = sec * 10000000 + fraction
+                expected = round(Fraction(units, 10))
+                stamp = f"{clock}.{fraction:07d}{zone}"
+                decimal = ("-" if units < 0 else "") + f"{abs(units) // 10000000}.{abs(units) % 10000000:07d}"
+                self.assertEqual(ao.ticks(stamp, "ISO"), expected)
+                self.assertEqual(ao.ticks(decimal, "decimal"), expected)
 
     def test_a_short_look_inside_the_target(self):
         out = self.text([f"A,{DAY}15:20:09.058Z,{DAY}15:21:09.058Z,search,planned,,x"],
