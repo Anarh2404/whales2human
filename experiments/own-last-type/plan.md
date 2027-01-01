@@ -105,3 +105,33 @@ python3 -IB experiments/own-last-type/score.py score "$D"
 ```
 
 Python 3.13, numpy 2.5.3, scikit-learn 1.9.1.
+## Added after the score
+*1 January 2027. The planned score is in [output.txt](output.txt) and says "more" (p .0006 by `own`), while `own+down` gives .070 and `own+talk` .23. Everything below was chosen after we had read it. It can weaken or explain the result. It cannot turn it into more than a lead. The program is [after.py](after.py), tried on made-up tables only before this text was committed.*
+
+| Check | Rival | What it would mean |
+| --- | --- | --- |
+| 1. Conversations by the numbers of S19A (`Bout`) instead of a silence of 20 s | The "own last call" sometimes belongs to another whale with the same number | `own` above .05: the score hangs on mixed numbers |
+| 2. Second whale wears the tag, or is another whale | The shuffle of `own` pools all whales that have one number in a file. The whale with the tag is one animal through the file | Gone for the wearer and there for the others: different whales under one number may be enough. Gone for both: too few pairs |
+| 3. `5R1` and `5R2` as one type | The two differ only in speed. A call near the border changes its name without a choice | Gone: the rest was about the border between two names |
+| 4. Own last two calls held | One own call is a weak sign of the run that a whale is in | Gone: habit explains the rest after all |
+| 5. Stage of the dive in five parts (`phase`) with the own last call | "Going down" alone is coarse | Gone: the stage that the tag shows is enough |
+| 6. Without the 102 rows of 51 calls credited to the wearer on both tags | A call credited to the wrong whale looks like a copy | Gone: wrong credits may be enough |
+| 7. Joining against leaving. The second whale takes the other's type against its own last one, or leaves the type that both had | An answer in one direction makes joining more common. A shared mood makes both alike | About equal: no sign of a one-sided answer. **Weak:** it finds 10% of copies in only 29% of worlds. We had seen both counts, 14 and 12, in the output |
+| 8. Pulses inside the clicks of the calls that take the other's type | Such a call may be the other whale's own, with a wrong name on it | Mostly like the other whale: wrong names. Needs three other calls of each whale in the conversation and middle values 0.2 ms apart |
+| 9. Pairs of one type, seen and expected, by date | One date makes it | Shows how many pairs the rest is, and where |
+| 10. Largest share of copies by `own+talk`, found as in step 3 | p .23 may only mean few pairs | A small share: the strict shuffle could have seen copies. A large one: it could not |
+
+Checks 1 to 6 use 9,999 shuffles, seed 20270102, and the 1,095 pairs unless a check leaves some out.
+**How often each would notice copies,** 200 made-up worlds, p ≤ .05 ([after-worlds.txt](after-worlds.txt)):
+
+| Check | Nobody minds | 5% copies | 10% copies |
+| --- | ---: | ---: | ---: |
+| `own`, as planned | 11% | 77% | 97% |
+| Second whale wears the tag | 7% | 41% | 74% |
+| Second whale is another | 8% | 55% | 92% |
+| One type for `5R1` and `5R2` | 6% | 60% | 95% |
+| Own last two calls | 10% | 70% | 97% |
+| Own last call and stage | 8% | 65% | 96% |
+| `own+talk` | 7% | 57% | 93% |
+| Joins more often than it leaves | 7% | 15% | 29% |
+
