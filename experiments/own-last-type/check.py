@@ -144,7 +144,7 @@ def main(folder):
         for k, key in keys.items():
             seen, mean, p, alike, same = deal(some, key, 4000, rng)
             print(f"{title:20} {k:10} seen {seen:.4f} · shuffled {mean:.4f} · p {p:.4f} · alike {alike} · expected {same:.1f}", flush=True)
-    worst = max((deal([c for c in cases if c["day"] != d], keys["own"], 2000, rng)[2], d) for d in {c["day"] for c in cases})
+    worst = max((deal([c for c in cases if c["day"] != d], keys["own"], 2000, rng)[2], d) for d in sorted({c["day"] for c in cases}))
     print("own, largest p without one date", worst)
     clear = [c for c in cases if c["own"] in KINDS]
     apart = [c for c in clear if c["own"] != c["first"]]

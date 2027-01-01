@@ -10,6 +10,6 @@ every call once      own        seen 0.1516 · shuffled 0.1316 · p 0.0012 · al
 every call once      own+down   seen 0.1516 · shuffled 0.1428 · p 0.0692 · alike 954 · expected 948.4
 every call once      own+talk   seen 0.1516 · shuffled 0.1463 · p 0.2187 · alike 954 · expected 950.5
 every call once      own+stage  seen 0.1516 · shuffled 0.1443 · p 0.1167 · alike 954 · expected 949.1
-own, largest p without one date (0.00849575212393803, '2015-03-31')
+own, largest p without one date (0.010994502748625687, '2015-03-26')
 own and other differ 115 · repeats its own 101 · takes the other's 14
 own and other agree 826 · leaves it 12
