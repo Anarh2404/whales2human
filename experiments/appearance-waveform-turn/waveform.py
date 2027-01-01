@@ -34,8 +34,14 @@ def digest(a):
     return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
 
 
+def scalar_json(x):
+    if isinstance(x,np.generic):
+        return x.item()
+    raise TypeError(type(x).__name__)
+
+
 def json_bytes(x):
-    return (json.dumps(x, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return (json.dumps(x, sort_keys=True, separators=(",", ":"), allow_nan=False, default=scalar_json)
             + "\n").encode()
 
 
