@@ -347,3 +347,15 @@ T-5184 is the parent of this count. T-2986 owns the tables and the release. T-20
 ## What this plan does not do
 
 It does not score a real beginning on the primary set, on Virginia Canyons, or on `AE22023-705`. It does not change a screen after the count. It does not pool sets. It does not drop the 8 kHz deployments to reach eight weeks. It does not add a reflection, a fitted axis, or a half-second deletion in order to pass the pipeline check.
+
+## Notes added after the plan commit
+
+**1 January 2027, while writing the program.** `bouts` in `slow.py` does not return the event starts of a kept row. This program does not recompute them. No screen uses them, and the half-second deletion is not applied. A later mask would have to recover those starts from the same gates, and would be a new note before any scoring.
+
+**1 January 2027, while writing the program.** A `WIL2020-371` recording whose calendar date is also a recording date of `2022`, `2023` or `2024` is left out of the deciding primary population entirely (no rows and no listeners), not only its cases. Leaving its other rows in would let the beginning rule, applied again after that removal, turn one of them into a beginning the deciding count does not have.
+
+**1 January 2027, while writing the program.** The made-up studies remove examined beginning rows, and the `WIL2020-371` recordings of the previous note, and then apply the beginning rule again, as the ring paragraph says. The deciding case count removes those beginnings from the list computed on the full row list. It does not add a beginning that appears only after that removal. `count` prints the recomputed number beside the deciding number when they differ.
+
+**1 January 2027, while writing the program.** The night share uses the hour of the recording stamp, `int(stamp[9:11])`, the same clock as `design.py`. It is not the hour of the slow-click beginning.
+
+**1 January 2027, while writing the program.** A recording that fails a recording screen is counted on that screen, and the clicks removed are the Parquet rows of those recordings. Rows, beginnings, listeners, cases and weeks are built only for recordings that passed every recording screen. On those recordings they are built after admission, again after the propeller drop, and again after the Virginia double-click drop. The Virginia scatter cut is applied on each of those three builds. The three readings and the examined-beginning filter use only the last build. Listeners are not rebuilt after an examined row is removed. `turn` is the lambda in `slow.py`, which maps 180 degrees to −180.
