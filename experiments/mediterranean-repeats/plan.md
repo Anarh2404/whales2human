@@ -70,3 +70,11 @@ If a verdict changes with `once` but also with one of the three shams, the study
 "No published verdict depends on the repeats" may be said only if at least four in five of the commands that open a table were tested. Otherwise we say it for the tested ones only.
 
 **What we expect:** none or up to two changed verdicts. The repeats are 33 of 5,291 rows, but 14 of them lie on one day.
+
+## Added on 1 January 2027, after all results were known
+
+*[#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000).* The draws `sham1` to `sham3` are a weaker control than this plan meant them to be. For the block of 14 rows it took 14 neighbours of another file, whatever their number of clicks. So they hold no clean coda of five clicks or more, and the second rows hold eight.
+
+[fair.py](fair.py) draws twenty new sets. Each second row gets a stand-in: a row of the same region with the same number of clicks and the same mark of contamination, from a recording that holds none of the 66 rows. Python's `random.Random(n)` with n from 1 to 20 takes it by `choice`, no row twice in one set.
+
+The sets run only on the seven commands that the page had tied to the repeats, and on T-782. For each printed line that gets a mark on `once` we count the draws that give one of its marks to the same line again. A line with a tab is a single case and left out. The two gains of T-782 cross no limit and get no mark. For them we count the draws that move the gain at least as far, up or down. We had set no limit for these counts, so the page gives them as they are.
