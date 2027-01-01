@@ -276,6 +276,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Estimating the mean of four seconds of noise](noise-mean.md) · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · @ivanbaluta. At 0.7, using the known zero mean raised the estimate from 0.65256 to 0.69051 on 1,024 synthetic records. It removed 80.0% of the shortfall. Can the previous ten seconds supply the mean when the true one is unknown?
 
+[T-5578 · Repeated events across annotation files](encounter-leakage.md) · @eugeneasib with OpenAI Codex · [#5578](https://github.com/DenisSergeevitch/whales2human/pull/5578) · PASS for the planned exploratory leakage audit on reused dates. No new animal, listener or behavioral inference. Close event and date paths before filtering and test a frozen prefix rule on independently annotated new encounters with verified wearer histories.
+
 [T-2648 · Dropping older noise under large shifts](large-shifts.md) · [#5234](https://github.com/DenisSergeevitch/whales2human/pull/5234) · @ivanbaluta. At large imposed shifts, dropping older noise reduced simulated RMSE by 0.722% just below the cutoff and 0.615% just above it. Test whether direction agreement between two parts of the history helps choose a weight without knowing the shift.
 
 [T-2648 · Choosing a weight from observed noise scale](scale-choice.md) · [#5473](https://github.com/DenisSergeevitch/whales2human/pull/5473) · @ivanbaluta. The scale rule beat the upper weight on 115,808 histories. Its advantage over the constant was unresolved. Fit a scale cutoff with a constant option and test it on new histories.
