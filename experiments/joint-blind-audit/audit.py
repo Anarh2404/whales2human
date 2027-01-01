@@ -45,3 +45,20 @@ def matrix(votes, key):
             count = v.sum(axis=(1, 2))
             print(cell, label, 'votes >= 1 2 5 10 15 20',
                   *[(count >= k).sum() for k in (1, 2, 5, 10, 15, 20)])
+
+
+def switches(votes, alt, key):
+    print('cell label lost gained (F0 phase 0 to 1), union extras, unchanged extras, erased')
+    for cell, mask in cells(key):
+        for side, label, m in [(0, 'background', mask),
+                               (1, 'weak', mask & (key['index'] % 2 == 0)),
+                               (1, 'strong', mask & (key['index'] % 2 == 1))]:
+            x = votes[m, side]
+            a, b = x[:, 0, 0], x[:, 1, 0]
+            lost, gained = (a & ~b).sum(), (~a & b).sum()
+            assert a.sum() - lost + gained == b.sum()
+            extra = ~a & x.any(axis=(1, 2))
+            unchanged = ~alt[m] & extra
+            removed = unchanged & ~votes[m, 0].any(axis=(1, 2))
+            print(cell, label, lost, gained, extra.sum(),
+                  unchanged.sum() if side else '-', removed.sum() if side else '-')
