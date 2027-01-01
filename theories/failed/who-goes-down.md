@@ -134,10 +134,15 @@ second view in this list.
 · [#5567](https://github.com/DenisSergeevitch/whales2human/pull/5567) · @Billibonk with OpenAI Codex · 1 January 2027 · exploratory.
 
 This limits a proposed two-animal follow-up. The original comparison with
-the wearer's own dive phase stands. Missing links could reflect incomplete
-annotation, and a listed caller could be a loud neighbour. The question
-about the timing of departure needs new paired observations with independent
-source assignment and verified coverage.
+the wearer's own dive phase stands. Following [@sergey-nechaev's review](https://github.com/DenisSergeevitch/whales2human/pull/5567#pullrequestreview-6585620944),
+we [checked the other 20 entries](../../experiments/paired-surface/README.md#what-the-other-tag-recorded).
+Six appear on both lists and both labels point away from the wearer.
+Those six represent four linked pairs on one date. Three surface entries
+represent only two of those pairs. For six more entries the partner list
+has no mark within six minutes under the stated clock model. The remaining
+eight have no tag pair linked that day. A missing mark does not establish
+silence. Testing departure timing needs new paired observations with
+independent source assignment and verified coverage.
 
 ## What would settle it
 
