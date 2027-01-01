@@ -69533,6 +69533,21 @@ python3 -I -B experiments/onset-elsewhere/design.py | diff experiments/onset-els
 
 Expect no output from `diff`, at most 68 independent minute-H cases (42 beginnings, 20 weeks; 51 at Virginia Canyons, 17 elsewhere), 70 with `AE22023-705`, 26 with both minutes present, 83 and 36 with short last minutes kept, and the SHA-256 digests of all 139 input tables read.
 
+## Can the onset reading H2 be carried to other recorders from single clicks?
+
+[Page](onset-single-clicks/README.md) · [Plan, two versions](onset-single-clicks/plan.md) · [Program](onset-single-clicks/single.py) · [Callers](onset-single-clicks/callers.txt) · [Check](onset-single-clicks/check.txt) · [Count](onset-single-clicks/count.txt) · [Sight](onset-single-clicks/sight.txt) · [Counted afterwards](onset-single-clicks/after.txt) · [First version](onset-single-clicks/first/) · @lari4 · [#5538](https://github.com/DenisSergeevitch/whales2human/pull/5538) · T-5538. Follows T-5184. Not yet: the pipeline failed its check on the recordings of T-2038 twice, and a made-up silence of one listener in ten is found in 40.5% of studies of the size of the 25 independent deployments (351 cases, 108 beginnings, 33 weeks). No real beginning outside 2022, 2023 and 2024 was scored. Needs numpy, pyarrow, scipy and numba, and the single-click release of [T-2986](../tools/whale-minutes.md#use-it), 783 MB, in a folder `DATA`; the page has the download line. From the repository root:
+
+```sh
+python3 -I -B experiments/onset-single-clicks/test_single.py
+python3 -I -B experiments/onset-single-clicks/single.py callers DATA --derived DIR --jobs 8 | diff experiments/onset-single-clicks/callers.txt -
+python3 -I -B experiments/onset-single-clicks/single.py check DATA --derived DIR --jobs 3 | diff experiments/onset-single-clicks/check.txt -
+python3 -I -B experiments/onset-single-clicks/single.py count DATA --derived DIR --jobs 8 | diff experiments/onset-single-clicks/count.txt -
+python3 -I -B experiments/onset-single-clicks/single.py sight DATA --derived DIR --jobs 8 | diff experiments/onset-single-clicks/sight.txt -
+python3 -I -B experiments/onset-single-clicks/after.py | diff experiments/onset-single-clicks/after.txt -
+```
+
+Expect 35 tests to pass, no output from any `diff`, `pipeline pass=no`, and `rule1 set=primary reading=no`. The last line needs only the standard library and no download. `score`, the reading of the real beginnings, refuses to run without the plan commit and a sentence of confirmation, and was not run.
+
 ## T-3473 · Own-click masking as a natural experiment
 
 [Result](../theories/failed/own-click-mask.md) · [Plan](cause-own-click-mask/plan.md) · [Replay, commands and expected lines](cause-own-click-mask/README.md) · input [S19A](../SOURCES.md#s19a-retagged-deployment) SHA-256 `17b37605…`. All 14 S19A dates, all used before, so it is exploratory. Stage 5 `found` is not passed and the sample is too small. The [control with a random phase](cause-own-click-mask/posthoc3.txt) shows that the planned balance test fails even on a coin toss.
