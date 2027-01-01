@@ -74,3 +74,23 @@ def read(folder):
             print(name, 'bins / valid / repaired / valid repairs', len(g), track.valid.sum(),
                   diff.sum(), (diff & track.valid).sum())
     return tracks
+
+
+def covers(track, t):
+    """Cover every millisecond of each requested interval, even off grid."""
+    j = np.searchsorted(track.t, t, side='right') - 1
+    left = j.clip(min=0)
+    right = (left + 1).clip(max=len(track.t)-1)
+    exact = track.t[left] == t
+    bridge = ((track.t[right] == track.t[left] + M) &
+              (t < track.t[right]) & track.valid[right])
+    return (j >= 0) & track.valid[left] & (exact | bridge)
+
+
+def screen(a, b):
+    t = b.t[2:-1]
+    mask = np.logical_and.reduce([b.valid[j:j+len(t)] &
+                                  (b.t[j:j+len(t)] == t + (j-2)*M) for j in range(4)])
+    paired = mask & covers(a, t - M)
+    full = paired & covers(a, t + M)
+    return full, (len(t), int(mask.sum()), int(paired.sum()), int(full.sum()))
