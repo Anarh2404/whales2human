@@ -103,3 +103,16 @@ def decision(x, gap):
     low, high = interval(x)
     ok = gap.mean() > .05 and np.all(gap > 0) and low > 0
     print('bootstrap %.8f %.8f material %s' % (low, high, bool(ok)))
+
+
+def controls(x):
+    same = np.repeat(np.array([[True], [False]], dtype=bool), 20, axis=1)
+    assert excess(same)[2] == .5 - .5**20
+    rng = np.random.default_rng(151010)
+    draws = []
+    for _ in range(200):
+        shuffled = rng.permuted(x, axis=1)
+        assert np.array_equal(shuffled.sum(axis=1), x.sum(axis=1))
+        draws.append(excess(shuffled)[2].mean())
+    print('copied %.8f shuffled mean %.8f sd %.8f' %
+          (excess(same)[2], np.mean(draws), np.std(draws, ddof=1)))
