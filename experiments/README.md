@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5781 · Vertical turn order on hunting tracks](../theories/failed/depth-turn-order.md) · [#5781](https://github.com/DenisSergeevitch/whales2human/pull/5781) · [Plan](depth-turn-order/plan.md) · Run `python3 -I experiments/depth-turn-order/turn.py` with NumPy and `python3 -I experiments/depth-turn-order/check.py` with pandas and SciPy too. Both programs agree on 203 evaluation comparisons and the near tie in 2019–20.
+
 [T-5705 · OC03 noise floor](../theories/failed/oc03-floor.md) · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · Only one of six dates showed the predicted narrowing of the high band against both weeks.
 
 [T-5706 · CI05 background](../theories/current/ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
