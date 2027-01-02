@@ -448,6 +448,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 
 [T-4912 · All common copying windows](../theories/failed/count-window.md) · [Plan](count-at-entry/window-plan.md) · [Program](count-at-entry/window.py)
 
+[T-5582 · Shared misses under twenty grid decisions](joint-blind-audit/README.md) · [#5582](https://github.com/DenisSergeevitch/whales2human/pull/5582) · All views missed 1,899 of 2,000 weak targets. The equal-cell gap above the product of miss rates was 17.74 percentage points (grouped interval 13.79 to 21.55). The union raised 66 background alarms versus 19 for F0 at offset zero.
+
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch/results.md) ([#3915](https://github.com/DenisSergeevitch/whales2human/pull/3915)), @antonakulov with OpenAI Codex. [Plan](s299r-buzz-opening-pitch/plan.md) and [open question](../theories/current/s299r-buzz-opening-pitch.md). Set CSV to the pinned external [S299R](../SOURCES.md#s299r-regular-search-trains) supplement. Use Python 3.12 or later with the standard library.
 
 [T-4064 · Pitch before deep regular clicking resumes](s299r-nonterminal-buzz-pitch/README.md) · [#4693](https://github.com/DenisSergeevitch/whales2human/pull/4693). On the pinned external S299R supplement, the primary comparison retained seven cases in one block. The [independent check](s299r-nonterminal-buzz-pitch/check.py) verifies the matching graphs and block arithmetic.
