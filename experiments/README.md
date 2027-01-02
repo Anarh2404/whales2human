@@ -1097,6 +1097,8 @@ MPLCONFIGDIR="$work/mpl" python3 months.py picture "$work" "$work/months.png"
 
 [Page](front-or-calendar/README.md), [plan](front-or-calendar/plan.md), outputs [count.txt](front-or-calendar/count.txt), [beside.txt](front-or-calendar/beside.txt) and, with 2016 counted like the other years, [alike.txt](front-or-calendar/alike.txt). In `experiments/front-or-calendar`: `python3 front.py count IN` and `python3 front.py beside IN`, a minute. [inputs.sha256](front-or-calendar/inputs.sha256) names the files of IN. Expect r −0.32 off California and +0.32 in the Gulf of Alaska. numpy and pandas.
 
+[Later California months](front-or-calendar/monterey.md) · [Plan](front-or-calendar/monterey-plan.md) · [Output](front-or-calendar/monterey.txt). From the root with NumPy, run `python3 -IB experiments/front-or-calendar/monterey.py` offline. Expect 54/73 shifts on 40 months, 20/73 within instruments.
+
 ## T-4927 Lengths of sperm whales off Oregon
 
 [Page](oregon-lengths/README.md), [plan](oregon-lengths/plan.md), [output](oregon-lengths/told.txt), every whale of [spring](oregon-lengths/spring.csv), [summer](oregon-lengths/third.csv) and [autumn](oregon-lengths/autumn.csv). In `experiments/oregon-lengths`: `python3 tell.py count` prints the count from the tables there, without a download. `whales.py` measures the whales in OOI's sound, 18 GB, with the trains of `oregon-pair/pair.py`. Needs numpy, scipy, pandas, numba and obspy, the control soundfile too.
@@ -2349,6 +2351,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-2748 · Can a ship passage time a common disturbance?](passage-onsets/README.md#replay) · [Plan](passage-onsets/plan.md) · [Recount](passage-onsets/check.txt). One of 982 slow-click recordings matched a retained passage. None of the three pairs matched.
 
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
+
+[T-2748 · Overlap after a slow series](../theories/failed/slow-divergence.md) · [#5721](https://github.com/DenisSergeevitch/whales2human/pull/5721) · [Plan](slow-divergence/PLAN.md) · Run sh replay.sh in [slow-divergence](slow-divergence/). The forecast increased error on 42 weeks.
 
 [T-2748 · Predecessor gaps at slow-click onset](pace-certificates/README.md) · [Plan](pace-certificates/plan.md) · [Replay](pace-certificates/audit.py)
 
@@ -75768,4 +75772,17 @@ python3 -I -B -O experiments/alaska-goals-intake/recount.py --self-test
 WHALES_DATA_DIR=/path/to/w2h-cache-w28-alaska python3 -I -B -O experiments/alaska-goals-intake/analyze.py --no-write
 WHALES_DATA_DIR=/path/to/w2h-cache-w28-alaska python3 -I -B -O experiments/alaska-goals-intake/recount.py
 ```
+
+## Blind 24-minute intake audit of NOAA ONMS American Samoa (as01)
+
+[Plan (frozen before download)](samoa-onms-intake/plan.md), [Results](samoa-onms-intake/results.md), [Summary](samoa-onms-intake/summary.txt), [Manifest](samoa-onms-intake/manifest.csv), [Analyzer](samoa-onms-intake/analyze.py), [Independent recount](samoa-onms-intake/recount.py) ([#5718](https://github.com/DenisSergeevitch/whales2human/pull/5718)). Standard library only (Python 3.11+) plus `flac` CLI (`analyze.py`) and `ffmpeg` CLI (`recount.py`). Fetch the 24 HTTP `Range: bytes=0-10485759` FLAC prefixes listed in `manifest.csv` (`251,658,240` bytes total) outside the repository into `$SAMOA_ONMS_CACHE_DIR`, then verify:
+
+```sh
+python3 -O -I -B experiments/samoa-onms-intake/analyze.py --self-test
+python3 -O -I -B experiments/samoa-onms-intake/recount.py --self-test
+python3 -O -I -B experiments/samoa-onms-intake/analyze.py --cache-dir "$SAMOA_ONMS_CACHE_DIR" --no-write | diff -u experiments/samoa-onms-intake/summary.txt -
+python3 -O -I -B experiments/samoa-onms-intake/recount.py --cache-dir "$SAMOA_ONMS_CACHE_DIR"
+```
+
+Expect `SELF-TEST PASS` for both scripts, zero diff from `summary.txt`, and `RECOUNT PASS: verified 66/66 lines (100.0%, 0 skipped, 0 mismatches)`, with `VERDICT=HARDWARE_OR_UNSUITABLE` (`N_INTEGRITY_FAULT_SLICES=0`, `N_REEF_MASKED_SLICES=24`, `N_WHALE_TRAIN_DATES=0`, `N_WHALE_IPI_DATES=0`).
 
