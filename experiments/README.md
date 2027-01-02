@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5782 · Higher waves in lighter wind](../theories/failed/wind-or-waves.md) · [#5782](https://github.com/DenisSergeevitch/whales2human/pull/5782) · [Plan](wind-or-waves/plan.md) · [Code](wind-or-waves/check.py). Run `python3 -IB experiments/wind-or-waves/check.py`. On 59 Gulf, 85 Pacific and 146 Atlantic wind–height disagreements the longer echo did no better by pooled count than the longer direct click.
+
 [T-5705 · OC03 noise floor](../theories/failed/oc03-floor.md) · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · Only one of six dates showed the predicted narrowing of the high band against both weeks.
 
 [T-5706 · CI05 background](../theories/current/ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
