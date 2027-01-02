@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Independent verifier for experiments/gero2016-atlantic-clans/summary.txt.
 
-Pure Python 3.11+ standard library only. Shares zero code or imports with analyze.py.
-Verifies SHA-256 of plan.md, manifest.csv, and all external input files strictly
-before parsing, rebuilds 100% of summary.txt lines from scratch, and fails closed
-on any mismatch.
+Pure Python 3.11+ standard library only (zero shared project imports with analyze.py;
+both scripts rely only on standard library modules). Reads XLSX via streaming
+ET.iterparse, computes Modules B and C2 via direct pointwise LODO, and uses the
+same collapsed cluster-cross-product LODO algebra in Module C1 across Besag-Clifford
+chains. Verifies SHA-256 of plan.md, manifest.csv, and all four unique external
+input files strictly before parsing, rebuilds 100% of summary.txt lines from
+scratch, rejects non-finite tokens symmetrically on both sides while preserving NA,
+and fails closed on any mismatch.
 
 Usage:
     python3 -O -I -B experiments/gero2016-atlantic-clans/recount.py --self-test
@@ -60,6 +64,10 @@ BANDS_LIN = {
     "right": (math.exp(0.52), math.exp(0.76)),
 }
 BAND_SEEDS = {"left": 20270112, "middle": 20270113, "right": 20270114}
+EXPECTED_HDR = ["input_id", "source_id", "filename", "url", "license", "bytes", "md5", "sha256", "role"]
+EXPECTED_IDS = frozenset({"GERO2016", "S01_DC", "S01_DLG", "S28V"})
+EXPECTED_GERO_N = 4930
+BAD_NONFINITE = frozenset({"nan", "+nan", "-nan", "inf", "+inf", "-inf", "infinity", "+infinity", "-infinity"})
 MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
@@ -118,21 +126,53 @@ def render_num(x: float | None, decimals: int = 6) -> str:
     return txt
 
 
-def load_verified_inputs(cache_dir: Path) -> dict[str, tuple[dict[str, str], bytes]]:
-    # Hash plan.md and manifest.csv strictly before parsing manifest.csv
-    check_digest(ROOT / "plan.md", EXPECTED_PLAN_SHA, tag="plan.md")
-    mraw = check_digest(ROOT / "manifest.csv", EXPECTED_MANIFEST_SHA, tag="manifest.csv")
+def validate_lines_finite(lines: list[str], tag: str) -> None:
+    """Symmetrically reject NaN/+inf/-inf/overflow tokens while strictly preserving NA."""
+    for lineno, line in enumerate(lines, 1):
+        check("\r" not in line, f"CR byte in {tag} line {lineno}")
+        for tok in line.split():
+            rhs = tok.split("=", 1)[-1]
+            for piece in rhs.split(","):
+                if piece == "NA":
+                    continue
+                if piece.lower() in BAD_NONFINITE:
+                    raise ValueError(f"Non-finite token {piece!r} rejected in {tag} line {lineno}: {line}")
+                try:
+                    num = float(piece)
+                except ValueError:
+                    continue
+                if not math.isfinite(num):
+                    raise ValueError(f"Non-finite numeric value {piece!r} rejected in {tag} line {lineno}: {line}")
+
+
+def compare_summary_lines(actual_lines: list[str], rebuilt_lines: list[str]) -> tuple[int, list[str]]:
+    """Validate BOTH sides symmetrically before comparing line-for-line."""
+    validate_lines_finite(actual_lines, "summary.txt")
+    validate_lines_finite(rebuilt_lines, "recount output")
+    diffs: list[str] = []
+    for lineno, (a, b) in enumerate(itertools.zip_longest(actual_lines, rebuilt_lines), 1):
+        if a != b:
+            diffs.append(f"MISMATCH line {lineno}:\n  summary : {a!r}\n  recount : {b!r}")
+    return len(diffs), diffs
+
+
+def parse_manifest_bytes(mraw: bytes, cache_dir: Path) -> dict[str, tuple[dict[str, str], bytes]]:
     if b"\r" in mraw:
         raise ValueError("manifest.csv contains CR bytes")
+    raw_lines = mraw.decode("utf-8").splitlines()
+    check(len(raw_lines) == 5, f"Expected 1 header + 4 manifest lines, got {len(raw_lines)}")
     reader = csv.reader(io.StringIO(mraw.decode("utf-8")))
-    header = next(reader)
-    idx = {name: i for i, name in enumerate(header)}
+    header = next(reader, [])
+    check(header == EXPECTED_HDR, f"Unexpected manifest header: {header}")
+    rows = list(reader)
+    check(len(rows) == 4, f"Expected exactly 4 manifest rows, got {len(rows)}")
     out: dict[str, tuple[dict[str, str], bytes]] = {}
-    for row in reader:
-        if not row:
-            continue
-        meta = {k: row[i].strip() for k, i in idx.items()}
+    for row in rows:
+        check(len(row) == len(EXPECTED_HDR), f"Malformed manifest row: {row}")
+        meta = {k: v.strip() for k, v in zip(EXPECTED_HDR, row)}
         iid = meta["input_id"]
+        check(iid in EXPECTED_IDS, f"Unexpected manifest input_id: {iid!r}")
+        check(iid not in out, f"Duplicate manifest input_id: {iid!r}")
         blob = check_digest(
             cache_dir / meta["filename"],
             meta["sha256"],
@@ -141,8 +181,15 @@ def load_verified_inputs(cache_dir: Path) -> dict[str, tuple[dict[str, str], byt
             tag=iid,
         )
         out[iid] = (meta, blob)
-    check(len(out) == 4, f"Expected 4 verified inputs, got {len(out)}")
+    check(set(out) == EXPECTED_IDS, f"Missing expected manifest IDs: {sorted(EXPECTED_IDS - set(out))}")
     return out
+
+
+def load_verified_inputs(cache_dir: Path) -> dict[str, tuple[dict[str, str], bytes]]:
+    # Hash plan.md and manifest.csv strictly before parsing manifest.csv
+    check_digest(ROOT / "plan.md", EXPECTED_PLAN_SHA, tag="plan.md")
+    mraw = check_digest(ROOT / "manifest.csv", EXPECTED_MANIFEST_SHA, tag="manifest.csv")
+    return parse_manifest_bytes(mraw, cache_dir)
 
 
 def col_letters_to_zero_idx(cell_ref: str) -> int:
@@ -227,7 +274,7 @@ def parse_dmy(s: str) -> str:
     return datetime.date(int(parts[2]), int(parts[1]), int(parts[0])).isoformat()
 
 
-def read_gero(blob: bytes) -> tuple[list[dict], dict[str, int]]:
+def read_gero(blob: bytes, strict_intake: bool = True) -> tuple[list[dict], dict[str, int | str]]:
     grid = stream_xlsx_sheet(blob, "ICI data")
     check(len(grid) > 1, "Empty GERO2016 table")
     hdr = [h.strip() for h in grid[0]]
@@ -305,15 +352,21 @@ def read_gero(blob: bytes) -> tuple[list[dict], dict[str, int]]:
             "int_zero": int_zero,
         })
 
-    seen_u: set[tuple] = set()
+    if strict_intake:
+        check(len(rows) == EXPECTED_GERO_N, f"Expected {EXPECTED_GERO_N} GERO2016 rows, got {len(rows)}")
+        check(ids == set(range(1, EXPECTED_GERO_N + 1)), "GERO2016 codaNUM must be exact 1..4930")
+
+    seen_u: dict[tuple, int] = {}
     seen_all: set[tuple] = set()
     near_u: dict[tuple[str, int], list[list[float]]] = defaultdict(list)
+    dup_pairs: list[str] = []
     for r in rows:
         ku = (r["unit"], r["nc"], r["r6"])
         if ku in seen_u:
             flags["internal_exact_dup_within_unit"] += 1
+            dup_pairs.append(f"{seen_u[ku]}/{r['id']}:U{r['unit']}")
         else:
-            seen_u.add(ku)
+            seen_u[ku] = r["id"]
         ka = (r["nc"], r["r6"])
         if ka in seen_all:
             flags["internal_exact_dup_across_units"] += 1
@@ -325,6 +378,10 @@ def read_gero(blob: bytes) -> tuple[list[dict], dict[str, int]]:
         else:
             bucket.append(r["gaps"])
 
+    flags["internal_exact_dup_cross_unit_only"] = (
+        flags["internal_exact_dup_across_units"] - flags["internal_exact_dup_within_unit"]
+    )
+    flags["internal_exact_dup_pairs"] = ",".join(dup_pairs) if dup_pairs else "NONE"
     flags["total_rows"] = len(rows)
     return rows, dict(flags)
 
@@ -344,6 +401,7 @@ def read_s01_dc(blob: bytes) -> list[dict]:
             if v is not None and v > 0.0:
                 gaps.append(v)
         out.append({
+            "ref_key": ("S01_DC", lno),
             "ref_idx": lno,
             "id": cid,
             "date": iso,
@@ -373,6 +431,7 @@ def read_s01_dlg(blob: bytes) -> list[dict]:
                 if v is not None and v > 0.0:
                     gaps.append(v)
         out.append({
+            "ref_key": ("S01_DLG", lno),
             "ref_idx": lno,
             "nc": len(gaps) + 1,
             "gaps": gaps,
@@ -401,6 +460,7 @@ def read_s28v(blob: bytes) -> tuple[list[dict], list[dict]]:
             if v > 0.0:
                 gaps.append(v)
         full.append({
+            "ref_key": ("S28V_FULL", idx),
             "ref_idx": idx,
             "sg_unit": row[p_sgu].strip() if p_sgu < len(row) else "",
             "year": row[p_yr].strip() if p_yr < len(row) else "",
@@ -423,6 +483,7 @@ def read_s28v(blob: bytes) -> tuple[list[dict], list[dict]]:
             if v > 0.0:
                 gaps.append(v)
         l25.append({
+            "ref_key": ("S28V_L25", idx),
             "ref_idx": idx,
             "sg_unit": row[2].strip() if 2 < len(row) else "",
             "year": row[5].strip() if 5 < len(row) else "",
@@ -455,26 +516,44 @@ def greedy_exact_match(src: list[dict], ref: list[dict]) -> tuple[dict[int, dict
 def greedy_tol_match(src: list[dict], ref: list[dict], tol: float) -> dict[int, dict]:
     if not src or not ref:
         return {}
-    by_nc: dict[int, list[dict]] = defaultdict(list)
+    grid: dict[tuple[int, int], list[dict]] = defaultdict(list)
     for item in ref:
-        by_nc[item["nc"]].append(item)
-    edges: list[tuple[float, int, int, dict]] = []
+        if not item["gaps"]:
+            continue
+        grid[(item["nc"], int(math.floor(item["gaps"][0] / tol)))].append(item)
+    edges: list[tuple[float, int, tuple, int, dict]] = []
     for r in src:
-        for item in by_nc.get(r["nc"], ()):
-            d = max(abs(a - b) for a, b in zip(r["gaps"], item["gaps"]))
-            if d <= tol:
-                edges.append((d, item["ref_idx"], r["id"], item))
-    edges.sort(key=lambda t: (t[0], t[1], t[2]))
+        if not r["gaps"]:
+            continue
+        b0 = int(math.floor(r["gaps"][0] / tol))
+        for db in (-1, 0, 1):
+            for item in grid.get((r["nc"], b0 + db), ()):
+                d = max(abs(a - b) for a, b in zip(r["gaps"], item["gaps"]))
+                if d <= tol:
+                    tie_id = item.get("id", item["ref_idx"])
+                    edges.append((d, tie_id, item["ref_key"], r["id"], item))
+    edges.sort(key=lambda t: (t[0], t[1], t[2], t[3]))
     taken_s: set[int] = set()
-    taken_r: set[int] = set()
+    taken_r: set[tuple] = set()
     res: dict[int, dict] = {}
-    for _, ridx, sid, item in edges:
-        if sid in taken_s or ridx in taken_r:
+    for _, _, rkey, sid, item in edges:
+        if sid in taken_s or rkey in taken_r:
             continue
         taken_s.add(sid)
-        taken_r.add(ridx)
+        taken_r.add(rkey)
         res[sid] = item
     return res
+
+
+def exact_and_residual(src: list[dict], ref: list[dict]) -> tuple[dict[int, dict], int, dict[int, dict], dict[int, dict]]:
+    mp, sp = greedy_exact_match(src, ref)
+    used1 = {v["ref_key"] for v in mp.values()}
+    rem1 = [r for r in src if r["id"] not in mp]
+    r1 = greedy_tol_match(rem1, [x for x in ref if x["ref_key"] not in used1], 1e-4)
+    used2 = used1 | {v["ref_key"] for v in r1.values()}
+    rem2 = [r for r in rem1 if r["id"] not in r1]
+    r2 = greedy_tol_match(rem2, [x for x in ref if x["ref_key"] not in used2], 2e-3)
+    return mp, sp, r1, r2
 
 
 def lin_pct(sorted_data: list[float], p: float) -> float:
@@ -672,7 +751,7 @@ def score_mod_b(label: str, source_rows: list[dict], get_cluster, spent: bool) -
         syy = math.fsum(cl_m[c][1] for c in scls)
         sxy = math.fsum(cl_m[c][2] for c in scls)
         r_val = safe_r(sxx, syy, sxy)
-        beta = (sxy / sxx) if sxx > EPS else None
+        beta = (sxy / sxx) if (sxx > EPS and syy > EPS) else None
         r2_val, per_cl_lodo, sc_n, sk_n = direct_lodo_mod_b(pts_b)
 
         # Unconditioned
@@ -713,7 +792,8 @@ def score_mod_b(label: str, source_rows: list[dict], get_cluster, spent: bool) -
             nsxy += dot_prod(dx, dy)
         r_xn = safe_r(nsxx, nsyy, nsxy)
 
-        qual = len(ucls) >= 8 and codas_u >= 300 and r_val is not None and r2_val is not None
+        size_qual = len(ucls) >= 8 and codas_u >= 300
+        qual = size_qual and r_val is not None and r2_val is not None
         bar = "CANNOT_TELL" if not qual else ("PASS" if (r_val >= THRESH_R and r2_val >= THRESH_R2) else "FAIL")
         return {
             "n_rows": len(items),
@@ -729,6 +809,7 @@ def score_mod_b(label: str, source_rows: list[dict], get_cluster, spent: bool) -
             "r2_unc": r2_unc,
             "u_skipped": u_sk,
             "r_xn": r_xn,
+            "size_qual": size_qual,
             "qual": qual,
             "bar": bar,
             "cells": cells,
@@ -948,7 +1029,8 @@ def run_bc_band(band: str, rows: list[tuple[str, int, list[float]]], sweeps: int
     do_sweeps(z, sweeps)
     nr2s: list[float] = []
     nrs: list[float] = []
-    ne1_sum = [0.0] * len(cls)
+    act_d = [d for d in range(len(cls)) if active_d[d]]
+    chain_e1_act: list[list[float]] = []
     mk_t = of_t = 0
     for _ in range(n_null):
         st = z[:]
@@ -959,8 +1041,7 @@ def run_bc_band(band: str, rows: list[tuple[str, int, list[float]]], sweeps: int
         nr2s.append(r2c)
         if rc is not None:
             nrs.append(rc)
-        for d in range(len(cls)):
-            ne1_sum[d] += e1c[d]
+        chain_e1_act.append([e1c[d] for d in act_d])
 
     nr2s.sort()
     nrs.sort()
@@ -971,10 +1052,42 @@ def run_bc_band(band: str, rows: list[tuple[str, int, list[float]]], sweeps: int
         "null_r2_p95": lin_pct(nr2s, 0.95),
         "r2_excess": obs_r2 - med_r2,
         "null_r_med": lin_pct(nrs, 0.50) if nrs else None,
+        "swaps_made": mk_t,
+        "swaps_offered": of_t,
         "swap_rate": (mk_t / of_t) if of_t > 0 else 0.0,
-        "mean_ne1": [v / n_null for v in ne1_sum],
+        "e0_act": [e0[d] for d in act_d],
+        "obs_e1_act": [obs_e1[d] for d in act_d],
+        "chain_e1_act": chain_e1_act,
     })
     return info
+
+
+def boot_median_excess(e0_act: list[float], obs_e1_act: list[float],
+                       chain_e1_act: list[list[float]], seed: int) -> tuple[float | None, float | None, int]:
+    """Cluster-bootstrap 95% CI strictly aligned to point estimand r2_obs - median(null_r2)."""
+    m = len(e0_act)
+    if m == 0 or not chain_e1_act:
+        return None, None, 0
+    rng = random.Random(seed)
+    nc = len(chain_e1_act)
+    mlo = (nc - 1) // 2
+    mhi = nc // 2
+    vals: list[float] = []
+    for _ in range(BOOT_DRAWS):
+        w = [0.0] * m
+        for _ in range(m):
+            w[rng.randrange(m)] += 1.0
+        e0s = dot_prod(w, e0_act)
+        if e0s <= EPS:
+            continue
+        obs_s = dot_prod(w, obs_e1_act)
+        ns = sorted(dot_prod(w, row) for row in chain_e1_act)
+        med_e1 = (ns[mlo] + ns[mhi]) / 2.0
+        vals.append((med_e1 - obs_s) / e0s)
+    if not vals:
+        return None, None, 0
+    vals.sort()
+    return lin_pct(vals, 0.025), lin_pct(vals, 0.975), len(vals)
 
 
 def score_mod_c1(label: str, source_rows: list[dict], get_cluster, spent: bool) -> tuple[dict, list[str]]:
@@ -1054,26 +1167,34 @@ def score_mod_c1(label: str, source_rows: list[dict], get_cluster, spent: bool) 
     )
 
     summary_map: dict[str, dict] = {}
+    meta_by_id = {r["id"]: (r.get("clan", r.get("clan_default", "")), r["type_label"]) for r in source_rows}
     for bname in ("left", "middle", "right"):
         brows = [(t[0], t[1], t[3]) for t in r5 if t[2] == bname]
         if not brows:
-            out.append(f"modC1.{label}.{bname}.status NO_DATA usable_clusters=0 codas_usable=0")
-            summary_map[bname] = {"qualifies": False}
+            out.append(f"modC1.{label}.{bname}.status NO_DATA total_clusters=0 usable_clusters=0 codas_usable=0")
+            summary_map[bname] = {"size_qual": False, "qualifies": False}
             continue
         pre = run_bc_band(bname, brows, 0, 0, 0)
-        if not (pre["usable_cl"] >= 8 and pre["usable_co"] >= 100 and pre["tot_e0"] > EPS):
+        tot_cl = len(pre["clusters"])
+        size_qual = pre["usable_cl"] >= 8 and pre["usable_co"] >= 100
+        if not (size_qual and pre["tot_e0"] > EPS):
             out.append(
-                f"modC1.{label}.{bname}.status TOO_FEW rows={pre['n']} usable_clusters={pre['usable_cl']} "
-                f"codas_usable={pre['usable_co']} lodo_skipped_zero_var={pre['lodo_skipped']}"
+                f"modC1.{label}.{bname}.status TOO_FEW rows={pre['n']} total_clusters={tot_cl} "
+                f"usable_clusters={pre['usable_cl']} codas_usable={pre['usable_co']} "
+                f"lodo_skipped_zero_var={pre['lodo_skipped']}"
             )
-            summary_map[bname] = {"qualifies": False}
+            if label == "DOMINICA_OVERLAP_EC2" and bname == "left":
+                comp = Counter(meta_by_id[t[1]][1] for t in brows)
+                comp_s = ",".join(f"{k}:{v}" for k, v in sorted(comp.items(), key=lambda kv: (-kv[1], kv[0])))
+                out.append(f"modC1.{label}.{bname}.composition {comp_s}")
+            summary_map[bname] = {"size_qual": size_qual, "qualifies": False}
             continue
 
         sd = BAND_SEEDS[bname]
         res = run_bc_band(bname, brows, 50, 999, sd)
-        bvecs = [(res["e0"][d], res["obs_e1"][d], res["mean_ne1"][d]) for d in range(len(res["clusters"])) if res["active_d"][d]]
+        bvecs = list(zip(res["e0_act"], res["obs_e1_act"]))
         r2_lo, r2_hi, _ = boot_interval(bvecs, lambda a: (1.0 - a[1] / a[0]) if a[0] > EPS else None, 20270115)
-        ex_lo, ex_hi, _ = boot_interval(bvecs, lambda a: ((a[2] - a[1]) / a[0]) if a[0] > EPS else None, 20270115)
+        ex_lo, ex_hi, _ = boot_median_excess(res["e0_act"], res["obs_e1_act"], res["chain_e1_act"], 20270115)
 
         s200 = run_bc_band(bname, brows, 200, 499, sd + 1000)
 
@@ -1101,18 +1222,21 @@ def score_mod_c1(label: str, source_rows: list[dict], get_cluster, spent: bool) 
         pex = res["p_bc"] <= THRESH_P and res["r2_excess"] >= THRESH_R2
         st_lbl = "DESCRIPTIVE_CONTROL_SPENT_S01" if spent else ("HOLDS" if pex else "FAIL_OR_WEAK")
         out.append(
-            f"modC1.{label}.{bname}.main rows={res['n']} usable_clusters={res['usable_cl']} codas_usable={res['usable_co']} "
+            f"modC1.{label}.{bname}.main rows={res['n']} total_clusters={tot_cl} "
+            f"usable_clusters={res['usable_cl']} codas_usable={res['usable_co']} "
             f"lodo_scored={res['lodo_scored']} lodo_skipped_zero_var={res['lodo_skipped']} "
             f"r2={render_num(res['r2'])} r2_ci95={render_num(r2_lo)},{render_num(r2_hi)} "
             f"null_r2_med={render_num(res['null_r2_med'])} null_r2_p95={render_num(res['null_r2_p95'])} "
             f"r2_excess={render_num(res['r2_excess'])} excess_ci95={render_num(ex_lo)},{render_num(ex_hi)} "
             f"r={render_num(res['r'])} null_r_med={render_num(res['null_r_med'])} "
-            f"p_bc={render_num(res['p_bc'])} swap_rate={render_num(res['swap_rate'])} "
+            f"p_bc={render_num(res['p_bc'])} swaps_made={res['swaps_made']} swaps_offered={res['swaps_offered']} "
+            f"swap_rate={render_num(res['swap_rate'])} "
             f"pass_5649={str(p5649).lower()} pass_excess={str(pex).lower()} status={st_lbl}"
         )
         out.append(
             f"modC1.{label}.{bname}.sens200 null_r2_med={render_num(s200['null_r2_med'])} "
             f"r2_excess={render_num(s200['r2_excess'])} p_bc={render_num(s200['p_bc'])} "
+            f"swaps_made={s200['swaps_made']} swaps_offered={s200['swaps_offered']} "
             f"swap_rate={render_num(s200['swap_rate'])}"
         )
         out.append(
@@ -1133,22 +1257,101 @@ def score_mod_c1(label: str, source_rows: list[dict], get_cluster, spent: bool) 
                     hr = run_bc_band(bname, hrows, 50, 999, sd + off, cut=(med, is_hi))
                     out.append(
                         f"modC1.{label}.{bname}.{hname} med_dur={render_num(med)} rows={hr['n']} "
-                        f"usable_clusters={hr['usable_cl']} r2={render_num(hr['r2'])} "
-                        f"null_r2_med={render_num(hr['null_r2_med'])} r2_excess={render_num(hr['r2_excess'])} "
-                        f"r={render_num(hr['r'])} p_bc={render_num(hr['p_bc'])}"
+                        f"total_clusters={len(hr['clusters'])} usable_clusters={hr['usable_cl']} "
+                        f"r2={render_num(hr['r2'])} null_r2_med={render_num(hr['null_r2_med'])} "
+                        f"r2_excess={render_num(hr['r2_excess'])} r={render_num(hr['r'])} p_bc={render_num(hr['p_bc'])}"
                     )
                 else:
                     out.append(
                         f"modC1.{label}.{bname}.{hname} med_dur={render_num(med)} rows={len(hrows)} "
-                        f"usable_clusters={hpre['usable_cl']} r2=NA null_r2_med=NA r2_excess=NA r=NA p_bc=NA"
+                        f"total_clusters={len(hpre['clusters'])} usable_clusters={hpre['usable_cl']} "
+                        f"r2=NA null_r2_med=NA r2_excess=NA r=NA p_bc=NA"
                     )
             else:
                 out.append(
                     f"modC1.{label}.{bname}.{hname} med_dur={render_num(med)} rows={len(hrows)} "
-                    f"usable_clusters=0 r2=NA null_r2_med=NA r2_excess=NA r=NA p_bc=NA"
+                    f"total_clusters={len({t[0] for t in hrows})} usable_clusters=0 "
+                    f"r2=NA null_r2_med=NA r2_excess=NA r=NA p_bc=NA"
                 )
-        summary_map[bname] = {"qualifies": True, "pass_5649": p5649, "pass_excess": pex}
+            if label == "DOMINICA_OVERLAP_ALL" and bname == "left" and hname == "upper_half":
+                ucomp = Counter(f"{meta_by_id[t[1]][0]}:{meta_by_id[t[1]][1]}" for t in hrows)
+                ucomp_s = ",".join(f"{k}:{v}" for k, v in sorted(ucomp.items(), key=lambda kv: (-kv[1], kv[0])))
+                out.append(f"modC1.{label}.{bname}.{hname}.composition {ucomp_s}")
+        summary_map[bname] = {"size_qual": size_qual, "qualifies": True, "pass_5649": p5649, "pass_excess": pex}
     return summary_map, out
+
+
+def eval_c2_direct(items: list[tuple[str, str, float, float]]) -> dict:
+    """Direct pointwise LODO and within-(cluster, type) stats for Module C2."""
+    cells: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
+    by_cl_pts: dict[str, list[tuple[str, float, float]]] = defaultdict(list)
+    for cl, tk, x, y in items:
+        cells[(cl, tk)].append((x, y))
+        by_cl_pts[cl].append((tk, x, y))
+    cl_m: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0, 0.0, 0])
+    for (cl, _), pts in cells.items():
+        if len(pts) < 2:
+            continue
+        mx = math.fsum(u for u, _ in pts) / len(pts)
+        my = math.fsum(v for _, v in pts) / len(pts)
+        dx = [u - mx for u, _ in pts]
+        dy = [v - my for _, v in pts]
+        t = cl_m[cl]
+        t[0] += dot_prod(dx, dx)
+        t[1] += dot_prod(dy, dy)
+        t[2] += dot_prod(dx, dy)
+        t[3] += len(pts)
+    scls = sorted(cl_m)
+    ucls = [c for c in scls if cl_m[c][0] > EPS]
+    codas_u = sum(int(cl_m[c][3]) for c in ucls)
+    sxx = math.fsum(cl_m[c][0] for c in scls)
+    syy = math.fsum(cl_m[c][1] for c in scls)
+    sxy = math.fsum(cl_m[c][2] for c in scls)
+    r_v = safe_r(sxx, syy, sxy)
+    b_v = (sxy / sxx) if (sxx > EPS and syy > EPS) else None
+
+    e0 = e1 = 0.0
+    sc = sk = 0
+    for held in sorted(by_cl_pts):
+        tr_cells: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
+        tr_by_t: dict[str, list[tuple[float, float]]] = defaultdict(list)
+        for cl, plist in by_cl_pts.items():
+            if cl == held:
+                continue
+            for tk, x, y in plist:
+                tr_cells[(cl, tk)].append((x, y))
+                tr_by_t[tk].append((x, y))
+        tsxx = tsxy = 0.0
+        for pts in tr_cells.values():
+            if len(pts) < 2:
+                continue
+            mx = math.fsum(u for u, _ in pts) / len(pts)
+            my = math.fsum(v for _, v in pts) / len(pts)
+            tsxx += math.fsum((u - mx) ** 2 for u, _ in pts)
+            tsxy += math.fsum((u - mx) * (v - my) for u, v in pts)
+        if tsxx <= EPS:
+            sk += 1
+            continue
+        sl = tsxy / tsxx
+        means_t = {
+            tk: (math.fsum(u for u, _ in v) / len(v), math.fsum(y for _, y in v) / len(v))
+            for tk, v in tr_by_t.items() if len(v) >= 2
+        }
+        for tk, x, y in by_cl_pts[held]:
+            if tk not in means_t:
+                continue
+            ax, ay = means_t[tk]
+            e0 += (y - ay) ** 2
+            e1 += (y - (ay + sl * (x - ax))) ** 2
+            sc += 1
+    r2_v = (1.0 - e1 / e0) if (sc > 0 and e0 > EPS) else None
+    lo, hi, _ = boot_interval([(cl_m[c][0], cl_m[c][1], cl_m[c][2]) for c in scls], lambda a: safe_r(a[0], a[1], a[2]), 20270116)
+    pv = perm_test(cells, r_v, 20270117) if r_v is not None else None
+    return {
+        "rows": len(items), "tot_cl": len(by_cl_pts), "u_cl": len(ucls), "u_co": codas_u,
+        "r": r_v, "lo": lo, "hi": hi, "beta": b_v, "p": pv,
+        "r2": r2_v, "sc": sc, "sk": sk,
+    }
 
 
 def score_mod_c2(label: str, source_rows: list[dict], get_cluster, field: str, per_type: bool) -> list[str]:
@@ -1169,82 +1372,10 @@ def score_mod_c2(label: str, source_rows: list[dict], get_cluster, field: str, p
             continue
         kept.append((cl, f"{r['nc']}:{lbl.lower()}", math.log(r["gaps"][0]), math.log(math.fsum(r["gaps"][1:]))))
 
-    def eval_grp(items: list[tuple[str, str, float, float]]) -> dict:
-        cells: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
-        by_cl_pts: dict[str, list[tuple[str, float, float]]] = defaultdict(list)
-        for cl, tk, x, y in items:
-            cells[(cl, tk)].append((x, y))
-            by_cl_pts[cl].append((tk, x, y))
-        cl_m: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0, 0.0, 0])
-        for (cl, _), pts in cells.items():
-            if len(pts) < 2:
-                continue
-            mx = math.fsum(u for u, _ in pts) / len(pts)
-            my = math.fsum(v for _, v in pts) / len(pts)
-            dx = [u - mx for u, _ in pts]
-            dy = [v - my for _, v in pts]
-            t = cl_m[cl]
-            t[0] += dot_prod(dx, dx)
-            t[1] += dot_prod(dy, dy)
-            t[2] += dot_prod(dx, dy)
-            t[3] += len(pts)
-        scls = sorted(cl_m)
-        ucls = [c for c in scls if cl_m[c][0] > EPS]
-        codas_u = sum(int(cl_m[c][3]) for c in ucls)
-        sxx = math.fsum(cl_m[c][0] for c in scls)
-        syy = math.fsum(cl_m[c][1] for c in scls)
-        sxy = math.fsum(cl_m[c][2] for c in scls)
-        r_v = safe_r(sxx, syy, sxy)
-        b_v = (sxy / sxx) if sxx > EPS else None
-
-        # Independent direct pointwise LODO by type
-        e0 = e1 = 0.0
-        sc = sk = 0
-        for held in sorted(by_cl_pts):
-            tr_cells: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
-            tr_by_t: dict[str, list[tuple[float, float]]] = defaultdict(list)
-            for cl, plist in by_cl_pts.items():
-                if cl == held:
-                    continue
-                for tk, x, y in plist:
-                    tr_cells[(cl, tk)].append((x, y))
-                    tr_by_t[tk].append((x, y))
-            tsxx = tsxy = 0.0
-            for pts in tr_cells.values():
-                if len(pts) < 2:
-                    continue
-                mx = math.fsum(u for u, _ in pts) / len(pts)
-                my = math.fsum(v for _, v in pts) / len(pts)
-                tsxx += math.fsum((u - mx) ** 2 for u, _ in pts)
-                tsxy += math.fsum((u - mx) * (v - my) for u, v in pts)
-            if tsxx <= EPS:
-                sk += 1
-                continue
-            sl = tsxy / tsxx
-            means_t = {
-                tk: (math.fsum(u for u, _ in v) / len(v), math.fsum(y for _, y in v) / len(v))
-                for tk, v in tr_by_t.items() if len(v) >= 2
-            }
-            for tk, x, y in by_cl_pts[held]:
-                if tk not in means_t:
-                    continue
-                ax, ay = means_t[tk]
-                e0 += (y - ay) ** 2
-                e1 += (y - (ay + sl * (x - ax))) ** 2
-                sc += 1
-        r2_v = (1.0 - e1 / e0) if (sc > 0 and e0 > EPS) else None
-        lo, hi, _ = boot_interval([(cl_m[c][0], cl_m[c][1], cl_m[c][2]) for c in scls], lambda a: safe_r(a[0], a[1], a[2]), 20270116)
-        pv = perm_test(cells, r_v, 20270117) if r_v is not None else None
-        return {
-            "rows": len(items), "u_cl": len(ucls), "u_co": codas_u,
-            "r": r_v, "lo": lo, "hi": hi, "beta": b_v, "p": pv,
-            "r2": r2_v, "sc": sc, "sk": sk,
-        }
-
-    pooled = eval_grp(kept)
+    pooled = eval_c2_direct(kept)
     out = [
         f"modC2.{label}.{field}.pooled rows={pooled['rows']} drop_noise={dropped_noise} "
-        f"usable_clusters={pooled['u_cl']} codas_usable={pooled['u_co']} "
+        f"total_clusters={pooled['tot_cl']} usable_clusters={pooled['u_cl']} codas_usable={pooled['u_co']} "
         f"r={render_num(pooled['r'])} r_ci95={render_num(pooled['lo'])},{render_num(pooled['hi'])} "
         f"beta={render_num(pooled['beta'])} p_perm={render_num(pooled['p'])} "
         f"r2_lodo={render_num(pooled['r2'])} lodo_scored={pooled['sc']} "
@@ -1255,15 +1386,77 @@ def score_mod_c2(label: str, source_rows: list[dict], get_cluster, field: str, p
         for item in kept:
             by_t[item[1]].append(item)
         for tk in sorted(by_t):
-            sub = eval_grp(by_t[tk])
+            sub = eval_c2_direct(by_t[tk])
             if sub["u_cl"] >= 8 and sub["u_co"] >= 100:
                 out.append(
                     f"modC2.{label}.{field}.type.{tk} rows={sub['rows']} "
-                    f"usable_clusters={sub['u_cl']} codas_usable={sub['u_co']} "
+                    f"total_clusters={sub['tot_cl']} usable_clusters={sub['u_cl']} codas_usable={sub['u_co']} "
                     f"r={render_num(sub['r'])} r_ci95={render_num(sub['lo'])},{render_num(sub['hi'])} "
                     f"p_perm={render_num(sub['p'])} r2_lodo={render_num(sub['r2'])}"
                 )
     return out
+
+
+def score_mod_c2_common(label: str, source_rows: list[dict], get_cluster) -> list[str]:
+    """Compare Gero typeName vs S01 CodaType on the exact same named and LODO-scorable rows."""
+    seen: set[tuple] = set()
+    common: list[tuple[str, int, str, str, float, float]] = []
+    for r in source_rows:
+        cl = get_cluster(r)
+        if cl is None or r["int_zero"] or r["neg"] or not (CLICKS_LO <= r["nc"] <= CLICKS_HI) or any(v < GAP_FLOOR for v in r["gaps"]):
+            continue
+        k = (cl, r["nc"], r["r6"])
+        if k in seen:
+            continue
+        seen.add(k)
+        gl = (r.get("type_label") or "").strip()
+        sl = (r.get("s01_coda_type") or "").strip()
+        if valid_label(gl) and valid_label(sl):
+            common.append((cl, r["id"], f"{r['nc']}:{gl.lower()}", f"{r['nc']}:{sl.lower()}",
+                           math.log(r["gaps"][0]), math.log(math.fsum(r["gaps"][1:]))))
+    if not common:
+        return [
+            f"modC2.{label}.common_named rows=0 gero_r=NA gero_r2=NA s01_r=NA s01_r2=NA",
+            f"modC2.{label}.common_lodo_scored rows=0 excl_count=0 excl_ids=NONE "
+            f"total_clusters=0 usable_clusters=0 gero_r=NA gero_r2=NA s01_r=NA s01_r2=NA delta_r=NA delta_r2=NA",
+        ]
+    eg_all = eval_c2_direct([(c, g, x, y) for c, _, g, _, x, y in common])
+    es_all = eval_c2_direct([(c, s, x, y) for c, _, _, s, x, y in common])
+
+    cur = list(common)
+    while True:
+        gt = Counter(g for _, _, g, _, _, _ in cur)
+        gc = Counter((c, g) for c, _, g, _, _, _ in cur)
+        st = Counter(s for _, _, _, s, _, _ in cur)
+        sc = Counter((c, s) for c, _, _, s, _, _ in cur)
+        nxt = [
+            it for it in cur
+            if (gt[it[2]] - gc[(it[0], it[2])] >= 2) and (st[it[3]] - sc[(it[0], it[3])] >= 2)
+        ]
+        if len(nxt) == len(cur):
+            break
+        cur = nxt
+
+    kept_ids = {it[1] for it in cur}
+    excl = sorted(it[1] for it in common if it[1] not in kept_ids)
+    eg_eq = eval_c2_direct([(c, g, x, y) for c, _, g, _, x, y in cur])
+    es_eq = eval_c2_direct([(c, s, x, y) for c, _, _, s, x, y in cur])
+    check(eg_eq["sc"] == es_eq["sc"] == len(cur), "Common LODO intersection count mismatch")
+    dr = (es_eq["r"] - eg_eq["r"]) if (es_eq["r"] is not None and eg_eq["r"] is not None) else None
+    dr2 = (es_eq["r2"] - eg_eq["r2"]) if (es_eq["r2"] is not None and eg_eq["r2"] is not None) else None
+    excl_str = ",".join(str(x) for x in excl[:10]) if excl else "NONE"
+    if len(excl) > 10:
+        excl_str += f",+{len(excl) - 10}_more"
+    return [
+        f"modC2.{label}.common_named rows={len(common)} "
+        f"gero_scored={eg_all['sc']} gero_r={render_num(eg_all['r'])} gero_r2={render_num(eg_all['r2'])} "
+        f"s01_scored={es_all['sc']} s01_r={render_num(es_all['r'])} s01_r2={render_num(es_all['r2'])}",
+        f"modC2.{label}.common_lodo_scored rows={len(cur)} excl_count={len(excl)} excl_ids={excl_str} "
+        f"total_clusters={eg_eq['tot_cl']} usable_clusters={eg_eq['u_cl']} "
+        f"gero_r={render_num(eg_eq['r'])} gero_r2={render_num(eg_eq['r2'])} "
+        f"s01_r={render_num(es_eq['r'])} s01_r2={render_num(es_eq['r2'])} "
+        f"delta_r={render_num(dr)} delta_r2={render_num(dr2)}",
+    ]
 
 
 def w01_inspect(gaps: list[float]) -> tuple[bool, bool, bool, float | None, int | None, float | None, bool | None]:
@@ -1288,20 +1481,9 @@ def w01_inspect(gaps: list[float]) -> tuple[bool, bool, bool, float | None, int 
     return True, mean_ok, True, pace, None, None, None
 
 
-def rebuild_all_lines(cache_dir: Path) -> list[str]:
-    inputs = load_verified_inputs(cache_dir)
-    gero, flags = read_gero(inputs["GERO2016"][1])
-    s01_dc = read_s01_dc(inputs["S01_DC"][1])
-    s01_dlg = read_s01_dlg(inputs["S01_DLG"][1])
-    s28_full, s28_l25 = read_s28v(inputs["S28V"][1])
-
+def run_mod_a(gero: list[dict], flags: dict[str, int | str], s01_dc: list[dict],
+              s01_dlg: list[dict], s28_full: list[dict], s28_l25: list[dict]) -> tuple[dict, list[str]]:
     out = [
-        f"meta.plan_sha256 {EXPECTED_PLAN_SHA}",
-        f"meta.manifest_sha256 {EXPECTED_MANIFEST_SHA}",
-        f"meta.gero2016_sha256 {inputs['GERO2016'][0]['sha256']}",
-        f"meta.s01_dc_sha256 {inputs['S01_DC'][0]['sha256']}",
-        f"meta.s01_dlg_sha256 {inputs['S01_DLG'][0]['sha256']}",
-        f"meta.s28v_sha256 {inputs['S28V'][0]['sha256']}",
         f"modA.gero_rows {flags['total_rows']}",
         f"modA.max_ici_columns {flags['max_ici_columns']}",
         f"modA.structural_max_clicks {flags['structural_max_clicks']}",
@@ -1314,11 +1496,12 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
         "cv_pop_lt_5pct_regular_type", "cv_pop_lt_5pct_nonregular_type",
         "max_ge_2p6_min_rows",
         "internal_exact_dup_within_unit", "internal_exact_dup_across_units",
+        "internal_exact_dup_cross_unit_only",
         "internal_near_copy_2ms_within_unit",
     ):
         out.append(f"modA.anomaly.{k} {flags.get(k, 0)}")
+    out.append(f"modA.anomaly.internal_exact_dup_pairs {flags.get('internal_exact_dup_pairs', 'NONE')}")
 
-    # Direct ID alignment vs S01_DC
     s01_id = {r["id"]: r for r in s01_dc}
     d_pres = d_nm = d_ub = d_e9 = d_e6 = d_e4 = 0
     max_d = 0.0
@@ -1330,7 +1513,7 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
         d_pres += 1
         if ref["nc"] == r["nc"]:
             d_nm += 1
-            if (ref["clan"], ref["unit"]) == EXPECTED_S01_MAP[r["unit"]]:
+            if r["unit"] in EXPECTED_S01_MAP and (ref["clan"], ref["unit"]) == EXPECTED_S01_MAP[r["unit"]]:
                 d_ub += 1
             md = max(abs(a - b) for a, b in zip(r["gaps"], ref["gaps"])) if r["gaps"] else 0.0
             if md > max_d:
@@ -1353,12 +1536,12 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
     s28_all = s28_full + s28_l25
     mp_pre, sp_pre = greedy_exact_match(gero, s01_pre)
     mp_post, sp_post = greedy_exact_match(gero, s01_post)
-    mp_all, sp_all = greedy_exact_match(gero, s01_dc)
-    mp_dlg, sp_dlg = greedy_exact_match(gero, s01_dlg)
+    mp_all, sp_all, res_s01_1, res_s01_2 = exact_and_residual(gero, s01_dc)
+    mp_dlg, sp_dlg, res_dlg_1, res_dlg_2 = exact_and_residual(gero, s01_dlg)
     mp_28f, sp_28f = greedy_exact_match(gero, s28_full)
     mp_28l, sp_28l = greedy_exact_match(gero, s28_l25)
-    mp_28a, sp_28a = greedy_exact_match(gero, s28_all)
-    mp_un, sp_un = greedy_exact_match(gero, s01_dc + s01_dlg + s28_all)
+    mp_28a, sp_28a, res_28_1, res_28_2 = exact_and_residual(gero, s28_all)
+    mp_un, sp_un, res_un_1, res_un_2 = exact_and_residual(gero, s01_dc + s01_dlg + s28_all)
 
     out.extend([
         f"modA.match_exact.s01_2005_2012 multiset={len(mp_pre)} set={sp_pre}",
@@ -1369,14 +1552,11 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
         f"modA.match_exact.s28v_less25 multiset={len(mp_28l)} set={sp_28l}",
         f"modA.match_exact.s28v_all multiset={len(mp_28a)} set={sp_28a}",
         f"modA.match_exact.union_s01_s28v multiset={len(mp_un)} set={sp_un}",
+        f"modA.match_residual.s01_all tol_1e4={len(res_s01_1)} tol_2e3={len(res_s01_2)}",
+        f"modA.match_residual.s01_dialogues tol_1e4={len(res_dlg_1)} tol_2e3={len(res_dlg_2)}",
+        f"modA.match_residual.s28v_all tol_1e4={len(res_28_1)} tol_2e3={len(res_28_2)}",
+        f"modA.match_residual.union_s01_s28v tol_1e4={len(res_un_1)} tol_2e3={len(res_un_2)}",
     ])
-
-    used_refs = {v["ref_idx"] for v in mp_all.values()}
-    rem = [r for r in gero if r["id"] not in mp_all]
-    res1 = greedy_tol_match(rem, [r for r in s01_dc if r["ref_idx"] not in used_refs], 1e-4)
-    used_refs2 = used_refs | {v["ref_idx"] for v in res1.values()}
-    res2 = greedy_tol_match([r for r in rem if r["id"] not in res1], [r for r in s01_dc if r["ref_idx"] not in used_refs2], 2e-3)
-    out.append(f"modA.match_residual.s01_all tol_1e4={len(res1)} tol_2e3={len(res2)}")
 
     loc_c = Counter(v["loc"] or "BLANK" for v in mp_28a.values())
     yr_c = Counter(v["year"] or "BLANK" for v in mp_28a.values())
@@ -1385,35 +1565,107 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
     for yr, cnt in sorted(yr_c.items()):
         out.append(f"modA.s28v_matched_year.{yr} {cnt}")
 
-    s01_map: dict[int, dict] = {}
+    # Strictly 1-to-1 S01_DC assignment: reserve direct pairs FIRST, then remaining exact, then <= 1e-4 s
+    s01_map: dict[int, dict] = dict(direct)
+    used_s01_keys: set[tuple] = {v["ref_key"] for v in direct.values()}
     ambig = 0
-    for r in gero:
-        cid = r["id"]
-        if cid in direct:
-            s01_map[cid] = direct[cid]
-        elif cid in mp_all:
-            s01_map[cid] = mp_all[cid]
-            ambig += 1
-        elif cid in res1:
-            s01_map[cid] = res1[cid]
-            ambig += 1
+
+    rem_s01 = [r for r in gero if r["id"] not in s01_map]
+    free_s01 = sorted(
+        (x for x in s01_dc if x["ref_key"] not in used_s01_keys),
+        key=lambda x: (x["id"], x["ref_key"]),
+    )
+    ex_s01, _ = greedy_exact_match(rem_s01, free_s01)
+    for cid, ref in ex_s01.items():
+        s01_map[cid] = ref
+        used_s01_keys.add(ref["ref_key"])
+        ambig += 1
+    rem_s01_2 = [r for r in rem_s01 if r["id"] not in ex_s01]
+    res_s01_fb = greedy_tol_match(rem_s01_2, [x for x in free_s01 if x["ref_key"] not in used_s01_keys], 1e-4)
+    for cid, ref in res_s01_fb.items():
+        s01_map[cid] = ref
+        used_s01_keys.add(ref["ref_key"])
+        ambig += 1
+    check(len(used_s01_keys) == len(s01_map), "Non-injective S01_DC assignment")
 
     by_u = defaultdict(list)
     for r in gero:
         by_u[r["unit"]].append(r)
-    ver_u: set[str] = set()
-    for u in sorted(by_u, key=int):
+    ver_u: dict[str, tuple[str, str]] = {}
+    for u in sorted(by_u, key=lambda x: (0, int(x)) if x.isdigit() else (1, x)):
         items = by_u[u]
         cc = Counter((s01_map[r["id"]]["clan"], s01_map[r["id"]]["unit"]) for r in items if r["id"] in s01_map)
         top_cu, top_n = cc.most_common(1)[0] if cc else (("NA", "NA"), 0)
         frac = top_n / len(items)
         ok = frac >= 0.90
         if ok:
-            ver_u.add(u)
+            ver_u[u] = top_cu
         out.append(
             f"modA.unit.{u} rows={len(items)} s01_clan={top_cu[0]} s01_unit={top_cu[1]} "
             f"s01_matched={top_n} frac={render_num(frac)} verified_dominica={str(ok).lower()}"
         )
+
+    # Strict 1-to-1 fallback within 1e-4 s against S01_DLG and S28V (reserving S01-matched S28V copies first)
+    unm_s01 = [r for r in gero if r["id"] not in s01_map]
+    dlg_ex, _, dlg_r1, _ = exact_and_residual(unm_s01, s01_dlg)
+    dlg_fb: dict[int, dict] = dict(dlg_ex)
+    dlg_fb.update(dlg_r1)
+
+    still_unm = [r for r in unm_s01 if r["id"] not in dlg_fb]
+    s28_fb: dict[int, dict] = {}
+    if still_unm and s28_all:
+        s28_dom = [x for x in s28_all if x["loc"] in {"DOM", "CAR", ""} and x["sg_unit"] != ""]
+        used_s28: set[tuple] = set()
+        # Reserve S28V copies already corresponding to S01-matched rows so one S01/S28V coda cannot match two Gero copies
+        s01_matched_rows = [r for r in gero if r["id"] in s01_map]
+        if s01_matched_rows:
+            for u in sorted(ver_u, key=lambda x: (0, int(x)) if x.isdigit() else (1, x)):
+                tg = ver_u[u][1]
+                ur_m = [r for r in s01_matched_rows if r["unit"] == u]
+                if not ur_m:
+                    continue
+                pool = [x for x in s28_dom if x["sg_unit"] == tg and x["ref_key"] not in used_s28]
+                ex_m, _ = greedy_exact_match(ur_m, pool)
+                used_s28.update(v["ref_key"] for v in ex_m.values())
+                rem_m = [r for r in ur_m if r["id"] not in ex_m]
+                r1_m = greedy_tol_match(rem_m, [x for x in pool if x["ref_key"] not in used_s28], 1e-4)
+                used_s28.update(v["ref_key"] for v in r1_m.values())
+            nv_m = [r for r in s01_matched_rows if r["unit"] not in ver_u]
+            if nv_m:
+                pool = [x for x in s28_dom if x["ref_key"] not in used_s28]
+                ex_m, _ = greedy_exact_match(nv_m, pool)
+                used_s28.update(v["ref_key"] for v in ex_m.values())
+                rem_m = [r for r in nv_m if r["id"] not in ex_m]
+                r1_m = greedy_tol_match(rem_m, [x for x in pool if x["ref_key"] not in used_s28], 1e-4)
+                used_s28.update(v["ref_key"] for v in r1_m.values())
+
+        for u in sorted(ver_u, key=lambda x: (0, int(x)) if x.isdigit() else (1, x)):
+            tg = ver_u[u][1]
+            ur = [r for r in still_unm if r["unit"] == u]
+            if not ur:
+                continue
+            pool = [x for x in s28_dom if x["sg_unit"] == tg and x["ref_key"] not in used_s28]
+            ex_u, _ = greedy_exact_match(ur, pool)
+            for cid, ref in ex_u.items():
+                s28_fb[cid] = ref
+                used_s28.add(ref["ref_key"])
+            rem_u = [r for r in ur if r["id"] not in ex_u]
+            r1_u = greedy_tol_match(rem_u, [x for x in pool if x["ref_key"] not in used_s28], 1e-4)
+            for cid, ref in r1_u.items():
+                s28_fb[cid] = ref
+                used_s28.add(ref["ref_key"])
+        nv = [r for r in still_unm if r["unit"] not in ver_u]
+        if nv:
+            pool = [x for x in s28_dom if x["ref_key"] not in used_s28]
+            ex_nv, _ = greedy_exact_match(nv, pool)
+            for cid, ref in ex_nv.items():
+                s28_fb[cid] = ref
+                used_s28.add(ref["ref_key"])
+            rem_nv = [r for r in nv if r["id"] not in ex_nv]
+            r1_nv = greedy_tol_match(rem_nv, [x for x in pool if x["ref_key"] not in used_s28], 1e-4)
+            for cid, ref in r1_nv.items():
+                s28_fb[cid] = ref
+                used_s28.add(ref["ref_key"])
 
     dom_ov: list[dict] = []
     dom_un: list[dict] = []
@@ -1421,10 +1673,9 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
     for r in gero:
         cid = r["id"]
         s01_r = s01_map.get(cid)
-        s28_r = mp_28a.get(cid)
-        dlg_r = mp_dlg.get(cid)
-        s28_ok = s28_r is not None and s28_r["loc"] in {"DOM", "CAR", ""} and s28_r["sg_unit"] != ""
-        matched = (s01_r is not None) or (dlg_r is not None) or s28_ok
+        dlg_r = dlg_fb.get(cid)
+        s28_r = s28_fb.get(cid)
+        matched = (s01_r is not None) or (dlg_r is not None) or (s28_r is not None)
         rec = dict(r)
         if s01_r is not None:
             rec["date"] = s01_r["date"]
@@ -1432,8 +1683,8 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
             rec["s01_coda_type"] = s01_r["ctype"]
             rec["s01_id"] = s01_r["id"]
         else:
-            rec["date"] = None
-            rec["clan"] = r["clan_default"]
+            rec["date"] = r.get("date")
+            rec["clan"] = r.get("clan", r["clan_default"])
             rec["s01_coda_type"] = ""
             rec["s01_id"] = None
         if r["unit"] in ver_u:
@@ -1454,63 +1705,85 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
     out.append(f"modA.verdict {verdict_a}")
 
     paired = [r for r in dom_ov if r["s01_id"] is not None]
-    ex_ci = both_n = g_n2s = g_s2n = ch_named = 0
+    ex_ci = both_n = both_n_diff = g_n2s = g_s2n = ch_named = 0
     drift = Counter()
     for r in paired:
         gl, sl = r["type_label"], r["s01_coda_type"]
         gn, sn = not valid_label(gl), not valid_label(sl)
-        if gl.lower() == sl.lower():
+        same_ci = gl.lower() == sl.lower()
+        if same_ci:
             ex_ci += 1
         else:
             drift[(f"{r['nc']}:{gl}", sl)] += 1
         if gn and sn:
             both_n += 1
+            if not same_ci:
+                both_n_diff += 1
         elif gn and not sn:
             g_n2s += 1
         elif not gn and sn:
             g_s2n += 1
-        elif gl.lower() != sl.lower():
+        elif not same_ci:
             ch_named += 1
+    tot_diff = len(paired) - ex_ci
+    check(tot_diff == ch_named + g_s2n + g_n2s + both_n_diff, "Type drift 4-way partition mismatch")
     out.append(
-        f"modA.type_drift paired={len(paired)} exact_ci_match={ex_ci} "
+        f"modA.type_drift paired={len(paired)} exact_ci_match={ex_ci} total_diff={tot_diff} "
         f"exact_ci_rate={render_num(ex_ci / len(paired) if paired else None)} "
-        f"both_noise={both_n} gero_noise_to_s01_named={g_n2s} "
+        f"both_noise={both_n} both_noise_diff_string={both_n_diff} "
+        f"gero_noise_to_s01_named={g_n2s} "
         f"gero_named_to_s01_noise={g_s2n} named_to_other_named={ch_named}"
     )
     for rk, ((gt, st), cnt) in enumerate(drift.most_common(12), 1):
         out.append(f"modA.type_drift_top.{rk} gero={gt} s01={st} count={cnt}")
+    return {"verdict_a": verdict_a, "dom_ov": dom_ov, "dom_un": dom_un, "non_dom": non_dom}, out
 
-    # Module B
-    b_nov, lb1 = score_mod_b("NON_DOMINICA_NOVEL", non_dom, lambda r: r["date"] or f"U{r['unit']}", False)
-    _, lb2 = score_mod_b("DOMINICA_NEW_OR_UNMATCHED", dom_un, lambda r: r["date"] or f"U{r['unit']}", False)
-    _, lb3 = score_mod_b("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"], True)
-    _, lb4 = score_mod_b("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"], True)
-    _, lb5 = score_mod_b("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"], True)
-    _, lb6 = score_mod_b("DOMINICA_OVERLAP_NATIVE_UNIT", dom_ov, lambda r: f"U{r['unit']}", True)
-    for blk in (lb1, lb2, lb3, lb4, lb5, lb6):
-        out.extend(blk)
 
-    # Module C1
-    c1_nov, lc1 = score_mod_c1("NON_DOMINICA_NOVEL", non_dom, lambda r: r["date"] or f"U{r['unit']}", False)
-    _, lc2 = score_mod_c1("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"], True)
-    _, lc3 = score_mod_c1("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"], True)
-    _, lc4 = score_mod_c1("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"], True)
-    for blk in (lc1, lc2, lc3, lc4):
-        out.extend(blk)
+def run_novel_branch(non_dom: list[dict]) -> tuple[str, str, list[str]]:
+    out: list[str] = []
+    cl_fn = lambda r: r["date"] or f"U{r['unit']}"
+    b_nov, lb = score_mod_b("NON_DOMINICA_NOVEL", non_dom, cl_fn, False)
+    out.extend(lb)
+    if non_dom:
+        for clan in sorted({r.get("clan", r.get("clan_default", "UNK")) for r in non_dom}):
+            sub = [r for r in non_dom if r.get("clan", r.get("clan_default", "UNK")) == clan]
+            _, lbc = score_mod_b(f"NON_DOMINICA_NOVEL_CLAN_{clan}", sub, cl_fn, False)
+            out.extend(lbc)
+        for u in sorted({r["unit"] for r in non_dom}, key=lambda x: (0, int(x)) if x.isdigit() else (1, x)):
+            sub = [r for r in non_dom if r["unit"] == u]
+            _, lbu = score_mod_b(f"NON_DOMINICA_NOVEL_UNIT_{u}", sub, cl_fn, False)
+            out.extend(lbu)
 
-    # Module C2
-    out.extend(score_mod_c2("NON_DOMINICA_NOVEL", non_dom, lambda r: r["date"] or f"U{r['unit']}", "type_label", True))
-    out.extend(score_mod_c2("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"], "type_label", True))
-    out.extend(score_mod_c2("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"], "s01_coda_type", False))
-    out.extend(score_mod_c2("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"], "type_label", False))
-    out.extend(score_mod_c2("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"], "s01_coda_type", False))
-    out.extend(score_mod_c2("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"], "type_label", False))
-    out.extend(score_mod_c2("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"], "s01_coda_type", False))
+    c1_nov, lc = score_mod_c1("NON_DOMINICA_NOVEL", non_dom, cl_fn, False)
+    out.extend(lc)
+    if non_dom:
+        for clan in sorted({r.get("clan", r.get("clan_default", "UNK")) for r in non_dom}):
+            sub = [r for r in non_dom if r.get("clan", r.get("clan_default", "UNK")) == clan]
+            _, lcc = score_mod_c1(f"NON_DOMINICA_NOVEL_CLAN_{clan}", sub, cl_fn, False)
+            out.extend(lcc)
 
-    # Module D
-    max_cols = flags["max_ici_columns"]
+    if not non_dom:
+        return "NO_NOVEL_TRANSFER_SAMPLE", "NONE", out
+
+    any_sq = any(v.get("size_qual") for v in c1_nov.values())
+    q_bands = [b for b in ("left", "middle", "right") if c1_nov.get(b, {}).get("qualifies")]
+    any_p = any(c1_nov[b].get("pass_5649") and c1_nov[b].get("pass_excess") for b in q_bands)
+    band_tags = ",".join(
+        f"{b}={'HOLDS' if (c1_nov[b].get('pass_5649') and c1_nov[b].get('pass_excess')) else 'FAIL_OR_WEAK'}"
+        for b in q_bands
+    ) or "NONE"
+    if not b_nov["size_qual"] and not any_sq:
+        tr_v = "UNDERPOWERED_NOVEL_SAMPLE"
+    elif b_nov["bar"] == "PASS" and any_p:
+        tr_v = "CLEAN_TRANSFER_PASS"
+    else:
+        tr_v = "CLEAN_TRANSFER_MIXED_OR_FAIL"
+    return tr_v, band_tags, out
+
+
+def run_mod_d(parts: dict[str, list[dict]], max_cols: int) -> tuple[str, list[str]]:
+    out: list[str] = []
     smax = max_cols + 1
-    parts = {"NON_DOMINICA_NOVEL": non_dom, "DOMINICA_NEW_OR_UNMATCHED": dom_un, "DOMINICA_OVERLAP": dom_ov}
     n_ge12 = sum(1 for arr in parts.values() for r in arr if not r["int_zero"] and r["nc"] >= 12)
     out.append(
         f"modD.schema max_ici_columns={max_cols} structural_max_clicks={smax} "
@@ -1543,8 +1816,10 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
                 by_d[item[0]["date"]].append((i, *item))
         mfc = mhits = 0
         mexp = 0.0
-        mdates = set()
+        day_stats: dict[str, list[float]] = {}
         for day, arr in sorted(by_d.items()):
+            dfc = dhits = 0
+            dexp = 0.0
             for i, rec, pace, tc, tel, w2 in arr:
                 if tc is None:
                     continue
@@ -1560,17 +1835,30 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
                 if peers:
                     peers.sort(key=lambda t: (t[0], t[1]))
                     top = peers[:3]
-                    mfc += 1
-                    mhits += int(bool(w2))
-                    mexp += sum(int(p[2]) for p in top) / len(top)
-                    mdates.add(day)
+                    dfc += 1
+                    dhits += int(bool(w2))
+                    dexp += sum(int(p[2]) for p in top) / len(top)
+            if dfc > 0:
+                day_stats[day] = [float(dfc), float(dhits), dexp]
+                mfc += dfc
+                mhits += dhits
+                mexp += dexp
         if pname == "NON_DOMINICA_NOVEL":
-            nov_mfc, nov_mdates = mfc, len(mdates)
+            nov_mfc, nov_mdates = mfc, len(day_stats)
+        m_ex = (mhits - mexp) if mfc > 0 else None
+        m_er = ((mhits - mexp) / mfc) if mfc > 0 else None
+        dvecs = [tuple(day_stats[d]) for d in sorted(day_stats)]
+        ex_lo, ex_hi, _ = boot_interval(dvecs, lambda a: (a[1] - a[2]), 20270118)
+        er_lo, er_hi, _ = boot_interval(dvecs, lambda a: ((a[1] - a[2]) / a[0]) if a[0] > EPS else None, 20270118)
         out.append(
             f"modD.{pname} rows={len(rows_p)} ge9={ge9} ge9_valid15={g9v} "
             f"mean_pace_le60ms={ml60} w01_eligible={len(elig)} triggers={trig} "
             f"hits={hits} misses={misses} matched_forecasts={mfc} "
-            f"matched_hits={mhits} matched_peer_exp={render_num(mexp)} matched_dates={len(mdates)}"
+            f"matched_hits={mhits} matched_peer_exp={render_num(mexp)} "
+            f"matched_dates={len(day_stats)} matched_excess={render_num(m_ex)} "
+            f"matched_excess_ci95={render_num(ex_lo)},{render_num(ex_hi)} "
+            f"matched_excess_rate={render_num(m_er)} "
+            f"matched_excess_rate_ci95={render_num(er_lo)},{render_num(er_hi)}"
         )
 
     verdict_d = (
@@ -1578,21 +1866,68 @@ def rebuild_all_lines(cache_dir: Path) -> list[str]:
         else ("UNDERPOWERED" if (nov_mfc < 20 or nov_mdates < 4) else "EVALUABLE")
     )
     out.append(f"modD.verdict {verdict_d}")
+    return verdict_d, out
 
-    if not non_dom:
-        tr_v = "NO_NOVEL_TRANSFER_SAMPLE"
-    else:
-        any_q = any(v.get("qualifies") for v in c1_nov.values())
-        any_p = any(v.get("qualifies") and v.get("pass_5649") and v.get("pass_excess") for v in c1_nov.values())
-        if not b_nov["qual"] and not any_q:
-            tr_v = "UNDERPOWERED_NOVEL_SAMPLE"
-        elif b_nov["bar"] == "PASS" and any_p:
-            tr_v = "CLEAN_TRANSFER_PASS"
-        else:
-            tr_v = "CLEAN_TRANSFER_MIXED_OR_FAIL"
-    out.append(f"overall.modA_verdict {verdict_a}")
+
+def rebuild_all_lines(cache_dir: Path) -> list[str]:
+    inputs = load_verified_inputs(cache_dir)
+    gero, flags = read_gero(inputs["GERO2016"][1], strict_intake=True)
+    s01_dc = read_s01_dc(inputs["S01_DC"][1])
+    s01_dlg = read_s01_dlg(inputs["S01_DLG"][1])
+    s28_full, s28_l25 = read_s28v(inputs["S28V"][1])
+
+    out = [
+        f"meta.plan_sha256 {EXPECTED_PLAN_SHA}",
+        f"meta.manifest_sha256 {EXPECTED_MANIFEST_SHA}",
+        f"meta.gero2016_sha256 {inputs['GERO2016'][0]['sha256']}",
+        f"meta.s01_dc_sha256 {inputs['S01_DC'][0]['sha256']}",
+        f"meta.s01_dlg_sha256 {inputs['S01_DLG'][0]['sha256']}",
+        f"meta.s28v_sha256 {inputs['S28V'][0]['sha256']}",
+    ]
+
+    ma, lines_a = run_mod_a(gero, flags, s01_dc, s01_dlg, s28_full, s28_l25)
+    out.extend(lines_a)
+    dom_ov, dom_un, non_dom = ma["dom_ov"], ma["dom_un"], ma["non_dom"]
+
+    tr_v, band_tags, lines_nov = run_novel_branch(non_dom)
+    out.extend(lines_nov)
+
+    _, lb2 = score_mod_b("DOMINICA_NEW_OR_UNMATCHED", dom_un, lambda r: r["date"] or f"U{r['unit']}", False)
+    _, lb3 = score_mod_b("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"], True)
+    _, lb4 = score_mod_b("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"], True)
+    _, lb5 = score_mod_b("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"], True)
+    _, lb6 = score_mod_b("DOMINICA_OVERLAP_NATIVE_UNIT", dom_ov, lambda r: f"U{r['unit']}", True)
+    for blk in (lb2, lb3, lb4, lb5, lb6):
+        out.extend(blk)
+
+    _, lc2 = score_mod_c1("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"], True)
+    _, lc3 = score_mod_c1("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"], True)
+    _, lc4 = score_mod_c1("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"], True)
+    for blk in (lc2, lc3, lc4):
+        out.extend(blk)
+
+    out.extend(score_mod_c2("NON_DOMINICA_NOVEL", non_dom, lambda r: r["date"] or f"U{r['unit']}", "type_label", True))
+    out.extend(score_mod_c2("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"], "type_label", True))
+    out.extend(score_mod_c2("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"], "s01_coda_type", False))
+    out.extend(score_mod_c2_common("DOMINICA_OVERLAP_ALL", dom_ov, lambda r: r["date"]))
+    out.extend(score_mod_c2("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"], "type_label", False))
+    out.extend(score_mod_c2("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"], "s01_coda_type", False))
+    out.extend(score_mod_c2_common("DOMINICA_OVERLAP_EC1", [r for r in dom_ov if r["clan"] == "EC1"], lambda r: r["date"]))
+    out.extend(score_mod_c2("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"], "type_label", False))
+    out.extend(score_mod_c2("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"], "s01_coda_type", False))
+    out.extend(score_mod_c2_common("DOMINICA_OVERLAP_EC2", [r for r in dom_ov if r["clan"] == "EC2"], lambda r: r["date"]))
+
+    verdict_d, lines_d = run_mod_d(
+        {"NON_DOMINICA_NOVEL": non_dom, "DOMINICA_NEW_OR_UNMATCHED": dom_un, "DOMINICA_OVERLAP": dom_ov},
+        int(flags["max_ici_columns"]),
+    )
+    out.extend(lines_d)
+
+    out.append(f"overall.modA_verdict {ma['verdict_a']}")
     out.append(f"overall.clean_transfer_verdict {tr_v}")
+    out.append(f"overall.clean_transfer_c1_band_verdicts {band_tags}")
     out.append(f"overall.modD_w01_verdict {verdict_d}")
+    validate_lines_finite(out, "recount output")
     return out
 
 
@@ -1676,7 +2011,128 @@ def self_test() -> None:
     check(el10 and tc10 == 9 and w10 is True, "W01 10-click hit check failed")
     check(el14 and tc14 == 9 and w14 is False, "W01 14-click miss check failed")
 
-    print("recount.py self-test PASS (all checks verified under -O)")
+    # 7. Adversarial counterexample tests (Blockers 4, 5, 6, 7)
+    # 7a. Blocker 7: symmetrical NaN/+inf/-inf rejection on BOTH sides (even identical), NA preserved
+    n_diff_ok, _ = compare_summary_lines(["k x=NA y=1.000000"], ["k x=NA y=1.000000"])
+    check(n_diff_ok == 0, "NA preservation in compare_summary_lines failed")
+    for bad_pair in (
+        (["k x=NaN"], ["k x=NaN"]),
+        (["k x=+inf"], ["k x=+inf"]),
+        (["k x=-inf"], ["k x=-inf"]),
+        (["k x=1.0,nan"], ["k x=1.0,nan"]),
+        (["k x=1e500"], ["k x=1e500"]),
+        (["k x=NaN"], ["k x=1.0"]),
+        (["k x=1.0"], ["k x=-inf"]),
+    ):
+        rej = False
+        try:
+            compare_summary_lines(bad_pair[0], bad_pair[1])
+        except ValueError:
+            rej = True
+        check(rej, f"Symmetrical non-finite rejection failed on {bad_pair!r}")
+
+    # 7b. Blocker 7: strict manifest pre-pass (exact 4 unique expected IDs)
+    with tempfile.TemporaryDirectory() as td:
+        tdir = Path(td)
+        rmap = {}
+        for iid, fn in (("GERO2016", "g.xlsx"), ("S01_DC", "dc.csv"), ("S01_DLG", "dlg.csv"), ("S28V", "s28.xlsx")):
+            b = iid.encode()
+            (tdir / fn).write_bytes(b)
+            rmap[iid] = f"{iid},S,{fn},https://example.org,CC0,{len(b)},NA,{hashlib.sha256(b).hexdigest()},role"
+        hdr = ",".join(EXPECTED_HDR)
+        ok_m = "\n".join([hdr, rmap["GERO2016"], rmap["S01_DC"], rmap["S01_DLG"], rmap["S28V"]]) + "\n"
+        check(len(parse_manifest_bytes(ok_m.encode(), tdir)) == 4, "Valid 4-row manifest failed")
+        for label_m, bad_m in (
+            ("5th dup", ok_m + rmap["GERO2016"] + "\n"),
+            ("replace 4th with 1st", "\n".join([hdr, rmap["GERO2016"], rmap["S01_DC"], rmap["S01_DLG"], rmap["GERO2016"]]) + "\n"),
+            ("unknown ID", "\n".join([hdr, rmap["GERO2016"], rmap["S01_DC"], rmap["S01_DLG"], rmap["S28V"].replace("S28V", "FAKE", 1)]) + "\n"),
+        ):
+            rej = False
+            try:
+                parse_manifest_bytes(bad_m.encode(), tdir)
+            except (RuntimeError, ValueError):
+                rej = True
+            check(rej, f"Manifest bypass ({label_m}) not rejected")
+
+    # 7c. Blocker 7: strict GERO2016 intake rejects single-row codaNUM=9999
+    buf9 = io.BytesIO()
+    with zipfile.ZipFile(buf9, "w") as zf:
+        zf.writestr("xl/workbook.xml", f'<workbook xmlns="{MAIN_NS}" xmlns:r="{REL_NS}"><sheets><sheet name="ICI data" sheetId="1" r:id="r1"/></sheets></workbook>')
+        zf.writestr("xl/_rels/workbook.xml.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Target="worksheets/s1.xml"/></Relationships>')
+        zf.writestr("xl/worksheets/s1.xml", f'<worksheet xmlns="{MAIN_NS}"><sheetData><row r="1">'
+                    + "".join(f'<c t="inlineStr"><is><t>{h}</t></is></c>' for h in ["codaNUM", "ICI1", "ICI2", "ICI3", "ICI4", "ICI5", "ICI6", "ICI7", "ICI8", "ICI9", "typeName", "Unit"])
+                    + '</row><row r="2"><c><v>9999</v></c><c><v>0.2</v></c><c><v>0.2</v></c><c><v>0.2</v></c><c><v>0.2</v></c><c><v>0</v></c><c><v>0</v></c><c><v>0</v></c><c><v>0</v></c><c><v>0</v></c><c t="inlineStr"><is><t>5   5R1</t></is></c><c><v>1</v></c></row></sheetData></worksheet>')
+    rej9 = False
+    try:
+        read_gero(buf9.getvalue(), strict_intake=True)
+    except RuntimeError:
+        rej9 = True
+    check(rej9, "Incomplete GERO2016 with codaNUM=9999 was not rejected")
+
+    # 7d. Blocker 4A & 4B: strict 1-to-1 reservation + S28V SGUnit & 0.00005 s tolerance
+    def mk_r(cid, u, g, date=None, clan="EC1"):
+        return {"idx": cid, "id": cid, "unit": u, "clan_default": clan, "clan": clan,
+                "type_label": "5R1", "gaps": g, "r6": tuple(round(v, 6) for v in g),
+                "nc": len(g) + 1, "neg": False, "int_zero": False, "date": date}
+
+    g2 = [mk_r(1, "1", [0.2, 0.2, 0.2, 0.2]), mk_r(2, "1", [0.2, 0.2, 0.2, 0.2])]
+    s1 = [{"ref_key": ("S01_DC", 2), "ref_idx": 2, "id": 2, "date": "2010-01-01", "year": 2010,
+           "nc": 5, "gaps": [0.2, 0.2, 0.2, 0.2], "r6": (0.2, 0.2, 0.2, 0.2),
+           "ctype": "5R1", "clan": "EC1", "unit": "A"}]
+    s28_dup = [{"ref_key": ("S28V_FULL", 1), "ref_idx": 1, "sg_unit": "A", "year": "2010", "loc": "DOM",
+                "nc": 5, "gaps": [0.2, 0.2, 0.2, 0.2], "r6": (0.2, 0.2, 0.2, 0.2)}]
+    ma4a, _ = run_mod_a(g2, {"total_rows": 2, "max_ici_columns": 9, "structural_max_clicks": 10}, s1, [], s28_dup, [])
+    check(len(ma4a["dom_ov"]) == 1 and len(ma4a["non_dom"]) == 1 and ma4a["verdict_a"] != "COMPLETE_OVERLAP_WITH_S01_2005_2012",
+          f"Blocker 4A direct/S28V reuse not blocked: {ma4a['verdict_a']} ov={len(ma4a['dom_ov'])}")
+
+    g10 = [mk_r(i, "1", [0.2 + 0.01 * i, 0.2, 0.2, 0.2]) for i in range(1, 11)]
+    s9 = [{"ref_key": ("S01_DC", i), "ref_idx": i, "id": i, "date": "2010-01-01", "year": 2010,
+           "nc": 5, "gaps": [0.2 + 0.01 * i, 0.2, 0.2, 0.2],
+           "r6": tuple(round(v, 6) for v in [0.2 + 0.01 * i, 0.2, 0.2, 0.2]),
+           "ctype": "5R1", "clan": "EC1", "unit": "A"} for i in range(1, 10)]
+    s28_bad = [{"ref_key": ("S28V_FULL", 1), "ref_idx": 1, "sg_unit": "F", "year": "2010", "loc": "DOM",
+                "nc": 5, "gaps": [0.30, 0.2, 0.2, 0.2], "r6": (0.3, 0.2, 0.2, 0.2)}]
+    ma4b1, _ = run_mod_a(g10, {"total_rows": 10, "max_ici_columns": 9, "structural_max_clicks": 10}, s9, [], s28_bad, [])
+    check(len(ma4b1["dom_ov"]) == 9 and len(ma4b1["dom_un"]) == 1, f"Blocker 4B foreign SGUnit accepted: {len(ma4b1['dom_ov'])}")
+    s28_ok = [{"ref_key": ("S28V_FULL", 1), "ref_idx": 1, "sg_unit": "A", "year": "2010", "loc": "DOM",
+               "nc": 5, "gaps": [0.30005, 0.2, 0.2, 0.2], "r6": (0.30005, 0.2, 0.2, 0.2)}]
+    ma4b2, _ = run_mod_a(g10, {"total_rows": 10, "max_ici_columns": 9, "structural_max_clicks": 10}, s9, [], s28_ok, [])
+    check(len(ma4b2["dom_ov"]) == 10 and len(ma4b2["dom_un"]) == 0, f"Blocker 4B 0.00005s matching SGUnit lost: {len(ma4b2['dom_ov'])}")
+
+    # 7e. Blocker 5: Syy==0 (8 novel units x 40 varying g1, g2=g3=0.1) -> beta=NA, CLEAN_TRANSFER_MIXED_OR_FAIL + per-clan/unit
+    syy0 = []
+    cid_s = 1
+    for u in range(1, 9):
+        for k in range(40):
+            syy0.append(mk_r(cid_s, str(u), [0.10 + 0.005 * k, 0.10, 0.10], clan="NOV1" if u <= 4 else "NOV2"))
+            cid_s += 1
+    tv5, _, lv5 = run_novel_branch(syy0)
+    check(tv5 == "CLEAN_TRANSFER_MIXED_OR_FAIL", f"Blocker 5 Syy==0 verdict wrong: {tv5}")
+    check(any("modB.NON_DOMINICA_NOVEL.primary" in ln and "beta=NA" in ln and "r=NA" in ln for ln in lv5), "Blocker 5 beta not NA")
+    check(any("modB.NON_DOMINICA_NOVEL_CLAN_NOV1.intake" in ln for ln in lv5)
+          and any("modB.NON_DOMINICA_NOVEL_UNIT_1.intake" in ln for ln in lv5), "Blocker 5 per-clan/unit missing")
+
+    # 7f. Blocker 6: 4 novel dates x (5 forecasts [40ms*7, 110ms] + 1 control [40ms*11]) -> dates preserved, EVALUABLE, excess=20, CI=[20,20]
+    w_raw = []
+    cid_w = 1
+    for d in range(1, 5):
+        day = f"2025-05-0{d}"
+        for _ in range(5):
+            w_raw.append(mk_r(cid_w, "99", [0.040] * 7 + [0.110], date=day, clan="NOV"))
+            cid_w += 1
+        w_raw.append(mk_r(cid_w, "99", [0.040] * 11, date=day, clan="NOV"))
+        cid_w += 1
+    ma6, _ = run_mod_a(w_raw, {"total_rows": len(w_raw), "max_ici_columns": 11, "structural_max_clicks": 12}, [], [], [], [])
+    check(len(ma6["non_dom"]) == 24 and all(r["date"] is not None for r in ma6["non_dom"]), "Blocker 6 dates erased")
+    vd6, ld6 = run_mod_d({"NON_DOMINICA_NOVEL": ma6["non_dom"], "DOMINICA_NEW_OR_UNMATCHED": [], "DOMINICA_OVERLAP": []}, 11)
+    check(vd6 == "EVALUABLE", f"Blocker 6 verdict wrong: {vd6}")
+    check(any(
+        "modD.NON_DOMINICA_NOVEL " in ln and "matched_forecasts=20 " in ln and "matched_dates=4 " in ln
+        and "matched_excess=20.000000 " in ln and "matched_excess_ci95=20.000000,20.000000 " in ln
+        for ln in ld6
+    ), f"Blocker 6 matched excess/CI wrong: {ld6}")
+
+    print("recount.py self-test PASS (all synthetic and adversarial checks verified under -O)")
 
 
 def main() -> int:
@@ -1702,11 +2158,9 @@ def main() -> int:
     actual_lines = raw_summary.decode("utf-8").splitlines()
     rebuilt_lines = rebuild_all_lines(data_dir)
 
-    mismatches = 0
-    for lineno, (a, b) in enumerate(itertools.zip_longest(actual_lines, rebuilt_lines), 1):
-        if a != b:
-            print(f"MISMATCH line {lineno}:\n  summary : {a!r}\n  recount : {b!r}", file=sys.stderr)
-            mismatches += 1
+    mismatches, diff_msgs = compare_summary_lines(actual_lines, rebuilt_lines)
+    for msg in diff_msgs:
+        print(msg, file=sys.stderr)
     total = max(len(actual_lines), len(rebuilt_lines))
     pct = 100.0 if total == len(actual_lines) == len(rebuilt_lines) else 0.0
     print(f"Checked {len(actual_lines)}/{total} lines ({pct:.0f}%), 0 skipped, {mismatches} mismatches")
