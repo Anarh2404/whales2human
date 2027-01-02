@@ -50,3 +50,15 @@ selected pair. A comparison outside that pair tests broader usability.
   Empty denominators fail. Also require more exact-time hits than
   shifted hits. Keep both versions even on failure. No biological
   claim, adjustment of the original forecast or re-selection of its sample.
+
+### 2 January 2027 · source stop before any opening score
+
+The as-written check stopped while reading RC rows. In the pinned
+extract the sole negative RC duration is sw10_147a, physical CSV line
+4922 counting the header, −936.135 s to 1 ms. No event counts or
+matching results had been computed. Preserve the full-set stop. In a
+separate restricted replay exclude this entire tag. In a second diagnostic
+drop only that invalid row before merging and retain the tag if its
+list exists. Never guess its endpoint. Retain the short-list omission
+and all other tests. No other invalid record is allowed. Report the two
+results separately. The original complete-panel result stays unavailable.
