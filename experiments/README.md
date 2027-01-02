@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5592, Audit of the single-microphone twice <= 0.5 judge](four-regions-judge-audit/results.md), [#5670](https://github.com/DenisSergeevitch/whales2human/pull/5670): [Frozen plan](four-regions-judge-audit/plan.md) (`211296ca49`), [summary](four-regions-judge-audit/summary.txt). Run `python3 -I -B experiments/four-regions-judge-audit/analyze.py --no-write` and independently `python3 -I -B experiments/four-regions-judge-audit/recount.py` (Python 3 stdlib only, no cross-imports). Expect `0` diff on `summary.txt` (151,415 bytes, 659 lines) and `636/636` verified data lines (`100.0%`, `0` skipped, `0` mismatches).
+
 [T-5630 · Florida Keys file boundaries](../theories/failed/fk-file-phase.md) · [#5630](https://github.com/DenisSergeevitch/whales2human/pull/5630) · The difference between stations hides two joins with over six hours unexplained. [Plan](fk-file-phase/plan.md) · [Replay](fk-file-phase/check.py)
 
 [T-4060 · Station 16 in winter](winter-pace/README.md) · [#5633](https://github.com/DenisSergeevitch/whales2human/pull/5633) · [Plan](winter-pace/plan.md) · Run `python3 winter.py score` in `experiments/winter-pace` with numpy. Expect `NOT THERE AT THE SIZE OF SUMMER`.
