@@ -1,5 +1,6 @@
 """Fixed weight per encounter, signs shared by UTC call date."""
 from bisect import bisect_left
+from datetime import date, timedelta
 from collections import defaultdict
 from fractions import Fraction
 from math import lcm, log, log1p
@@ -34,7 +35,7 @@ def rate(pieces, m):
     return -8.40 + 1.63*log1p(len(half)) + 1.02*share
 
 
-def choices(panel, parts):
+def choices(panel, parts, details=None):
     for rec, row, whole, _ in panel.values():
         target = row[0]
         if target.age is None:
@@ -50,7 +51,27 @@ def choices(panel, parts):
         activity = [x for x in options if x[1] <= log(1.5)]
         means = Fraction(sum(x[-1] for x in options), len(options))
         controls = [means, min(options)[-1], min(activity)[-1] if activity else None]
-        yield int(float(rec["clock"])//86400), target.count, controls
+        day = int(float(rec["clock"])//86400)
+        if details is not None:
+            details.append((day, rec["deployment"], int(rec["encounter"]), target.count,
+                            -min(options)[2], controls[1], -min(activity)[2] if activity else None,
+                            controls[2]))
+        yield day, target.count, controls
+
+
+def breakdown(details):
+    print("\nT-4386 new, full rising list, fine grid, all eligible pairs")
+    print("dayUTC deployment encounter target shift_s control activity_shift_s activity_control")
+    by_date = defaultdict(list)
+    for day, deployment, encounter, y, lag, alt, other_lag, other in sorted(details):
+        stamp = date(1970,1,1) + timedelta(days=day)
+        print(stamp, deployment, encounter, y, lag, alt, other_lag if other_lag is not None else "-",
+              other if other is not None else "-")
+        by_date[stamp].append(y-alt)
+    print("Nonzero date totals for one closest match (target minus control)")
+    for stamp, diff in by_date.items():
+        if sum(diff):
+            print(stamp, f"{sum(diff):+d}")
 
 
 def summarize(eligible, variant):
@@ -91,8 +112,10 @@ if __name__ == "__main__":
         digest, file = line.split()
         assert finer.hashlib.sha256(Path(file).read_bytes()).hexdigest() == digest, file
     print("sample   control   N obs   other days varying   signTail    omit one date")
-    for _, _, label, subset, parts in panels():
-        eligible = list(choices(subset, parts))
+    details = []
+    for name, limited, label, subset, parts in panels():
+        show = name == "new" and not limited and label == "all"
+        eligible = list(choices(subset, parts, details if show else None))
         for i, method in enumerate(("mean", "one", "activity")):
             result = summarize(eligible, i)
             if result is None:
@@ -102,3 +125,4 @@ if __name__ == "__main__":
             span = "%+.3f %+.3f" % bounds if bounds else "unavailable"
             print(f"{label:8} {method:8} {n:2} {obs:3} {float(alt):7.3f} {dates:3} {varying:6}"
                   f" {float(p):11.7f}   {span}")
+    breakdown(details)

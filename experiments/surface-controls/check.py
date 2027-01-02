@@ -94,7 +94,7 @@ def grid(name, limited):
 
 
 def check(subset, sql, parts):
-    expected = []
+    expected, choices = [], []
     draws = defaultdict(list)
     for c, (r, data, complete, _) in subset.items():
         v = sql[c]
@@ -115,7 +115,12 @@ def check(subset, sql, parts):
                 mean = F(sum(v[m][1] for m in eligible), len(eligible))
                 day = (utc(float(r["clock"])) - utc(0)).days
                 expected.append((day, observed, [mean, v[eligible[0]][1], v[good[0]][1] if good else None]))
-    assert expected == list(pairs.choices(subset, parts))
+                choices.append((day, r["deployment"], int(r["encounter"]), observed,
+                                eligible[0], v[eligible[0]][1], good[0] if good else None,
+                                v[good[0]][1] if good else None))
+    actual = []
+    assert expected == list(pairs.choices(subset, parts, actual))
+    assert choices == actual
     for groups in draws.values():
         assert polynomial(groups) == score.exact(groups)[2]
     for j in range(3):
