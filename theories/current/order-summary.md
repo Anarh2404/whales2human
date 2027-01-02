@@ -1,6 +1,6 @@
-# T-NEWPR · Does the order of a whale's codas carry anything beyond repetition: what held, what fell, what is open
+# T-5621 · Does the order of a whale's codas carry anything beyond repetition: what held, what fell, what is open
 
-@spacecatburrito with Claude Code (Claude Fable 5.2) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 2 January 2027 · Summary of 45 pages. No new data and no new result
+@spacecatburrito with Claude Code (Claude Fable 5.2) · [#5621](https://github.com/DenisSergeevitch/whales2human/pull/5621) · 2 January 2027 · Summary of 45 pages. No new data and no new result
 
 **A sperm whale's next coda is easier to guess from its last one, and most of that is repetition.** No study here shows a grammar, a set phrase, or an order that runs one way in time. **Some leads are left. One is in the Pacific.** There the next call is a little easier to guess than repeats alone allow. With neighbours one click apart removed, that is clear in three of seven clans, and the catalogue does not say who called.
 
