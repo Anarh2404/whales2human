@@ -99,3 +99,5 @@ The program now forms the verdict itself and prints it as "DECIDES". `--slid` is
 | swim up and down every 4 minutes | .48 | 12 | .99, 21, "stand" | 1.01 |
 
 Nothing else in the question, the decision table or the repair was changed.
+## Result
+*2 January 2027, after the run.* Planned answer: median share .50, 8 of 21 limits hold, 11 fall, 2 not tried ([output](output.txt)). Two of the four other answers have more than three cells that could not be tried, so the program prints **undecided**. In each of the five answers 10 to 12 limits fall, and untried cells could not have brought any of them below six. The text above says "lead to another row", the program also counted "more than three not tried" as another outcome. We keep the program's stricter reading. Second program: .51, 8 hold, 10 fall, 2 not tried ([output](recount.txt)). Page: [own-minute.md](../../theories/current/own-minute.md).
