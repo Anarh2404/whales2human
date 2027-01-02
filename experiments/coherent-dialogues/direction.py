@@ -14,6 +14,7 @@ import events
 from direction_paths import support
 from order_check import check
 from run import BLOCKS
+from selection import selection
 
 DAY_BLOCK = {day: k for k in BLOCKS for day in k.split('+')}
 STEPS = {'sw091a': 6432, 'sw078c': 16346}
@@ -276,6 +277,7 @@ def main():
     scores(rows)
     scores(rows, linked=True)
     support(pieces, bad, rows)
+    selection(pieces, bad, rows, dialogues, DAY_BLOCK)
 
 
 if __name__ == '__main__':

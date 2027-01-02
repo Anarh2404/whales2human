@@ -4,6 +4,8 @@
 
 Across 1,095 adjacent pairs of differently labelled roles in Dominica, **955 pairs have the same five-click type**. Is that unusual if each role keeps its own patterns of repeating and changing type? The answer depends on what survives a shuffle. With those transitions intact the reference mean is **953.46**, and 41.8% of possible orderings match at least as often. This is a result about the comparison, not evidence that the whales ignored each other.
 
+**2 January follow-up · [Can the order be tested?](direction.md)** Of 100 strictly ordered returns with a usable past and future cue, 97 have identical cues. On the other three the returning role repeats itself. Requiring a future cue excludes four of the five apparent switches toward the past cue.
+
 ## Replay first
 
 [@rashevskiivv's reviewed comparison](https://github.com/rashevskiivv/whales2human/tree/503de70e5f7fbdb72cd5abc27dc53256c17cf50f/experiments/own-last-type) asks about association with the other role's preceding type beyond the returning role's last type. The original targets, [reviewer's exact tail](https://github.com/DenisSergeevitch/whales2human/pull/5543#pullrequestreview-6586436556) and some structural counts were known. The [plan](plan.md) was saved at `2875c5df00`, with a coding clarification at `2c29909ae5` before scoring. The audit reconstructs pairs from CSVs, not the submitted scores or a notebook.
