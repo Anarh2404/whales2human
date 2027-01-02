@@ -175,3 +175,7 @@ Written from the pages above, before the census. Hunting rates on T-1351 run fro
 Summary: nearer the clock world. Five encounters under, one over (241), one abstaining (253), and 259 called under. The median of that set is under 0.5. Leaving out 241 leaves only unders. Leaving out any under leaves 241 as the only over, so the median stays under. The call fails if 259 and at least two of the unders come out over, or if 241 is so high and the unders are so close to 0.5 that a leave-one-out crosses.
 
 Above the whole W0 range: the two ordered pairs `sw19_241a -> sw19_241b` and `sw19_241b -> sw19_241a` only. T-1351 puts their hunt overlap far above a chance rotation, and a stranger's clock does not share that day. No other pair on these pages has a hunt correlation above chance. The kilometre-scale pairs are not predicted to clear the range. 259 is not either: a lag-0 depth correlation of +0.51 can sit inside the range of strangers, since T-401 finds cross-day depth correlations above +0.80 at a lag.
+
+## Note, 2 January 2027
+
+Written into the program before the census, and recorded here after it because the method above did not say it. A stranger's W1 share counts as not 1 when it is below `1 - 1e-12`. A value that is exactly 1 does not add to that count. The position still uses the mean. This note uses no census count.
