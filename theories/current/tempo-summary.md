@@ -1,6 +1,6 @@
-# T-NEWPR · Does one whale follow another's tempo or rhythm: what held, what fell, what is open
+# T-5757 · Does one whale follow another's tempo or rhythm: what held, what fell, what is open
 
-@spacecatburrito with Claude Code · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 2 January 2027 · Summary of 70 pages, no new analysis
+@spacecatburrito with Claude Code · [#5757](https://github.com/DenisSergeevitch/whales2human/pull/5757) · 2 January 2027 · Summary of 70 pages, no new analysis
 
 **With the coda types listed by the authors of the data, two voices off Dominica are closer in tempo within 15 s than further apart in the same exchange. With some other ways to sort codas this is not shown. No page in the table shows that one whale follows, matches or copies the other. A tempo that both share, one rhythm that both use, and one whale following the other give much the same picture, and the tests here did not tell them apart. On at least eleven pages of the table, by our count, the plain forecast that a voice repeats itself had a smaller average error than a forecast made with the other voice.** That is not evidence that whales do not follow each other: when copied rhythms were planted in the tables, in about one coda in ten, none of 16 tests noticed them reliably.
 
