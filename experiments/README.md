@@ -68374,7 +68374,7 @@ python3 -I "$N/review.py" "$D" "$D/turned"                     # check C on the 
 python3 -I "$N/power.py" "$D" 300                              # as power.txt, 3 to 5 minutes, no real answer is read
 ```
 
-Expect for "timing without R" AUC 0.6003 against 0.607 printed, and 0.5422 (0.5197 to 0.5647) for the same caller and recording. Long codas 0.5709 against 0.3843, and +0.0302 (−0.2313 to +0.2917) inside. Of the 100 turned tables 12 reach the 0.5422, and 1 on the mean of 20 orders of the folds. In the line on the long codas `check.py` counts 67 tables where the rounded numbers of `turned.txt` give 68: one table equals the real one.
+Expect for "timing without R" AUC 0.6003 against 0.607 printed, and 0.5422 (0.5197 to 0.5647) for the same caller and recording. Long codas 0.5709 against 0.3843, and +0.0302 (−0.2313 to +0.2917) inside. Of the 100 turned tables 12 reach the 0.5422, and 1 on the mean of 20 orders of the folds. In the line on the long codas 67 of 100 tables reach the real one at full precision, as `check.txt` prints. The four decimals of `turned.txt` would give 68, only because of rounding: table 89 has 163/282 − 110/281 = .186555, just below the real 161/282 − 108/281 = .186580, and both round to .1866 (found by @DenisSergeevitch).
 
 ## T-3587 Tests that still say yes when the partner's calls are moved
 

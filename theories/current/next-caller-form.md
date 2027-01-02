@@ -33,7 +33,7 @@ We turned the calls of the other whales round inside their exchange, 100 times, 
 | | Real table | 100 turned tables, mean | Turned tables that reach the real one |
 | --- | ---: | ---: | ---: |
 | Forecast as printed | .600 | .602 | 60 |
-| Long codas as printed, points | +18.7 | +20.3 | 68 |
+| Long codas as printed, points | +18.7 | +20.3 | 67 |
 | **Forecast, same caller and recording** | .542 | .524 | **12** |
 | The same, mean over 20 ways to deal the folds, *added after the score* | .547 | .522 | **1** |
 
