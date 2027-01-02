@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("experiments")
+ROOT = Path(__file__).resolve().parents[1]
 FORECAST = ROOT / "forecast"
 HERE = ROOT / "near-follower-second"
 PUBLISHED = ROOT / "near-follower"
@@ -46,6 +46,8 @@ WRONGS = (0.68, 0.57, 0.81)
 SHARES = (0.0, 0.1, 0.2, 0.4)
 ASKED = (0.1, 0.2, 0.4)
 STUDY_SEED = 20270104
+CHANCE_ALLOWANCE = 2  # differing pairs the plan allows by chance
+STAT_PAIRS = 747  # verdict, cover and as-scored pairs the plan compares
 N_STUDIES = 400
 N_BOOT = 4000
 
@@ -240,9 +242,12 @@ def build_forecasts(minutes, m_mode, b_mode, c_mode="always"):
                     bear_y = circular_mean(minute_map[t]["bearing"] for t in future)
                     cos = math.cos(math.radians(bear_p - bear_y))
                     target_row = minute_map[past[0]]
-                    # An empty range on a minute that enters the companion's past
-                    # drops the row from the near subset only. The full forecast
-                    # still counts it. These tables have no empty range.
+                    # An empty range on a minute of the companion's past, or of the
+                    # target's past or future, drops the row from the near subset
+                    # only. The full forecast still counts it. The plan names the
+                    # companion's minutes; the target's are added here because the
+                    # error variance of the row needs their ranges. These tables
+                    # have no empty range, so no count depends on it.
                     range_missing = any(by[okey][t]["range_m"] is None for t in cpast)
                     range_missing = range_missing or any(
                         minute_map[t]["range_m"] is None for t in past
@@ -526,7 +531,7 @@ def write_truth(reports, published_path, out_path):
         lines.append(f"geometry {reading_name(report)}")
         hits = {"scaled": 0, "plain": 0}
         cells = 0
-        for limit, key in ((1200, "test"), (1000, "test")):
+        for limit in (1200, 1000):
             rows = cut_rows(pool_rows(report["rows"], TEST_SEASONS), limit)
             for wrong in WRONGS:
                 for share in SHARES:
@@ -544,9 +549,7 @@ def write_truth(reports, published_path, out_path):
         lines.append(
             f"match scaled {hits['scaled']}/{cells} plain {hits['plain']}/{cells}"
         )
-        if hits["scaled"] == cells or (
-            hits["scaled"] == cells and hits["plain"] == cells
-        ):
+        if hits["scaled"] == cells:
             # Plan: if both match, coverage uses scaled. If only scaled matches, use it.
             pick = "scaled"
         elif hits["plain"] == cells:
@@ -554,7 +557,6 @@ def write_truth(reports, published_path, out_path):
         else:
             pick = "neither"
         if hits["scaled"] == cells and hits["plain"] == cells:
-            pick = "scaled"
             lines.append("both-match coverage-uses scaled")
         lines.append(f"chosen {pick}")
         chosen.append((report, pick))
@@ -736,18 +738,13 @@ def _accumulate(o, x, y, weight, day, n_days, layout):
     return out
 
 
+def followed(y, x_true, o_true, share):
+    """The follower closes a share of the true gap between the turned companion and itself."""
+    return y + share * (x_true - o_true)
+
+
 def _skills_of(sums):
-    oo, xx, yy, oy, xy, xo = (sums[:, i] for i in range(6))
-    own = yy - 2.0 * OWN * oy + OWN * OWN * oo
-    both = (
-        yy
-        - 2.0 * BOTH_O * oy
-        - 2.0 * BOTH_X * xy
-        + BOTH_O * BOTH_O * oo
-        + BOTH_X * BOTH_X * xx
-        + 2.0 * BOTH_O * BOTH_X * xo
-    )
-    return (own - both) / yy * 100.0
+    return skill_parts(*(sums[:, i] for i in range(6)))
 
 
 def _boot_index(n_days):
@@ -853,7 +850,7 @@ def run_trial(minutes, report, reading, out_path):
                         x_true = arr["cos"] * p_true
                         x_meas = arr["cos"] * p_meas
                         y_unf = y_true_meas
-                        y_fol = y_true_meas + share * (x_true - o_true)
+                        y_fol = followed(y_true_meas, x_true, o_true, share)
                         day_unf = _accumulate(
                             o_meas, x_meas, y_unf, arr["weight"], arr["day"], n_days, layout
                         )
@@ -921,7 +918,7 @@ def _write_trial(cells, truths, report, reading, out_path):
         f"GATE cut 1200 layout 1 error 0.68 follower fifth still {gate_fol}/{N_STUDIES}"
     )
     lines.append(f"GATE open {'yes' if open_yes else 'no'}")
-    for layout, days in ((2, None), (4, None)):
+    for layout in (2, 4):
         n_days = report["test1200"][1] * layout
         null = cells[(layout, 1200, 0.68, 0.0)]["plan"][0.2]["still"]
         fol = cells[(layout, 1200, 0.68, 0.2)]["plan"][0.2]["still"]
@@ -994,10 +991,6 @@ def _parse_published_trial(path):
     return cells, gate, days
 
 
-def _parse_our_trial(path):
-    return _parse_published_trial(path)
-
-
 def _parse_beside(path):
     rows = []
     pat = re.compile(
@@ -1011,25 +1004,6 @@ def _parse_beside(path):
             nums = [int(n) for n in nums]
             rows.append((int(days), world, nums))
     return rows
-
-
-def _parse_count_block(lines):
-    """Parse one used block of our count, or the published count."""
-    out = {"files": {}, "lines": []}
-    for line in lines:
-        matched = re.search(r"file (\d{4}-\d{4}) forecasts (\d+)", line)
-        if line.startswith("file ") and matched:
-            out["files"][matched.group(1)] = int(matched.group(2))
-        if line.startswith("pool ") or line.startswith("split "):
-            out["lines"].append(line.strip())
-        if line.startswith("file ") and "forecasts" in line and line.strip() not in out.get("file_lines", []):
-            pass
-    out["file_lines"] = [
-        f"file {season} forecasts {out['files'][season]}"
-        for season in ("2017-2018", "2019-2020", "2018-2019")
-        if season in out["files"]
-    ]
-    return out
 
 
 def write_compare(out_path):
@@ -1158,12 +1132,20 @@ def write_compare(out_path):
     compared = 0
     if our_trial.exists() and "cover " in our_trial.read_text():
         pub_cells, pub_gate, pub_days = _parse_published_trial(PUBLISHED / "trial.txt")
-        our_cells, our_gate, our_days = _parse_our_trial(our_trial)
+        our_cells, our_gate, our_days = _parse_published_trial(our_trial)
         for key, pub in pub_cells.items():
             ours = our_cells.get(key)
             if ours is None:
                 lines.append(f"stat missing {key}")
+                exact_bad += 1
                 continue
+            truth_word = "MATCH" if ours["truth"] == pub["truth"] else "DIFFER"
+            if truth_word == "DIFFER":
+                exact_bad += 1
+            lines.append(
+                f"exact truth-line cut {key[0]} layout {key[1]} error {key[2]} world {key[3]} "
+                f"published {pub['truth']} ours {ours['truth']} {truth_word}"
+            )
             for name, k, k2 in (
                 ("cover", pub["cover"], ours["cover"]),
             ):
@@ -1365,17 +1347,22 @@ def cmd_trial():
             print(f"same-rows {reading_name(report)}", file=sys.stderr, flush=True)
             continue
         seen.add(signature)
-        reading = pick if pick in ("scaled", "plain") else "scaled"
-        print(
-            f"trial {reading_name(report)} truth {reading}",
-            file=sys.stderr,
-            flush=True,
-        )
         target = HERE / "trial.txt"
-        run_trial(minutes, report, reading, target)
-        pieces.append(target.read_text())
         if pick == "neither":
-            exit_code = 0
+            # Plan: coverage is reported under both readings and the exact comparison fails.
+            pieces.append(
+                f"neither truth reading of {reading_name(report)} matches the published truths: "
+                "both are run and the exact comparison has failed\n"
+            )
+            exit_code = 1
+        for reading in (pick,) if pick in ("scaled", "plain") else ("scaled", "plain"):
+            print(
+                f"trial {reading_name(report)} truth {reading}",
+                file=sys.stderr,
+                flush=True,
+            )
+            run_trial(minutes, report, reading, target)
+            pieces.append(target.read_text())
     if len(pieces) > 1:
         (HERE / "trial.txt").write_text("".join(pieces))
     print(HERE / "trial.txt")
@@ -1386,18 +1373,24 @@ def main(argv):
     if len(argv) != 2 or argv[1] not in ("count", "truth", "trial", "compare"):
         print("usage: second.py count|truth|trial|compare", file=sys.stderr)
         return 2
-    HERE.mkdir(parents=True, exist_ok=True)
     cmd = argv[1]
     if cmd == "count":
-        cmd_count()
-        return 0
+        _minutes, _reports, matched = cmd_count()
+        return 0 if matched else 1
     if cmd == "truth":
-        cmd_truth()
-        return 0
+        chosen = cmd_truth()
+        return 0 if chosen and all(pick != "neither" for _report, pick in chosen) else 1
     if cmd == "trial":
         return cmd_trial()
-    write_compare(HERE / "compare.txt")
+    differ, compared, exact_bad = write_compare(HERE / "compare.txt")
     print(HERE / "compare.txt")
+    if exact_bad or differ > CHANCE_ALLOWANCE or compared != STAT_PAIRS:
+        print(
+            f"FAILED: exact mismatches {exact_bad}, differ {differ} (allowance {CHANCE_ALLOWANCE}), "
+            f"pairs {compared} of {STAT_PAIRS}",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 

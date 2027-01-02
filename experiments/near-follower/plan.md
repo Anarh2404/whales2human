@@ -218,7 +218,7 @@ Two fifths is not in the gate. Where nobody follows it is called still excluded 
 
 ## Dated note, 2 January 2027, rules the text left open
 
-By the supervisor, after a second program was written from this plan with `near.py` closed ([T-5641](../near-follower-second/README.md), [#5641](https://github.com/DenisSergeevitch/whales2human/pull/5641)). It reached every count and every truth of this trial, and it had to try more than one reading of four passages. What the program of this plan does, so that the next reader need not try:
+By the supervisor, after a second program was written from this plan with `near.py` closed ([T-5641](../near-follower-second/README.md), [#5641](https://github.com/DenisSergeevitch/whales2human/pull/5641)). It reached the counts of forecasts and every truth of this trial to the printed digit. Its verdict and coverage counts come from its own random numbers and agree within a band fixed in advance, max(4, 3.3 standard errors); about half of them are not the same integer. It had to try more than one reading of the passages behind items 1, 2 and 4 below, and item 3 made no difference to the rows. What the program of this plan does, so that the next reader need not try:
 
 1. **Which minute is a forecast.** A forecast is made at every minute `m` of the 30 for which the whale has at least one minute with a sideways speed among `m−2` and `m−1` and at least one among `m+1` and `m+2`. Minute `m` itself need not be a stored row and need not have a sideways speed.
 2. **The track median for the 15 degree screen** is taken over the minutes of the sideways table, not over every stored minute of the whale.

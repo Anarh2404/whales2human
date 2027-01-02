@@ -117,6 +117,7 @@ exact truth geometry M-grid B-side C-range cut 1000 error 0.81 world 0.4 reading
 exact truth geometry M-grid B-side C-range cut 1000 error 0.81 world 0.4 reading plain published 6.4229 ours 10.2107 DIFFER
 exact chosen scaled missed 0 of 24
 exact chosen scaled missed 0 of 24
+exact truth-line cut 1200 layout 1 error 0.68 world 0.0 published 0.4875 ours 0.4875 MATCH
 stat cover cut 1200 layout 1 error 0.68 world 0.0 published 359 ours 376 diff 17 se 7.7044 band 25.4245 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.68 world 0.0 published 2 ours 0 diff 2 se 1.4107 band 4.6552 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.68 world 0.0 published 2 ours 1 diff 1 se 1.7284 band 5.7038 AGREES
@@ -127,6 +128,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.68 world 0.0 published 267 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.68 world 0.0 published 345 ours 348 diff 3 se 9.6269 band 31.7688 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.68 world 0.0 published 24 ours 13 diff 11 se 5.9277 band 19.5614 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.68 world 0.0 published 31 ours 39 diff 8 se 7.9872 band 26.3577 AGREES
+exact truth-line cut 1200 layout 1 error 0.68 world 0.1 published 2.1798 ours 2.1798 MATCH
 stat cover cut 1200 layout 1 error 0.68 world 0.1 published 358 ours 369 diff 11 se 8.1356 band 26.8474 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -137,6 +139,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.68 world 0.1 published 394 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.68 world 0.1 published 223 ours 206 diff 17 se 14.0921 band 46.5040 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.68 world 0.1 published 52 ours 53 diff 1 se 9.5508 band 31.5176 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.68 world 0.1 published 125 ours 141 diff 16 se 13.3130 band 43.9328 AGREES
+exact truth-line cut 1200 layout 1 error 0.68 world 0.2 published 3.9491 ours 3.9491 MATCH
 stat cover cut 1200 layout 1 error 0.68 world 0.2 published 366 ours 366 diff 0 se 7.8880 band 26.0303 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -147,6 +150,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.68 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.68 world 0.2 published 37 ours 32 diff 5 se 7.9384 band 26.1966 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.68 world 0.2 published 49 ours 52 diff 3 se 9.3935 band 30.9985 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.68 world 0.2 published 314 ours 316 diff 2 se 11.5702 band 38.1817 AGREES
+exact truth-line cut 1200 layout 1 error 0.68 world 0.4 published 7.3058 ours 7.3058 MATCH
 stat cover cut 1200 layout 1 error 0.68 world 0.4 published 374 ours 368 diff 6 se 7.3314 band 24.1937 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -157,6 +161,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.68 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.68 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 1 error 0.57 world 0.0 published 0.3373 ours 0.3373 MATCH
 stat cover cut 1200 layout 1 error 0.57 world 0.0 published 379 ours 363 diff 16 se 7.3127 band 24.1318 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.57 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.57 world 0.0 published 1 ours 1 diff 0 se 1.4124 band 4.6611 AGREES
@@ -167,6 +172,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.57 world 0.0 published 262 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.57 world 0.0 published 350 ours 356 diff 6 se 9.1055 band 30.0481 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.57 world 0.0 published 29 ours 18 diff 11 se 6.6398 band 21.9115 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.57 world 0.0 published 21 ours 26 diff 5 se 6.6489 band 21.9413 AGREES
+exact truth-line cut 1200 layout 1 error 0.57 world 0.1 published 2.1873 ours 2.1873 MATCH
 stat cover cut 1200 layout 1 error 0.57 world 0.1 published 375 ours 366 diff 9 se 7.3856 band 24.3726 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -177,6 +183,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.57 world 0.1 published 400 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.57 world 0.1 published 250 ours 254 diff 4 se 13.6550 band 45.0616 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.57 world 0.1 published 43 ours 46 diff 3 se 8.8931 band 29.3473 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.57 world 0.1 published 107 ours 100 diff 7 se 12.3846 band 40.8691 AGREES
+exact truth-line cut 1200 layout 1 error 0.57 world 0.2 published 4.1342 ours 4.1342 MATCH
 stat cover cut 1200 layout 1 error 0.57 world 0.2 published 362 ours 371 diff 9 se 7.8286 band 25.8345 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -187,6 +194,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.57 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.57 world 0.2 published 48 ours 41 diff 7 se 8.8903 band 29.3380 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.57 world 0.2 published 38 ours 47 diff 9 se 8.7102 band 28.7436 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.57 world 0.2 published 314 ours 312 diff 2 se 11.6683 band 38.5055 AGREES
+exact truth-line cut 1200 layout 1 error 0.57 world 0.4 published 7.8222 ours 7.8222 MATCH
 stat cover cut 1200 layout 1 error 0.57 world 0.4 published 362 ours 350 diff 12 se 8.8397 band 29.1710 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -197,6 +205,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.57 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.57 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 1 error 0.81 world 0.0 published 0.6603 ours 0.6603 MATCH
 stat cover cut 1200 layout 1 error 0.81 world 0.0 published 358 ours 366 diff 8 se 8.2885 band 27.3522 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.81 world 0.0 published 2 ours 1 diff 1 se 1.7284 band 5.7038 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.81 world 0.0 published 2 ours 1 diff 1 se 1.7284 band 5.7038 AGREES
@@ -207,6 +216,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.81 world 0.0 published 268 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.81 world 0.0 published 322 ours 328 diff 6 se 11.0377 band 36.4243 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.81 world 0.0 published 24 ours 27 diff 3 se 6.9092 band 22.8005 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.81 world 0.0 published 54 ours 45 diff 9 se 9.3085 band 30.7179 AGREES
+exact truth-line cut 1200 layout 1 error 0.81 world 0.1 published 2.1712 ours 2.1712 MATCH
 stat cover cut 1200 layout 1 error 0.81 world 0.1 published 355 ours 374 diff 19 se 8.0155 band 26.4510 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -217,6 +227,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.81 world 0.1 published 396 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.81 world 0.1 published 183 ours 198 diff 15 se 14.1162 band 46.5835 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.81 world 0.1 published 61 ours 55 diff 6 se 9.9567 band 32.8570 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.81 world 0.1 published 156 ours 147 diff 9 se 13.7163 band 45.2639 AGREES
+exact truth-line cut 1200 layout 1 error 0.81 world 0.2 published 3.7389 ours 3.7389 MATCH
 stat cover cut 1200 layout 1 error 0.81 world 0.2 published 366 ours 377 diff 11 se 7.2655 band 23.9762 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -227,6 +238,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.81 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.81 world 0.2 published 45 ours 62 diff 17 se 9.6087 band 31.7088 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.81 world 0.2 published 35 ours 38 diff 3 se 8.1442 band 26.8758 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.81 world 0.2 published 320 ours 300 diff 20 se 11.7898 band 38.9064 AGREES
+exact truth-line cut 1200 layout 1 error 0.81 world 0.4 published 6.7187 ours 6.7187 MATCH
 stat cover cut 1200 layout 1 error 0.81 world 0.4 published 362 ours 365 diff 3 se 8.1442 band 26.8758 AGREES
 stat still share 0.1 cut 1200 layout 1 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 1 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -237,6 +249,7 @@ stat hidden share 0.2 cut 1200 layout 1 error 0.81 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 1 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 1 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 1 error 0.81 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 1 error 0.68 world 0.0 published 0.3419 ours 0.3419 MATCH
 stat cover cut 1000 layout 1 error 0.68 world 0.0 published 373 ours 363 diff 10 se 7.6652 band 25.2951 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.68 world 0.0 published 1 ours 1 diff 0 se 1.4124 band 4.6611 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.68 world 0.0 published 2 ours 0 diff 2 se 1.4107 band 4.6552 AGREES
@@ -247,6 +260,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.68 world 0.0 published 314 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.68 world 0.0 published 292 ours 297 diff 5 se 12.4626 band 41.1267 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.68 world 0.0 published 27 ours 24 diff 3 se 6.9092 band 22.8005 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.68 world 0.0 published 81 ours 79 diff 2 se 11.3135 band 37.3345 AGREES
+exact truth-line cut 1000 layout 1 error 0.68 world 0.1 published 1.9724 ours 1.9724 MATCH
 stat cover cut 1000 layout 1 error 0.68 world 0.1 published 374 ours 365 diff 9 se 7.4998 band 24.7494 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -257,6 +271,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.68 world 0.1 published 395 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.68 world 0.1 published 182 ours 167 diff 15 se 14.0167 band 46.2551 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.68 world 0.1 published 47 ours 38 diff 9 se 8.7102 band 28.7436 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.68 world 0.1 published 171 ours 195 diff 24 se 14.0654 band 46.4158 AGREES
+exact truth-line cut 1000 layout 1 error 0.68 world 0.2 published 3.6868 ours 3.6868 MATCH
 stat cover cut 1000 layout 1 error 0.68 world 0.2 published 366 ours 363 diff 3 se 8.0429 band 26.5414 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -267,6 +282,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.68 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.68 world 0.2 published 42 ours 30 diff 12 se 8.0833 band 26.6749 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.68 world 0.2 published 22 ours 23 diff 1 se 6.5167 band 21.5051 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.68 world 0.2 published 336 ours 347 diff 11 se 9.9869 band 32.9567 AGREES
+exact truth-line cut 1000 layout 1 error 0.68 world 0.4 published 6.9692 ours 6.9692 MATCH
 stat cover cut 1000 layout 1 error 0.68 world 0.4 published 357 ours 370 diff 13 se 8.1319 band 26.8352 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -277,6 +293,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.68 world 0.4 published 400 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.68 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 1 error 0.57 world 0.0 published 0.1734 ours 0.1734 MATCH
 stat cover cut 1000 layout 1 error 0.57 world 0.0 published 366 ours 368 diff 2 se 7.7814 band 25.6786 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.57 world 0.0 published 1 ours 1 diff 0 se 1.4124 band 4.6611 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.57 world 0.0 published 1 ours 1 diff 0 se 1.4124 band 4.6611 AGREES
@@ -287,6 +304,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.57 world 0.0 published 300 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.57 world 0.0 published 326 ours 305 diff 21 se 11.5216 band 38.0213 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.57 world 0.0 published 22 ours 33 diff 11 se 7.1462 band 23.5823 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.57 world 0.0 published 52 ours 62 diff 10 se 9.8808 band 32.6066 AGREES
+exact truth-line cut 1000 layout 1 error 0.57 world 0.1 published 1.9544 ours 1.9544 MATCH
 stat cover cut 1000 layout 1 error 0.57 world 0.1 published 369 ours 361 diff 8 se 7.9872 band 26.3577 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -297,6 +315,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.57 world 0.1 published 398 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.57 world 0.1 published 172 ours 171 diff 1 se 13.9978 band 46.1926 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.57 world 0.1 published 50 ours 42 diff 8 se 9.0189 band 29.7623 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.57 world 0.1 published 178 ours 187 diff 9 se 14.0843 band 46.4782 AGREES
+exact truth-line cut 1000 layout 1 error 0.57 world 0.2 published 3.8407 ours 3.8407 MATCH
 stat cover cut 1000 layout 1 error 0.57 world 0.2 published 365 ours 365 diff 0 se 7.9922 band 26.3742 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -307,6 +326,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.57 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.57 world 0.2 published 25 ours 37 diff 12 se 7.5508 band 24.9177 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.57 world 0.2 published 28 ours 28 diff 0 se 7.2166 band 23.8149 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.57 world 0.2 published 347 ours 335 diff 12 se 10.0207 band 33.0684 AGREES
+exact truth-line cut 1000 layout 1 error 0.57 world 0.4 published 7.4503 ours 7.4503 MATCH
 stat cover cut 1000 layout 1 error 0.57 world 0.4 published 367 ours 366 diff 1 se 7.8350 band 25.8556 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -317,6 +337,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.57 world 0.4 published 400 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.57 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 1 error 0.81 world 0.0 published 0.5358 ours 0.5358 MATCH
 stat cover cut 1000 layout 1 error 0.81 world 0.0 published 373 ours 373 diff 0 se 7.0961 band 23.4172 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.81 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.81 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -327,6 +348,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.81 world 0.0 published 332 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.81 world 0.0 published 291 ours 277 diff 14 se 12.8248 band 42.3218 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.81 world 0.0 published 23 ours 24 diff 1 se 6.6511 band 21.9487 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.81 world 0.0 published 86 ours 99 diff 13 se 11.9167 band 39.3251 AGREES
+exact truth-line cut 1000 layout 1 error 0.81 world 0.1 published 1.9930 ours 1.9930 MATCH
 stat cover cut 1000 layout 1 error 0.81 world 0.1 published 364 ours 362 diff 2 se 8.1945 band 27.0419 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -337,6 +359,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.81 world 0.1 published 397 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.81 world 0.1 published 156 ours 144 diff 12 se 13.6865 band 45.1654 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.81 world 0.1 published 32 ours 40 diff 8 se 8.0895 band 26.6953 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.81 world 0.1 published 212 ours 216 diff 4 se 14.1067 band 46.5522 AGREES
+exact truth-line cut 1000 layout 1 error 0.81 world 0.2 published 3.5124 ours 3.5124 MATCH
 stat cover cut 1000 layout 1 error 0.81 world 0.2 published 363 ours 368 diff 5 se 7.9384 band 26.1966 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -347,6 +370,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.81 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.81 world 0.2 published 41 ours 39 diff 2 se 8.4850 band 28.0005 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.81 world 0.2 published 27 ours 24 diff 3 se 6.9092 band 22.8005 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.81 world 0.2 published 332 ours 337 diff 5 se 10.4651 band 34.5347 AGREES
+exact truth-line cut 1000 layout 1 error 0.81 world 0.4 published 6.4229 ours 6.4229 MATCH
 stat cover cut 1000 layout 1 error 0.81 world 0.4 published 370 ours 361 diff 9 se 7.9339 band 26.1820 AGREES
 stat still share 0.1 cut 1000 layout 1 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 1 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -357,6 +381,7 @@ stat hidden share 0.2 cut 1000 layout 1 error 0.81 world 0.4 published 400 ours 
 stat still share 0.4 cut 1000 layout 1 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 1 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 1 error 0.81 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 2 error 0.68 world 0.0 published 0.4875 ours 0.4875 MATCH
 stat cover cut 1200 layout 2 error 0.68 world 0.0 published 374 ours 369 diff 5 se 7.2738 band 24.0034 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.68 world 0.0 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.68 world 0.0 published 4 ours 5 diff 1 se 2.9829 band 9.8435 AGREES
@@ -367,6 +392,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.68 world 0.0 published 82 ours 9
 stat still share 0.4 cut 1200 layout 2 error 0.68 world 0.0 published 399 ours 397 diff 2 se 1.9937 band 6.5793 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.68 world 0.0 published 0 ours 2 diff 2 se 1.4107 band 4.6552 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.68 world 0.0 published 1 ours 1 diff 0 se 1.4124 band 4.6611 AGREES
+exact truth-line cut 1200 layout 2 error 0.68 world 0.1 published 2.1798 ours 2.1798 MATCH
 stat cover cut 1200 layout 2 error 0.68 world 0.1 published 368 ours 359 diff 9 se 8.1386 band 26.8575 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -377,6 +403,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.68 world 0.1 published 390 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.68 world 0.1 published 366 ours 358 diff 8 se 8.2885 band 27.3522 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.68 world 0.1 published 17 ours 28 diff 11 se 6.5052 band 21.4671 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.68 world 0.1 published 17 ours 14 diff 3 se 5.4578 band 18.0107 AGREES
+exact truth-line cut 1200 layout 2 error 0.68 world 0.2 published 3.9491 ours 3.9491 MATCH
 stat cover cut 1200 layout 2 error 0.68 world 0.2 published 383 ours 377 diff 6 se 6.1608 band 20.3305 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -387,6 +414,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.68 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.68 world 0.2 published 132 ours 141 diff 9 se 13.4066 band 44.2419 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.68 world 0.2 published 81 ours 99 diff 18 se 11.7939 band 38.9197 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.68 world 0.2 published 187 ours 160 diff 27 se 13.9849 band 46.1502 AGREES
+exact truth-line cut 1200 layout 2 error 0.68 world 0.4 published 7.3058 ours 7.3058 MATCH
 stat cover cut 1200 layout 2 error 0.68 world 0.4 published 372 ours 370 diff 2 se 7.3342 band 24.2027 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -397,6 +425,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.68 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.68 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 2 error 0.57 world 0.0 published 0.3373 ours 0.3373 MATCH
 stat cover cut 1200 layout 2 error 0.57 world 0.0 published 380 ours 376 diff 4 se 6.4467 band 21.2741 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.57 world 0.0 published 1 ours 0 diff 1 se 0.9987 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.57 world 0.0 published 4 ours 4 diff 0 se 2.8142 band 9.2870 AGREES
@@ -407,6 +436,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.57 world 0.0 published 79 ours 9
 stat still share 0.4 cut 1200 layout 2 error 0.57 world 0.0 published 399 ours 399 diff 0 se 1.4124 band 4.6611 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.57 world 0.0 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.57 world 0.0 published 1 ours 0 diff 1 se 0.9987 band 4.0000 AGREES
+exact truth-line cut 1200 layout 2 error 0.57 world 0.1 published 2.1873 ours 2.1873 MATCH
 stat cover cut 1200 layout 2 error 0.57 world 0.1 published 377 ours 366 diff 11 se 7.2655 band 23.9762 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -417,6 +447,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.57 world 0.1 published 392 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.57 world 0.1 published 369 ours 367 diff 2 se 7.6730 band 25.3209 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.57 world 0.1 published 13 ours 25 diff 12 se 6.0012 band 19.8041 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.57 world 0.1 published 18 ours 8 diff 10 se 5.0030 band 16.5099 AGREES
+exact truth-line cut 1200 layout 2 error 0.57 world 0.2 published 4.1342 ours 4.1342 MATCH
 stat cover cut 1200 layout 2 error 0.57 world 0.2 published 367 ours 365 diff 2 se 7.8876 band 26.0292 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -427,6 +458,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.57 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.57 world 0.2 published 118 ours 127 diff 9 se 13.0333 band 43.0100 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.57 world 0.2 published 120 ours 120 diff 0 se 12.9615 band 42.7729 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.57 world 0.2 published 162 ours 153 diff 9 se 13.8155 band 45.5911 AGREES
+exact truth-line cut 1200 layout 2 error 0.57 world 0.4 published 7.8222 ours 7.8222 MATCH
 stat cover cut 1200 layout 2 error 0.57 world 0.4 published 374 ours 374 diff 0 se 6.9728 band 23.0103 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -437,6 +469,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.57 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.57 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 2 error 0.81 world 0.0 published 0.6603 ours 0.6603 MATCH
 stat cover cut 1200 layout 2 error 0.81 world 0.0 published 373 ours 378 diff 5 se 6.7799 band 22.3738 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.81 world 0.0 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.81 world 0.0 published 5 ours 1 diff 4 se 2.4362 band 8.0394 AGREES
@@ -447,6 +480,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.81 world 0.0 published 121 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.81 world 0.0 published 394 ours 393 diff 1 se 3.5760 band 11.8007 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.81 world 0.0 published 4 ours 2 diff 2 se 2.4393 band 8.0496 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.81 world 0.0 published 2 ours 5 diff 3 se 2.6320 band 8.6856 AGREES
+exact truth-line cut 1200 layout 2 error 0.81 world 0.1 published 2.1712 ours 2.1712 MATCH
 stat cover cut 1200 layout 2 error 0.81 world 0.1 published 373 ours 367 diff 6 se 7.4468 band 24.5745 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -457,6 +491,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.81 world 0.1 published 389 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.81 world 0.1 published 350 ours 344 diff 6 se 9.5870 band 31.6370 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.81 world 0.1 published 26 ours 27 diff 1 se 7.0347 band 23.2146 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.81 world 0.1 published 24 ours 29 diff 5 se 7.0326 band 23.2076 AGREES
+exact truth-line cut 1200 layout 2 error 0.81 world 0.2 published 3.7389 ours 3.7389 MATCH
 stat cover cut 1200 layout 2 error 0.81 world 0.2 published 374 ours 365 diff 9 se 7.4998 band 24.7494 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -467,6 +502,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.81 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.81 world 0.2 published 142 ours 137 diff 5 se 13.4784 band 44.4787 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.81 world 0.2 published 85 ours 89 diff 4 se 11.6677 band 38.5034 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.81 world 0.2 published 173 ours 174 diff 1 se 14.0174 band 46.2574 AGREES
+exact truth-line cut 1200 layout 2 error 0.81 world 0.4 published 6.7187 ours 6.7187 MATCH
 stat cover cut 1200 layout 2 error 0.81 world 0.4 published 370 ours 375 diff 5 se 7.1545 band 23.6100 AGREES
 stat still share 0.1 cut 1200 layout 2 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 2 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -477,6 +513,7 @@ stat hidden share 0.2 cut 1200 layout 2 error 0.81 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 2 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 2 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 2 error 0.81 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 2 error 0.68 world 0.0 published 0.3419 ours 0.3419 MATCH
 stat cover cut 1000 layout 2 error 0.68 world 0.0 published 365 ours 369 diff 4 se 7.7804 band 25.6754 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.68 world 0.0 published 1 ours 2 diff 1 se 1.7284 band 5.7038 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.68 world 0.0 published 0 ours 2 diff 2 se 1.4107 band 4.6552 AGREES
@@ -487,6 +524,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.68 world 0.0 published 168 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.68 world 0.0 published 390 ours 392 diff 2 se 4.1940 band 13.8403 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.68 world 0.0 published 5 ours 3 diff 2 se 2.8134 band 9.2841 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.68 world 0.0 published 5 ours 5 diff 0 se 3.1425 band 10.3701 AGREES
+exact truth-line cut 1000 layout 2 error 0.68 world 0.1 published 1.9724 ours 1.9724 MATCH
 stat cover cut 1000 layout 2 error 0.68 world 0.1 published 360 ours 364 diff 4 se 8.2922 band 27.3641 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -497,6 +535,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.68 world 0.1 published 397 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.68 world 0.1 published 317 ours 308 diff 9 se 11.6883 band 38.5716 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.68 world 0.1 published 42 ours 44 diff 2 se 8.7607 band 28.9103 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.68 world 0.1 published 41 ours 48 diff 7 se 8.8903 band 29.3380 AGREES
+exact truth-line cut 1000 layout 2 error 0.68 world 0.2 published 3.6868 ours 3.6868 MATCH
 stat cover cut 1000 layout 2 error 0.68 world 0.2 published 373 ours 364 diff 9 se 7.6117 band 25.1185 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -507,6 +546,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.68 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.68 world 0.2 published 75 ours 83 diff 8 se 11.2568 band 37.1474 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.68 world 0.2 published 70 ours 53 diff 17 se 10.1847 band 33.6094 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.68 world 0.2 published 255 ours 264 diff 9 se 13.4981 band 44.5436 AGREES
+exact truth-line cut 1000 layout 2 error 0.68 world 0.4 published 6.9692 ours 6.9692 MATCH
 stat cover cut 1000 layout 2 error 0.68 world 0.4 published 364 ours 372 diff 8 se 7.6681 band 25.3048 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -517,6 +557,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.68 world 0.4 published 400 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.68 world 0.4 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.68 world 0.4 published 400 ours 399 diff 1 se 0.9987 band 4.0000 AGREES
+exact truth-line cut 1000 layout 2 error 0.57 world 0.0 published 0.1734 ours 0.1734 MATCH
 stat cover cut 1000 layout 2 error 0.57 world 0.0 published 376 ours 382 diff 6 se 6.3048 band 20.8057 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.57 world 0.0 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.57 world 0.0 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
@@ -527,6 +568,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.57 world 0.0 published 164 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.57 world 0.0 published 395 ours 395 diff 0 se 3.1425 band 10.3701 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.57 world 0.0 published 4 ours 0 diff 4 se 1.9900 band 6.5669 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.57 world 0.0 published 1 ours 5 diff 4 se 2.4362 band 8.0394 AGREES
+exact truth-line cut 1000 layout 2 error 0.57 world 0.1 published 1.9544 ours 1.9544 MATCH
 stat cover cut 1000 layout 2 error 0.57 world 0.1 published 380 ours 372 diff 8 se 6.7112 band 22.1469 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -537,6 +579,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.57 world 0.1 published 393 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.57 world 0.1 published 341 ours 340 diff 1 se 10.0647 band 33.2134 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.57 world 0.1 published 34 ours 27 diff 7 se 7.5025 band 24.7582 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.57 world 0.1 published 25 ours 33 diff 8 se 7.3291 band 24.1859 AGREES
+exact truth-line cut 1000 layout 2 error 0.57 world 0.2 published 3.8407 ours 3.8407 MATCH
 stat cover cut 1000 layout 2 error 0.57 world 0.2 published 371 ours 369 diff 2 se 7.4495 band 24.5833 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -547,6 +590,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.57 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.57 world 0.2 published 86 ours 85 diff 1 se 11.5951 band 38.2640 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.57 world 0.2 published 85 ours 77 diff 8 se 11.3629 band 37.4975 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.57 world 0.2 published 229 ours 238 diff 9 se 13.9387 band 45.9977 AGREES
+exact truth-line cut 1000 layout 2 error 0.57 world 0.4 published 7.4503 ours 7.4503 MATCH
 stat cover cut 1000 layout 2 error 0.57 world 0.4 published 378 ours 382 diff 4 se 6.1628 band 20.3372 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -557,6 +601,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.57 world 0.4 published 400 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.57 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 2 error 0.81 world 0.0 published 0.5358 ours 0.5358 MATCH
 stat cover cut 1000 layout 2 error 0.81 world 0.0 published 373 ours 373 diff 0 se 7.0961 band 23.4172 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.81 world 0.0 published 1 ours 3 diff 2 se 1.9937 band 6.5793 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.81 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -567,6 +612,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.81 world 0.0 published 225 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.81 world 0.0 published 378 ours 380 diff 2 se 6.3079 band 20.8162 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.81 world 0.0 published 5 ours 6 diff 1 se 3.2936 band 10.8687 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.81 world 0.0 published 17 ours 14 diff 3 se 5.4578 band 18.0107 AGREES
+exact truth-line cut 1000 layout 2 error 0.81 world 0.1 published 1.9930 ours 1.9930 MATCH
 stat cover cut 1000 layout 2 error 0.81 world 0.1 published 374 ours 364 diff 10 se 7.5545 band 24.9297 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -577,6 +623,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.81 world 0.1 published 393 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.81 world 0.1 published 295 ours 302 diff 7 se 12.3056 band 40.6084 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.81 world 0.1 published 41 ours 42 diff 1 se 8.6248 band 28.4619 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.81 world 0.1 published 64 ours 56 diff 8 se 10.0955 band 33.3153 AGREES
+exact truth-line cut 1000 layout 2 error 0.81 world 0.2 published 3.5124 ours 3.5124 MATCH
 stat cover cut 1000 layout 2 error 0.81 world 0.2 published 368 ours 371 diff 3 se 7.5058 band 24.7692 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -587,6 +634,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.81 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.81 world 0.2 published 80 ours 97 diff 17 se 11.7251 band 38.6928 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.81 world 0.2 published 66 ours 69 diff 3 se 10.5928 band 34.9563 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.81 world 0.2 published 254 ours 234 diff 20 se 13.7775 band 45.4658 AGREES
+exact truth-line cut 1000 layout 2 error 0.81 world 0.4 published 6.4229 ours 6.4229 MATCH
 stat cover cut 1000 layout 2 error 0.81 world 0.4 published 371 ours 370 diff 1 se 7.3924 band 24.3949 AGREES
 stat still share 0.1 cut 1000 layout 2 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 2 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -597,6 +645,7 @@ stat hidden share 0.2 cut 1000 layout 2 error 0.81 world 0.4 published 400 ours 
 stat still share 0.4 cut 1000 layout 2 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 2 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 2 error 0.81 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 4 error 0.68 world 0.0 published 0.4875 ours 0.4875 MATCH
 stat cover cut 1200 layout 4 error 0.68 world 0.0 published 375 ours 377 diff 2 se 6.7168 band 22.1653 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.68 world 0.0 published 12 ours 12 diff 0 se 4.8249 band 15.9223 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.68 world 0.0 published 43 ours 39 diff 4 se 8.5776 band 28.3060 AGREES
@@ -607,6 +656,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.68 world 0.0 published 4 ours 2 
 stat still share 0.4 cut 1200 layout 4 error 0.68 world 0.0 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.68 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.68 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 4 error 0.68 world 0.1 published 2.1798 ours 2.1798 MATCH
 stat cover cut 1200 layout 4 error 0.68 world 0.1 published 365 ours 376 diff 11 se 7.3822 band 24.3614 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -617,6 +667,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.68 world 0.1 published 317 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.68 world 0.1 published 398 ours 400 diff 2 se 1.4107 band 4.6552 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.68 world 0.1 published 1 ours 0 diff 1 se 0.9987 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.68 world 0.1 published 1 ours 0 diff 1 se 0.9987 band 4.0000 AGREES
+exact truth-line cut 1200 layout 4 error 0.68 world 0.2 published 3.9491 ours 3.9491 MATCH
 stat cover cut 1200 layout 4 error 0.68 world 0.2 published 379 ours 379 diff 0 se 6.3083 band 20.8175 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -627,6 +678,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.68 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.68 world 0.2 published 324 ours 327 diff 3 se 11.0108 band 36.3356 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.68 world 0.2 published 54 ours 55 diff 1 se 9.7030 band 32.0198 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.68 world 0.2 published 22 ours 18 diff 4 se 6.1628 band 20.3372 AGREES
+exact truth-line cut 1200 layout 4 error 0.68 world 0.4 published 7.3058 ours 7.3058 MATCH
 stat cover cut 1200 layout 4 error 0.68 world 0.4 published 378 ours 370 diff 8 se 6.9671 band 22.9913 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -637,6 +689,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.68 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.68 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 4 error 0.57 world 0.0 published 0.3373 ours 0.3373 MATCH
 stat cover cut 1200 layout 4 error 0.57 world 0.0 published 383 ours 372 diff 11 se 6.5052 band 21.4671 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.57 world 0.0 published 16 ours 10 diff 6 se 5.0110 band 16.5363 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.57 world 0.0 published 58 ours 62 diff 4 se 10.0985 band 33.3251 AGREES
@@ -647,6 +700,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.57 world 0.0 published 0 ours 0 
 stat still share 0.4 cut 1200 layout 4 error 0.57 world 0.0 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.57 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.57 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 4 error 0.57 world 0.1 published 2.1873 ours 2.1873 MATCH
 stat cover cut 1200 layout 4 error 0.57 world 0.1 published 381 ours 385 diff 4 se 5.7039 band 18.8230 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -657,6 +711,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.57 world 0.1 published 325 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.57 world 0.1 published 400 ours 398 diff 2 se 1.4107 band 4.6552 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.57 world 0.1 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.57 world 0.1 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
+exact truth-line cut 1200 layout 4 error 0.57 world 0.2 published 4.1342 ours 4.1342 MATCH
 stat cover cut 1200 layout 4 error 0.57 world 0.2 published 381 ours 384 diff 3 se 5.7842 band 19.0880 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -667,6 +722,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.57 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.57 world 0.2 published 323 ours 330 diff 7 se 10.9511 band 36.1388 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.57 world 0.2 published 63 ours 52 diff 11 se 9.9155 band 32.7212 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.57 world 0.2 published 14 ours 18 diff 4 se 5.5408 band 18.2845 AGREES
+exact truth-line cut 1200 layout 4 error 0.57 world 0.4 published 7.8222 ours 7.8222 MATCH
 stat cover cut 1200 layout 4 error 0.57 world 0.4 published 377 ours 383 diff 6 se 6.1608 band 20.3305 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -677,6 +733,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.57 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.57 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 4 error 0.81 world 0.0 published 0.6603 ours 0.6603 MATCH
 stat cover cut 1200 layout 4 error 0.81 world 0.0 published 379 ours 373 diff 6 se 6.7138 band 22.1555 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.81 world 0.0 published 12 ours 9 diff 3 se 4.5208 band 14.9186 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.81 world 0.0 published 24 ours 29 diff 5 se 7.0326 band 23.2076 AGREES
@@ -687,6 +744,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.81 world 0.0 published 7 ours 6 
 stat still share 0.4 cut 1200 layout 4 error 0.81 world 0.0 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.81 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.81 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1200 layout 4 error 0.81 world 0.1 published 2.1712 ours 2.1712 MATCH
 stat cover cut 1200 layout 4 error 0.81 world 0.1 published 370 ours 367 diff 3 se 7.6176 band 25.1380 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -697,6 +755,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.81 world 0.1 published 314 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.81 world 0.1 published 395 ours 398 diff 3 se 2.6320 band 8.6856 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.81 world 0.1 published 1 ours 2 diff 1 se 1.7284 band 5.7038 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.81 world 0.1 published 4 ours 0 diff 4 se 1.9900 band 6.5669 AGREES
+exact truth-line cut 1200 layout 4 error 0.81 world 0.2 published 3.7389 ours 3.7389 MATCH
 stat cover cut 1200 layout 4 error 0.81 world 0.2 published 380 ours 376 diff 4 se 6.4467 band 21.2741 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -707,6 +766,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.81 world 0.2 published 400 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.81 world 0.2 published 335 ours 309 diff 26 se 11.1685 band 36.8560 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.81 world 0.2 published 40 ours 63 diff 23 se 9.4381 band 31.1457 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.81 world 0.2 published 25 ours 28 diff 3 se 7.0340 band 23.2123 AGREES
+exact truth-line cut 1200 layout 4 error 0.81 world 0.4 published 6.7187 ours 6.7187 MATCH
 stat cover cut 1200 layout 4 error 0.81 world 0.4 published 369 ours 379 diff 10 se 6.9638 band 22.9807 AGREES
 stat still share 0.1 cut 1200 layout 4 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1200 layout 4 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -717,6 +777,7 @@ stat hidden share 0.2 cut 1200 layout 4 error 0.81 world 0.4 published 400 ours 
 stat still share 0.4 cut 1200 layout 4 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1200 layout 4 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1200 layout 4 error 0.81 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 4 error 0.68 world 0.0 published 0.3419 ours 0.3419 MATCH
 stat cover cut 1000 layout 4 error 0.68 world 0.0 published 380 ours 377 diff 3 se 6.3779 band 21.0470 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.68 world 0.0 published 4 ours 3 diff 1 se 2.6339 band 8.6919 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.68 world 0.0 published 12 ours 11 diff 1 se 4.7263 band 15.5966 AGREES
@@ -727,6 +788,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.68 world 0.0 published 16 ours 2
 stat still share 0.4 cut 1000 layout 4 error 0.68 world 0.0 published 399 ours 398 diff 1 se 1.7284 band 5.7038 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.68 world 0.0 published 1 ours 0 diff 1 se 0.9987 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.68 world 0.0 published 0 ours 2 diff 2 se 1.4107 band 4.6552 AGREES
+exact truth-line cut 1000 layout 4 error 0.68 world 0.1 published 1.9724 ours 1.9724 MATCH
 stat cover cut 1000 layout 4 error 0.68 world 0.1 published 375 ours 375 diff 0 se 6.8465 band 22.5936 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.68 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -737,6 +799,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.68 world 0.1 published 374 ours 
 stat still share 0.4 cut 1000 layout 4 error 0.68 world 0.1 published 396 ours 393 diff 3 se 3.2920 band 10.8637 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.68 world 0.1 published 3 ours 6 diff 3 se 2.9812 band 9.8379 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.68 world 0.1 published 1 ours 1 diff 0 se 1.4124 band 4.6611 AGREES
+exact truth-line cut 1000 layout 4 error 0.68 world 0.2 published 3.6868 ours 3.6868 MATCH
 stat cover cut 1000 layout 4 error 0.68 world 0.2 published 375 ours 380 diff 5 se 6.5144 band 21.4975 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.68 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -747,6 +810,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.68 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 4 error 0.68 world 0.2 published 250 ours 258 diff 8 se 13.6140 band 44.9261 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.68 world 0.2 published 89 ours 77 diff 12 se 11.4619 band 37.8242 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.68 world 0.2 published 61 ours 65 diff 4 se 10.3022 band 33.9972 AGREES
+exact truth-line cut 1000 layout 4 error 0.68 world 0.4 published 6.9692 ours 6.9692 MATCH
 stat cover cut 1000 layout 4 error 0.68 world 0.4 published 384 ours 383 diff 1 se 5.6247 band 18.5616 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -757,6 +821,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.68 world 0.4 published 400 ours 
 stat still share 0.4 cut 1000 layout 4 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.68 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.68 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 4 error 0.57 world 0.0 published 0.1734 ours 0.1734 MATCH
 stat cover cut 1000 layout 4 error 0.57 world 0.0 published 375 ours 370 diff 5 se 7.1545 band 23.6100 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.57 world 0.0 published 2 ours 4 diff 2 se 2.4393 band 8.0496 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.57 world 0.0 published 16 ours 17 diff 1 se 5.6247 band 18.5616 AGREES
@@ -767,6 +832,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.57 world 0.0 published 13 ours 9
 stat still share 0.4 cut 1000 layout 4 error 0.57 world 0.0 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.57 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.57 world 0.0 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 4 error 0.57 world 0.1 published 1.9544 ours 1.9544 MATCH
 stat cover cut 1000 layout 4 error 0.57 world 0.1 published 373 ours 379 diff 6 se 6.7138 band 22.1555 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.57 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -777,6 +843,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.57 world 0.1 published 378 ours 
 stat still share 0.4 cut 1000 layout 4 error 0.57 world 0.1 published 398 ours 397 diff 1 se 2.2288 band 7.3550 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.57 world 0.1 published 2 ours 1 diff 1 se 1.7284 band 5.7038 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.57 world 0.1 published 0 ours 2 diff 2 se 1.4107 band 4.6552 AGREES
+exact truth-line cut 1000 layout 4 error 0.57 world 0.2 published 3.8407 ours 3.8407 MATCH
 stat cover cut 1000 layout 4 error 0.57 world 0.2 published 374 ours 380 diff 6 se 6.5810 band 21.7174 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.57 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -787,6 +854,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.57 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 4 error 0.57 world 0.2 published 270 ours 278 diff 8 se 13.1354 band 43.3470 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.57 world 0.2 published 82 ours 81 diff 1 se 11.3924 band 37.5950 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.57 world 0.2 published 48 ours 41 diff 7 se 8.8903 band 29.3380 AGREES
+exact truth-line cut 1000 layout 4 error 0.57 world 0.4 published 7.4503 ours 7.4503 MATCH
 stat cover cut 1000 layout 4 error 0.57 world 0.4 published 363 ours 367 diff 4 se 7.9909 band 26.3701 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -797,6 +865,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.57 world 0.4 published 400 ours 
 stat still share 0.4 cut 1000 layout 4 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.57 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.57 world 0.4 published 400 ours 400 diff 0 se 0.0000 band 4.0000 AGREES
+exact truth-line cut 1000 layout 4 error 0.81 world 0.0 published 0.5358 ours 0.5358 MATCH
 stat cover cut 1000 layout 4 error 0.81 world 0.0 published 380 ours 374 diff 6 se 6.5810 band 21.7174 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.81 world 0.0 published 3 ours 0 diff 3 se 1.7255 band 5.6943 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.81 world 0.0 published 8 ours 10 diff 2 se 4.1940 band 13.8403 AGREES
@@ -807,6 +876,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.81 world 0.0 published 38 ours 2
 stat still share 0.4 cut 1000 layout 4 error 0.81 world 0.0 published 399 ours 399 diff 0 se 1.4124 band 4.6611 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.81 world 0.0 published 1 ours 0 diff 1 se 0.9987 band 4.0000 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.81 world 0.0 published 0 ours 1 diff 1 se 0.9987 band 4.0000 AGREES
+exact truth-line cut 1000 layout 4 error 0.81 world 0.1 published 1.9930 ours 1.9930 MATCH
 stat cover cut 1000 layout 4 error 0.81 world 0.1 published 383 ours 378 diff 5 se 6.0883 band 20.0914 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.81 world 0.1 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -817,6 +887,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.81 world 0.1 published 375 ours 
 stat still share 0.4 cut 1000 layout 4 error 0.81 world 0.1 published 385 ours 392 diff 7 se 4.7199 band 15.5757 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.81 world 0.1 published 7 ours 6 diff 1 se 3.5760 band 11.8007 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.81 world 0.1 published 8 ours 2 diff 6 se 3.1353 band 10.3464 AGREES
+exact truth-line cut 1000 layout 4 error 0.81 world 0.2 published 3.5124 ours 3.5124 MATCH
 stat cover cut 1000 layout 4 error 0.81 world 0.2 published 371 ours 375 diff 4 se 7.0947 band 23.4126 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.81 world 0.2 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
@@ -827,6 +898,7 @@ stat hidden share 0.2 cut 1000 layout 4 error 0.81 world 0.2 published 400 ours 
 stat still share 0.4 cut 1000 layout 4 error 0.81 world 0.2 published 239 ours 254 diff 15 se 13.7444 band 45.3564 AGREES
 stat cannot share 0.4 cut 1000 layout 4 error 0.81 world 0.2 published 80 ours 79 diff 1 se 11.2871 band 37.2473 AGREES
 stat hidden share 0.4 cut 1000 layout 4 error 0.81 world 0.2 published 81 ours 67 diff 14 se 10.9716 band 36.2061 AGREES
+exact truth-line cut 1000 layout 4 error 0.81 world 0.4 published 6.4229 ours 6.4229 MATCH
 stat cover cut 1000 layout 4 error 0.81 world 0.4 published 379 ours 375 diff 4 se 6.5829 band 21.7237 AGREES
 stat still share 0.1 cut 1000 layout 4 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES
 stat cannot share 0.1 cut 1000 layout 4 error 0.81 world 0.4 published 0 ours 0 diff 0 se 0.0000 band 4.0000 AGREES

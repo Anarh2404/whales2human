@@ -252,3 +252,14 @@ Both readings are run, crossed with the six minute-and-median-set readings, so t
 No closed program has been opened.
 
 Note of 2 January 2027, after the run, by the supervisor. The targets, the band, the seed and the closed-book rule of this plan were fixed by the brief the plan was written from; the restated method, the chance allowance and the order of cells are the plan's own. The log of the run shows no reading of a closed program. Every command was run again with the same outputs to the byte. `pairs.py` and `pairs.txt` were added after the comparison was read. When the pull request had its number, the placeholders in the page were replaced by @lari4, #5641 and T-5641; the header of this plan keeps its placeholders.
+
+### 2027-01-02 — after a review of the pull request
+
+By the supervisor. No count of the study changed: `count.txt`, `truth.txt`, `trial.txt` and `pairs.txt` are the same to the byte. What a review by four agents found in the program and what was done:
+
+- `compare` read the published truth once per cut, error and share (24 values) and not on each of the 72 cell lines this plan names. It now also compares the truth of every cell line by its full key; `compare.txt` gained 72 lines, all MATCH.
+- If neither reading of the expected square had matched, `trial` would have run the scaled one and exited as a success. It now runs both and fails, as "Truth" above says. The committed run does not reach that branch.
+- `compare` and `count` always exited as a success. They now fail on an exact mismatch, on more differing pairs than the allowance, on a number of pairs other than 747, and on no matching reading.
+- The program also drops a forecast from the near subset when a minute of the target's past or future has an empty range; this plan names only the companion's past minutes. The comment in the program said the plan's rule and now says what the code does. These tables have no empty range, so no count depends on it.
+- The added skill was written out twice; there is one function now. The follower's shift is one function, `followed`, and a test fails if the trial passes it the measured gap. Dead code was removed, and the program finds its files from its own place and not from the working directory.
+- The sentence under "Chance allowance" that gives the dependence between counts as a reason to expect fewer differing pairs is not right: dependence changes the spread of that number and not its mean. The allowance of 2 was not used, since no pair differs.

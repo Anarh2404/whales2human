@@ -228,9 +228,17 @@ def test_draw_does_not_follow_the_minutes():
     y = second._win(measured, arr["y0"], arr["y1"], arr["n_y"])
     o = second._win(true_a.reshape(1, -1), arr["o0"], arr["o1"], arr["n_o"])
     p = second._win(true_a.reshape(1, -1), arr["p0"], arr["p1"], arr["n_p"])
-    y_fol = y + 0.2 * (arr["cos"] * p - o)
-    assert np.allclose(measured_a.reshape(1, -1), measured)
+    y_fol = second.followed(y, arr["cos"] * p, o, 0.2)
+    assert np.allclose(y_fol, y + 0.2 * (arr["cos"] * p - o))
     assert not np.allclose(y_fol, y)
+    # The follower closes the true gap. The measured windows do not enter the shift.
+    assert second.followed(1.0, 2.0, 0.5, 0.2) == 1.0 + 0.2 * 1.5
+    assert second.followed(1.0, 2.0, 0.5, 0.0) == 1.0
+    import inspect
+
+    body = inspect.getsource(second.run_trial)
+    assert "followed(y_true_meas, x_true, o_true, share)" in body
+    assert "followed(y_true_meas, x_meas" not in body
 
 
 def test_bootstrap_seed_depends_only_on_the_day_count():
