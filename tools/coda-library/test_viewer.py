@@ -88,3 +88,12 @@ class TagAnnotations(unittest.TestCase):
             self.assertIn('Both tags', a['caller_warning'])
         rows[2344]['Focal'] = '0.0'
         self.assertEqual(next(serve.tag_rows(rows, pairs))['whale'], 'PINCHY')
+
+    def test_hidden_partner(self):
+        rows = {2: self.entry('sw078a', 'A', 1),
+                3: self.entry('sw078b', 'B', 2)}
+        rows[3]['ICI1'] = '0'
+        left, = serve.tag_rows(rows, {2: [3], 3: [2]})
+        self.assertIn('S19A line 3 (not displayed)', left['note'])
+        self.assertNotIn('coda-s19a-3', left['note'])
+        self.unresolved(left, 'A', 'focal')
