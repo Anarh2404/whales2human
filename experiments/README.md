@@ -44539,6 +44539,29 @@ and prediction. The stronger cue loses to matched endings on
 three questions in Dominica and the fourth in the Mediterranean
 when both are tested from Pacific training.
 
+## The newest echo tools in four more regions
+
+[Page](../discoveries/four-regions.md) · [Plan](six-regions/plan.md) · [Details](six-regions/details.md) · [The look before the plan](six-regions/look.md) · Output: [the count](six-regions/new/count.txt), [a second program](six-regions/new/recount.txt) · Without ships, as the plan asks: [taking out](six-regions/new/count_clean.txt), [a second program](six-regions/new/recount_clean.txt), [waves and dates](six-regions/waves_clean.txt), [a second program for the waves](six-regions/recount_waves.txt) · Afterwards: [beats](six-regions/beats_check.txt)
+
+**The counts need no sound,** only Python 3.12, NumPy, SciPy and pandas, and Matplotlib for the picture (about two minutes):
+
+```sh
+cd experiments/six-regions; D=$(mktemp -d)
+python3 count_six.py test.csv new > "$D/count.txt"
+python3 recount_six.py test.csv new > "$D/recount.txt"
+python3 count_clean.py test.csv new/clicks.csv.gz > "$D/count_clean.txt"
+python3 recount_clean.py test.csv new/clicks.csv.gz > "$D/recount_clean.txt"
+for f in count.txt recount.txt count_clean.txt recount_clean.txt; do cmp "$D/$f" new/$f && echo "$f is the same"; done
+python3 waves_clean.py test.csv new > "$D/waves_clean.txt"; cmp "$D/waves_clean.txt" waves_clean.txt && echo "waves_clean.txt is the same"
+python3 recount_waves.py test.csv new > "$D/recount_waves.txt"; cmp "$D/recount_waves.txt" recount_waves.txt && echo "recount_waves.txt is the same"
+python3 beats_clean.py new > "$D/beats_check.txt"; cmp "$D/beats_check.txt" beats_check.txt && echo "beats_check.txt is the same"
+python3 figure_six.py test.csv new "$D/six-regions.png"
+```
+
+Expected: 7 lines that end in "is the same". The picture can differ by some bytes with another Matplotlib.
+
+**From the sound,** with soundfile, Numba and numcodecs, too: `WEATHER=1 sh run.sh SOUND`. SOUND is an empty folder outside the repository. About 47 GB pass through, one recording after another, in about an hour and a half on four processor cores.
+
 ## Majority above the first gap
 
 [T-915 plan](trio-majority-plan.md) · [Report](../theories/failed/trio-majority.md)
