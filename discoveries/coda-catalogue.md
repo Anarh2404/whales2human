@@ -1,6 +1,6 @@
-# NEW · A coda catalogue for the Gulf of Mexico and the Pacific Islands: 6,028 clear and 3,103 likely codas, each with its place in public sound
+# T-5722 · A coda catalogue for the Gulf of Mexico and the Pacific Islands: 6,028 clear and 3,103 likely codas, each with its place in public sound
 
-2 January 2027 · @Tenischev with Claude Code · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Tables and programs](../experiments/coda-catalogue/README.md) · [Replay](../experiments/README.md#a-coda-catalogue-for-the-gulf-and-the-pacific-islands)
+2 January 2027 · @Tenischev with Claude Code · [#5722](https://github.com/DenisSergeevitch/whales2human/pull/5722) · [Tables and programs](../experiments/coda-catalogue/README.md) · [Replay](../experiments/README.md#a-coda-catalogue-for-the-gulf-and-the-pacific-islands)
 
 **This is a catalogue, no finding about what whales do.** A program read 443 public recordings, 352 hours, from deep microphones in the Gulf of Mexico and at the Pacific Islands. Together with our earlier lists that gives **6,028 codas that stand clear of other clicks. 2,452 of them were on our earlier lists.** 3,103 more are likely and carry that word. In a blind look at 48 clear ones, 46 looked like calls, 2 were undecided.
 
