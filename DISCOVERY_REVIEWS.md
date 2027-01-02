@@ -9996,3 +9996,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5619](https://github.com/DenisSergeevitch/whales2human/pull/5619) · No discovery changed. At six [CI01 joins](theories/failed/channel-clocks.md#can-a-smooth-join-hide-a-gap) the screen missed 1,124 of 1,188 artificial gaps. Continuity remains unresolved and no progress check moved.
 
+
+2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5626](https://github.com/DenisSergeevitch/whales2human/pull/5626) · No discovery changed. The [FK01 comparison](theories/failed/fk01-turnover.md) tests background on one deployment pair. No whale or detector outcome was scored.

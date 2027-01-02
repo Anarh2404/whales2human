@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-5626 · FK01 background](fk01-turnover.md) · [#5626](https://github.com/DenisSergeevitch/whales2human/pull/5626) · Upright minus compromised after subtracting FK02 gave 0.951 and 3.034 dB against 3 required at both transitions.
+
 [T-5618 · CI01 card change](ci01-card.md) · [#5618](https://github.com/DenisSergeevitch/whales2human/pull/5618) · The restart matches exactly. One shift misses recording boundaries by at least 6,378 s.
 
 [T-5597 · OC01 background](oc01-bands.md) · [#5597](https://github.com/DenisSergeevitch/whales2human/pull/5597) · A low frequency correction raised median error from 4.409 to 5.735 dB.
