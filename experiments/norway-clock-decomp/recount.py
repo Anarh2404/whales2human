@@ -749,6 +749,38 @@ def main() -> int:
         & {e["key"] for e in grid_ev[(0, 0, 0, 0)]}
         & {e["key"] for e in grid_ev[(20, 20, 20, 20)]}
     )
+    fut_live = sum(1 for e in fut if e["sound"] == "restart")
+    fut_later = sum(1 for e in fut if e["row"]["later"] == "restart")
+    common_shift_ok = True
+    for s_d in (-20, 20):
+        sub_c = [e for e in grid_ev[(s_d, s_d, s_d, s_d)] if e["key"] in c3_diag]
+        wl_c = pair_weighted(sub_c)
+        if not wl_c or (wl_c["C"] - wl_c["F"]) <= 0.0:
+            common_shift_ok = False
+    nom_ls = nom_sm["losses"]
+    gate_dir_support = (
+        nom_sm["n_restart"] >= 10
+        and nom_sm["n_continued"] >= 10
+        and nom_sm["signs_rs"][1] >= 3
+        and nom_sm["signs_rs"][-1] >= 3
+        and len(nom_sm["dirs"]) == 2
+        and nom_sm["conflicts"] >= 5
+    )
+    all_gates_5368 = (
+        gate_dir_support
+        and bool(nom_ls and nom_sm["gain"] >= 0.005)
+        and bool(nom_ls and all(nom_ls["F"] < nom_ls[m] for m in ("H", "persistence", "U", "mirror")))
+        and bool(blk_gains and min(blk_gains) > 0.0)
+        and common_shift_ok
+        and bool(fls and min(fut_live, fut_later) >= 5 and fls["F"] < fls["future"])
+    )
+    verdict_5368 = (
+        "candidate"
+        if all_gates_5368
+        else "rejected"
+        if gate_dir_support and nom_sm["gain"] <= 0.0
+        else "unresolved"
+    )
     expected.append(
         f"A_NOMINAL_241_DETAIL restart_C={nom_sm['loss_rs']['C']:.6f} "
         f"restart_F={nom_sm['loss_rs']['F']:.6f} restart_gain={nom_sm['gain_rs']:+.6f} "
@@ -757,10 +789,10 @@ def main() -> int:
         f"deeper={nom_sm['deeper']} flat={nom_sm['flat']} "
         f"signs_pos={nom_sm['signs_rs'][1]} signs_neg={nom_sm['signs_rs'][-1]} signs_zero={nom_sm['signs_rs'][0]} "
         f"common_3way_diag={len(c3_diag)} "
-        f"future_n={len(fut)} future_marks_live={sum(1 for e in fut if e['sound'] == 'restart')} "
-        f"future_marks_later={sum(1 for e in fut if e['row']['later'] == 'restart')} "
+        f"future_n={len(fut)} future_marks_live={fut_live} "
+        f"future_marks_later={fut_later} "
         f"future_C={fls['C']:.6f} future_F={fls['F']:.6f} future_later={fls['future']:.6f} "
-        f"verdict_5368=unresolved"
+        f"verdict_5368={verdict_5368}"
     )
 
     comp_sm = {}
@@ -840,16 +872,17 @@ def main() -> int:
             f"diag_plus20_gain={grid_sm[(s241, 20, 20, 20)]['gain']:+.6f}"
         )
 
-    for pname, fn in (
-        ("182", lambda v: grid_sm[(0, v, 0, 0)]["gain"]),
-        ("186", lambda v: grid_sm[(0, 0, v, 0)]["gain"]),
-        ("259", lambda v: grid_sm[(0, 0, 0, v)]["gain"]),
-    ):
-        vs = [fn(v) for v in SHIFT_GRID]
-        expected.append(
-            f"B_SINGLE_PAIR_SWEEP pair={pname} gain_m20={vs[0]:+.6f} gain_0={vs[1]:+.6f} "
-            f"gain_p20={vs[2]:+.6f} span={max(vs) - min(vs):.6f}"
-        )
+    for s241 in SHIFT_GRID:
+        for pname, fn in (
+            ("182", lambda v, s0=s241: grid_sm[(s0, v, 0, 0)]["gain"]),
+            ("186", lambda v, s0=s241: grid_sm[(s0, 0, v, 0)]["gain"]),
+            ("259", lambda v, s0=s241: grid_sm[(s0, 0, 0, v)]["gain"]),
+        ):
+            vs = [fn(v) for v in SHIFT_GRID]
+            expected.append(
+                f"B_SINGLE_PAIR_SWEEP s241={sh(s241)} pair={pname} gain_m20={vs[0]:+.6f} "
+                f"gain_0={vs[1]:+.6f} gain_p20={vs[2]:+.6f} span={max(vs) - min(vs):.6f}"
+            )
 
     # [MODULE_C_CONTROL2_FIXED_TRAIN000]
     for s241 in SHIFT_GRID:
@@ -897,19 +930,23 @@ def main() -> int:
                 f"gain_common_from={opt6(d['gc_a'])} gain_common_to={opt6(d['gc_b'])}"
             )
 
-    for lbl in ("0_to_-20", "0_to_+20"):
-        d = dcache[(lbl, "ALL")]
-        for mn, md in (("L_C", d["lc"]), ("L_F", d["lf"])):
-            expected.append(
-                f"C_DECOMP_LC_LF pair_cmp={lbl} metric={mn} "
-                f"val_from={md['a']:.6f} val_to={md['b']:.6f} delta_total={md['tot']:+.6f} "
-                f"delta_ret_val={md['rv']:+.6f} delta_ret_wt={md['rw']:+.6f} "
-                f"delta_entered={md['de']:+.6f} delta_exited={md['dx']:+.6f} "
-                f"delta_composition={md['dc']:+.6f} abs_residual={abs(md['res']):.6f}"
-            )
-        for fl, cnt in (("exited_at_to", d["ext_r"]), ("entered_was_at_from", d["ent_r"])):
-            parts = " ".join(f"{gate}={cnt[gate]}" for gate in EXCLUSION_GATES)
-            expected.append(f"C_EXCLUSION_REASONS pair_cmp={lbl} flow={fl} total={sum(cnt.values())} {parts}")
+    for lbl in ("0_to_-20", "0_to_+20", "-20_to_+20"):
+        for sc in ("ALL", "sw19_241a", "sw19_241b"):
+            d = dcache[(lbl, sc)]
+            for mn, md in (("L_C", d["lc"]), ("L_F", d["lf"])):
+                expected.append(
+                    f"C_DECOMP_LC_LF pair_cmp={lbl} scope={sc} metric={mn} "
+                    f"val_from={md['a']:.6f} val_to={md['b']:.6f} delta_total={md['tot']:+.6f} "
+                    f"delta_ret_val={md['rv']:+.6f} delta_ret_wt={md['rw']:+.6f} "
+                    f"delta_entered={md['de']:+.6f} delta_exited={md['dx']:+.6f} "
+                    f"delta_composition={md['dc']:+.6f} abs_residual={abs(md['res']):.6f}"
+                )
+            for fl, cnt in (("exited_at_to", d["ext_r"]), ("entered_was_at_from", d["ent_r"])):
+                parts = " ".join(f"{gate}={cnt[gate]}" for gate in EXCLUSION_GATES)
+                expected.append(
+                    f"C_EXCLUSION_REASONS pair_cmp={lbl} scope={sc} flow={fl} "
+                    f"total={sum(cnt.values())} {parts}"
+                )
 
     c3 = (
         {e["key"] for e in grid_ev[(-20, 0, 0, 0)]}

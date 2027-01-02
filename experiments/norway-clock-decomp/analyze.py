@@ -863,18 +863,44 @@ def build_summary_text(rdata_path: Path) -> str:
     keys_p20 = {e["key"] for e in grid_evals[(20, 20, 20, 20)]}
     common_3way_keys = keys_m20 & keys_0 & keys_p20
 
+    diag_common_gains = {}
+    for s_diag in (-20, 20):
+        inter_rows = [e for e in grid_evals[(s_diag, s_diag, s_diag, s_diag)] if e["key"] in common_3way_keys]
+        wl_inter = weighted_losses(inter_rows)
+        diag_common_gains[s_diag] = (wl_inter["C"] - wl_inter["F"]) if wl_inter else None
+
     signs_real = nom_summ["signs_real"]
-    dir_support = (
-        nom_summ["n_restart"] >= 10
-        and nom_summ["n_continued"] >= 10
-        and signs_real[1] >= 3
-        and signs_real[-1] >= 3
-        and len(nom_summ["dir_counts"]) == 2
-        and nom_summ["conflicts"] >= 5
+    nom_losses = nom_summ["losses"]
+    gates_5368 = {
+        "directional_support": (
+            nom_summ["n_restart"] >= 10
+            and nom_summ["n_continued"] >= 10
+            and signs_real[1] >= 3
+            and signs_real[-1] >= 3
+            and len(nom_summ["dir_counts"]) == 2
+            and nom_summ["conflicts"] >= 5
+        ),
+        "gain_at_least_005": bool(nom_losses and nom_summ["gain"] >= 0.005),
+        "beats_H_persistence_U_mirror": bool(
+            nom_losses and all(nom_losses["F"] < nom_losses[m] for m in ("H", "persistence", "U", "mirror"))
+        ),
+        "positive_block_omissions": bool(block_gains and min(block_gains) > 0.0),
+        "positive_shift_common": all(
+            g is not None and g > 0.0 for g in diag_common_gains.values()
+        ),
+        "beats_future": bool(
+            future_losses
+            and min(future_live_restarts, future_later_restarts) >= 5
+            and future_losses["F"] < future_losses["future"]
+        ),
+    }
+    verdict_5368 = (
+        "candidate"
+        if all(gates_5368.values())
+        else "rejected"
+        if gates_5368["directional_support"] and nom_summ["gain"] <= 0.0
+        else "unresolved"
     )
-    verdict_5368 = "unresolved"
-    if dir_support and nom_summ["gain"] <= 0:
-        verdict_5368 = "rejected"
 
     issued_totals = {
         s: sum(len(collected[(g, s)]["issued"]) for g in GROUPS) for s in SHIFTS_S
@@ -1008,16 +1034,17 @@ def build_summary_text(rdata_path: Path) -> str:
             f"diag_plus20_gain={grid_summ[(s241, 20, 20, 20)]['gain']:+.6f}"
         )
 
-    for grp, getter in (
-        ("182", lambda v: grid_summ[(0, v, 0, 0)]["gain"]),
-        ("186", lambda v: grid_summ[(0, 0, v, 0)]["gain"]),
-        ("259", lambda v: grid_summ[(0, 0, 0, v)]["gain"]),
-    ):
-        vals = [getter(v) for v in SHIFTS_S]
-        lines.append(
-            f"B_SINGLE_PAIR_SWEEP pair={grp} gain_m20={vals[0]:+.6f} gain_0={vals[1]:+.6f} "
-            f"gain_p20={vals[2]:+.6f} span={max(vals) - min(vals):.6f}"
-        )
+    for s241 in SHIFTS_S:
+        for grp, getter in (
+            ("182", lambda v, s0=s241: grid_summ[(s0, v, 0, 0)]["gain"]),
+            ("186", lambda v, s0=s241: grid_summ[(s0, 0, v, 0)]["gain"]),
+            ("259", lambda v, s0=s241: grid_summ[(s0, 0, 0, v)]["gain"]),
+        ):
+            vals = [getter(v) for v in SHIFTS_S]
+            lines.append(
+                f"B_SINGLE_PAIR_SWEEP s241={fmt_shift(s241)} pair={grp} gain_m20={vals[0]:+.6f} "
+                f"gain_0={vals[1]:+.6f} gain_p20={vals[2]:+.6f} span={max(vals) - min(vals):.6f}"
+            )
     lines.append("")
 
     # [MODULE_C_CONTROL2_FIXED_TRAIN000]
@@ -1070,19 +1097,23 @@ def build_summary_text(rdata_path: Path) -> str:
                 f"gain_common_from={fmt_opt(d['gain_common_from'])} gain_common_to={fmt_opt(d['gain_common_to'])}"
             )
 
-    for label in ("0_to_-20", "0_to_+20"):
-        d = decomp_store[(label, "ALL")]
-        for mname, md in (("L_C", d["lc_dec"]), ("L_F", d["lf_dec"])):
-            lines.append(
-                f"C_DECOMP_LC_LF pair_cmp={label} metric={mname} "
-                f"val_from={md['from']:.6f} val_to={md['to']:.6f} delta_total={md['delta_total']:+.6f} "
-                f"delta_ret_val={md['ret_val']:+.6f} delta_ret_wt={md['ret_wt']:+.6f} "
-                f"delta_entered={md['entered']:+.6f} delta_exited={md['exited']:+.6f} "
-                f"delta_composition={md['composition']:+.6f} abs_residual={abs(md['residual']):.6f}"
-            )
-        for flow_name, cnt in (("exited_at_to", d["exited_reasons"]), ("entered_was_at_from", d["entered_reasons"])):
-            parts = " ".join(f"{b}={cnt[b]}" for b in EXCLUSION_BUCKETS)
-            lines.append(f"C_EXCLUSION_REASONS pair_cmp={label} flow={flow_name} total={sum(cnt.values())} {parts}")
+    for label, _, _ in pair_specs:
+        for scope in ("ALL", "sw19_241a", "sw19_241b"):
+            d = decomp_store[(label, scope)]
+            for mname, md in (("L_C", d["lc_dec"]), ("L_F", d["lf_dec"])):
+                lines.append(
+                    f"C_DECOMP_LC_LF pair_cmp={label} scope={scope} metric={mname} "
+                    f"val_from={md['from']:.6f} val_to={md['to']:.6f} delta_total={md['delta_total']:+.6f} "
+                    f"delta_ret_val={md['ret_val']:+.6f} delta_ret_wt={md['ret_wt']:+.6f} "
+                    f"delta_entered={md['entered']:+.6f} delta_exited={md['exited']:+.6f} "
+                    f"delta_composition={md['composition']:+.6f} abs_residual={abs(md['residual']):.6f}"
+                )
+            for flow_name, cnt in (("exited_at_to", d["exited_reasons"]), ("entered_was_at_from", d["entered_reasons"])):
+                parts = " ".join(f"{b}={cnt[b]}" for b in EXCLUSION_BUCKETS)
+                lines.append(
+                    f"C_EXCLUSION_REASONS pair_cmp={label} scope={scope} flow={flow_name} "
+                    f"total={sum(cnt.values())} {parts}"
+                )
 
     c3_keys = (
         {e["key"] for e in grid_evals[(-20, 0, 0, 0)]}
