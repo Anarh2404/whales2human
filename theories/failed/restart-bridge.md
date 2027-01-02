@@ -114,6 +114,61 @@ an animal's response. Next seek independent wearer-level audits of
 **the opening itself** on both tags, including cases with no shared
 opening, before testing the fixed forecast on new encounters.
 
+## Can we at least recover individual restart times elsewhere?
+
+In an [extension fixed before scoring other Norwegian dates](https://github.com/maximlafe/whales2human/blob/4d576f87cb6ab0761f37ff4bf2dda471b8f42d6a/experiments/restart-bridge/OPENINGS.md),
+we checked the timing detector alone. We excluded all four Norwegian
+dates already used here and the known 243a copy. The resulting panel
+is separate from the model fit but reuses previously published data.
+All sessions including exposures enter. There is no depth, second
+animal or shared-click screen. Compare starts following a 20–120 s
+pause on the same tag clock, within the overlap of both lists trimmed
+by two minutes at each end. Gaps between eligible starts exceed the
+matching tolerance, so matches are unique.
+
+### One negative RC duration
+
+**The original run stopped before counting openings.** In the pinned
+[#3107 extract](../../experiments/dc-blackfish-audit/extract/README.md)
+s2648r_audit_rc_buzz.csv.gz, line 4922 (header 1) has an RC duration
+of −936.135 s on sw10_147a. This is the only negative RC duration.
+An end computed by adding it to the start would precede that start.
+The [extract checker](../../experiments/dc-blackfish-audit/check.py)
+compares duration fields when the archives are present. OSF metadata
+agreed on the original SHA-256 but the archive download returned HTTP
+500 here. We locate the problem in the extract only. Check the original
+interval before using it. Never take the absolute value as a repair.
+
+We [fixed two restricted replays](https://github.com/maximlafe/whales2human/blob/600d172b9a11cd2ab6959bc3d0a75538755350b6/experiments/restart-bridge/OPENINGS.md)
+before computing any timing matches. Of 44 RC tags, nine were outside
+the plan and four lacked a same-name list. Dropping sw10_147a leaves
+30 tags on 25 date codes. Dropping just the row leaves 31 on 26.
+The original full-set score remains unavailable.
+
+| Omit | Minimum regular gaps | Marked | Detected | Within 2 s | Recall | Precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tag | 4 | 1,994 | 3,080 | 1,311 | 65.7% | 42.6% |
+| Tag | 10 | 1,994 | 3,088 | 1,265 | 63.4% | 41.0% |
+| Row | 4 | 2,087 | 3,162 | 1,378 | 66.0% | 43.6% |
+| Row | 10 | 2,087 | 3,189 | 1,323 | 63.4% | 41.5% |
+
+With four gaps and the tag omitted, the 683 unmatched reference starts
+split into 100 with no listed click within 2 s, 425 with a click but no
+qualifying run start there, and 158 with a run start but no eligible
+restart. Even accepting every qualifying run start before testing the
+pause would cover at most 1,469/1,994 (73.7%) at this tolerance.
+The largest loss occurs in finding where the regular series begins.
+
+Within 1 s there are 1,281 hits and within 5 s there are 1,425.
+Sliding the detected starts forward 10 s gives just 17 hits at the
+2 s tolerance. Leaving out one date gives 64.0–66.7% recall and
+40.5–44.6% precision. Removing the short lists flagged by #2964 leaves
+66.7% and 43.4%. A longer minimum run can remove an intervening short
+span and make a previously ineligible pause long enough. Neither rule
+meets both 80% requirements. The interval boundaries carry timing
+information but cannot reliably replace these RC marks.
+[Per-date counts and sensitivities](../../experiments/restart-bridge/openings.txt).
+
 ## Replay
 
 From the repository root, keep DATA outside Git. Put the following
@@ -147,3 +202,9 @@ vectorized matching, the second Norwegian decoder and scan joins from
 Expect [four agreement tables and 21 forecast summaries verified](../../experiments/restart-bridge/check.txt).
 Codex designed the comparison, ran both calculations and checked the
 replay for @maximlafe. No manual selection. No external records distributed.
+
+The same replay runs [openings.py](../../experiments/restart-bridge/openings.py)
+for both restricted panels. It cross-checks span construction by an event
+sweep and a vectorized run detector, and counts matches by both binary
+search and an advancing pointer. The printed STOP preserves the original
+invalid input, which the restricted runs assert by line, tag and duration.
