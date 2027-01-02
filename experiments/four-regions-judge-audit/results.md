@@ -2,7 +2,7 @@
 
 Date: 2027-01-02
 Owner: @antonakulov
-Status: **Exploratory methodological audit on already-published repository tables** ([`plan.md`](plan.md) locked in commit `211296ca49` before scoring; full verified output in [`summary.txt`](summary.txt); zero modifications to `plan.md` or shared project ledgers; does not move the translation progress bar).
+Status: **Exploratory methodological audit on already-published repository tables** ([`plan.md`](plan.md) locked in commit `211296ca49` before scoring; full verified output in [`summary.txt`](summary.txt); zero modifications to `plan.md`; the audit script itself makes zero edits to shared project ledgers; does not move the translation progress bar).
 
 ## Executive Summary and Locked Verdicts
 
