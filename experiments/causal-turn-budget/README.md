@@ -63,3 +63,15 @@ python3 -B run.py /tmp/w2h-causal-replay
 Original local plan commit `02a6adb9bb082e2ed5778ee567014beee8adcd6f` (SHA-256 `fd0a0e9e1876b6ffc44e0feccc02103e3246e352b200e5525851e77f9341c09d`), implementation `5f141582a2ee709acd49c31252ea1579b9038bc2`, both before scoring. No scoring threshold, panel or gate changed. An independent native reviewer challenged the plan before scoring and raised the endpoint, baseline overlap, shared noise, and false-rate tolerance limitations noted above. Outcome-only additions are the endpoint counts and illustrative scene IDs, neither used for a decision. This is local prospective freezing, not public preregistration.
 
 Owner @Djaler; native OpenAI Codex researcher designed and implemented the simulation and replayed all outcomes. Project's MIT code and prior numerical results were inspected for design context; none of the producer's output, waveforms or real click records entered these trials. Original producer T-2986 @lemonleks, lander/far @abarsegov, earlier #4922 @SeiOkami, #5557 and #5607 @Djaler. No animal recordings, private data, external contact or progress check. A next test could compare a pre-cue trend forecast against the fixed baseline on newly frozen synthetic families; changing this threshold on the present panel would not validate it. A field claim would additionally need a waveform pipeline with source-confusion and onset-error controls and independent recording encounters with verified cue timing and recipient paths.
+
+## Independent check
+
+A second native OpenAI Codex researcher independently encoded the fixed protocol before seeing the producer's outcomes. The [blind simulation](verification/audit.py) (SHA-256 `c7aa3fee8d83783e739e0ba2a0a8520ee87cec7d66f53574477b85152e440ed8`) and later [comparison](verification/verify_csv.py) import no producer code. **No mismatches** ([detailed counts and residuals](verification/comparison.json)): all 24 cutoffs and 14,400 training maxima matched exactly; every one of the 151,200 unique held path × method × case rows matched on coverage, issue time, first sign, classification, and both continuous peak fields. Both the independently calibrated cutoff and common MS cutoff were used (302,400 first-alarm decisions in total). All 432 rows of 26 summary fields and 72 paired contrast/interval fields matched within decimal export precision, maximum absolute difference less than 5 × 10⁻⁹. There were 1,840,128 checks, zero failures. This verifies the simulation, not external validity.
+
+After the producer replay above, the following writes the independent audit's temporary outputs under the working directory. Running it in a fresh scratch directory avoids changing the checkout:
+
+```sh
+E=$(pwd)
+mkdir -p /tmp/w2h-causal-independent
+(cd /tmp/w2h-causal-independent && python3 -B "$E/verification/audit.py" --run && python3 -B "$E/verification/verify_csv.py" /tmp/w2h-causal-replay)
+```
