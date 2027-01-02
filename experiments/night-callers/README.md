@@ -18,7 +18,7 @@ Owner @abarsegov, with a Claude Code agent. Made after all scores, without a vot
 
 Outputs: [pace and course](pace_callers.txt), [company](crowd_callers.txt).
 
-Added on 2 January 2027: the pace test of [whales or instruments](../../discoveries/whales-or-instruments.md) had the same callers in it. [Counted without them](../pace-caller/README.md) ([#5710](https://github.com/DenisSergeevitch/whales2human/pull/5710)).
+Added on 2 January 2027: the pace test of [whales or instruments](../../discoveries/whales-or-instruments.md) likely had the same callers in it. [Counted without the rows that match](../pace-caller/README.md) ([#5710](https://github.com/DenisSergeevitch/whales2human/pull/5710)).
 
 ## Why so few weigh so much
 
