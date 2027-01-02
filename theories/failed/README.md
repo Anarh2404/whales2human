@@ -1,12 +1,16 @@
 # Failed theories and what survived
 
+[T-5597 · OC01 background](oc01-bands.md) · [#5597](https://github.com/DenisSergeevitch/whales2human/pull/5597) · A low frequency correction raised median error from 4.409 to 5.735 dB.
+
 [T-5531 · Final click brightness](final-brightness.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · A within-file association did not improve forecasts on other days.
 
-[T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.
+[T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours. Both double starts leave short gaps at nominal rate ([#5596](https://github.com/DenisSergeevitch/whales2human/pull/5596)).
 
 [T-5522 · Channel Islands clocks](channel-clocks.md) · [#5522](https://github.com/DenisSergeevitch/whales2human/pull/5522) · Every day fits separately. Three CI01 starts require 4.43 ms beyond one second.
 
 [T-2331 · Size of the next vertical move](vertical-distance.md) · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · The latest step gave 32.13 m error against 32.07 m remembering the first. The seasons disagreed.
+
+[T-4240 · Learned count weights](count-blend.md) · [#5574](https://github.com/DenisSergeevitch/whales2human/pull/5574) · Adding the other call raised loss by 0.00410 bits per return.
 
 [T-5316 · HI03 pulse recovery](hi03-noise.md#equal-alarm-rates-still-lost-pulses) · [#5455](https://github.com/DenisSergeevitch/whales2human/pull/5455) · At 1% background alarms, fixed pulse recovery fell from 546/600 to 26/600.
 
@@ -1348,6 +1352,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-956 · Feeding clicks and the next regular train](tempo-return.md) | A's rate lost to B's own forecast twice. On July 5, 67/74 predictions stayed at zero across A's observed range. | Test pairs at overlapping depths with measured arrivals. |
 | [T-127 · Feeding buzzes follow another whale’s pace](search-time.md) | Errors rose on both test dates, even with an earlier forecast clock. | Use recording origins. The original alignment allowed 13 unfinished cues at forecast time. |
 | [T02 · Position in a sparring video](sparring-view.md) | A pace update missed by 2.047° against 1.974° holding the last image position. A single cue could reverse the gain over both animals' movement. | Score continuous video independently of click times. |
+| [T02 · Disjoint motion windows](motion-windows.md) | The energy rule beat motion in 99 of 294 largest sets in scene 3. Both signs survived every single omission. | @islomchickk · [#5594](https://github.com/DenisSergeevitch/whales2human/pull/5594) |
 | [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 | [T-194 · A buzz predicts when just one of stroke count and vertical travel rises](buzz-combinations.md) | Error rose for all eight recipients across four pairs. | Change only the pairing while keeping the two individual forecasts fixed. |
 | [T-204 · A regional rhythm predicts another](regional-rhythm.md) | All 59 early matches continued B’s rhythm. One uncertain switch drove most of the later gain. | Check contrasting histories on localized pairs in more than one region. |
