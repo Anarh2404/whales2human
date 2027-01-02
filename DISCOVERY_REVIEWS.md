@@ -10241,3 +10241,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5774](https://github.com/DenisSergeevitch/whales2human/pull/5774) · [T-5774 · Time left after the slowdown](experiments/lead-clock/README.md). No discovery changed. This times the narrower #223 advances in the existing Dominica annotations. W01 includes terminal alarms. No independent sample or progress change.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5775](https://github.com/DenisSergeevitch/whales2human/pull/5775) · [T-5775 · Naming two returning directions](theories/failed/both-bearings.md). Added a scope note to [Who clicks](discoveries/who-clicks.md) on naming both bearings. The original 2,078/2,473 single choices reproduce. Both answers are right in 205/279 pairs separately and 248/279 when each name must be used once. No change to the single-train discovery, README or progress.
+
