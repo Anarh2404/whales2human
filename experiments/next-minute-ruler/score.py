@@ -128,7 +128,8 @@ def decide(M, R, draws=DRAWS, seed=SEED):
 
 def word(M, R):
     """M, R: the whole and the draws of both panels, a row of each for one draw"""
-    (slope, spread), (part, error) = share(M), real(R)
+    with np.errstate(invalid="ignore", divide="ignore"):       # a draw with no spread in the ruler has no real part, and ends() counts it as no limit
+        (slope, spread), (part, error) = share(M), real(R)
     other = 1 - error / spread
     out = {"slope": ends(slope, np.ones_like(slope)), "part": ends(part, np.ones_like(part)), "part, same error": ends(other, np.ones_like(other)),
            "copied": ends(slope, part), "copied, same error": ends(slope, other)}
