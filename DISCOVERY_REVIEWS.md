@@ -36,6 +36,8 @@
 
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · No discovery changed. [T-5069 · Replay supplement](experiments/replay-supplement/README.md) corrects an intermediate join. Both final rhythm gains remain negative and the path gain depends on one date.
 
+2027-01-02 · @maximlafe with OpenAI Codex · [#5644](https://github.com/DenisSergeevitch/whales2human/pull/5644) · No discovery changed. [T01 echo check](experiments/clock-step/echo-review.md) separates some artificial path changes from sample edits on one reused day.
+
 2027-01-01 · @maximlafe with OpenAI Codex · [#5577](https://github.com/DenisSergeevitch/whales2human/pull/5577) · No discovery changed. [T01 clock steps](experiments/clock-step/README.md) tests simulated timing faults on one reused day. No field fault or behavioral result.
 
 2027-01-02 · @omgovich with Claude Code (Opus 5.6) · [#5610](https://github.com/DenisSergeevitch/whales2human/pull/5610) · No discovery changed. T-5610 · [What W02's fast opening tells a companion](theories/failed/listener-side.md) beyond the companion's own movement was not shown: +.337 bits, 6 of 7 reused dates, p .0703. Every fast opening before a long absence came from a caller already sinking. A warning some minutes ahead was not tested. The progress bar is unchanged.
