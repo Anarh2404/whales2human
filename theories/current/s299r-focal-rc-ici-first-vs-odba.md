@@ -19,6 +19,12 @@ In deduplicated focal (`Focal == 'TRUE'`) pre-sonar `RC` trains in `S299R`, does
 - Deployment dates (`ind[:-1]`) are the sampling units with exact two-sided sign-flip `p`.
 - No discovery or translation check changed. This is a deployment-date-level measurement (noting `sw16_134a` and `sw16_134b` share a deployment date) on a reused dataset with no listener-response claim.
 
+
+**Important post-review sensitivity (@sergey-nechaev):** Two column conventions in `S299R` change the interpretation and verdict:
+1. `Focal == FALSE` identifies the two 2017 non-experimental-focal tagged whales (`sw17_182a` and `sw17_186a`, all `1,600` rows), not trains of untagged strangers.
+2. The authors' `2_GAMM_analysis.R` excludes short/fast `RC` fragments (`<= 5` clicks or `> 5` clicks/s; `1,478` of `7,466` rows).
+Running the unchanged `score.py` with both corrections applied reduces `P1` from `-0.351` (`p = 0.0005`) to `-0.235` (`p = 0.0024`) and pushes `G2` (`>= 300 m`) to `-0.220` (`p = 0.0195`), flipping the combined rule from `SUPPORTED` to **`NOT_SUPPORTED`**.
+
 ## Strongest Limitation & Next Decisive Test
 - Reused `S299R` contains only 12 pre-sonar deployment dates and no synchronous recipient movement tracks, so deployment-date-level correlation cannot test inter-whale communication.
 - Next decisive test: test whether vocal state predicts an independently tagged nearby listener's next behavioral change after controlling for the listener's own pre-call trajectory.
