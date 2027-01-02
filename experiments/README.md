@@ -75583,6 +75583,8 @@ Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues,
 
 [T-5002 follow-up · Compression inside single whales and rhythm groups](allometry-within-whales/README.md) · [plan](allometry-within-whales/plan.md) · [results](allometry-within-whales/results.json) · [#5648](https://github.com/DenisSergeevitch/whales2human/pull/5648). The slope is below 1 by the planned rule inside 7 named whales and inside regular codas (seven of nine clans below 1). Inside whales this comes largely from mixing the slow 1+1+3 coda with others, so compression is not shown. Exploratory, reused S01 and S02.
 
+[T-5002 · safer intervals for three pooled results](few-group-intervals/README.md) · [#5650](https://github.com/DenisSergeevitch/whales2human/pull/5650) · [plan](few-group-intervals/plan.md). Recounts T-5002, T-5003 and T-5076 from their summaries. T-5003's pooled mean is no longer shown at any grouping; T-5002's is not shown on 6 groups and stands on 12 and 4. `python3 -I experiments/few-group-intervals/score.py`, then `check.py` (numpy).
+
 ## The opening gap inside one rhythm
 
 [T-5076 · inside one rhythm](opening-gap-one-rhythm/README.md) · [#5649](https://github.com/DenisSergeevitch/whales2human/pull/5649) · [Plan](opening-gap-one-rhythm/plan.md). Exploratory. The plan's verdict is holds in both bands; post hoc, the left band's forecast rests on slow codas of one date. Put [S19 IDcall v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) `IDcallR_SpermWhaleCodas.csv` at `$S19`, set `$OUT` to a folder outside the repository and run from the root. The scorer needs numpy (run with 2.6.0), the check only the standard library. About two minutes for the worlds, three for the score, one for the check.
