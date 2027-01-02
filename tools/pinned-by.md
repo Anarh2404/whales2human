@@ -48,6 +48,7 @@ The rows are in [pinned-by-history.csv](pinned-by-history.csv). A separate revie
 ## What this cannot show
 
 - The test is not blind. The tool was written after reading the four repairs.
+- If git cannot read a file, as in a partial clone that cannot fetch it, the command stops and names the file. Until a review by @sergey-nechaev on 2027-01-02 it passed over the file and could say "No program" wrongly.
 - A named program is not proven to stop. It holds the checksum, or reads a list that does. It may never compare it.
 - It does not see shortened checksums, checksums that are built or computed while a program runs, files in binary or compressed form, or programs that only import one which pins.
 - A list is found by its name in a program of the same folder. `README.md` is not read as a list, and a `results.json` beside a listed program is only counted. A list that is read from another folder is counted, not listed, unless it ends in `.sha256`.

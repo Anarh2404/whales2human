@@ -40,3 +40,9 @@ The first run showed a gap in the rule and one in the test. Both changes were ma
 - **A condition that the text above does not state.** `pinned_by_history.py` also took a merge only if the program or its list already held the version at the merge's first parent. By the text, merges that moved a file before the program arrived qualify too. The named counts of repaired programs are the same both ways. The count of other named programs is not: both are now reported, and the column `merge_held_at_the_time` of the table separates them.
 - **Rule.** A `README.md` is no longer a list, and a `results.json` is not counted where a program of its folder holds the digest itself. Both are changes to cut false alarms, made after the results.
 - **Test.** The second program, `check_pinned_by.py`, is removed. A separate reviewing agent recounted the first table with its own program.
+
+## Note of 2027-01-02, after a review by @sergey-nechaev on the pull request
+
+- **Files that git cannot read.** The command took a changed file that git could not read for a new one and passed over it. It now stops and names the file. While repairing this we found the same for a file that may hold a digest, which `git grep` passes over. The command stops there too.
+- **"Writes nothing in it".** With `--base` alone, `git diff` could renew the time stamps in `.git/index`. This is switched off. Git then also names files of which only the time stamp changed, so a file with the same bytes as at the base is now left out.
+- Three tests cover this. The rule and the history table are unchanged.

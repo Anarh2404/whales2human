@@ -20,8 +20,10 @@ PINS = "pin the old version"
 
 
 def git(root, *args, stdin=None):
-    done = subprocess.run(["git", "-C", root, "-c", "core.quotepath=off", *args], input=stdin, capture_output=True)
-    if done.returncode and not (args[0] == "grep" and done.returncode == 1):
+    done = subprocess.run(["git", "-C", root, "-c", "core.quotepath=off", "-c", "diff.autoRefreshIndex=false", *args],
+                          input=stdin, capture_output=True, env={**os.environ, "LC_ALL": "C"})
+    unread = args[0] == "grep" and b"unable to read" in done.stderr       # git grep passes over such a file and goes on
+    if unread or done.returncode and not (args[0] == "grep" and done.returncode == 1):
         raise SystemExit(done.stderr.decode(errors="replace").strip())
     return done.stdout
 
@@ -39,6 +41,8 @@ def read(root, ref, path):
         except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
             return None
     done = subprocess.run(["git", "-C", root, "cat-file", "blob", f"{ref}:{path}"], capture_output=True)
+    if done.returncode and b" blob " in git(root, "ls-tree", ref, "--", path):
+        raise SystemExit(f"{path}: it is there at {ref[:12]}, but git cannot read it. " + done.stderr.decode(errors="replace").strip())
     return None if done.returncode else done.stdout
 
 
@@ -79,6 +83,7 @@ def readers(root, head, listed):
 
 def pinners(root, base, head=None, paths=()):
     """[(file, changed, deleted or unchanged, base SHA-256, {group: [holders]}, own, other)]"""
+    diffed = bool(base)
     if base:
         base = git(root, "merge-base", base, head or "HEAD").decode().strip()
         diff = ["diff", "--name-only", "--no-renames", "--diff-filter=a", "-z", base, *([head] if head else []), "--", *paths]
@@ -95,6 +100,8 @@ def pinners(root, base, head=None, paths=()):
         sha = hashlib.sha256(old).hexdigest()
         blob = hashlib.sha1(b"blob %d\0" % len(old) + old).hexdigest()
         new = read(root, head, path)
+        if diffed and new == old:       # only its time stamp or its mode differs
+            continue
         files[path] = (sha, blob, "deleted" if new is None else "changed" if new != old else "unchanged")
     if not files:
         return []

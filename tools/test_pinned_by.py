@@ -1,5 +1,6 @@
 """python3 -I tools/test_pinned_by.py    needs git. A throwaway repository stands in for this one."""
 import hashlib
+import os
 import runpy
 import subprocess
 import sys
@@ -127,6 +128,34 @@ class PinnedBy(unittest.TestCase):
         self.write("tools/new.csv", NEW)
         self.commit()
         self.assertEqual(self.pinners("start"), [])
+
+    def lose(self, data):
+        """Take one file version out of the repository, as in a partial clone that cannot fetch it"""
+        name = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+        (self.repo / ".git/objects" / name[:2] / name[2:]).unlink()
+
+    def test_a_changed_file_that_git_cannot_read_is_not_a_new_file(self):
+        self.write("tools/shared.csv", NEW)
+        head = self.commit()
+        self.lose(OLD)
+        for args in (("start",), ("start", head)):
+            with self.assertRaisesRegex(SystemExit, "shared.csv"):
+                self.pinners(*args)
+
+    def test_a_holder_that_git_cannot_read_is_not_passed_over(self):
+        self.write("tools/shared.csv", NEW)
+        head = self.commit()
+        self.lose(f"PIN = '{PIN}'\n".encode())
+        with self.assertRaisesRegex(SystemExit, "run.py"):
+            self.pinners("start", head)
+
+    def test_the_index_is_not_written(self):
+        index = self.repo / ".git/index"
+        before = index.read_bytes()
+        (self.repo / "tools/shared.csv").write_bytes(OLD)
+        os.utime(self.repo / "tools/shared.csv", (1, 1))
+        self.assertEqual(self.pinners("start"), [])
+        self.assertEqual(index.read_bytes(), before)
 
 
 if __name__ == "__main__":
