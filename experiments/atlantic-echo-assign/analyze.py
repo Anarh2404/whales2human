@@ -339,7 +339,8 @@ def spfa_min_cost_max_flow(
     for i, j, idx in edge_records:
         if graph[1 + i][idx][1] == 0:
             matched.append((i, j))
-    exact_cost = sum(cost for i, j, cost in edges if (i, j) in set(matched))
+    matched_set = set(matched)
+    exact_cost = math.fsum(cost for i, j, cost in edges if (i, j) in matched_set)
     return flow, exact_cost, matched
 
 
@@ -406,14 +407,24 @@ def canonical_min_residual_matching(
             return None
         return min_r
 
-    # Pass 1: exact maximum total score over all full matchings with sum_residual <= budget.
+    # Pass 1: exact maximum total score over all full matchings strictly satisfying
+    # (math.fsum(residuals) - best_res) <= RESIDUAL_TOL (conservative +1e-12 only for branch pruning).
     best_score = -math.inf
 
-    def dfs_max_score(pos: int, used_l: set[int], rem_need: int, acc_res: float, acc_score: float) -> None:
+    def dfs_max_score(
+        pos: int,
+        used_l: set[int],
+        chosen: list[tuple[int, int]],
+        rem_need: int,
+        acc_res: float,
+        acc_score: float,
+    ) -> None:
         nonlocal best_score
         if rem_need == 0:
-            if acc_res <= budget + 1e-12 and acc_score > best_score:
-                best_score = acc_score
+            full_res = math.fsum(res_map[e] for e in chosen)
+            full_sc = math.fsum(scores[i] for i, _ in chosen)
+            if (full_res - best_res) <= RESIDUAL_TOL and full_sc > best_score:
+                best_score = full_sc
             return
         if n_right - pos < rem_need:
             return
@@ -429,17 +440,19 @@ def canonical_min_residual_matching(
             r_ij = res_map[(i, j)]
             if acc_res + r_ij <= budget + 1e-12:
                 used_l.add(i)
-                dfs_max_score(pos + 1, used_l, rem_need - 1, acc_res + r_ij, acc_score + scores[i])
+                chosen.append((i, j))
+                dfs_max_score(pos + 1, used_l, chosen, rem_need - 1, acc_res + r_ij, acc_score + scores[i])
+                chosen.pop()
                 used_l.remove(i)
         if n_right - (pos + 1) >= rem_need:
-            dfs_max_score(pos + 1, used_l, rem_need, acc_res, acc_score)
+            dfs_max_score(pos + 1, used_l, chosen, rem_need, acc_res, acc_score)
 
-    dfs_max_score(0, set(), expected_card, 0.0, 0.0)
+    dfs_max_score(0, set(), [], expected_card, 0.0, 0.0)
     if not math.isfinite(best_score):
         raise RuntimeError("Failed to determine exact max score on residual-tied window")
 
     # Pass 2: exact lexicographically smallest sorted ((minute_id, line_id), ...) among all
-    # full matchings with sum_residual <= budget and sum_score >= best_score - 1e-9.
+    # full matchings strictly satisfying (full_res - best_res) <= 1e-9 and (best_score - full_sc) <= 1e-9.
     def dfs_lex_first(
         pos: int,
         used_l: set[int],
@@ -449,9 +462,9 @@ def canonical_min_residual_matching(
         acc_score: float,
     ) -> list[tuple[int, int]] | None:
         if rem_need == 0:
-            full_res = sum(res_map[e] for e in chosen)
-            full_sc = sum(scores[i] for i, _ in chosen)
-            if full_res <= budget + 1e-12 and full_sc >= best_score - SCORE_TOL - 1e-12:
+            full_res = math.fsum(res_map[e] for e in chosen)
+            full_sc = math.fsum(scores[i] for i, _ in chosen)
+            if (full_res - best_res) <= RESIDUAL_TOL and (best_score - full_sc) <= SCORE_TOL:
                 return list(chosen)
             return None
         if n_right - pos < rem_need:
@@ -483,8 +496,10 @@ def canonical_min_residual_matching(
     chosen = dfs_lex_first(0, set(), [], expected_card, 0.0, 0.0)
     if chosen is None or len(chosen) != expected_card:
         raise RuntimeError("Canonical tie-breaker failed to find exact optimal matching")
-    if sum(res_map[e] for e in chosen) > budget + 1e-12:
+    if (math.fsum(res_map[e] for e in chosen) - best_res) > RESIDUAL_TOL:
         raise RuntimeError("Canonical tie-breaker violated full-matching residual budget")
+    if (best_score - math.fsum(scores[i] for i, _ in chosen)) > SCORE_TOL:
+        raise RuntimeError("Canonical tie-breaker violated full-matching score tolerance")
     return True, sorted(chosen, key=lambda pair: (right_meta[pair[1]], left_meta[pair[0]][0]))
 
 
@@ -1344,6 +1359,32 @@ def run_self_tests() -> None:
         assert rf_res["one_to_one_hits"] == 2
         assert rf_res["min_res_tied"] is True
         assert rf_res["canon_pairs"] == ((2, 3), (3, 4)), f"Failed asymmetric variant ({geom}): {rf_res['canon_pairs']}"
+
+    # Case F2: Strict 1e-9 boundary tests with binary-exact delta = 1100 * 2**-40 (> 1e-9).
+    delta = 1100 * 2**-40
+    assert delta > 1e-9
+    b1_targets = [
+        (2, "0", 60.0, 100.0, [(float(t), 100.0) for t in range(52, 61)]),
+        (3, "1", 60.0, 120.0, [(float(t), 120.0) for t in range(52, 61)]),
+    ]
+    b1_lines = [
+        (2, 60.0, 101.0, 0.0, 1.0),
+        (3, 60.0, 101.0, 0.0, 2.0),
+        (4, 60.0, 101.0 + delta, 0.0, 10.0),
+        (5, 60.0, 121.0, 0.0, 5.0),
+    ]
+    b2_targets = [(2, "0", 60.0, 100.0, [(float(t), 100.0) for t in range(52, 61)])]
+    b2_lines = [
+        (2, 60.0, 101.0, 0.0, 1.0),
+        (3, 60.0, 101.0, 0.0, 1.0 + delta),
+    ]
+    for geom in ("old", "right"):
+        r_b1 = solve_window(b1_lines, b1_targets, geom, 0.0, need_canonical=True)
+        assert r_b1["one_to_one_hits"] == 2 and r_b1["min_res_tied"] is True
+        assert r_b1["canon_pairs"] == ((2, 3), (3, 5)), f"Boundary test 1 failed ({geom}): {r_b1['canon_pairs']}"
+        r_b2 = solve_window(b2_lines, b2_targets, geom, 0.0, need_canonical=True)
+        assert r_b2["one_to_one_hits"] == 1 and r_b2["min_res_tied"] is True
+        assert r_b2["canon_pairs"] == ((2, 3),), f"Boundary test 2 failed ({geom}): {r_b2['canon_pairs']}"
 
     # Case G: Fail-closed baseline gate check rejects perturbed #5251 values.
     good_probe = {

@@ -474,14 +474,13 @@ def hungarian_min_residual(
             mat[i][j] = r
         assign = hungarian_solve(mat)
         pairs = []
-        tot_r = 0.0
         for i in range(n_l):
             j = assign[i]
             if j < n_r and (i, j) in edge_res:
                 if (i, j) in forbid_edges or i in forbid_l or j in forbid_r:
                     continue
                 pairs.append((i, j))
-                tot_r += edge_res[(i, j)]
+        tot_r = math.fsum(edge_res[e] for e in pairs)
         return len(pairs), tot_r, pairs
 
     c0, best_res, pairs0 = run_h()
@@ -498,8 +497,8 @@ def hungarian_min_residual(
         return False, sorted(pairs0, key=lambda pr: (right_meta[pr[1]], left_meta[pr[0]][0]))
 
     # Exact secondary tie resolution via Murty's disjoint subspace partitioning algorithm
-    # backed by Hungarian: enumerates EVERY maximum-cardinality matching M whose full
-    # sum_residual(M) <= best_res + 1e-9, then selects max score sum and lexicographic min.
+    # backed by Hungarian: conservative +1e-12 is used ONLY for heap/branch exploration,
+    # while final acceptance and score tie checks use math.fsum and strict <= 1e-9.
     budget = best_res + TIE_EPS
     seq = 0
     heap: list = []
@@ -510,10 +509,9 @@ def hungarian_min_residual(
         cur_res, _s, cur_pairs, forced, forbidden, used_l, used_r = heapq.heappop(heap)
         if len(cur_pairs) != expected_card:
             raise AssertionError("Murty popped non-maximum matching")
-        exact_full_res = sum(edge_res[e] for e in cur_pairs)
-        if exact_full_res > budget + 1e-12:
-            continue
-        all_opt.append(cur_pairs)
+        exact_full_res = math.fsum(edge_res[e] for e in cur_pairs)
+        if (exact_full_res - best_res) <= TIE_EPS:
+            all_opt.append(cur_pairs)
 
         free_edges = [e for e in cur_pairs if e not in forced]
         for k, e_ban in enumerate(free_edges):
@@ -530,7 +528,7 @@ def hungarian_min_residual(
             )
             if c_rem == rem_need:
                 full_pairs = sorted(list(new_forced) + rem_pairs)
-                full_res = sum(edge_res[e] for e in full_pairs)
+                full_res = math.fsum(edge_res[e] for e in full_pairs)
                 if full_res <= budget + 1e-12:
                     seq += 1
                     heapq.heappush(
@@ -541,11 +539,14 @@ def hungarian_min_residual(
     if len(all_opt) < 2:
         raise AssertionError("Murty failed to enumerate tied optimal-residual matchings")
 
-    max_score = max(sum(left_meta[i][1] for i, _ in m) for m in all_opt)
-    top_scored = [m for m in all_opt if sum(left_meta[i][1] for i, _ in m) >= max_score - TIE_EPS - 1e-12]
+    scored_opt = [(math.fsum(left_meta[i][1] for i, _ in m), m) for m in all_opt]
+    max_score = max(sc for sc, _ in scored_opt)
+    top_scored = [m for sc, m in scored_opt if (max_score - sc) <= TIE_EPS]
     chosen = min(top_scored, key=lambda m: tuple(sorted((right_meta[j], left_meta[i][0]) for i, j in m)))
-    if sum(edge_res[e] for e in chosen) > budget + 1e-12:
+    if (math.fsum(edge_res[e] for e in chosen) - best_res) > TIE_EPS:
         raise AssertionError("Murty canonical matching violated full-matching residual budget")
+    if (max_score - math.fsum(left_meta[i][1] for i, _ in chosen)) > TIE_EPS:
+        raise AssertionError("Murty canonical matching violated full-matching score tolerance")
     return True, sorted(chosen, key=lambda pr: (right_meta[pr[1]], left_meta[pr[0]][0]))
 
 
@@ -1268,6 +1269,32 @@ def run_independent_self_tests() -> bool:
         assert rb["one_to_one_hits"] == 2
         assert rb["min_res_tied"] is True
         assert rb["canon_pairs"] == ((2, 3), (3, 4)), f"Asymmetric variant failed ({geom}): {rb['canon_pairs']}"
+
+    # 7b. Strict 1e-9 boundary tests with binary-exact delta = 1100 * 2**-40 (> 1e-9)
+    delta = 1100 * 2**-40
+    assert delta > 1e-9
+    b1_t = [
+        (2, "0", 60.0, 100.0, [(float(t), 100.0) for t in range(52, 61)]),
+        (3, "1", 60.0, 120.0, [(float(t), 120.0) for t in range(52, 61)]),
+    ]
+    b1_l = [
+        (2, 60.0, 101.0, 0.0, 1.0),
+        (3, 60.0, 101.0, 0.0, 2.0),
+        (4, 60.0, 101.0 + delta, 0.0, 10.0),
+        (5, 60.0, 121.0, 0.0, 5.0),
+    ]
+    b2_t = [(2, "0", 60.0, 100.0, [(float(t), 100.0) for t in range(52, 61)])]
+    b2_l = [
+        (2, 60.0, 101.0, 0.0, 1.0),
+        (3, 60.0, 101.0, 0.0, 1.0 + delta),
+    ]
+    for geom in ("old", "right"):
+        r_b1 = evaluate_window(b1_l, b1_t, geom, 0.0, True)
+        assert r_b1["one_to_one_hits"] == 2 and r_b1["min_res_tied"] is True
+        assert r_b1["canon_pairs"] == ((2, 3), (3, 5)), f"Boundary test 1 failed ({geom}): {r_b1['canon_pairs']}"
+        r_b2 = evaluate_window(b2_l, b2_t, geom, 0.0, True)
+        assert r_b2["one_to_one_hits"] == 1 and r_b2["min_res_tied"] is True
+        assert r_b2["canon_pairs"] == ((2, 3),), f"Boundary test 2 failed ({geom}): {r_b2['canon_pairs']}"
 
     # 8. Fail-closed baseline gate rejects even a 0.001 pp CI drift
     ok_v = {
