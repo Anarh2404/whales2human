@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5771 · First surface departure mark in the Gulf](../experiments/gulf-first-start/README.md) · [#5771](https://github.com/DenisSergeevitch/whales2human/pull/5771) · [Plan](gulf-first-start/plan.md) · Run `python3 -I experiments/gulf-first-start/count.py` with NumPy. Ten of 15 middle starts were first, with an excess over the next six minutes of 1.20 percentage points (−10.15 to +12.15).
+
 [T-5770 · Same halves across frequency bands](../theories/current/path-band.md) · [#5770](https://github.com/DenisSergeevitch/whales2human/pull/5770) · [Plan](path-band/plan.md) · [Replay](path-band/check.py). Run `python3 -IB experiments/path-band/check.py`. Keeping the same halves across bands leaves 100 readable primary matches, 97 stable. Only 17 are readable in the Pacific.
 
 [T-5769 · Choosing a later pulse](../theories/current/pulse-choice.md) · [#5769](https://github.com/DenisSergeevitch/whales2human/pull/5769) · [Plan](pulse-choice/plan.md) · [Replay](pulse-choice/check.py). Run `python3 -IB experiments/pulse-choice/check.py S19A.csv --details`. Of 59 original timing conflicts, 21 fit after one printed shift vs 23 fixed, 22.39 under rotation.

@@ -10233,3 +10233,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5770](https://github.com/DenisSergeevitch/whales2human/pull/5770) · [T-5770 · Same halves across frequency bands](theories/current/path-band.md). Clarified the [alternate-band row](discoveries/dual-viewpoint-ipi.md). Both match rates reproduce, but only 115 tracks count toward both and 100 of 172 primary matches remain readable on the same halves. Primary discovery, README and progress unchanged.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5771](https://github.com/DenisSergeevitch/whales2human/pull/5771) · [T-5771 · First surface departure mark in the Gulf](experiments/gulf-first-start/README.md). No discovery changed. The 15 fitted starts against 6.3 are reproduced. The narrower question of the first start gives 10 in minutes 6–12 and no clear lead over the next six. No independent replication or progress change.
+
