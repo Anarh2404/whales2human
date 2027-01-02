@@ -4,7 +4,7 @@
 
 The 52 codas of `sw133a` (12 May 2016) stand 7,446.3355 s late in the dialogue table of [S01](../../SOURCES.md#s01-dominica-dialogues). @HiGal found that in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79) and @antonakulov in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), and it is on the list of [known faults](../../tools/known-faults.md) as `dialogue-133a-clock`. Neither test takes it into account. New here is only what it does to them.
 
-@buftio with Claude Code (Claude Opus 5.6) · 2 January 2027 · Exploratory, no plan: both outcomes were public before we started.
+@buftio with Claude Code (Claude Opus 5.6) · [#5693](https://github.com/DenisSergeevitch/whales2human/pull/5693) · 2 January 2027 · Exploratory, no plan: both outcomes were public before we started.
 
 ## Call type and dive state, F04
 
