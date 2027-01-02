@@ -70415,6 +70415,8 @@ CSV line numbers on A and B. The diagnostic includes a full-panel row.
 · [Input hash](next-train-pace/inputs.sha256) · [Output by week](next-train-pace/results.txt)
 · [Further checks](next-train-pace/checks.md)
 
+[T-5150 / T-5600 — Canadian next-train pace audit](canada-pace-decomp/results.md) — [#5651](https://github.com/DenisSergeevitch/whales2human/pull/5651) — [Frozen plan](canada-pace-decomp/plan.md), [offline replay](canada-pace-decomp/results.md#offline-replay-and-reading-the-output), [output](canada-pace-decomp/summary.txt). Expect 2,091 shared pairs and 492 matching lines. The coverage check remains unresolved.
+
 From the repository root, CPython 3.10 with the standard library.
 Both programs verify the [T-4020 table](pace-hours-canada/clear-trains.csv.gz)
 at 26537f3b42a6ae776be4d55dd05fb5488e3223e5. No audio, downloads or manual steps.
