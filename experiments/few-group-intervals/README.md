@@ -24,7 +24,7 @@ Bold marks the end that crosses the null. The published means, on 12 groups, are
 | T-5002 | mean stands, new group could go the other way (safer α 0.19 to 0.82) | no longer shown (−0.31 to 1.10) | stands (0.16 to 0.75; prediction interval ends at 0.998) |
 | T-5003 | no longer shown (β −0.09 to 0.57) | no longer shown (−0.57 to 0.85) | no longer shown (−0.49 to 1.13) |
 | T-5076 | stands (r 0.48 to 0.78; prediction interval 0.03 to 0.91) | mean stands, new group could go the other way (0.48 to 0.89) | same words (0.10 to 0.92) |
-| T-5076 without count | mean stands, new group could go the other way | same | no longer shown (−0.17 to 0.81) |
+| T-5076 without count | mean stands, new group could go the other way | same | no longer shown (−0.172 to 0.805) |
 
 - **T-5003 fails at every count.** Its old interval excluded 0 only with the narrow interval on 12 groups. Its study verdict, `HETEROGENEOUS_OR_NULL`, does not change.
 - **T-5002 depends on the Mediterranean.** On 6 groups the Hellenic group (α 1.43) and the Balearic group (α −0.28) stand apart, and the spread between groups is large. Without the Hellenic group the other five give an interval below 1. On 4 groups the two Mediterranean regions are combined into one group whose standard error is 0.85, so it gets about 1.1% of the weight (S01 13%, S02 32%, S03 54%). The 4-group "stands" (prediction interval by 0.002) in effect drops the Mediterranean.
