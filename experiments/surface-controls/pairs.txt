@@ -1,0 +1,39 @@
+sample   control   N obs   other days varying   signTail    omit one date
+
+known limited=False, retained 87/87
+all      mean     54  11   3.104  48     15   0.0062561   +6.296 +8.539
+all      one      54  11   0.000  48     10   0.0009766   +9.000 +11.000
+all      activity 30   8   0.000  30      7   0.0078125   +6.000 +8.000
+
+pacific limited=False, retained 35/44
+all      mean     11   1   1.656  11      2   1.0000000   -0.656 -0.300
+all      one      11   1   1.000  11      0   1.0000000   +0.000 +0.000
+all      activity  4   0   0.000   4      0   1.0000000   +0.000 +0.000
+
+new limited=False, retained 73/73
+all      mean     49  14   6.626  43     20   0.0541296   +4.374 +8.270
+all      one      49  14   4.000  43     13   0.0299072   +7.000 +11.000
+all      activity 27  12   1.000  24      8   0.0039062   +8.000 +11.000
+dates    mean     35   9   4.818  31     16   0.0706024   +3.182 +5.045
+dates    one      35   9   4.000  31     11   0.1132812   +4.000 +6.000
+dates    activity 17   7   1.000  15      6   0.0156250   +5.000 +6.000
+both     mean     16   2   2.528  15      7   0.6640625   -1.201 +0.336
+both     one      16   2   2.000  15      4   0.6875000   -1.000 +1.000
+both     activity  5   1   0.000   4      1   0.5000000   +0.000 +1.000
+unopened mean     26   5   3.131  25     10   0.2363281   +0.171 +2.733
+unopened one      26   5   2.000  25      6   0.2656250   +1.000 +4.000
+unopened activity 11   4   0.000  10      3   0.1250000   +2.000 +4.000
+
+new limited=True, retained 73/73
+all      mean      9   1   1.260   9      3   0.6250000   -1.260 +0.521
+all      one       9   1   1.000   9      2   0.7500000   -1.000 +1.000
+all      activity  4   1   1.000   4      2   0.7500000   -1.000 +1.000
+dates    mean      8   1   0.781   8      2   0.5000000   -0.781 +1.000
+dates    one       8   1   1.000   8      2   0.7500000   -1.000 +1.000
+dates    activity  3   1   1.000   3      2   0.7500000   -1.000 +1.000
+both     mean      4   0   0.000   4      0   1.0000000   +0.000 +0.000
+both     one       4   0   0.000   4      0   1.0000000   +0.000 +0.000
+both     activity  1   0   0.000   1      0   1.0000000   unavailable
+unopened mean      5   0   0.479   5      1   1.0000000   -0.479 +0.000
+unopened one       5   0   0.000   5      0   1.0000000   +0.000 +0.000
+unopened activity  2   0   0.000   2      0   1.0000000   +0.000 +0.000
