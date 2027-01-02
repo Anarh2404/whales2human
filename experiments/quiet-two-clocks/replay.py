@@ -2,6 +2,7 @@
 """Replay the frozen two-clock audit. Stdlib for exact population; NumPy for studies."""
 import argparse
 import csv
+import hashlib
 import io
 import math
 import sys
@@ -82,13 +83,14 @@ def wilson(s, n):
     return max(0.,center-half), min(1.,center+half)
 
 
-def studies(law,b,n):
+def studies(law,b,n,fingerprints):
     import numpy as np
     target=population(law,.5,b)
     seed=2027010200 + 100*("high","low").index(law) + 10*(b-1) + (n==768)
     rng=np.random.Generator(np.random.PCG64(seed))
     pad=math.sqrt(2*math.log(2/.05)/n)
     totals={l:dict(cover_region=0,cover_truth=0,positive=0,negative=0) for l in ("j","c")}
+    digest=hashlib.sha256()  # Post-score check requested by the independent reader.
     for _ in range(STUDIES):
         u=rng.random((n,6))
         z1,z0=(u[:,i]<.5 for i in range(2))
@@ -100,7 +102,7 @@ def studies(law,b,n):
         r1,r0,x1,x0=clocks.T
         early=(clocks.min(axis=1)<HORIZON)
         winner=clocks.argmin(axis=1)
-        # One column per PAIR, not two independent arms.
+        # One contribution per PAIR, not two independent arms.
         jlo=(early & (winner==0)).astype(int)-early.astype(int)
         jhi=early.astype(int)-(early & (winner==1))
         f1=((r1<x1)&(r1<=HORIZON))
@@ -110,6 +112,8 @@ def studies(law,b,n):
         clo=f1.astype(int)-(f0|c0).astype(int)
         chi=(f1|c1).astype(int)-f0.astype(int)
         assert np.all((jlo<=clo)&(clo<=chi)&(chi<=jhi))
+        counts=(jlo.sum(),jhi.sum(),clo.sum(),chi.sum())
+        digest.update(np.asarray(counts,dtype="<i4").tobytes())
         for l,lo,hi in (("j",jlo,jhi),("c",clo,chi)):
             left=max(-1.,lo.mean()-pad)
             right=min(1.,hi.mean()+pad)
@@ -118,6 +122,7 @@ def studies(law,b,n):
             d["cover_truth"]+=int(left<=target["g_delta"]<=right)
             d["positive"]+=int(left>0)
             d["negative"]+=int(right<0)
+    fingerprints.append(dict(seed=seed,study_count=STUDIES,counts_sha256=digest.hexdigest()))
     for l,d in totals.items():
         for metric,count in d.items():
             wlo,whi=wilson(count,STUDIES)
@@ -159,7 +164,9 @@ def main():
     rows=[population(l,k,b) for l,k,b in product(LAW,(.5,1.),(1,2))]
     output={"population.csv":csv_text(rows),"gates.txt":gates(rows)}
     if not opt.population_only:
-        sims=[s for l,b,n in product(("high","low"),(1,2),(192,768)) for s in studies(l,b,n)]
+        fingerprints=[]
+        sims=[s for l,b,n in product(("high","low"),(1,2),(192,768)) for s in studies(l,b,n,fingerprints)]
+        output["fingerprints.csv"]=csv_text(fingerprints)
         output["studies.csv"]=csv_text(sims)
     for name,body in output.items():
         if opt.check:
