@@ -50,3 +50,15 @@ possible paths to the unmodified pair and rebuild just its block in
 each case, leaving every other training row unchanged. Use the same
 class labels and original model.train. Include S-or-X, the original
 alert rule, as well as S and X separately. No test panels.
+
+## Separate follow-up after the T comparison
+
+The X training mask after changing this one decision matches the reference
+prefix. Does this carry over to the already published synthetic panels?
+The above T-only check is complete. Before looking at the effect there,
+fix the two fits and use dispatch.features on unchanged local N and V
+(mode 8, pairs 18000..22999, blocks of ten). Compare dispatch.decisions
+at the original cutoff against dispatch.MASK for both detectors. Report
+losses and gains for S, X and their union, background alerts and target
+misses. Reference totals are known. This is diagnostic replay, with no
+new evaluation data, model selection or specialist tuning.
