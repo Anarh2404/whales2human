@@ -1,7 +1,8 @@
-"""Runs commands of ../s19a-rows/commands.csv on the published tables and on copies in which a recording ends with the conversation. Prints the lines that differ.
+"""Runs commands of ../s19a-rows/commands.csv and of commands-late.csv on the published tables and on copies in which a recording ends with the conversation. Prints the lines that differ.
 
   python3 experiments/conversation-borders/replay.py ORIGINALS WORK 1836                     one command, on the copy that we read
-  python3 experiments/conversation-borders/replay.py ORIGINALS WORK experiments/masked.py    all commands of a program
+  python3 experiments/conversation-borders/replay.py ORIGINALS WORK experiments/masked.py    all commands of a program, also of a folder:
+  python3 experiments/conversation-borders/replay.py ORIGINALS WORK experiments/delay-order/__main__.py
   python3 experiments/conversation-borders/replay.py ORIGINALS WORK --lot 40 --seed 1        40 commands by lot: do they still do what commands.csv says?
 
 ORIGINALS and WORK are the same as for ../s19a-rows/replay.py, which finds the inputs by SHA-256 and makes the two copies of the repository.
@@ -67,9 +68,13 @@ def main():
     with open(HERE / "commands.csv", encoding="utf-8", newline="") as f:
         said = {c["id"]: c for c in csv.DictReader(f)}
     ran = [i for i in said if said[i]["read"]]
+    with open(HERE / "commands-late.csv", encoding="utf-8", newline="") as f:   # the programs that the first lists had missed. They have no number
+        late = {f"late {n}": c | dict(id=f"late {n}", needs="", reads="", seconds="60", prints_to="") for n, c in enumerate(csv.DictReader(f), 1) if c["read"]}
+    commands.update(late)
+    said.update(late)
     todo = random.Random(a.seed).sample(ran, a.lot) if a.lot else [i for i in said if i in a.wanted or said[i]["program"] in a.wanted]
     if not todo:
-        sys.exit("no such command in commands.csv")
+        sys.exit("no such command in commands.csv or commands-late.csv")
     originals = a.originals.resolve()
     replay.os.chdir(HERE.parents[1])                            # there the tool asks git which folders of the reader it has to close
     repaired = replay.prepare(tool, originals, work)
