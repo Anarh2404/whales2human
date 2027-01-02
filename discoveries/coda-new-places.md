@@ -1,6 +1,6 @@
-# NEW · 331 codas from eight other places for the coda catalogue, and 565 unsure Gulf codas with a known rhythm
+# T-5738 · 331 codas from eight other places for the coda catalogue, and 565 unsure Gulf codas with a known rhythm
 
-2 January 2027 · @Tenischev with Claude Code · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Tables and programs](../experiments/coda-new-places/README.md) · [Replay](../experiments/README.md#codas-at-other-places)
+2 January 2027 · @Tenischev with Claude Code · [#5738](https://github.com/DenisSergeevitch/whales2human/pull/5738) · [Tables and programs](../experiments/coda-new-places/README.md) · [Replay](../experiments/README.md#codas-at-other-places)
 
 **This goes on from our [coda catalogue](coda-catalogue.md) and is no finding about what whales do.** The same program read 968 more recordings, 366 hours, at ten places that the catalogue does not have. **331 codas passed a blind look at every single one,** 268 of them at Ladd Seamount in the Pacific and at Blake Escarpment in the Atlantic. 116 more stay open. And of 2,242 unsure Gulf codas, **565 have a rhythm that clear ones have on three other dates or more.** About 170 of these would by chance.
 
