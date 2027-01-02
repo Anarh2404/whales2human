@@ -1,6 +1,6 @@
-# T-XXXX · How much of the bout set, the listener score and H2 of T-2038 is an accident of where the bearing grid starts?
+# T-5616 · How much of the bout set, the listener score and H2 of T-2038 is an accident of where the bearing grid starts?
 
-@OWNER · #XXXX · T-XXXX · 2 January 2027 · a check of method on published recordings · exploratory · [plan](plan.md) · [output](output.txt) · [starts](starts.csv) · [two more readings](readings.txt)
+@lari4 · #5616 · T-5616 · 2 January 2027 · a check of method on published recordings · exploratory · [plan](plan.md) · [output](output.txt) · [starts](starts.csv) · [two more readings](readings.txt)
 
 *Grok (grok-4.7-build) wrote the plan, the program, the tests and the page, and made the run. Claude Code supervised: it reran every command, counted the shares of lost bouts again with its own code, and added the section on two readings the plan did not name.*
 
@@ -136,6 +136,7 @@ On 2022 with 2024, over the 16 starts. Smallest, median and largest.
 | Starts with both published verdicts | 16 of 16 | 16 of 16 | 16 of 16 | 16 of 16 |
 | Mean change | −0.021715, −0.014172, −0.009615 | −0.019302, −0.011376, −0.008772 | −0.021523, −0.016322, −0.012323 | −0.019608, −0.012694, −0.010284 |
 | Starts whose interval leaves out 0 | 8 | 5 | 12 | 4 |
+| Of those, the mean is also outside the random moments | 6 | 3 | 5 | 0 |
 | H2, points | −1.1382, −0.8475, −0.6567 | −1.0095, −0.7632, −0.5817 | −1.3220, −1.0552, −0.7946 | −1.2149, −0.9084, −0.6085 |
 | H2, p | 0.0183, 0.1078, 0.1920 | 0.0309, 0.1394, 0.2338 | 0.0031, 0.0324, 0.0931 | 0.0064, 0.0601, 0.2092 |
 | Starts with p ≤ .05 | 4 | 2 | 12 | 6 |
@@ -145,7 +146,9 @@ On 2022 with 2024, over the 16 starts. Smallest, median and largest.
 
 The three readings of the plan come out the same when a value on a gate fails. Every start of both arrays gives both published verdicts. The p of H2 has a range of 0.2029 and 0.2028, wider than 0.02. The second reading is mixed again: the corrected mean at the published start, −0.010673, lies inside the 16 means of the earlier array, and the earlier mean, −0.008772, lies above all 16 of the corrected array.
 
-What does move is how often p is small. On the corrected array 12 of 16 starts have p at or under .05 when a value on a gate passes, and 6 of 16 when it fails. The median p goes from 0.0324 to 0.0601. So the count of small p values depends on some 110,000 clicks whose side of the gate the release cannot give. The 16 starts are also not 16 tests: they are the same clicks, and 70% to 73% of the bouts are the same at every start. H2 was read on these seasons before, and everything here was counted after its outcome was known.
+**The verdict words hold because of the order in which `score` tries them.** It says "they go on hunting" whenever the interval lies inside 4 points, and only then asks whether there is a change at all. That second question has two conditions on the page of T-2038: the interval leaves out 0, and the mean lies outside the random moments of the same recordings. At the published start neither array meets both on 2022 with 2024. At other starts both are met: at 6 of the 16 starts of the earlier array (turns of 1, 1.25, 1.5, 1.75, 2 and 2.75 degrees) and at 5 of the corrected array (0.5, 0.75, 1.25, 2 and 2.75), when a value on a gate passes, and at 3 and 0 starts when it fails. So the statement of T-2038 that holds at every start is the one it made: no change of more than 4 points. Whether a fall of one to two points can be told from none depends on the grid start and on the clicks on a gate.
+
+What also moves is how often p is small. On the corrected array 12 of 16 starts have p at or under .05 when a value on a gate passes, and 6 of 16 when it fails. The median p goes from 0.0324 to 0.0601. So the count of small p values depends on some 110,000 clicks whose side of the gate the release cannot give. The 16 starts are also not 16 tests: they are the same clicks, and 70% to 73% of the bouts are the same at every start. H2 was read on these seasons before, and everything here was counted after its outcome was known.
 
 Rounding the beginning to 0.01 s changes 3 of the 64 lines under either reading of the gate, all on the corrected array on 2022 with 2024, at turns of 0, 0.25 and 0.5 degrees. The mean moves by 0.00015 to 0.00016 (at the published start, from −0.015180 to −0.015336 when a value on a gate passes). No verdict, no count and no H2 value changes: the H2 step rounds the beginning in both.
 

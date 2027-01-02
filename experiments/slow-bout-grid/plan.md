@@ -6,7 +6,7 @@ The question. `bouts` in [`experiments/slow-listeners/slow.py`](../slow-listener
 
 T-5613 rebuilt the bouts of [T-2038](../../discoveries/slow-click-listeners.md) from the single clicks of [T-2986](../../tools/whale-minutes.md) twice, on the same clicks: once with the directions turned back to the array T-2038 used, and once with the corrected directions. About one bout in seven appeared under one array only, the listener score kept both published verdicts, and the onset reading H2 moved. One candidate for that difference needs no physics. If turning every bearing by a fraction of the 4 degree step changes the bout set as much as the change of array does, the differences T-5613 reported are of the size of an accident of the grid, and the p of H2 at one grid start is one draw from a spread. If the bout set hardly changes, the grid is ruled out and the array is what matters. Either answer is a result.
 
-Owner of the track: @OWNER. Pull request: #XXXX. Track: T-XXXX.
+Owner of the track: @lari4. Pull request: #5616. Track: T-5616.
 
 ## What was opened before this commit
 
@@ -229,3 +229,5 @@ By the supervisor of the run. Nothing above this note was changed after the firs
 **A value stored on a gate.** The same review found that the release stores `loud` to 0.1 and `alike` and `low` to 0.01, and that the programs of T-5613, and this one, let a value stored exactly on a gate pass. T-2038 gated values that were not rounded. This plan did not name the choice.
 
 Both were found after the run, so the page names them and gives the counts under the other readings. `grid.py` has two switches, `TIES` and `BEGIN`, whose defaults are the run of the plan, and `readings.py` counts the 16 starts under the four combinations into `readings.txt`. The committed `output.txt` and `starts.csv` come out the same to the byte with the switches in place.
+
+When the pull request had its number, the placeholders for the owner and the pull request near the top of this file were replaced by @lari4 and #5616. The plan as first committed is `1aa9074566`.

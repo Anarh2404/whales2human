@@ -48,14 +48,16 @@ def main(data, ties, begin):
                 got[(label, c)] = g
                 c1, c2, h2 = g["c1"], g["c2"], g["h2"]
                 print(f"start {array} {label} c={c:.2f} bouts {g['bouts']} beginnings {g['beginnings']} cases {g['cases']} "
-                      f"mean {c1['mean']:+.6f} interval {c1['low']:+.6f} {c1['high']:+.6f} verdict {c1['verdict']} | {c2['verdict']} "
+                      f"mean {c1['mean']:+.6f} interval {c1['low']:+.6f} {c1['high']:+.6f} band {c1['band_low']:+.6f} {c1['band_high']:+.6f} verdict {c1['verdict']} | {c2['verdict']} "
                       f"h2 {h2['points']:.4f} p {h2['p']:.4f}")
         for label, _ in grid.PAIRS:
             block = [got[(label, c)] for c in grid.STARTS]
             p = [g["h2"]["p"] for g in block]
+            apart = [g["c1"] for g in block if (g["c1"]["high"] < 0 or g["c1"]["low"] > 0) and not g["c1"]["band_low"] <= g["c1"]["mean"] <= g["c1"]["band_high"]]
             print(f"summary {array} {label} mean {three([g['c1']['mean'] for g in block], '+.6f')} "
                   f"h2_points {three([g['h2']['points'] for g in block], '.4f')} h2_p {three(p, '.4f')} "
                   f"p_at_or_under_0.05 {sum(x <= 0.05 for x in p)} interval_leaves_out_0 {sum(g['c1']['high'] < 0 or g['c1']['low'] > 0 for g in block)} "
+                  f"and_outside_random_moments {len(apart)} "
                   f"hunting {sum(g['c1']['verdict'] == grid.HUNTING for g in block)} not_answered {sum(g['c2']['verdict'] == grid.NOT_ANSWERED for g in block)} of 16")
     for array, other in (("earlier", "corrected"), ("corrected", "earlier")):
         base = every[(array, 0.0)]
