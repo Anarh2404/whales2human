@@ -98,6 +98,8 @@ def score(pair, kind, t, delay, ratio, net, size, base, result):
         ch = result.get('echo_'+side, {})
         confirmed |= ch.get("state") in ("stable","switch")
         row[side+'_state'] = ch.get("state")
+        if "track_samples" in ch:
+            row[side+'_track_before'],row[side+'_track_after'] = ch["track_samples"]
         row[side+'_delay_samples'] = ch.get("candidate_samples")
         for field in ('test_corr','dominance'):
             for idx, label in enumerate(('before','after')):
@@ -111,14 +113,14 @@ def score(pair, kind, t, delay, ratio, net, size, base, result):
     return row
 
 
-def evaluate(root):
+def evaluate(root, version="track"):
     for i,pair,lag,a,b in clips(root):
         ap,na = extract(a)
         for kind,cut,d,r,net,size,x,y in cases(i,lag,a,b):
             peaks,nx = (ap,na) if x is a else extract(x)
             other,ny = extract(y)
             base = detect(peaks,other,nx,ny)
-            result = review(x,y,base)
+            result = review(x,y,base,version)
             yield score(pair,kind,cut+lag,d,r,net,size,base,result)
 
 
@@ -142,7 +144,8 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('audio', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--version', choices=('fit','edges','track'),default='track')
     args = parser.parse_args()
-    rows = list(evaluate(args.audio))
+    rows = list(evaluate(args.audio,args.version))
     write(rows,args.output)
     report(rows)

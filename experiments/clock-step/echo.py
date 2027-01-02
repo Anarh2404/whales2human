@@ -40,13 +40,13 @@ def dominance(frame, lag, polarity):
     return float(polarity * np.sum(xy * (xx - yy)) / den) if den else 0.0
 
 
-def inspect_channel(wave, before_ms, after_ms):
+def inspect_channel(wave, before_ms, after_ms, moving=True):
     sides = [list(frames(wave, cut, sign))
              for cut, sign in ((before_ms, -1), (after_ms, 1))]
-    return inspect_frames(sides)
+    return inspect_frames(sides, moving)
 
 
-def inspect_frames(sides):
+def inspect_frames(sides, moving):
     counts = [len(side) for side in sides]
     if min(counts) < 6:
         return dict(state="unavailable", frames=counts)
@@ -70,15 +70,64 @@ def inspect_frames(sides):
             if orient[0] * orient[1] < 0:
                 state = "switch"
                 shift = lag if orient[0] > 0 else -lag
+    if moving and state in ("none", "uncertain"):
+        local = track(sides, curves)
+        if local is not None:
+            return local
     return dict(state=state, frames=counts, candidate_samples=lag, polarity=polarity,
                 train_corr=train, test_corr=test, supported_fraction=support,
                 dominance=orient, shift_samples=shift)
 
 
-def review(a, b, fit):
+def track(sides, curves):
+    """Validate a narrow local track when one pooled delay is inadequate."""
+    centers, signs, train, test, support, orient = [], [], [], [], [], []
+    for side, c in zip(sides, curves):
+        k = np.abs(c[::2]).argmax(axis=1)
+        values = c[::2][np.arange(len(k)), k]
+        sign = 1 if np.median(values) >= 0 else -1
+        center = int(np.rint(np.median(k)))
+        close = np.abs(k - center) <= 15
+        if np.mean(close & (sign * values >= .06)) < 2/3:
+            return None
+        centers.append(center + MIN_LAG)
+        signs.append(sign)
+        train.append(float(np.mean(sign*values)))
+        strength, asym = [], []
+        for j, frame in enumerate(side[1::2]):
+            pred = int(k[j]) if close[j] else center
+            lo, hi = max(0, pred-4), min(c.shape[1], pred+5)
+            curve = sign * c[2*j+1]
+            peak = lo + int(curve[lo:hi].argmax())
+            strength.append(curve[peak])
+            asym.append(dominance(frame, peak + MIN_LAG, sign))
+        if np.mean(strength) < .035 or np.mean(np.array(strength) >= .035) < 2/3:
+            return None
+        test.append(float(np.mean(strength)))
+        support.append(float(np.mean(np.array(strength) >= .035)))
+        orient.append(float(np.median(asym)))
+    if signs[0] != signs[1] or not 2 <= abs(centers[0]-centers[1]) <= 180:
+        return None
+    state, shift = "uncertain", 0
+    if min(map(abs, orient)) >= .15:
+        state = "stable"
+        if orient[0] * orient[1] < 0:
+            state = "switch"
+            shift = centers[1] if orient[0] > 0 else -centers[0]
+    return dict(state=state, frames=list(map(len, sides)), track_samples=centers,
+                polarity=signs[0], train_corr=train, test_corr=test,
+                supported_fraction=support, dominance=orient, shift_samples=shift)
+
+
+def review(a, b, fit, version="track"):
     """Retain the original lag fit and separate it from a possible clock change."""
+    if version not in ("fit", "edges", "track"):
+        raise ValueError("Invalid echo check")
+    moving = version == "track"
     if fit["status"] not in ("step", "ambiguous"):
-        ca, cb = channel_edges(a), channel_edges(b)
+        if version == "fit":
+            return dict(fit, echo_check="not_triggered")
+        ca, cb = channel_edges(a, moving), channel_edges(b, moving)
         out = dict(fit, echo_check="channel_edges", echo_a=ca, echo_b=cb)
         if "switch" in (ca["state"], cb["state"]):
             out.update(baseline_status=fit["status"], baseline_reason=fit["reason"],
@@ -86,8 +135,8 @@ def review(a, b, fit):
                        lag_ms=None, b_drift_ms=None, step_ms=None, time_a_ms=None)
         return out
     cut = fit["trial_cut_ms"]
-    ca = inspect_channel(a, cut, cut)
-    cb = inspect_channel(b, cut - fit["trial_left_ms"], cut - fit["trial_right_ms"])
+    ca = inspect_channel(a, cut, cut, moving)
+    cb = inspect_channel(b, cut - fit["trial_left_ms"], cut - fit["trial_right_ms"], moving)
     out = dict(fit, baseline_status=fit["status"], baseline_reason=fit["reason"],
                arrival_time_a_ms=fit["time_a_ms"], echo_a=ca, echo_b=cb)
     states = {ca["state"], cb["state"]}
@@ -117,7 +166,7 @@ def review(a, b, fit):
     return out
 
 
-def channel_edges(wave):
+def channel_edges(wave, moving=True):
     """Use only the ends of one channel. This cannot measure clock offsets."""
     whole = len(wave) // RATE
     count = min(12, (whole - 8) // 2)
@@ -126,4 +175,4 @@ def channel_edges(wave):
     # Count from the two outer edges towards the middle.
     sides = [[np.diff(wave[i*RATE:(i+1)*RATE].astype(np.float64)) for i in indices]
              for indices in (range(count), range(whole-1, whole-count-1, -1))]
-    return inspect_frames(sides)
+    return inspect_frames(sides, moving)

@@ -14,7 +14,7 @@ def splice(x,k,samples):
     return np.concatenate([x[:k],np.zeros(samples,dtype=x.dtype),x[k:]])
 
 
-def challenge(root):
+def challenge(root, version="track"):
     for i,pair,lag,a,b in clips(root):
         ap,na = extract(a)
         cut = (max(0,-lag)+min(len(b)//60,na-lag))//2
@@ -39,11 +39,11 @@ def challenge(root):
                     x = splice(signal,cut*60,round(delta*60)) if delta else signal
                     bp,nb = extract(x)
                     base = detect(ap,bp,na,nb)
-                    result = review(a,x,base)
+                    result = review(a,x,base,version)
                     yield score(pair,name,cut+lag,delay,.22,net,delta,base,result)
 
 
 if __name__=="__main__":
-    rows = list(challenge(Path(sys.argv[1])))
+    rows = list(challenge(Path(sys.argv[1]), *sys.argv[3:]))
     write(rows, Path(sys.argv[2]))
     report(rows)
