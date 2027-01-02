@@ -10,6 +10,9 @@
 
 Within each 2023 Galápagos recording date in reused `S03`, does coda click count (`nClicks = 1 + count(ICI1..ICI25 > 0)`) predict primary spectral peak frequency (`mean_pk1`)? Across `23` qualifying recording dates (`685` codas), `P1` is **`-0.0058`** (`11/23` positive dates, `p = 0.9210`, 95% CI `[-0.1123, 0.1053]`). Guards: `G1` `0.0358` (`U=12`, `p=0.7294`), `G2` `-0.0049` (`U=19`, `p=0.9449`), `G3` `0.0670` (`U=22`, `p=0.2494`), `G4` `0.0051` (`U=22`, `p=0.9328`). Outcome: **`NOT_SUPPORTED`**.
 
+
+**Relation to `#4799` (shared `S03` codas):** The primary `P1` estimate (`-0.0058`, `685` codas, `23` dates) is identical to the primary result reported in [#4799](s03-pk1-vs-nclicks.md) on the same `S03` codas and should not be read as independent evidence. This report adds sensitivity checks restricting by vowel assignment (`G1`: `autovbycoda == 'a'`, `G2`: `autovbycoda == 'i'`), exact vowel agreement (`G3`: `mismatchN == 0`), and coda duration (`G4`: `codadur >= 0.4 s`).
+
 ## Observed results vs. pre-registered guards
 
 | Spec | Units (dates) | Codas | `mean_stat` | `p_val` | Pos dates | 95% boot CI |
