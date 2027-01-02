@@ -4,7 +4,7 @@
 
 > **Scope & independence note:** Exploratory cross-catalogue reanalysis of five familiar public sperm-whale coda catalogues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S01](../../SOURCES.md#s01-dominica-dialogues), [S03](../../SOURCES.md#s03-galapagos-codas), and [S19A](../../SOURCES.md#s19a-retagged-deployment), crediting Assayag et al. 2026 / DSWP). No discovery row or progress bar is changed, and no caller-intent, listener-response, or linguistic claim is made.
 
-> **Note, 2027-01-02.** The pooled interval below is too narrow for so few unlike groups. With the seven Pacific clans counted as one group (6 groups) and a Hartung-Knapp interval, alpha_RE is 0.40 (95% -0.31 to 1.10), so compression of the pooled mean is **no longer shown**. With 12 groups it still excludes 1 (0.19 to 0.82), and with one group per collection too (0.16 to 0.75). The old numbers stay below. [Recount](../../experiments/few-group-intervals/README.md) ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)), exploratory.
+> **Note, 2027-01-02.** The pooled interval below is too narrow for so few unlike groups. With the seven Pacific clans counted as one group (6 groups) and a Hartung-Knapp interval, alpha_RE is 0.40 (95% -0.31 to 1.10), so compression of the pooled mean is **no longer shown**. With 12 groups it still excludes 1 (0.19 to 0.82), and with one group per collection too (0.16 to 0.75). The old numbers stay below. [Recount](../../experiments/few-group-intervals/README.md) ([#5650](https://github.com/DenisSergeevitch/whales2human/pull/5650)), exploratory.
 
 ## Claim and result
 

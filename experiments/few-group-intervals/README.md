@@ -2,7 +2,7 @@
 
 T-5002: no longer shown on 6 groups, mean stands on 12 and on 4 groups. T-5076: on 6 groups a new group could go the other way.
 
-T-5002 follow-up on [T-5002](../../theories/current/coda-duration-allometry.md), [T-5003](../../theories/failed/terminal-gap-ratio-scaling.md) and [T-5076](../../theories/current/first-gap-duration-predictability.md) · `@lebedevilya` with an AI agent · 2027-01-02 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · **exploratory**, a recount of published group estimates, no new recordings · [plan](plan.md), committed before the new intervals · [scorer](score.py) · [second program](check.py) · [all numbers](results.json)
+T-5002 follow-up on [T-5002](../../theories/current/coda-duration-allometry.md), [T-5003](../../theories/failed/terminal-gap-ratio-scaling.md) and [T-5076](../../theories/current/first-gap-duration-predictability.md) · `@lebedevilya` with an AI agent · 2027-01-02 · [#5650](https://github.com/DenisSergeevitch/whales2human/pull/5650) · **exploratory**, a recount of published group estimates, no new recordings · [plan](plan.md), committed before the new intervals · [scorer](score.py) · [second program](check.py) · [all numbers](results.json)
 
 ## What changed
 
