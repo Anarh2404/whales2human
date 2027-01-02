@@ -152,7 +152,7 @@ Nearer than 1 km. These cells decide nothing.
 | 1 km | 84 | 0.81 | 0.2 | 1 | 108 | +0.1855 | 12 | 5 | 383 |
 | 1 km | 84 | 0.81 | 0.4 | 3 | 280 | +0.3854 | 0 | 3 | 397 |
 
-Every test-season forecast, no range cut, 3,353 forecasts on 36 days. These cells decide nothing. At drawn error 0.57 the mean printed at nominal error 0.81 is -1.3558, +0.7528, +1.4224 and +2.9227 across the four planted shares, on the few studies that still have a point. Two cells have a point missing at the drawn error: 1 of 400 at planted 0.1 with drawn error 0.81, and 3 of 400 at planted 0.2 with drawn error 0.81. Every other cell in the trial has none missing. The means skip the missing studies.
+Every test-season forecast, no range cut, 3,353 forecasts on 36 days. These cells decide nothing. At drawn error 0.57 the mean printed at nominal error 0.81 is -1.3558, +0.7528, +1.4224 and +2.9227 across the four planted shares. These means measure nothing: at that nominal error the gap under the ratio is close to zero in many studies, and a ratio over a gap near zero can take any size. `trial.txt` counts the studies with no point only at the drawn error, so it does not say over how many studies these four means run. Two cells have a point missing at the drawn error: 1 of 400 at planted 0.1 with drawn error 0.81, and 3 of 400 at planted 0.2 with drawn error 0.81. Every other cell in the trial has none missing. The means skip the missing studies.
 
 | Cut | Days | Error | Planted | Undefined | Found | Mean | Fifth still | Fifth cannot | Fifth hidden |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -188,7 +188,7 @@ The shared course fades. Primary layout, drawn error 0.68 only, on 22 days and o
 
 ## Counted again
 
-Added by the supervisor after the trial was read. [`recount.py`](recount.py) does not import `share.py`. It takes the rows, the made-up speeds and the planted follower from `near.py`, in the trial's order of random numbers, and writes the estimate, the redraw of days and the verdicts again from the plan. All six cells of the gate table come out the same, count for count. [Output](recount.txt).
+Added by the supervisor after the trial was read. [`recount.py`](recount.py) does not import `share.py`. It takes the rows, the made-up speeds and the planted follower from `near.py`, in the trial's order of random numbers, and writes the estimate, the redraw of days and the verdicts again from the plan. All six cells come out the same, count for count. They are the first three rows of the gate table: 22, 44 and 88 days. The row with no range cut was not counted again. [Output](recount.txt).
 
 | Days | World | No interval | A fifth still excluded | Found | Mean of the estimate |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -199,11 +199,11 @@ Added by the supervisor after the trial was read. [`recount.py`](recount.py) doe
 | 88 | nobody follows | 0 | 203 | 10 | -0.0066 |
 | 88 | a fifth follows | 1 | 9 | 170 | +0.1975 |
 
-Each count is of 400 studies. Two things in this table are not in the lead. A fifth that is there is found in 67 of 400 studies on the 22 days and in 170 of 400 on 88, so the estimate is as weak at finding a follower as at excluding one. And on 22 days the estimate sits about 0.03 below the planted share in all four worlds of the centred check, while on 44 and 88 days it is within 0.01: a ratio of two noisy sums leans down when the days are few. The plan did not predict that lean.
+Each count is of 400 studies. Two things in this table are not in the lead. A fifth that is there is found in 67 of 400 studies on the 22 days and in 170 of 400 on 88, so the estimate is as weak at finding a follower as at excluding one. And on 22 days the estimate sits about 0.03 below the planted share in all four worlds of the centred check. On 44 days it is within 0.02 in all four and on 88 days within 0.01: a ratio of two noisy sums leans down when the days are few. The plan did not predict that lean.
 
 ## What assumption A means for a later claim
 
-Assumption A is the steadiness the estimate needs. Where nobody follows, and the shared course is as steady over the next minutes as over the past minute, the companion's past is tied to the whale's future exactly as it is tied to the whale's past, and the estimate sits at zero on average. The made-up world of T-5622 is built that way: one level per whale, one level per recording, fresh noise each minute. It is an assumption about real whales. If the shared course fades, the future agreement falls, and the estimate is pushed down with nobody following.
+Assumption A is the steadiness the estimate needs. Where nobody follows, and the shared course is as steady over the next minutes as over the past minute, the companion's past is tied to the whale's future exactly as it is tied to the whale's past, and the top of the ratio is zero on average. The ratio itself is then near zero and not exactly on it: on 22 days its mean is -0.028, because the same noisy sum sits above and below the line. The made-up world of T-5622 is built that way: one level per whale, one level per recording, fresh noise each minute. It is an assumption about real whales. If the shared course fades, the future agreement falls, and the estimate is pushed down with nobody following.
 
 An exclusion leans on that assumption. In the fading world the estimate sits lower, and a fifth that is there is called still excluded more often once the fade is strong: 12 of 400 on the 22 days at correlation 0.90, and 25 and 23 of 400 on the 88 days at 0.95 and 0.90, against 9 when the course is steady.
 
@@ -234,7 +234,7 @@ python3 -I -B experiments/follower-share/test_share.py
 python3 -I -B experiments/follower-share/recount.py | diff experiments/follower-share/recount.txt -
 ```
 
-`check` writes [check.txt](check.txt), 23 lines, each ending in `PASS`. `trial` writes that file again and, only if every line passes, [trial.txt](trial.txt), 404 lines, ending with the fade lines and `GATE open no`. If a check line fails, the trial prints `trial refused: a check fails` and writes no `trial.txt`. This trial took 111 seconds. The tests use made-up arrays and do not read the gzip tables. The program reads the committed forecast tables through [near.py](../near-follower/near.py), which reads [forecast.py](../forecast/forecast.py). It reads no sound and no click list.
+`check` writes [check.txt](check.txt), 23 lines, each ending in `PASS`. `trial` writes that file again and, only if every line passes, [trial.txt](trial.txt), 404 lines. `GATE open no` is line 395; three `DAYS` lines and six `FADE` lines follow it. If a check line fails, the trial prints `trial refused: a check fails` and writes no `trial.txt`. This trial took 111 seconds. The tests use made-up arrays and do not read the gzip tables. The program reads the committed forecast tables through [near.py](../near-follower/near.py), which reads [forecast.py](../forecast/forecast.py). It reads no sound and no click list.
 
 ## Credits
 

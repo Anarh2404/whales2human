@@ -31319,7 +31319,7 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 ~~~sh
 python3 -I -B experiments/follower-share/test_share.py                                        # made-up arrays
 python3 -I -B experiments/follower-share/share.py check                                       # 23 lines, each PASS, about a second
-python3 -I -B experiments/follower-share/share.py trial                                       # 404 lines, ends with GATE open no, about two minutes
+python3 -I -B experiments/follower-share/share.py trial                                       # 404 lines; GATE open no is line 395, then 3 DAYS and 6 FADE lines; about two minutes
 python3 -I -B experiments/follower-share/recount.py | diff experiments/follower-share/recount.txt -
 ~~~
 
