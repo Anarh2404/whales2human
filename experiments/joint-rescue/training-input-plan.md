@@ -62,3 +62,16 @@ at the original cutoff against dispatch.MASK for both detectors. Report
 losses and gains for S, X and their union, background alerts and target
 misses. Reference totals are known. This is diagnostic replay, with no
 new evaluation data, model selection or specialist tuning.
+
+## Joint diagnostic after the panel replay
+
+The separate path gave the same four union counts as dispatch B and
+matched X. Test the specific B-to-A change already reported in
+[cross.txt](cross.txt), adding 2^-21 to column 3 of row 26719. Include
+the published negative control, adding 2^-22 at row 4576 instead. Use
+each alone on both versions of T. No search for other rows or steps.
+Keep N and V unchanged. Compare the S and X prefixes on T, N and V
+and both union counts to the original Linux run. The two interventions
+together should give all six prefixes if this account is sufficient
+at decision level. Also compare the moved rows to their paired neighbor.
+This is a post hoc test of sufficiency, not a reconstruction of Linux inputs.
