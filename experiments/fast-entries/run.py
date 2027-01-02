@@ -5,6 +5,8 @@ import csv
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
+from itertools import accumulate
 from hashlib import file_digest
 from pathlib import Path
 from statistics import median
@@ -39,10 +41,10 @@ def table(path, expected):
 
 def inputs(retag, dialogues, folder):
     raw = dict(enumerate(table(retag, '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'), 2))
-    src = table(dialogues, '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2')
+    original = table(dialogues, '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2')
     special = {}
     for i in (360, 702, 2332, 3813):
-        c = src[i-2]
+        c = original[i-2]
         distance = {j: abs(float(c['TsTo'])-float(r['TsTo'])) for j, r in raw.items()
                     if c['REC'][:6] == r['Tag'] and c['nClicks'] == r['nClicks']
                     and float(c['ICI1']) == float(r['ICI1'])}
@@ -78,7 +80,7 @@ def inputs(retag, dialogues, folder):
             sensors[tag] = (m['p'].ravel(), float(m['fs']), lo, min(hi, s06.END.get(full, hi)),
                             s06.FAULTS.get(full, ()))
     assert sensors.keys() == ROSTER.keys()
-    return raw, special, flags, sensors
+    return raw, special, flags, sensors, original
 
 
 @dataclass(slots=True)
@@ -264,6 +266,53 @@ def show(rows, kinds, pieces, special):
         print(name, *(frac(x, y) for y in (False, True) for x in (True, False)))
 
 
+def prefix(row, lag):
+    times = list(accumulate((Decimal(row[f'ICI{k}']) for k in range(1, int(row['nClicks']))),
+                            initial=Decimal(0)))
+    return (len(times), sum(t < lag for t in times), sum(t < lag + Decimal('.1') for t in times),
+            lag-times[-1], times[-1]-Decimal(row['Duration']))
+
+
+def timing(pieces, rows, raw, original):
+    def key(r):
+        return r.get('Tag', r['REC'][:6]), Decimal(r['TsTo']), Decimal(r['ICI1']), int(r['nClicks'])
+
+    index = defaultdict(list)
+    for i, record in enumerate(original, 2):
+        index[key(record)].append(i)
+    seqs = {seq[0].piece: seq for seq in pieces}
+    print('Timing: A B B-status onset-lag n before before+100ms margin sum-minus-duration (seconds); S01 A B check')
+    for r in rows:
+        a = r.a
+        if r.kind != 'entry' or a.role == '1':
+            continue
+        b = next((c for c in seqs[a.piece] if c.role == '1' and a.t < c.t <= a.end+5), None)
+        if b is None:
+            print(a.line, 'no listed wearer start in window')
+            continue
+        x, y = raw[a.line], raw[b.line]
+        lag = Decimal(y['TsTo'])-Decimal(x['TsTo'])
+        values = prefix(x, lag)
+        left, right = index[key(x)], index[key(y)]
+        print(a.line, b.line, b.bad or 'ok', f'{lag:.7f}', *values[:3], f'{values[3]:.9f}',
+              f'{values[4]:.9g}', left, right, end=' ')
+        if len(left) != 1 or len(right) != 1:
+            print('nonunique or absent')
+            continue
+        u, v = original[left[0]-2], original[right[0]-2]
+        if (u['Whale'], v['Whale']) != (a.role, b.role):
+            print('role conflict')
+            continue
+        # Independently sum every prefix of S01 from scratch, starting from the recorder clock.
+        d = float(v['TsTo'])-float(u['TsTo'])
+        marks = [sum(float(u[f'ICI{j}']) for j in range(1, k+1)) for k in range(int(u['nClicks']))]
+        before = sum(t < d for t in marks)
+        stress = sum(t < d+.1 for t in marks)
+        error = d-marks[-1]-float(values[3])
+        print('S01', before, stress, 'margin-difference', f'{error:+.9f}',
+              'same' if (before, stress) == values[1:3] and abs(error) < 1e-9 else 'differs')
+
+
 def boundaries():
     p = Call(1, 'sw061b', 'G4', '2', 'X', 1., 2., (), (3.,)*4, '')
     a = Call(2, 'sw061b', 'G4', '2', FAST, 31., 32., (), (3.1,)*4, '')
@@ -275,11 +324,13 @@ def boundaries():
     assert source(p, a, b) == ('conflicting', False)
     p.bad = 'bad mark'
     assert history(p, 31.) == 'flagged'
+    marks = {'nClicks': '3', 'ICI1': '.1', 'ICI2': '.1', 'Duration': '.2'}
+    assert prefix(marks, Decimal('.1'))[:3] == (3, 1, 2)
 
 
 def main(retag, dialogues, sensors):
     boundaries()
-    raw, special, flags, data = inputs(retag, dialogues, sensors)
+    raw, special, flags, data, original = inputs(retag, dialogues, sensors)
     print('Raw S19A', len(raw), '10i by tag (duplicate views possible)',
           dict(Counter(r['Tag'] for r in raw.values() if r['guy_coda_type'].strip() == FAST)))
     pieces = streams(raw, flags, data)
@@ -288,6 +339,7 @@ def main(retag, dialogues, sensors):
     print('Independent clocks, transitions and pulse separation agree')
     show(rows, kinds, pieces, special)
     pressure(rows, set(special), data)
+    timing(pieces, rows, raw, original)
 
 
 if __name__ == '__main__':
