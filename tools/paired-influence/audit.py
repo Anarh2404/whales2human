@@ -1,0 +1,34 @@
+"""Exact sensitivity of a fixed pair of forecasts to whole-group removal."""
+import csv
+from dataclasses import dataclass
+from fractions import Fraction
+import re
+
+
+@dataclass(frozen=True)
+class Pair:
+    key: str
+    group: str
+    reference: Fraction
+    candidate: Fraction
+    gain: Fraction
+
+
+def number(value):
+    """Limit decimal length so that exact arithmetic and rendering are bounded."""
+    if not re.fullmatch(r'(?:[0-9]{1,24}(?:\.[0-9]{1,24})?|\.[0-9]{1,24})', value):
+        raise ValueError('expected a nonnegative decimal, up to 24 digits either side')
+    return Fraction(value)
+
+
+def pair(key, group, reference, candidate, mode):
+    for value in (key, group):
+        if not value or not value.isprintable() or value.strip() != value:
+            raise ValueError('empty, nonprinting or padded identifier')
+    if mode == 'hits':
+        if {reference, candidate} - {'0', '1'}:
+            raise ValueError('hits must be 0 or 1')
+    elif mode != 'loss':
+        raise ValueError('mode must be hits or loss')
+    a, b = number(reference), number(candidate)
+    return Pair(key, group, a, b, b - a if mode == 'hits' else a - b)
