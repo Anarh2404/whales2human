@@ -1,6 +1,6 @@
 # T-4857 · Opening click interval (ICI_first) vs. body acceleration (odba_rms) in focal pre-sonar S299R RC trains
 
-**Verdict:** `SUPPORTED` · **Stage:** Stage 3 (reused tagged-whale dataset; zero listener or next-move claim) · **Frozen plan commit:** `6bf3603b9e` · **PR:** [#4857](https://github.com/DenisSergeevitch/whales2human/pull/4857)
+**Verdict:** `SUPPORTED` by the frozen plan (`NOT_SUPPORTED` once both `Focal` and `RC` marks are read as the authors of the table read them) · **Stage:** Stage 3 (reused tagged-whale dataset; zero listener or next-move claim) · **Frozen plan commit:** `6bf3603b9e` · **PR:** [#4857](https://github.com/DenisSergeevitch/whales2human/pull/4857)
 
 ## Question
 In deduplicated focal (`Focal == 'TRUE'`) pre-sonar `RC` trains in `S299R`, does opening inter-click interval (`ICI_first`) correlate with `odba_rms` across deployment dates?
