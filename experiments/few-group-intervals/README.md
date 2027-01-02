@@ -1,4 +1,6 @@
-# With a safer interval, two of our three pooled results are no longer shown, and the third does not promise much for a new group
+# With a safer interval T-5003's pooled mean is no longer shown at any grouping, T-5002's depends on how clans are grouped, and T-5076's mean stands
+
+T-5002: no longer shown on 6 groups, mean stands on 12 and on 4 groups. T-5076: on 6 groups a new group could go the other way.
 
 T-5002 follow-up on [T-5002](../../theories/current/coda-duration-allometry.md), [T-5003](../../theories/failed/terminal-gap-ratio-scaling.md) and [T-5076](../../theories/current/first-gap-duration-predictability.md) · `@lebedevilya` with an AI agent · 2027-01-02 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · **exploratory**, a recount of published group estimates, no new recordings · [plan](plan.md), committed before the new intervals · [scorer](score.py) · [second program](check.py) · [all numbers](results.json)
 
@@ -25,7 +27,7 @@ Bold marks the end that crosses the null. The published means, on 12 groups, are
 | T-5076 without count | mean stands, new group could go the other way | same | no longer shown (−0.17 to 0.81) |
 
 - **T-5003 fails at every count.** Its old interval excluded 0 only with the narrow interval on 12 groups. Its study verdict, `HETEROGENEOUS_OR_NULL`, does not change.
-- **T-5002 depends on the Mediterranean.** On 6 groups the Hellenic group (α 1.43) and the Balearic group (α −0.28) stand apart, and the spread between groups is large. Without the Hellenic group the other five give an interval below 1. On 4 groups the two Mediterranean regions are combined, most of that spread goes away and the statement stands, its prediction interval by 0.002.
+- **T-5002 depends on the Mediterranean.** On 6 groups the Hellenic group (α 1.43) and the Balearic group (α −0.28) stand apart, and the spread between groups is large. Without the Hellenic group the other five give an interval below 1. On 4 groups the two Mediterranean regions are combined into one group whose standard error is 0.85, so it gets about 1.1% of the weight (S01 13%, S02 32%, S03 54%). The 4-group "stands" (prediction interval by 0.002) in effect drops the Mediterranean.
 - **T-5076's direction is the most stable.** All 12 cohorts are still positive. The 6-group mean stays above 0 without any one group. On 4 groups no leave-one-out interval excludes 0.
 - A second estimator of the spread (Paule-Mandel) gives the same word-deciding side of the null in all 12 rows of [results.json](results.json).
 
@@ -55,6 +57,7 @@ Leave one group out, safer interval: number of omissions that still exclude the 
 
 ## What this cannot show
 
+- Which grouping is right. 6 groups is a halfway choice: the Pacific clans are combined, while the regions and clans of the other collections stay apart. The plan gives no reason to prefer it over 4 groups, one per collection, and T-5002's word turns on that.
 - That any effect is absent. "No longer shown" means this interval includes the null. Ten of 12 T-5002 groups still have α below 1, and 9 of 12 T-5003 groups have β above 0.
 - Where real new groups fall. The prediction interval assumes groups come from one normal spread. These groups were not drawn at random, and differ in collection, annotators and call types. Intervals for α and r can reach values no group has shown.
 - Replication. The same recordings and estimates, all seen before. The 6- and 4-group readings use a two-step average, and treat each group's variance as known.
