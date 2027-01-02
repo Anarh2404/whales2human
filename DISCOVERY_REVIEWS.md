@@ -1289,6 +1289,8 @@
 
 2026-12-28 · @ormeilu · [#4303](https://github.com/DenisSergeevitch/whales2human/pull/4303) · No discovery changed. [T-4303](theories/failed/search-layer.md) missed its 1% search-time forecast target on both reused pairs. Past feeding depths do not establish prey distribution or receipt of a buzz. The listener stage stays unchanged.
 
+2027-01-02 · @maximlafe with Codex · [#5756](https://github.com/DenisSergeevitch/whales2human/pull/5756). No discovery changed. [T01 · The next 20 seconds of search](theories/failed/prompt-search.md) failed even with prompt interruptions retained. A ten-gap alert matched only 39 of 751 cue seconds. Arrival and hearing remain unknown.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3590](https://github.com/DenisSergeevitch/whales2human/pull/3590) · No discovery changed. [T-3590](experiments/prey-layer-control/README.md) One observed tag supplied the depth profile. Pairs and responses are simulated. Layer depth is a proxy.
 
 2026-12-28 · @ormeilu · [#4374](https://github.com/DenisSergeevitch/whales2human/pull/4374) · No discovery changed. T-3590 · [two-track sonar coverage](experiments/layer-footprint/README.md) shows that the nominal beam misses at least one reported direction in every paired history. T-2135 already limits its forecast to conditions near the recorder. No listener outcome scored.
