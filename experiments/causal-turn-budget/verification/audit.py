@@ -160,4 +160,3 @@ if __name__=='__main__':
     checks()
     if '--run' in sys.argv:calc()
     else: print('blind controls passed')
-
