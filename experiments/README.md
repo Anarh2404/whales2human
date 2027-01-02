@@ -75651,3 +75651,17 @@ python3 -I experiments/norway-trains/fragments.py Supplement_data.csv
 
 Expect for the copies 1,600, 1,478, 1,478, 3,018, 37 and 5,042 changed rows with the [six checksums of the plan](norway-trains/plan.md#copies), and then `7,466 regular trains, 1,478 doubtful, 434 of them a single click`. How to run one command again stands [on the page](norway-trains/README.md#use-it).
 
+## Does the caller label improve a rise forecast?
+
+[T-5685](../theories/current/rise-attribution.md) · [#5685](https://github.com/DenisSergeevitch/whales2human/pull/5685) · @khakhulin with OpenAI Codex.
+[Data and commands](rise-attribution/README.md) for the [T-5480 audit](rise-clock/README.md).
+Set `D` to the external directory containing S06/ and S19A/. Expect five tests,
+114 ticks with a coda, 103 with an other label and empty diffs.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -IB experiments/rise-attribution/test.py
+python3 -IB experiments/rise-attribution/score.py "$D" | diff -u experiments/rise-attribution/results.txt -
+python3 -IB experiments/rise-attribution/verify.py "$D" experiments/rise-attribution/results.txt | diff -u experiments/rise-attribution/audit.txt -
+```
+
