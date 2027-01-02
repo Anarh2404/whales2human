@@ -113,3 +113,4 @@ python3 -I experiments/overlap-loss/loss.py score OUT
 
 ## Result
 *2 January 2027, after the run.* *K* is 0.928 (0.874 to 0.985): **the finder does not hide joining of the tags' size at less than 4 degrees** ([output](output.txt), [by lag](lags.txt), [attacks](attacks.txt), [second program](check.txt)). The five attacks of stage 2 lie between 0.95 and 0.98, the second program with its own plants gives 0.911 (0.852 to 0.975). Page: [overlap-loss.md](../../theories/current/overlap-loss.md).
+*Added later on 2 January 2027:* how unusual the split at 4 degrees is once the choice of the border is counted ([border.py](border.py), [border.txt](border.txt)). Not planned, made from counts that T-1475 prints. It changes nothing about *K*.

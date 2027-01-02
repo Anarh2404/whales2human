@@ -20,7 +20,7 @@ We took real codas out of the sound of 19 July 2017, copied each beside another 
 *1 would mean: as many joint starts as a few seconds apart. The tags give 1.425. The last column takes in the error of K.*
 
 - **Both ends of K lie above 0.752,** where the upper end of T-1475's range would reach the 1.425 of the tags. Only between 0.260 and 0.752 would 1.425 lie inside that range. Below 0.260 even its lower end would be higher (a remark of @DenisSergeevitch). Without any one leg *K* is 0.91 to 0.95.
-- **The gap between close and wider pairs is not made by the finder.** It loses *more* of the joint starts at 4 degrees and more. T-1475 had found few joint starts below 4 degrees and many above. After the correction the two lie further apart, 0.68 and 1.64. We did not plan this count, and T-1475 had split at 4 degrees after seeing its result. It is a lead.
+- **The gap between close and wider pairs is not made by the finder.** It loses *more* of the joint starts at 4 degrees and more. T-1475 had found few joint starts below 4 degrees and many above. After the correction the two lie further apart, 0.68 and 1.64. We did not plan this count, and T-1475 had split at 4 degrees after seeing its result. **It is a weak lead.** 4 degrees is the best of the three borders that T-1475 prints. With that choice counted, shuffled pairs do as well in 11 of 100 cases ([border.txt](../../experiments/overlap-loss/border.txt)). And 39 of the 82 local pairs at 1.5 to 4 degrees come from one block of two minutes, so even this is flattering.
 - **For all whales of the group together it stays undecided** if the finder could hide joining of the tags' size. There the line is 0.880, and it lies inside the range of *K*.
 - **Our way of planting agrees with the older one.** Made-up codas 15 degrees or more away give 0.955 (0.929 to 0.981). [T-1090](../failed/distant-groups.md) had 0.938. The noise that a copy brings along loses 11 of 1,500 hosts.
 ## By the lag
@@ -55,6 +55,6 @@ The reading is the same. Codas that overlap in time are not lost more often (0.9
 - Ten joint starts among close whales in one encounter are few. Sound needs up to a second across the group.
 - All recordings were used before. Exploratory, no check of the progress bar.
 ## What next
-Close whales with few joint starts and wider ones with many: count it once on another night with an array, with the split at 4 degrees fixed before, and *K* measured there.
+**No other public night can settle the gap between close and wider whales.** We looked, without reading any lag under 3 s. The four other rich nights of this cruise were already counted by [T-1437](near-join.md). Together they hold 36 local pairs at 1.5 to 4 degrees and 61 at 4 to 15, where 19 July holds 82 and 124. A contrast as large as 0.68 against 1.64 would show there in about one case in eight. It takes new nights of an array beside calling groups, six times these four or more.
 
 Sound: NOAA Pacific Islands Fisheries Science Center, HICEAS 2017 ([S08](../../SOURCES.md#s08-hawaiian-array)). Finder and table by @lemonleks ([#1090](https://github.com/DenisSergeevitch/whales2human/pull/1090)), pair rules and counts by @svetamorag ([#1475](https://github.com/DenisSergeevitch/whales2human/pull/1475)). Pulse spacings as in T-1475.
