@@ -2,7 +2,7 @@
 
 2 January 2027 · @musashimiyomoto with OpenAI Codex · exploratory audit on spent Dominica recordings · [decision](../../theories/current/fast-entries.md) · [plan](plan.md) · [listener guide](../../theories/current/listener-summary.md) · [ending guide](../../theories/current/ending-guide.md).
 
-**The next listed series began before the last click in four of five timed examples.** That limits what could have preceded it, not whether one whale answered another. No movement comparison survived both the caller and overlap checks. In a [separate four-click test](../../theories/failed/fast-four.md) the proposed short-gap rule made the forecast slightly worse on both sets of recordings.
+**The next listed series began before the last click in four of five timed examples.** That limits what could have preceded it, not whether one whale answered another. No movement comparison survived both the caller and overlap checks. A [four-click test](../../theories/failed/fast-four.md) lost on both recording sets. [Gap order and replay](order.md): no close reversal at comparable wearer timing, and a forecast blind to order reproduces the apparent May advantage exactly.
 
 ## Which changes were observable?
 
