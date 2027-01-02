@@ -8,7 +8,7 @@
 
 [T-5618 · CI01 card change](../theories/failed/ci01-card.md) · [#5618](https://github.com/DenisSergeevitch/whales2human/pull/5618) · The restart matches exactly. One shift misses recording boundaries by at least 6,378 s. [Replay](ci01-card/audit.py) · [Plan](ci01-card/plan.md)
 
-[T-2695 · One extra first-event clock](quiet-two-clocks/README.md) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · What can we tell about a quiet restart before an outside call, and without the outside call? [Frozen plan](quiet-two-clocks/plan.md), [results](quiet-two-clocks/population.csv). Run `python3 -I experiments/quiet-two-clocks/replay.py --check` (NumPy).
+[T-2695 · One extra first-event clock](quiet-two-clocks/README.md) · [#5639](https://github.com/DenisSergeevitch/whales2human/pull/5639) · What can we tell about a quiet restart before an outside call, and without the outside call? [Frozen plan](quiet-two-clocks/plan.md), [results](quiet-two-clocks/population.csv). Run `python3 -I experiments/quiet-two-clocks/replay.py --check` (NumPy).
 
 [T-5499 / T-2695 · Can the earlier quiet-listener opportunity stay enrolled?](prospective-quiet/README.md) · [#5624](https://github.com/DenisSergeevitch/whales2human/pull/5624) · Exact synthetic histories, encounter-level decisions and an independent arithmetic check.
 
