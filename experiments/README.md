@@ -55525,7 +55525,7 @@ Expect the original `356 short 230 mean 242.595` guard, `300 local states`, prim
 
 ## Precision of a repeated interval
 
-[T-1268 · Timing precision](../theories/current/reply-clocks.md#how-close-was-the-nearest-period-repeat) · [Plan](clock-zero/plan.md) · [Full replay](clock-zero/README.md#replay)
+[T-1268 · Timing precision](../theories/current/reply-clocks.md#how-close-was-the-nearest-period-repeat) · [Plan](clock-zero/plan.md) · [Full replay](clock-zero/README.md#replay) [Review check](clock-zero/review.md) · [#5702](https://github.com/DenisSergeevitch/whales2human/pull/5702).
 
 Use Python 3.12. Set A to the external S19A CSV and B to the S01
 dialogues CSV. No audio files are needed for the mapping check.
