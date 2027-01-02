@@ -1092,12 +1092,12 @@ def render_summary(results: list[dict[str, object]], agg: dict[str, object]) -> 
 
     lines.append(
         "SLICE_HEADER|idx|deployment|utc_date|utc_start|slot|local_filename|header_ok|"
-        "full_dur_s|dc_mu|rms_dbfs|peak_dbfs|clip_count|clip_pct|flat_runs|flat_max|"
+        "full_dur_s|dc_mu|rms_dbfs|peak_dbfs|clip_count|clip_pct|flat_runs|flat_samples|flat_max|"
         "sub20_dbfs|low_dbfs|notch_dbfs|whale_dbfs|high_dbfs|notch_dip_db|nb_lines|"
         "nb_max_prom_db|kurt|imp_min|tick_flag|tick_n|tick_per_s|tick_cv|glitch|"
         "low_knock|high_shrimp|whale_spec|train_found|train_clicks|train_med_ici_s|"
         "train_cv|slow_found|env_src|ipi_ms|ipi_ratio|ipi_prom|ipi_ok|echo_a_ms|"
-        "echo_a_ratio|echo_f_ms|echo_f_ratio|reef_masked|fault"
+        "echo_a_ratio|echo_a_prom|echo_f_ms|echo_f_ratio|echo_f_prom|reef_masked|fault"
     )
     for r in results:
         row_parts = [
@@ -1116,6 +1116,7 @@ def render_summary(results: list[dict[str, object]], agg: dict[str, object]) -> 
             str(r["clip_count"]),
             _fmt_float(r["clip_pct"], 4),
             str(r["flatline_runs"]),
+            str(r["flatline_samples"]),
             str(r["max_flatline_samples"]),
             _fmt_float(r["band_sub20_dbfs"], 2),
             _fmt_float(r["band_low_dbfs"], 2),
@@ -1147,8 +1148,10 @@ def render_summary(results: list[dict[str, object]], agg: dict[str, object]) -> 
             "1" if r["ipi_consistent"] else "0",
             _fmt_float(r["echo_allowed_ms"], 3),
             _fmt_float(r["echo_allowed_ratio"], 4),
+            _fmt_float(r["echo_allowed_prom"], 2),
             _fmt_float(r["echo_forbid_ms"], 3),
             _fmt_float(r["echo_forbid_ratio"], 4),
+            _fmt_float(r["echo_forbid_prom"], 2),
             "1" if r["reef_shrimp_masked"] else "0",
             "1" if r["integrity_fault"] else "0",
         ]

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Independent verification recount for NOAA ONMS American Samoa (onms/audio/as01).
 
-Completely standalone (zero cross-imports or shared project code with analyze.py).
-Uses Python 3.11+ standard library only plus the `ffmpeg` CLI decoder, combined
-4th-order DF2T bandpass filtering, decimation-in-frequency (Gentleman-Sande)
-radix-2 FFT, bisect-based non-maximum suppression, and 100% line-by-line
-verification of summary.txt with symmetric NaN/inf rejection on both sides.
+Zero shared project imports (Python 3.11+ standard library only) plus the `ffmpeg`
+CLI decoder, combined 4th-order DF2T bandpass filtering, decimation-in-frequency
+(Gentleman-Sande) radix-2 FFT, linear flatline scanning, bisect-based non-maximum
+suppression, and 100% line-by-line verification of summary.txt with symmetric
+NaN/inf rejection on both sides, implementing the frozen plan.md rules.
 Zero `assert` statements: every check raises `RuntimeError` even under `-O`.
 """
 
@@ -564,7 +564,7 @@ def score_slice_independent(
     clip_pct = 100.0 * clip_cnt / n
     clip_flag = clip_pct > 0.1
 
-    fl_runs, _, fl_max = flatlines_linear(samples, 48)
+    fl_runs, fl_samples, fl_max = flatlines_linear(samples, 48)
     fl_flag = fl_runs > 0
 
     w = welch_independent(samples)
@@ -715,11 +715,11 @@ def score_slice_independent(
             return bt / 48.0, bv, bv / (med if med > 1e-24 else 1e-24)
 
         ipi_ms, ipi_rat, ipi_prm = win_peak(96, 432)
-        ea_ms, ea_rat, _ = win_peak(433, 1421)
-        ef_ms, ef_rat, _ = win_peak(1440, 2856)
+        ea_ms, ea_rat, ea_prm = win_peak(433, 1421)
+        ef_ms, ef_rat, ef_prm = win_peak(1440, 2856)
         ipi_ok = (2.1 <= ipi_ms <= 8.9) and (ipi_rat >= 0.08) and (ipi_prm >= 2.5)
     else:
-        ipi_ms = ipi_rat = ipi_prm = ea_ms = ea_rat = ef_ms = ef_rat = None
+        ipi_ms = ipi_rat = ipi_prm = ea_ms = ea_rat = ea_prm = ef_ms = ef_rat = ef_prm = None
         ipi_ok = False
 
     bw = float(w["band_whale_dbfs"])
@@ -745,6 +745,7 @@ def score_slice_independent(
         "clip_pct": clip_pct,
         "clip_flag": clip_flag,
         "flatline_runs": fl_runs,
+        "flatline_samples": fl_samples,
         "max_flatline_samples": fl_max,
         "flatline_flag": fl_flag,
         "band_sub20_dbfs": float(w["band_sub20_dbfs"]),
@@ -778,8 +779,10 @@ def score_slice_independent(
         "ipi_consistent": ipi_ok,
         "echo_allowed_ms": ea_ms,
         "echo_allowed_ratio": ea_rat,
+        "echo_allowed_prom": ea_prm,
         "echo_forbid_ms": ef_ms,
         "echo_forbid_ratio": ef_rat,
+        "echo_forbid_prom": ef_prm,
         "reef_shrimp_masked": reef_masked,
         "integrity_fault": fault,
     }
@@ -955,12 +958,12 @@ def build_expected_specs(
 
     expected_header = (
         "SLICE_HEADER|idx|deployment|utc_date|utc_start|slot|local_filename|header_ok|"
-        "full_dur_s|dc_mu|rms_dbfs|peak_dbfs|clip_count|clip_pct|flat_runs|flat_max|"
+        "full_dur_s|dc_mu|rms_dbfs|peak_dbfs|clip_count|clip_pct|flat_runs|flat_samples|flat_max|"
         "sub20_dbfs|low_dbfs|notch_dbfs|whale_dbfs|high_dbfs|notch_dip_db|nb_lines|"
         "nb_max_prom_db|kurt|imp_min|tick_flag|tick_n|tick_per_s|tick_cv|glitch|"
         "low_knock|high_shrimp|whale_spec|train_found|train_clicks|train_med_ici_s|"
         "train_cv|slow_found|env_src|ipi_ms|ipi_ratio|ipi_prom|ipi_ok|echo_a_ms|"
-        "echo_a_ratio|echo_f_ms|echo_f_ratio|reef_masked|fault"
+        "echo_a_ratio|echo_a_prom|echo_f_ms|echo_f_ratio|echo_f_prom|reef_masked|fault"
     )
     specs.append(("EXACT", [("header", expected_header, "str", 0)]))
 
@@ -984,6 +987,7 @@ def build_expected_specs(
                     ("clip_count", r["clip_count"], "int", 0),
                     ("clip_pct", r["clip_pct"], "float", 4),
                     ("flat_runs", r["flatline_runs"], "int", 0),
+                    ("flat_samples", r["flatline_samples"], "int", 0),
                     ("flat_max", r["max_flatline_samples"], "int", 0),
                     ("sub20_dbfs", r["band_sub20_dbfs"], "float", 2),
                     ("low_dbfs", r["band_low_dbfs"], "float", 2),
@@ -1015,8 +1019,10 @@ def build_expected_specs(
                     ("ipi_ok", 1 if r["ipi_consistent"] else 0, "int", 0),
                     ("echo_a_ms", r["echo_allowed_ms"], "float", 3),
                     ("echo_a_ratio", r["echo_allowed_ratio"], "float", 4),
+                    ("echo_a_prom", r["echo_allowed_prom"], "float", 2),
                     ("echo_f_ms", r["echo_forbid_ms"], "float", 3),
                     ("echo_f_ratio", r["echo_forbid_ratio"], "float", 4),
+                    ("echo_f_prom", r["echo_forbid_prom"], "float", 2),
                     ("reef_masked", 1 if r["reef_shrimp_masked"] else 0, "int", 0),
                     ("fault", 1 if r["integrity_fault"] else 0, "int", 0),
                 ],
