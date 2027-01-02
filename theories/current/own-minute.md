@@ -24,7 +24,7 @@ The largest average answer that the numbers leave open, in metres: published →
 | --- | --- | --- | --- |
 | Clicking now | 2 → **3** (5) | 2 → **5** (4) | 5 → 13 (12) |
 | Began to click, 1 min | 10 → 22 (14) | 9 → 13 (14) | 8 → 18 (12) |
-| Began to click, 5 min | 5 → 12 (11) | 4 → **10** (7) | 5 → **9** (5) |
+| Began to click, 5 min | 5 → 12 (11) | 4 → **9.5** (7) | 5 → **9** (5) |
 | Stopped, 1 min | 6 → 14 (12) | 8 → 13 (8) | 8 → 23 (12) |
 | Stopped, 5 min | 8 → 14 (11) | 4 → **8** (5) | 11 → 19 (11) |
 | A pause in the clicks | 2 → **1** (3) | 2 → **2** (4) | 5 → not tried |
@@ -43,7 +43,7 @@ The largest average answer that the numbers leave open, in metres: published →
 - **10 m is excluded in 10 of 27 cells.** These are the eight in bold and two more: "stopped, 1 min" for "moves more" and "faster" for "towards".
 - **No answer appears.** The largest of 27 cells has |z| 2.18 and needed 3.11 (p .46).
 
-Two ways to the same place: both counts leave about ten limits, and mostly the same ones.
+Both ways lead to nearly the same limits: 8 and 10 of them, and the 8 are among the 10.
 ## Why undecided
 
 | Kind of answer | Median share | Hold | Fall | Not tried | By our rule |
@@ -57,13 +57,13 @@ Two ways to the same place: both counts leave about ten limits, and mostly the s
 
 A weaker or shorter answer moves some cells by less than a metre, and then a share cannot be formed. With 10 and 12 fallen limits the untried cells could not have brought either answer below six. So the rule was stricter than it needed to be. We noticed this after the score and keep the verdict that the program printed.
 ## Trying to break it
-- **A second program,** written from the plan, shares no code with the map and slides the records its own way ([output](../../experiments/own-minute/recount.txt)). It moves the whales by the same amounts to the centimetre. Median share .51, and with the repair 1.04. It finds 20 limits, one cell lying right at 10 m. 8 hold, 10 fall, 2 not tried. With the repair 10 m is excluded in the same 10 of 27.
-- **The review before the score.** @DenisSergeevitch found two places where our program did less than the plan said. Small answers could decide some cells, and some whales were lifted out of the depth that the map asks for. Both were repaired before the score. An earlier run of the unrepaired program had finished but was not read until the new one was out: share .49, 6 hold, 12 fall, 3 not tried, and undecided for the same reason.
+- **A second program,** written from the plan, shares no code with the map and slides the records its own way ([output](../../experiments/own-minute/recount.txt)). Its answers amount to the same in every cell, to the centimetre. Median share .51, and with the repair 1.04. It finds 20 limits, one cell lying right at 10 m. 8 hold, 10 fall, 2 not tried. With the repair 10 m is excluded in the same 10 of 27.
+- **The review before the score.** @DenisSergeevitch found two places where our program did less than the plan said. Small answers could decide some cells, and some whales were lifted out of the depth that the map asks for. Both were repaired before the score. An earlier run of the unrepaired program had finished but was not read until the new one was out: share .49, 6 hold, 12 fall, 3 not tried, and the same two other answers undecided.
 - **Invented whales** ([output](../../experiments/own-minute/plan-output-2.txt)): with an answer outside the own past the same rule says "the limits stand" in 3 of 3. So it can say both.
 ## Limits
 - **Nothing here says whether whales answer.** A share says what the map could see.
-- It holds for an answer that lasts as long as the cue. For one single move see [T-1791](restart-dose.md) by @ormeilu, who asked for this check. There the map is nearly blind too.
-- Every whale on paper answers every time. If a few do, less is shown.
+- It holds for an answer that lasts as long as the cue. For one single move see [T-1791](restart-dose.md) by @ormeilu, who asked for this check. There, for one cue, the map is nearly blind.
+- Every whale on paper answers every time. If few do, the average answer is smaller and harder to see.
 - Six dates off Dominica, 13 tags of a few families, all used before. The marks do not prove who clicked or what was heard.
 - Cells with small answers (clicking now, a pause) have shaky shares, up to 2.0.
 - Departures and turns, the other 18 cells of the map, were not tried.
