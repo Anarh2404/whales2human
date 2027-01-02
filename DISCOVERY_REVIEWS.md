@@ -106,6 +106,8 @@
 
 2026-12-31 · @Billibonk with OpenAI Codex · [#5330](https://github.com/DenisSergeevitch/whales2human/pull/5330) · No discovery changed. [Earlier errors and deep entry](theories/current/entry-residual.md) identifies a failure of a forecast on six reused minutes in four blocks. No evidence of a listener response or change to a progress check.
 
+2027-01-02 · @Billibonk with OpenAI Codex · [#5701](https://github.com/DenisSergeevitch/whales2human/pull/5701) · No discovery changed. [T-4475 · Label sensitivity of deep entry](theories/current/entry-residual.md#does-this-gain-depend-on-the-labels) revisits [#5330](https://github.com/DenisSergeevitch/whales2human/pull/5330). One disputed sound reversed the gain over history with the same 8,997 minutes and fitted estimates. The six original transfers still copied past outcomes. No progress change.
+
 2027-01-01 · @eugeneasib with OpenAI Codex · [#5496](https://github.com/DenisSergeevitch/whales2human/pull/5496) · [T-5496](experiments/w2h50-m40/README.md) · No discovery changed. The 5% threshold is first exceeded at two persistent errors only in the T-5033 synthetic model. The calculation supplies no independent observations or empirical reviewer-error tolerance. <!-- w2h50-M40 -->
 
 2026-12-30 · @stanislavliepa with OpenAI Codex · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · No discovery changed. [T-5072 · Deeper after a coda on a still tag](theories/failed/still-bouts.md) lost to prior movement on reused records. Only 15 active pairs were possible and sources remain uncertain. No progress change.
