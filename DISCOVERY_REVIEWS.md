@@ -10219,3 +10219,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5762](https://github.com/DenisSergeevitch/whales2human/pull/5762) · [T-5762 · Checking both sets of endings](experiments/both-shores/README.md). No discovery changed. These are review requirements for advance warnings, conditional on fixed alarms. The inclusive W01 claim and progress checks stay as before.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5763](https://github.com/DenisSergeevitch/whales2human/pull/5763) · [T-5763 · Early energy at the disputed B arrivals](theories/current/late-leakage.md). No discovery changed. The later samples cannot account for the observed early crossings through this filter. Neither the early path nor the caller is verified. Progress unchanged.
+
