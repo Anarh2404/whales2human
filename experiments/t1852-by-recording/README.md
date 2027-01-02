@@ -23,7 +23,7 @@ The program imports the program of T-1852 and uses its reader, its collapse (`st
 - **A. Replication.** One sequence per place and date. It gives the numbers of T-1852 to the last printed digit.
 - **B. The test.** Inside each of the 59 groups every unbroken run of rows with one recording name is a sequence: 327 runs, 268 cuts. As in T-1852, a sequence needs 8 calls or more after the collapse.
 - **C. Random cuts.** Each group is cut as many times as it has changes of recording, at random places, 200 times over, and scored in the same way with 200 shuffles.
-- **D. Where the returns fall.** In the sequences of A, triples inside one recording and triples that touch two, each against the same places in the 1,000 shuffles.
+- **D. Where the returns fall.** In the sequences of A, triples inside one recording (434) and triples that touch at least two (210: 186 touch two and 24 touch three, as counted in T-5625), each against the same places in the 1,000 shuffles. The plan and the outputs write "touch two" for these 210.
 
 The bar of T-1852 for one collection asks p ≤ 0.025 of two measures: the A-B-A return and the order gain (how much easier the next call is to predict than in shuffles, its `LZ`). Our plan named the A-B-A return as the first measure and put only its p into the reading.
 
@@ -58,9 +58,9 @@ Not in the plan: 75 of the 200 cuttings reach p ≤ 0.025 for the A-B-A return b
 | Triples | A-B-A | In shuffles, same places | Excess | Shuffles at or above |
 | --- | ---: | ---: | ---: | ---: |
 | Inside one recording | 215 of 434, 0.4954 | 0.4644 | +0.0310 | 20 of 1,000 |
-| Touching two recordings | 103 of 210, 0.4905 | 0.4517 | +0.0388 | 52 of 1,000 |
+| Touching at least two recordings | 103 of 210, 0.4905 | 0.4517 | +0.0388 | 52 of 1,000 |
 | Inside one recording, shuffles kept inside the recording (added) | 215 of 434, 0.4954 | 0.4739 | +0.0215 | 36 of 1,000 |
-| Touching two, shuffles kept inside the recording (added) | 103 of 210, 0.4905 | 0.4762 | +0.0143 | 251 of 1,000 |
+| Touching at least two, shuffles kept inside the recording (added) | 103 of 210, 0.4905 | 0.4762 | +0.0143 | 251 of 1,000 |
 
 D cannot separate the two kinds of triple. The shuffles of T-1852 also move calls from one recording into the next inside a block of ten, so part of either excess in the first two rows may come from recordings that differ in their calls. The last two rows were added after an audit of this page: there a call moves only inside its own recording. Both excesses are smaller, but these shuffles also have less room to move calls, so the rows do not show why: the first and third call never change in 111 of the 210 triples that touch two recordings, against 43 with the shuffle of T-1852 (149 against 88 of the 434 inside one recording). With 20 other seeds the count of 36 lies between 38 and 62. The column "shuffles at or above" was not in the plan. D counts 434 triples inside recordings and B scores 319, because B drops recordings with fewer than 8 kept calls and starts the collapse anew in each recording.
 
@@ -83,9 +83,9 @@ What can be said without a verdict:
 
 - **The same rows as T-1852.** This is not a second sample. It asks one thing about a known result.
 - **Exploratory.** The day-level outcome was known when the plan was written.
-- **The test is weak in both directions.** B would have had to fall below about +0.008 to read as depending on the joins. The random pieces of C still hold some joins: at the median 18.5% of their triples touch two recordings (15% to 23% in the middle 95% of cuttings), against 33% in A and none in B. So C is a fair comparison for the loss of material and not a comparison free of joins.
+- **The test is weak in both directions.** B would have had to fall below about +0.008 to read as depending on the joins. The random pieces of C still hold some joins: at the median 18.5% of their triples touch at least two recordings (15% to 23% in the middle 95% of cuttings), against 33% in A and none in B. So C is a fair comparison for the loss of material and not a comparison free of joins.
 - **The order inside a recording is unverified** (T-5625), and B rests wholly on it. The table has no clock per call for these years. For 2014 to 2016 the same sheet lists one whale's calls and then the next one's ([#4681](https://github.com/DenisSergeevitch/whales2human/pull/4681), on the page of [T-1459](../../theories/failed/session-trend.md#this-test-cannot-rule-out-a-list-sorted-by-whale)). If these years are listed so too, B does not measure order in time.
-- **A recording is a file, not an exchange.** The starts of recordings are about half an hour apart at the median, and a quarter are about an hour and a half or more apart (T-5625). We do not know how long a recording is. A join between two recordings may be a pause of seconds or of hours, so cutting at every join may cut through exchanges.
+- **A recording is a file, not an exchange.** Over all 316 changes of recording in the table, the two starts are 30 minutes apart at the median and a quarter are an hour and a half or more apart. At the 128 joins inside the sequences of A the median is 43.2 minutes (T-5625). These are start times from the recording names: the calls themselves have no timestamps. We do not know how long a recording is. A join between two recordings may be a pause of seconds or of hours, so cutting at every join may cut through exchanges.
 - **No callers.** T-1852 found in Dominica, 2014 to 2016, that two of three such returns are two whales alternating. Single whales showed almost no excess there, on too few days for its own floor. A return inside one recording is open to the same reading.
 - **The order gain depends on how the sequences are joined.** T-1852 reports this for the collection: p = 0.0250 in its run and 0.0490 in its verifier, which joins the days in another order. So the order gain of B is weaker evidence than the A-B-A return, which does not depend on the joining.
 - **The shuffle of T-1852 is short** (12 proposed swaps per call, starting from the true order), and B is close to the bar. Added after a second audit: with 60 proposed swaps per call B gives an excess of +0.031 to +0.032 and a p between 0.035 and 0.044 over six seeds. With 240 it gives +0.032 to +0.034 and a p between 0.024 and 0.036, and one of the six runs is at or under 0.025. With 12, as planned and as in T-1852, these six seeds give 0.045 to 0.064. The verdict follows the method of T-1852 as it is. A longer shuffle could move B to the bar, and it would raise the excess of T-1852 too.
