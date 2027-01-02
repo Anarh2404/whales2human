@@ -10211,3 +10211,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5748](https://github.com/DenisSergeevitch/whales2human/pull/5748) · No discovery changed. [T-5748 · Monterey coverage](theories/current/mb-coverage.md) checks nominal file coverage only. No progress check passed.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5759](https://github.com/DenisSergeevitch/whales2human/pull/5759) · [T-5759 · Intervening starts on two peak lists](theories/current/paired-openings.md). No discovery changed. The check recovers two interrupted links on one reused date and neither after excluding rail hits. It assigns no caller or listener. Progress unchanged.
+
