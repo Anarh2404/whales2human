@@ -35,8 +35,15 @@ N_FRAMES = SLICE_SAMPLES // FRAME_W  # 22,500
 SW_PROBE_BINS = (8, 13, 17, 24, 30, 36)
 HF_PROBE_BINS = (46, 51, 56, 61)
 HERE = Path(__file__).resolve().parent
+PLAN_PATH = HERE / "plan.md"
 MANIFEST_PATH = HERE / "manifest.csv"
 SUMMARY_PATH = HERE / "summary.txt"
+FROZEN_PLAN_SHA256 = "65d32ec138efa5631f56071b038cb4d270398e8e0a91659e1c87a0f3c5f6622d"
+
+_sumprod = getattr(math, "sumprod", None)
+if _sumprod is None:
+    def _sumprod(p, q):  # type: ignore[misc]
+        return math.fsum(a * b for a, b in zip(p, q))
 
 
 def require(cond: bool, msg: str) -> None:
@@ -225,12 +232,76 @@ def decode_flac_first_minute(path: Path, bps: int) -> tuple[array.array, bool]:
     return array.array("i"), False
 
 
-def verify_manifest_and_hashes(manifest_path: Path, data_dir: Path) -> list[dict[str, str]]:
+def _parse_frozen_plan_table(plan_path: Path) -> list[dict[str, str]]:
+    require(plan_path.is_file(), f"frozen plan not found: {plan_path}")
+    plan_bytes = plan_path.read_bytes()
+    plan_digest = hashlib.sha256(plan_bytes).hexdigest()
+    require(
+        plan_digest == FROZEN_PLAN_SHA256,
+        f"plan.md SHA-256 mismatch: {plan_digest} != {FROZEN_PLAN_SHA256}",
+    )
+    rows: list[dict[str, str]] = []
+    for ln in plan_bytes.decode("utf-8").splitlines():
+        if ln.startswith("|") and ".flac`" in ln:
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            require(len(cells) == 12, f"unexpected plan.md table row column count: {len(cells)}")
+            age_toks = cells[8].split()
+            rows.append({
+                "slice_index": str(int(cells[0])),
+                "utc_date": cells[1],
+                "stratum": cells[2],
+                "sonobuoy_number": str(int(cells[3].removeprefix("SB#"))),
+                "water_depth_m": str(int(cells[6])),
+                "sensor_depth_m": str(int(cells[7])),
+                "age_slot": age_toks[0],
+                "filename": cells[9].strip("`"),
+                "full_file_bytes": str(int(cells[10].replace(",", ""))),
+                "byte_range": cells[11].strip("`"),
+            })
+    require(len(rows) == 24, f"expected 24 frozen rows in plan.md, parsed {len(rows)}")
+    return rows
+
+
+def verify_manifest_and_hashes(
+    manifest_path: Path, data_dir: Path, plan_path: Path = PLAN_PATH
+) -> list[dict[str, str]]:
+    plan_rows = _parse_frozen_plan_table(plan_path)
     require(manifest_path.is_file(), f"manifest not found: {manifest_path}")
-    require(data_dir.is_dir(), f"WHALES_DATA_DIR is not a directory: {data_dir}")
     with manifest_path.open("r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     require(len(rows) == 24, f"expected 24 manifest rows, got {len(rows)}")
+    seen_files: set[str] = set()
+    seen_dates: set[str] = set()
+    seen_sbs: set[int] = set()
+    for pos, (row, prow) in enumerate(zip(rows, plan_rows), 1):
+        idx = int(row["slice_index"])
+        sb = int(row["sonobuoy_number"])
+        fn = row["filename"]
+        dt = row["utc_date"]
+        require(idx == pos, f"manifest row {pos}: slice_index {idx} != {pos}")
+        require(fn not in seen_files, f"duplicate filename in manifest.csv: {fn}")
+        require(dt not in seen_dates, f"duplicate utc_date in manifest.csv: {dt}")
+        require(sb not in seen_sbs, f"duplicate sonobuoy_number in manifest.csv: {sb}")
+        seen_files.add(fn)
+        seen_dates.add(dt)
+        seen_sbs.add(sb)
+        for key in (
+            "slice_index",
+            "utc_date",
+            "stratum",
+            "sonobuoy_number",
+            "water_depth_m",
+            "sensor_depth_m",
+            "age_slot",
+            "filename",
+            "full_file_bytes",
+            "byte_range",
+        ):
+            require(
+                str(row[key]).strip() == prow[key],
+                f"manifest row {pos} field {key} mismatch vs plan.md: {row[key]!r} != {prow[key]!r}",
+            )
+    require(data_dir.is_dir(), f"WHALES_DATA_DIR is not a directory: {data_dir}")
     for row in rows:
         fn = row["filename"]
         p = data_dir / fn
@@ -302,7 +373,7 @@ def autocorr_fft_norm(env: list[float], max_lag: int) -> list[float]:
     n = len(env)
     mu = sum(env) / n
     e0 = [v - mu for v in env]
-    denom = max(math.sumprod(e0, e0), EPS)
+    denom = max(_sumprod(e0, e0), EPS)
     m = 2 * n
     pad = [complex(v, 0.0) for v in e0] + [0j] * n
     spec = fft(pad, inverse=False)
@@ -356,7 +427,7 @@ def analyze_waveform(
     dc_ppm = dc_fs * 1e6
     dc_fail = abs(dc_fs) > 0.01
 
-    sum_sq = math.sumprod(samples, samples)
+    sum_sq = _sumprod(samples, samples)
     ac_var = max(sum_sq * inv_fs2 / n - dc_fs * dc_fs, EPS)
     rms_dbfs = 10.0 * math.log10(ac_var)
 
@@ -396,7 +467,7 @@ def analyze_waveform(
         for q in range(20):
             blk = samples[base + q * 240 : base + (q + 1) * 240]
             mu_s = sum(blk) / 240.0
-            var_s = max((math.sumprod(blk, blk) / 240.0 - mu_s * mu_s) * inv_fs2, EPS)
+            var_s = max((_sumprod(blk, blk) / 240.0 - mu_s * mu_s) * inv_fs2, EPS)
             sub_db.append(10.0 * math.log10(var_s))
         l_sust.append(median(sub_db))
 
@@ -536,7 +607,7 @@ def analyze_waveform(
     probe_scale = 2.0 / (SAMPLE_RATE * 48.0) * inv_fs2
     sw_scale = probe_scale / len(active_sw_probes)
     hf_scale = probe_scale / len(active_hf_probes)
-    sumprod = math.sumprod
+    sumprod = _sumprod
 
     e_sw = [0.0] * N_FRAMES
     e_hf = [0.0] * N_FRAMES
@@ -807,7 +878,7 @@ def analyze_waveform(
             bins_rms = [0.0] * 1024
             for b in range(1024):
                 sub = env_e[32 * b : 32 * (b + 1)]
-                bins_rms[b] = math.sqrt(math.sumprod(sub, sub) / 32.0)
+                bins_rms[b] = math.sqrt(_sumprod(sub, sub) / 32.0)
             direct_pk = max(max(bins_rms[6:15]), EPS)
             inv_dp = 1.0 / direct_pk
             click_bins.append(([v * inv_dp for v in bins_rms], valid_end_ms))
@@ -1325,7 +1396,35 @@ def run_self_test() -> None:
         dec, ok = decode_flac_first_minute(pp, 16)
         require(ok and len(dec) == SLICE_SAMPLES and dec == s_sw, "Test 7 prefix FLAC decode mismatch")
 
-    print("SELF-TEST PASS: all 7 synthetic modules (SW/IPI/echo, DIFAR tones, narrowband rejection, VHF/clip/flatline, clock-tick, next-click guard, FLAC prefix decode) verified.")
+        # Test 8: Fail-closed plan.md SHA-256 and manifest duplicate-row guard (before any FLAC decoding)
+        if PLAN_PATH.is_file() and MANIFEST_PATH.is_file():
+            bad_plan = Path(td) / "bad_plan.md"
+            bad_plan.write_bytes(PLAN_PATH.read_bytes() + b"\n")
+            plan_rejected = False
+            try:
+                verify_manifest_and_hashes(MANIFEST_PATH, Path(td), plan_path=bad_plan)
+            except RuntimeError:
+                plan_rejected = True
+            require(plan_rejected, "Test 8 failed to reject tampered plan.md")
+
+            with MANIFEST_PATH.open("r", encoding="utf-8", newline="") as mf:
+                m_rows = list(csv.DictReader(mf))
+                m_fields = list(m_rows[0].keys())
+            dup_rows = list(m_rows)
+            dup_rows[23] = dict(dup_rows[22])  # duplicate row 23 onto row 24
+            bad_man = Path(td) / "dup_manifest.csv"
+            with bad_man.open("w", encoding="utf-8", newline="") as bm:
+                w = csv.DictWriter(bm, fieldnames=m_fields, lineterminator="\n")
+                w.writeheader()
+                w.writerows(dup_rows)
+            dup_rejected = False
+            try:
+                verify_manifest_and_hashes(bad_man, Path(td), plan_path=PLAN_PATH)
+            except RuntimeError:
+                dup_rejected = True
+            require(dup_rejected, "Test 8 failed to reject duplicate row 23->24 in manifest.csv")
+
+    print("SELF-TEST PASS: all 8 synthetic modules (SW/IPI/echo, DIFAR tones, narrowband rejection, VHF/clip/flatline, clock-tick, next-click guard, FLAC prefix decode, plan/manifest fail-closed guards) verified.")
 
 
 def main(argv: list[str] | None = None) -> int:

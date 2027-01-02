@@ -1,7 +1,7 @@
 """Independent recount and 100% line-by-line verifier for the NOAA AFSC GOALS 2013 intake pilot.
 
-Zero shared imports with analyze.py. Independently:
-- Verifies all 24 SHA-256 checksums and exact byte sizes against manifest.csv before decoding.
+No cross-imports or shared project code with analyze.py. Independently:
+- Verifies frozen plan.md SHA-256, manifest uniqueness/table match, and all 24 file SHA-256 digests before decoding.
 - Parses FLAC STREAMINFO bytes 0..41 using big-endian integer bit extraction.
 - Decodes the first 60.000 s (2,880,000 samples) using `ffmpeg` (independent of `flac`).
 - Implements independent DSP: recursive Cooley-Tukey FFT, Goertzel resonator scan,
@@ -37,6 +37,16 @@ SCAN_N = N_SAMPLES // SCAN_W
 PROBE_SW = (8, 13, 17, 24, 30, 36)
 PROBE_HF = (46, 51, 56, 61)
 BASE_DIR = Path(__file__).resolve().parent
+PLAN_FILE = BASE_DIR / "plan.md"
+FROZEN_PLAN_DIGEST = "65d32ec138efa5631f56071b038cb4d270398e8e0a91659e1c87a0f3c5f6622d"
+NONFINITE_WORDS = frozenset({
+    "nan", "+nan", "-nan", "inf", "+inf", "-inf", "infinity", "+infinity", "-infinity"
+})
+
+_dot = getattr(math, "sumprod", None)
+if _dot is None:
+    def _dot(a, b):  # type: ignore[misc]
+        return math.fsum(x * y for x, y in zip(a, b))
 
 
 def check(cond: bool, message: str) -> None:
@@ -208,12 +218,65 @@ def decode_via_ffmpeg(path: Path, bps: int) -> tuple[array.array, bool]:
     return out, True
 
 
-def verify_inputs_fail_closed(manifest_path: Path, data_dir: Path) -> list[dict[str, str]]:
+def _load_frozen_plan_rows(plan_path: Path) -> list[dict[str, str]]:
+    check(plan_path.is_file(), f"missing frozen plan: {plan_path}")
+    raw = plan_path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    check(digest == FROZEN_PLAN_DIGEST, f"plan.md SHA-256 mismatch: {digest} != {FROZEN_PLAN_DIGEST}")
+    out: list[dict[str, str]] = []
+    for ln in raw.decode("utf-8").splitlines():
+        if ln.startswith("|") and ".flac`" in ln:
+            parts = [p.strip() for p in ln.strip().strip("|").split("|")]
+            check(len(parts) == 12, f"unexpected plan.md row width: {len(parts)}")
+            out.append({
+                "slice_index": str(int(parts[0])),
+                "utc_date": parts[1],
+                "stratum": parts[2],
+                "sonobuoy_number": str(int(parts[3].replace("SB#", ""))),
+                "water_depth_m": str(int(parts[6])),
+                "sensor_depth_m": str(int(parts[7])),
+                "age_slot": parts[8].split()[0],
+                "filename": parts[9].strip("`"),
+                "full_file_bytes": str(int(parts[10].replace(",", ""))),
+                "byte_range": parts[11].strip("`"),
+            })
+    check(len(out) == 24, f"expected 24 frozen rows in plan.md, found {len(out)}")
+    return out
+
+
+def verify_inputs_fail_closed(
+    manifest_path: Path, data_dir: Path, plan_path: Path = PLAN_FILE
+) -> list[dict[str, str]]:
+    plan_rows = _load_frozen_plan_rows(plan_path)
     check(manifest_path.is_file(), f"missing manifest: {manifest_path}")
-    check(data_dir.is_dir(), f"missing WHALES_DATA_DIR: {data_dir}")
     with manifest_path.open("r", encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
     check(len(rows) == 24, f"manifest must hold 24 rows, found {len(rows)}")
+    fnames: set[str] = set()
+    dates: set[str] = set()
+    sbs: set[int] = set()
+    for pos, (row, prow) in enumerate(zip(rows, plan_rows), 1):
+        idx = int(row["slice_index"])
+        sb = int(row["sonobuoy_number"])
+        fn = row["filename"]
+        dt = row["utc_date"]
+        check(idx == pos, f"manifest row {pos}: index {idx} != {pos}")
+        check(fn not in fnames, f"duplicate filename in manifest: {fn}")
+        check(dt not in dates, f"duplicate utc_date in manifest: {dt}")
+        check(sb not in sbs, f"duplicate sonobuoy_number in manifest: {sb}")
+        fnames.add(fn)
+        dates.add(dt)
+        sbs.add(sb)
+        for fld in (
+            "slice_index", "utc_date", "stratum", "sonobuoy_number",
+            "water_depth_m", "sensor_depth_m", "age_slot",
+            "filename", "full_file_bytes", "byte_range",
+        ):
+            check(
+                str(row[fld]).strip() == prow[fld],
+                f"manifest row {pos} {fld} mismatch vs plan.md: {row[fld]!r} != {prow[fld]!r}",
+            )
+    check(data_dir.is_dir(), f"missing WHALES_DATA_DIR: {data_dir}")
     for row in rows:
         fpath = data_dir / row["filename"]
         check(fpath.is_file(), f"missing file: {row['filename']}")
@@ -280,12 +343,12 @@ def direct_autocorr_norm(env: list[float], max_lag: int) -> list[float]:
     n = len(env)
     mu = sum(env) / n
     e0 = array.array("d", [v - mu for v in env])
-    denom = max(math.sumprod(e0, e0), EPS_VAL)
+    denom = max(_dot(e0, e0), EPS_VAL)
     inv_d = 1.0 / denom
     mv = memoryview(e0)
     out = [0.0] * (max_lag + 1)
     for lag in range(max_lag + 1):
-        out[lag] = math.sumprod(mv[: n - lag], mv[lag:]) * inv_d
+        out[lag] = _dot(mv[: n - lag], mv[lag:]) * inv_d
     return out
 
 
@@ -322,7 +385,7 @@ def recount_slice(samples: array.array, bps: int, sensor_depth: int, hdr_ok: boo
     dc_ppm = dc * 1e6
     dc_fail = abs(dc) > 0.01
 
-    sq = math.sumprod(samples, samples)
+    sq = _dot(samples, samples)
     ac_v = max(sq * inv2 / N_SAMPLES - dc * dc, EPS_VAL)
     rms_db = 10.0 * math.log10(ac_v)
 
@@ -355,7 +418,7 @@ def recount_slice(samples: array.array, bps: int, sensor_depth: int, hdr_ok: boo
         for q in range(20):
             blk = samples[st + q * 240 : st + (q + 1) * 240]
             mu_b = sum(blk) / 240.0
-            vb = max((math.sumprod(blk, blk) / 240.0 - mu_b * mu_b) * inv2, EPS_VAL)
+            vb = max((_dot(blk, blk) / 240.0 - mu_b * mu_b) * inv2, EPS_VAL)
             sub_l.append(10.0 * math.log10(vb))
         sust.append(med(sub_l))
 
@@ -886,11 +949,31 @@ def build_expected_lines(results: list[dict]) -> list[str]:
     return out
 
 
+def _reject_nonfinite_line(line: str, side: str, lineno: int) -> None:
+    """Reject nan, +inf, or -inf tokens on either expected or actual summary lines (preserving NA)."""
+    for tok in line.split():
+        val_part = tok.split("=", 1)[1] if "=" in tok else tok
+        for chunk in val_part.split(","):
+            sub = chunk.split(":", 1)[1] if ":" in chunk else chunk
+            for piece in sub.split("/"):
+                low = piece.strip().lower()
+                if not low or low == "na":
+                    continue
+                check(low not in NONFINITE_WORDS, f"line {lineno} ({side}) contains non-finite value: {tok!r}")
+                try:
+                    num = float(low)
+                except ValueError:
+                    continue
+                check(math.isfinite(num), f"line {lineno} ({side}) non-finite numeric token: {tok!r}")
+
+
 def verify_summary_lines(expected: list[str], actual_text: str) -> tuple[int, int, int]:
     actual = [ln for ln in actual_text.splitlines() if ln.strip()]
     check(len(actual) == len(expected), f"line count mismatch: summary.txt has {len(actual)}, expected {len(expected)}")
     exact_matches = 0
     for idx, (exp_ln, act_ln) in enumerate(zip(expected, actual), 1):
+        _reject_nonfinite_line(exp_ln, "expected", idx)
+        _reject_nonfinite_line(act_ln, "actual", idx)
         check(exp_ln == act_ln, f"line {idx} mismatch:\n  expected: {exp_ln}\n  actual:   {act_ln}")
         exact_matches += 1
     return exact_matches, len(expected), 0
@@ -969,18 +1052,54 @@ def run_self_test() -> None:
         dec, ok_dec = decode_via_ffmpeg(pp, 16)
         check(ok_dec and dec == s_ev, "ffmpeg prefix decode mismatch")
 
-    # 5. Verify summary tamper check catches a 1-digit mutation
-    exp_lines = ["LINE_A x=1.23", "LINE_B y=4"]
-    exact, total, errs = verify_summary_lines(exp_lines, "LINE_A x=1.23\nLINE_B y=4\n")
+    # 5. Verify summary tamper check catches 1-digit mutation AND symmetric nan/+inf/-inf while allowing NA
+    exp_lines = ["LINE_A x=1.23 z_out=NA", "LINE_B y=4"]
+    exact, total, errs = verify_summary_lines(exp_lines, "LINE_A x=1.23 z_out=NA\nLINE_B y=4\n")
     check(exact == 2 and total == 2 and errs == 0, "clean verify failed")
     caught = False
     try:
-        verify_summary_lines(exp_lines, "LINE_A x=1.24\nLINE_B y=4\n")
+        verify_summary_lines(exp_lines, "LINE_A x=1.24 z_out=NA\nLINE_B y=4\n")
     except RuntimeError:
         caught = True
     check(caught, "tamper detection failed to catch mutated summary line")
+    for bad_tok in ("nan", "NaN", "inf", "+inf", "-inf"):
+        nf_caught = False
+        try:
+            verify_summary_lines([f"LINE_A x={bad_tok}"], f"LINE_A x={bad_tok}\n")
+        except RuntimeError:
+            nf_caught = True
+        check(nf_caught, f"symmetric non-finite guard failed on {bad_tok}")
 
-    print("RECOUNT SELF-TEST PASS: Goertzel/FFT, narrowband cutoff, shallow echo violation + IPI, ffmpeg prefix decode, and tamper check verified.")
+    # 6. Verify plan.md SHA-256 and manifest duplicate-row fail-closed guards (before any FLAC decoding)
+    manifest_default = BASE_DIR / "manifest.csv"
+    if PLAN_FILE.is_file() and manifest_default.is_file():
+        with tempfile.TemporaryDirectory() as td2:
+            bad_p = Path(td2) / "plan.md"
+            bad_p.write_bytes(PLAN_FILE.read_bytes() + b"x")
+            p_caught = False
+            try:
+                verify_inputs_fail_closed(manifest_default, Path(td2), plan_path=bad_p)
+            except RuntimeError:
+                p_caught = True
+            check(p_caught, "plan.md SHA-256 guard failed")
+
+            with manifest_default.open("r", encoding="utf-8", newline="") as mf:
+                mrows = list(csv.DictReader(mf))
+                mfields = list(mrows[0].keys())
+            mrows[23] = dict(mrows[22])
+            dup_m = Path(td2) / "manifest.csv"
+            with dup_m.open("w", encoding="utf-8", newline="") as outf:
+                wr = csv.DictWriter(outf, fieldnames=mfields, lineterminator="\n")
+                wr.writeheader()
+                wr.writerows(mrows)
+            d_caught = False
+            try:
+                verify_inputs_fail_closed(dup_m, Path(td2), plan_path=PLAN_FILE)
+            except RuntimeError:
+                d_caught = True
+            check(d_caught, "manifest duplicate row 23->24 guard failed")
+
+    print("RECOUNT SELF-TEST PASS: Goertzel/FFT, narrowband cutoff, shallow echo violation + IPI, ffmpeg prefix decode, symmetric nan/inf + tamper check, and plan/manifest guards verified.")
 
 
 def main(argv: list[str] | None = None) -> int:
