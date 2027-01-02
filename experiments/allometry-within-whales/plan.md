@@ -92,3 +92,7 @@ A whale also makes several coda types. Inside one whale a slow 5-click `1+1+3` b
 ## Run
 
 Python 3.11 or later with numpy. `score.py` writes `results.json` and `power.csv`. `check.py` is written from this text, does not import it, and compares the counts, slopes, intervals and verdicts.
+
+## Dated notes
+
+- **2027-01-02, before the score.** Settled while coding, without any slope. (1) A later ICI cell or duration that is not a number leaves the row out. (2) In the made-up worlds every scenario restarts the generator with seed 20270102, and the noise of a cell is drawn as its sum, Σx̃e ~ N(0, σ²w), which is the same distribution. σ counts all cells of the entering groups, also those with one click count. (3) The Other, R, i and D comparisons use cells by (clan, date); regular codas inside whales use (whale, date). A comparison with fewer than 3 effective dates is left out. (4) [power.csv](power.csv) was made before the score: with the real counts, a true α of 0.5 gives **Holds** in 88 to 100% of worlds for A and over 99% for B. A true α of 1 gives a false **Holds** in at most 2.5%.
