@@ -12,6 +12,7 @@ import importlib.util
 import json
 import math
 import random
+import re
 import statistics
 import subprocess
 import sys
@@ -392,6 +393,8 @@ def summarise(target, per_world):
                 "size": sg * s if s else 0.0,
                 "found": "".join("1" if r[0] else "0" for r in res),
                 "n_found": sum(r[0] for r in res),
+                "estimates": [round(r[1], 6) for r in res],
+                **({"naturals": [round(r[2], 6) for r in res]} if any(r[1] != r[2] for r in res) else {}),
                 "n_found_wrong_sign": sum(bool(r[0]) and r[1] * sg < 0 for r in res) if s else 0,
                 "shift_mean": statistics.fmean(r[1] - z[1] for r, z in zip(res, zero)),
                 "natural_shift_mean": statistics.fmean(r[2] - z[2] for r, z in zip(res, zero)),
@@ -517,7 +520,9 @@ def main():
                     k: sum(w[t, 0.0][0] for (kk, _), w in zip(WORLDS, per_world) if kk == k) for k in KINDS}
                 block["targets"][t] = d
             results["studies"][study] = block
-    args.json_out.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+    text = json.dumps(results, indent=1) + "\n"
+    text = re.sub(r"\[[-0-9.e+,\s]+\]", lambda m: " ".join(m.group().split()), text)  # number lists on one line
+    args.json_out.write_text(text, encoding="utf-8")
     for study, block in results["studies"].items():
         print(study, "false-alarm worlds (any estimate):", block["false_alarm_worlds_any"])
         for t, d in block["targets"].items():
