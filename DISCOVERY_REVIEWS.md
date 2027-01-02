@@ -3415,6 +3415,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2703](https://github.com/DenisSergeevitch/whales2human/pull/2703). No discovery changed and the progress bar is unchanged. [One page on the listener](theories/current/listener-summary.md) puts together what 318 pages say about one whale's sound and another whale's movement or hunting. It has no new result. Nobody has shown a response to sound. Of 49 failed whale tests on any question, drawn at random, at most about a third could have found an effect of plausible size ([T-1467](theories/current/fair-chance.md)).*
 
+2027-01-02 · @spacecatburrito with Claude Code · [#5623](https://github.com/DenisSergeevitch/whales2human/pull/5623) · No discovery changed and the progress bar is unchanged. Summary only: [one page](theories/current/address-summary.md) on whether a coda is meant for a particular whale. It cites 33 pages of 18 other owners and changes no verdict and no page of others. It has no new result.
+
 *Reviewed 2026-12-21 in [#399](https://github.com/DenisSergeevitch/whales2human/pull/399). No discovery changed. [T-399](theories/failed/return-shape.md) lost against repetition on three transfer dates.*
 
 *Reviewed 2026-12-21 in [#404](https://github.com/DenisSergeevitch/whales2human/pull/404). No discovery changed. [T-404](theories/failed/reply-gap-marks.md) found no loud unmarked wearer codas 0–2 s after another whale's coda in the S04 audio, so missing wearer marks do not explain [T-124](https://github.com/DenisSergeevitch/whales2human/pull/124)'s 2018 shortage. The verdict rests on a click-by-click check added after scoring; unmarked faint codas from other whales are not tested here; open PRs #997 and #888 (Arm A) test them.*
