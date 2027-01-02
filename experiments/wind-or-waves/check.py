@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from fractions import Fraction as F
 import gzip
+import sys
 from hashlib import sha256
 from io import StringIO
 from itertools import combinations
@@ -68,12 +69,23 @@ def combine(rows):
                 any(r.flag for r in rows))
 
 
-def gulf():
+def gulf(revision=None):
     weather_by_id = weather("echo-and-waves/weather.csv")
+    if revision is not None:
+        # Post hoc. #5709 places the third S1 farther east.
+        data = Path(revision).read_bytes().replace(b"\r\n", b"\n")
+        assert sha256(data).hexdigest() == (
+            "688836962a766e2a94deb69c70c3ec0ec7fef1440048ae1645e23fae36eea169")
+        fixes = {r["call"]: r for r in DictReader(StringIO(data.decode()))}
+        assert len(fixes) == 14 and fixes.keys() <= weather_by_id.keys()
+        assert all(weather_by_id[k]["time"] == r["time"] for k, r in fixes.items())
+        weather_by_id.update(fixes)
     chains = []
     for r in sorted(table("gulf-mended/echo-and-waves/waves.csv"),
                     key=lambda r: (r["deployment"], r["time"])):
         t, rec = datetime.fromisoformat(r["time"]), r["deployment"]
+        if revision is not None:
+            assert (r["call"] in fixes) == (rec == "dep03_s1")
         w = weather_by_id[r["call"]]
         if (not chains or rec != chains[-1][-1].rec or
                 (t-chains[-1][-1].times[0]).total_seconds() >= 86400):
@@ -272,6 +284,10 @@ def main():
     data = [(GULF, gulf(), (78, .65, .79)),
             (PACIFIC, recordings(PACIFIC), (86, .33, .45)),
             (ATLANTIC, recordings(ATLANTIC), (57, .51, .24))]
+    if len(sys.argv) == 2:
+        data.append(("Gulf after #5709 (post hoc)", gulf(sys.argv[1]), (78, .67, .78)))
+    elif len(sys.argv) != 1:
+        raise SystemExit("usage: check.py [path to #5709 weather.csv]")
     for name, rows, reference in data:
         stats = (len(rows), *(round(rank_tie(rows, k, name == ATLANTIC), 2)
                                for k in ("wind", "height")))

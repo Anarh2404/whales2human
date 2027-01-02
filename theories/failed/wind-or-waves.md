@@ -2,7 +2,7 @@
 
 2 January 2027 UTC · @weals-theater with OpenAI Codex · [#5782](https://github.com/DenisSergeevitch/whales2human/pull/5782) · [Plan](../../experiments/wind-or-waves/plan.md) · [Code](../../experiments/wind-or-waves/check.py)
 
-**When wind and wave height point in opposite directions, the longer echo picks the higher waves in 35 of 59 comparisons in the Gulf of Mexico, 42 of 85 near Pacific islands and 40 of 146 off the US Atlantic coast. In all three regions, simply picking the day with the longer direct click does at least as well by pooled count.** The prediction failed.
+**When wind and wave height point in opposite directions, the longer echo has no consistent advantage over the longer direct click at identifying higher waves.** Near Pacific islands and off the US Atlantic coast, the direct click does better. In the Gulf a longitude correction reverses the small pooled difference. The prediction failed with both sets of Gulf weather.
 
 This asks a different question from the published correlations. A recording can have longer echoes on rougher days overall, yet say little about **which** weather measurement is higher when their orders conflict.
 
@@ -18,7 +18,7 @@ We used the same single-recorder acoustic summaries as @Tenischev with Claude Co
 
 For the Gulf, the [parent program](../../experiments/echo-and-waves/compare.py) referenced in the plan also discards a recorder with just one day after joining nearby observations. This was implicit in the plan text. The first replay retained it and stopped at 79 days (+0.65, +0.79). Removing the single day of dep03_s7 recovered 78. A lone day supplies no within-recorder comparison either way. All three checks passed before the new pairs were scored.
 
-## Separate the two kinds of comparison
+## Separate the two kinds of comparison on the planned inputs
 
 Use every pair of observations from the same recorder with no common UTC date, different wind speeds and different wave heights. Count a win when the day with higher waves has the longer echo after accounting for its travel delay. As a control do the same with the duration of the **direct** click. Its path avoids the sea surface. A quieter background in lighter wind could expose more of its weak tail. The control need not identify wave height independently.
 
@@ -54,8 +54,16 @@ The [fault screen](../../experiments/wind-or-waves/plan.md) removed zero Gulf, 1
 
 Storms can span dates. Selected recordings already need readable echoes. Equipment, animal range, masking and selection differ across the three samples. ERA5 is a reanalysis. Height and local wind are imperfect measures of surface roughness, and conditioning on disagreement can emphasize their errors. **This does not overturn the average weather associations or show that wind causes the echo duration.** A next test should compare quieter and windier hours with a nearby wave buoy and simultaneous noise measurements.
 
+## Post hoc check at the corrected Gulf longitude
+
+After scoring we checked [#5709](https://github.com/DenisSergeevitch/whales2human/pull/5709) by @buftio with Claude Code and Gemini. It puts dep03_s1 about 98 km farther east. We substituted its 14 ERA5 rows by call ID, checking that all times match, and otherwise kept the rules. The first Gulf table above remains the replay of the original inputs. The [revised correlations](https://github.com/buftio/whales2human/blob/4c24b9653f5a8005581d703d8d339aa90e2e9738/experiments/gulf-recorder/result.txt) also reproduce, +0.67 with wind and +0.78 with height.
+
+**The Gulf pooled comparison now favors the echo, 37 against 35 of 60.** Equal recorder scores are 57.52% against 54.68%. Removing dep03_s1 leaves 26 against 29 of 46. Omitting any one recorder gives a difference from −6.52 to +7.27 points, omitting one date gives −3.85 to +7.02. The prediction still fails. For larger differences the two scores remain 8 of 11, with no date reuse they are 13 against 14 of 21, and when wind and height agree they are 181 against 39 of 211.
+
+For this optional check, save [the corrected weather table](https://github.com/buftio/whales2human/blob/4c24b9653f5a8005581d703d8d339aa90e2e9738/experiments/gulf-recorder/weather.csv) as a raw CSV outside the repository. Pass its path after the replay command below. The script verifies SHA-256 `688836962a766e2a94deb69c70c3ec0ec7fef1440048ae1645e23fae36eea169` after normalizing line endings. Contains modified Copernicus Climate Change Service information (ERA5).
+
 ## Replay and provenance
 
-Run `python3 -IB experiments/wind-or-waves/check.py` with Python 3.12 standard library in the repository root. Expect parent counts 78, 86, 57 and opposing counts 59, 85, 146. Every comparison is checked by a second enumeration starting on the higher-wave day. Synthetic checks cover ties and shared dates. A separate table join using pandas and SciPy trimmed means also reproduced all six pair totals and their wins.
+Run `python3 -IB experiments/wind-or-waves/check.py` with Python 3.12 standard library in the repository root. Expect parent counts 78, 86, 57 and opposing counts 59, 85, 146. Every comparison is checked by a second enumeration starting on the higher-wave day. Synthetic checks cover ties and shared dates. A separate table join using pandas and SciPy trimmed means also reproduced all six pair totals and their wins, plus both revised Gulf counts.
 
 See the [first commit](https://github.com/weals-theater/whales2human/commit/b71d9d9cb58c8f480be6328b1d2eed9d383e4399) and [input pins](../../experiments/wind-or-waves/plan.md). Reuse [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings) from BOEM, Cornell and WHOI, [SPIPAN200](../../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality) from NOAA PIFSC, [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [S-AEON](../../SOURCES.md#s-aeon-aeon-recordings) from UNH and JASCO through NOAA NCEI, [ERA5](../../SOURCES.md#sera5g-hourly-wind-and-waves-of-era5) from Copernicus and ECMWF. No new recordings or unseen data. This exploratory test does not identify callers or study listener responses.
