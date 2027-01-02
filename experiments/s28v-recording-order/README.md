@@ -4,7 +4,7 @@
 
 **Of 63 groups of one place and date with two or more recordings, 59 list the recordings in the order of the clock time in their names and four do not.** In those four, 325 of the 7,398 rows stand below a recording that started later. These counts read all five forms of recording name, which was added after the first run. As planned, with two forms, 295 of 383 names could be read and one group had a step back.
 
-**A day's list is many recordings in a row.** Among the raw rows only 4.3% of neighbours lie in two recordings. But [T-1852](../../theories/current/coda-order-reversibility.md) removes repeats before it scores, and in the sequences of its main test **128 of 674 neighbours (19%) and 210 of 644 triples (33%) join calls from two recordings**, whose starts are 43 minutes apart at the median. This count was not planned. We did not score T-1852 again and cannot say whether its result would change.
+**A day's list is many recordings in a row.** Among the raw rows only 4.3% of neighbours lie in two recordings. But [T-1852](../../theories/current/coda-order-reversibility.md) removes repeats before it scores, and in the sequences of its main test **128 of 674 neighbours (19%) join calls from two recordings, and 210 of 644 triples (33%) touch at least two recordings**: 186 touch two and 24 touch three. At the 128 neighbours the two recordings start 43.2 minutes apart at the median. This count was not planned. We did not score T-1852 again and cannot say whether its result would change.
 
 **Inside one recording this check shows nothing.** The table has no clock per call and no caller for these years.
 
@@ -59,17 +59,17 @@ The count of rows is post hoc. All four groups have 20 rows or more.
 
 Not planned, added after an audit of this page ([program](crossings.py), [output](crossings.txt)). The program builds the Eastern Caribbean sequences as the program of T-1852 does and arrives at its totals: 7,395 valid calls, 66 groups of 20 or more, 59 after the seven it set aside, 6,346 calls. It scores nothing.
 
-| Sequences of T-1852 | Sequences | Neighbours | In two recordings | Of them, the second recording starts earlier | Triples | Touching two recordings or more |
+| Sequences of T-1852 | Sequences | Neighbours | In two recordings | Of them, the second recording starts earlier | Triples | Touching at least two recordings |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Raw rows of the 59 groups | 59 | 6,287 | 268 (4.3%) | | | |
 | Repeats removed (`no_repeat`) | 51 | 1,826 | 197 (10.8%) | 3 | 1,775 | 334 (18.8%) |
 | Repeats and steps of one click removed (`strict_no_pm1`, its main test) | 30 | 674 | 128 (19.0%) | 3 | 644 | 210 (32.6%) |
 
-Most neighbours inside a recording are repeats and drop out, so the changes of recording weigh more. At these changes the next recording starts 42 to 43 minutes after the one before at the median (quartiles 29 and 102, and 29 and 117).
+Most neighbours inside a recording are repeats and drop out, so the changes of recording weigh more. Of the 334 triples in the second row, 300 touch two recordings and 34 touch three. Of the 210 in the third row, 186 touch two and 24 touch three, and 434 lie inside one recording. At the neighbours that lie in two recordings (197 and 128), the next recording starts 42.0 and 43.2 minutes after the one before at the median (quartiles 29 and 102, and 29 and 117). These medians are for the neighbours, not for the triples.
 
 ## What this does and does not change
 
-- **For T-1852:** about one in five neighbours of its main test, and one in three of its triples, join calls from two recordings. Three of those steps go back in time. We did not score T-1852 again, so we cannot say whether its A-B-A return or its order measure would change if sequences were cut at each recording. That is a test of its own.
+- **For T-1852:** about one in five neighbours of its main test join calls from two recordings, and one in three of its triples touch at least two recordings. At three of those 128 neighbours the second recording starts earlier than the first. This is by the start times in the recording names: the calls themselves have no timestamps. We did not score T-1852 again, so we cannot say whether its A-B-A return or its order measure would change if sequences were cut at each recording. That is a test of its own.
 - **The main question stays open.** Inside one recording the order is unverified. In 2014 to 2016 the same sheet lists the calls of one whale and then those of the next (#4681). Nothing here rules that out for 2018 to 2020.
 - **A day in this table is not always one sequence.** The 71 groups fall on 66 dates, because rows without a place form groups of their own (409 rows of 2018) and two recordings are listed under two places. T-1852 reports three such dates in its audit D2.
 

@@ -77,7 +77,7 @@ def main():
             if len(out) >= 8:
                 seqs.append((k, out))
         syms = sum(len(s) for _, s in seqs)
-        pairs = cross = back = triples = tcross = 0; gaps = []
+        pairs = cross = back = triples = tcross = tthree = 0; gaps = []
         for k, s in seqs:
             for a, b in zip(s, s[1:]):
                 pairs += 1
@@ -91,6 +91,8 @@ def main():
                 triples += 1
                 if not (a[1] == b[1] == c[1]):
                     tcross += 1
+                    if len({a[1], b[1], c[1]}) == 3:
+                        tthree += 1
         gaps.sort()
         import statistics
         q = statistics.quantiles(gaps, n=4, method="inclusive")
@@ -98,6 +100,7 @@ def main():
         print(f"  neighbours in two recordings: {cross} ({100 * cross / pairs:.1f}%); of them the second recording starts earlier: {back}")
         print(f"  minutes from one start to the next at these neighbours: median {q[1]:.1f}, quartiles {q[0]:.1f} to {q[2]:.1f}")
         print(f"  triples that touch two recordings or more: {tcross} ({100 * tcross / triples:.1f}%)")
+        print(f"  of them in exactly two recordings: {tcross - tthree}; in three: {tthree}; triples inside one recording: {triples - tcross}")
 
 
 main()
