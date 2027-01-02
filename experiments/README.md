@@ -1,6 +1,6 @@
 # Reproduce the findings
 
-[T-5499 / T-2695 · Can the earlier quiet-listener opportunity stay enrolled?](prospective-quiet/README.md) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Exact synthetic histories, encounter-level decisions and an independent arithmetic check.
+[T-5499 / T-2695 · Can the earlier quiet-listener opportunity stay enrolled?](prospective-quiet/README.md) · [#5624](https://github.com/DenisSergeevitch/whales2human/pull/5624) · Exact synthetic histories, encounter-level decisions and an independent arithmetic check.
 
 [T-4060 · Clock of station 16](quake-clock/README.md) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) · [Plan](quake-clock/plan.md) · Run `python3 -I experiments/quake-clock/clock.py LEVELS score` with numpy and twelve files of sound levels. Expect `-> UTC` six times.
 
