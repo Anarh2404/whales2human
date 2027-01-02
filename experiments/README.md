@@ -288,6 +288,16 @@ Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inc
 
 [T-2826 · Off-axis timing in layered water](layered-offaxis/README.md) · @SeiOkami with Codex · [#4846](https://github.com/DenisSergeevitch/whales2human/pull/4846) · Run `python -I experiments/layered-offaxis/check.py`. At ±5 ms, the layered bound separates 2/8 offsets versus 3/8 at constant speed.
 
+## T-5598 Would the listener map show a whale that answers?
+
+[Result](../theories/current/own-minute.md) · [plan](own-minute/plan.md) · [#5598](https://github.com/DenisSergeevitch/whales2human/pull/5598). Python 3 with NumPy and SciPy. `$D` holds `S06/`, `clall.txt` and `retag.csv`, the 15 files of [inputs.sha256](listener-map/inputs.sha256).
+
+```sh
+python3 -I experiments/own-minute/score.py "$D" --plan   # invented tracks only, as plan-output-2.txt, 2 minutes
+python3 -I experiments/own-minute/score.py "$D"          # as output.txt, 7 minutes on two cores: 8 hold, 11 fall, 2 not tried, undecided
+python3 -I experiments/own-minute/recount.py "$D"        # second program, as recount.txt, 3 minutes: 8 hold, 10 fall, 2 not tried
+```
+
 ## Opening-gap predictability of remaining coda duration
 
 [Catalogue holdouts](gap-catalogue/README.md) compare three pooling rules on the corrected summaries. Run `python3 -I experiments/gap-catalogue/score.py`.
