@@ -23,7 +23,7 @@ leaves 1,183. We preserved the plan, recorded the failed check and ran
 every specified panel with the actual station masks. No rows were
 trimmed to reach 908. The separate component rule picks B, the later
 pace, with 65.6% of the point gap. We retain the failed support check
-rather than treating this as a fully passing preregistered verdict.
+rather than treating this as a fully passing frozen-plan verdict.
 
 ## How much of the gap survives matching?
 
@@ -54,7 +54,7 @@ C spans 280 dates, 51 weeks and 1,628 distinct later files. D spans
 | Full gap | 4.265 [2.674, 5.611] | 4.265 [2.674, 5.611] |
 | Selection total | 0.624 [-0.755, 1.953] | 0.683 [-2.435, 3.705] |
 | Of which E | 0.118 [-0.789, 1.008] | 0.131 [-0.979, 1.186] |
-| Of which M | 0.505 [-0.261, 1.255] | 0.518 [-0.523, 1.577] |
+| Of which M | 0.505 [-0.261, 1.255] | 0.518 [-0.523, 1.578] |
 | Of which W | included in C | 0.034 [-1.473, 1.468] |
 | Gap on shared set | 3.641 [1.687, 5.413] | 3.582 [0.715, 6.414] |
 | A, current pace | 0.935 [-0.213, 2.089] | 1.003 [-0.674, 2.704] |
