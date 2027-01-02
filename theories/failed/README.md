@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-2748 · Overlap after a slow series](slow-divergence.md) · [#5721](https://github.com/DenisSergeevitch/whales2human/pull/5721) · Among 766 pairs only 133 could change overlap by rotating one train. The fixed increase worsened the forecast.
+
 [T-5480 · Timing of a rise forecast](rise-placement.md) · [#5647](https://github.com/DenisSergeevitch/whales2human/pull/5647) · Removing two overlapping stretches on 31 March reversed the advantage over rotating coda marks locally.
 
 [T-5660 · Four receivers and a delayed emitter](path-pairs.md) · [#5660](https://github.com/DenisSergeevitch/whales2human/pull/5660) · 0 of 24 one-degree cases exceeded one sample. All 96 pairs passed the same timing gate.
