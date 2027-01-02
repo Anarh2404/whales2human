@@ -75,3 +75,12 @@ So the test answers for a difference as large as in summer. It **cannot settle 3
 - **Every way in which other whales could come by day.** Spacing is read from one hydrophone and only for some trains. Sex, group and what they eat are not seen.
 - **Noise, company and air guns** by day against evening. They are not corrected for.
 - Nothing about a listener. No check of the progress bar moves.
+
+## Note added 2 January 2027, after the score
+
+Nothing above was changed.
+
+- The spread of the pace less its usual value is 0.20, not 0.21 as written under "Seen before this plan".
+- The power runs use 500 draws for each interval, not 4,000, and are too good: see [the result](README.md#checks).
+- SIZE: recordings at other hours also enter the fit, and the square is that of the recording's mean log spacing. Neither moves the estimate by 0.1 point.
+- All weeks with a recording are drawn, also those without one by day or in the evening.
