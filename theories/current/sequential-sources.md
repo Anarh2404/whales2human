@@ -15,13 +15,15 @@ One tag per date gave 162 segments, 2,945 marks and 1,153 wearer anchors. First 
 | Date | Changes | Repeats | Prompt / later / unknown, repeats |
 | --- | ---: | ---: | --- |
 | 2014-04-16 | 0 | 1 | 0 / 1 / 0 |
-| 2015-03-02 | 1 | 5 | 1 / 2 / 2 |
+| 2015-03-02 | 1 | 5 | 1 / 3 / 1 |
 | 2015-03-19 | 0 | 2 | 1 / 0 / 1 |
 | 2015-03-26 | 0 | 1 | 0 / 1 / 0 |
 | 2015-03-31 | 0 | 1 | 0 / 1 / 0 |
 | 2015-04-07 | 0 | 2 | 0 / 0 / 2 |
 | Other eight dates | 0 | 0 | 0 / 0 / 0 |
 | Total | 1 | 12 | 2 / 6 / 4 |
+
+**[Correction, 2 January 2027](https://github.com/DenisSergeevitch/whales2human/pull/1713#pullrequestreview-6580080849).** The March 2 repeat row previously read 1 / 2 / 2. Row 503 was prompt, rows 336, 519 and 941 were later, and only row 909 had unknown follow-up. The totals and all three match counts are unchanged.
 
 On March 2 the only change ends at S19A CSV row 551, counting the header as row 1. The only eligible repeat in the same segment ends at row 519. It differs in the final label and is more than 60 s away. There were no eligible edges even before the pace tolerances could be applied. The return-rate denominator excludes four unknown repeats and the unknown change. The test yields no matched misses, uncertainty interval or dominant-date estimate.
 
