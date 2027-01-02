@@ -11,6 +11,7 @@ This is the ledger for the work published here. The original researchers collect
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
 | 2027-01-02 | @ignatnikitenko with OpenAI Codex · [#5643](https://github.com/DenisSergeevitch/whales2human/pull/5643) | T-5316 · [HI04 joins](theories/failed/hi04-boundary.md) | [S5643H](#s5643h-sanctsound-hi04) · Compared filename intervals with sample counts at 61 joins. |
+| 2027-01-02 | @ignatnikitenko with OpenAI Codex · [#5642](https://github.com/DenisSergeevitch/whales2human/pull/5642) | [T-5642 · HI05 control coverage](theories/current/hi04-noise.md) | [S5642H](#s5642h-hawaii-control) · Compared January starts with sampling metadata and checked every HI05 duration. |
 | 2027-01-02 | @lari4 with Grok and Claude Code · [#5636](https://github.com/DenisSergeevitch/whales2human/pull/5636) | [T-5636 · The follower's share without planting](experiments/follower-share/README.md) | No new source, no recording, no sound, no click list and no Parquet file. As [T-5622](experiments/near-follower/README.md): reads the committed forecast tables of [T-2331](discoveries/neighbour-forecast.md) by @abarsegov (`experiments/forecast/2017-2018.csv.gz`, `2018-2019.csv.gz`, `2019-2020.csv.gz`), derived from [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) (ADEON, University of New Hampshire and JASCO Applied Sciences, kept by NOAA NCEI) through the click lists and minute tables of [T-2986](tools/whale-minutes.md) by @lemonleks, with the programs `near.py` of T-5622 and `score.py` of [T-5544](theories/current/true-gap.md) by @rashevskiivv. The forecast rows of the test seasons are built by `near.py`, which takes means of the real speeds; the outcome fields are then dropped and only ranges, bearings, minutes and days are used. Every speed in the estimate is made up. Committed: plan, programs, tests and text outputs with counts of made-up studies; no row of the source. |
 | 2027-01-02 | @Djaler with OpenAI Codex · [#5638](https://github.com/DenisSergeevitch/whales2human/pull/5638) | [T-4566 · Short causal bearing windows at a trained false-alert budget](experiments/causal-turn-budget/README.md) | Entirely synthetic invented direction samples, noise, censoring and plants. No external material acquired. Read the MIT producer design of T-2986 @lemonleks, lander/far @abarsegov and studies #4922 @SeiOkami, #5557/#5607 @Djaler; public file hashes and inspected main commit in [plan](experiments/causal-turn-budget/plan.md). No waveform, animal record or output of those studies was fed into the new test. |
 | 2027-01-02 | @ignatnikitenko with OpenAI Codex · [#5630](https://github.com/DenisSergeevitch/whales2human/pull/5630) | [T-5630 · Florida Keys file boundaries](theories/failed/fk-file-phase.md) | [S5626F](#s5626f-sanctsound-florida-keys) · Rechecked both deployment records against the [parent hashes](experiments/fk01-turnover/check.py) and compared starts with [785 FLAC headers](experiments/fk-file-phase/headers.csv) from 19 December 2018 through 27 March 2019 UTC. Only locators, hashes and sample counts shared. |
@@ -17294,3 +17295,23 @@ NOAA Office of National Marine Sanctuaries and US Navy (2020), [SanctSound Raw P
 NOAA Office of National Marine Sanctuaries and US Navy (2020), [SanctSound Raw Passive Acoustic Data](https://doi.org/10.25921/saca-sp25), NOAA NCEI. HIHWNMS, NOAA/ONMS and US Navy LMR, chief scientist Marc Lammers. [Deployment 01](https://storage.googleapis.com/noaa-passive-bioacoustic/sanctsound/audio/hi04/sanctsound_hi04_01/metadata/SanctSound_HI04_01.json), accessed 2 January 2027. Same programme as [S5316H](#s5316h-sanctsound-hawaii), different recorder.
 
 [T-5316](theories/failed/hi04-boundary.md) previewed the first 25 November 2018 header and January 14 names. Used 7–21 January 2019 starts and first 42 bytes plus next start on January 22. [SHA-256 checks](experiments/hi04-boundary/check.py) cover JSON and the successor key with generation followed by each chronological key with generation, newline and header. Public archive, separate reuse terms unclear. Only derived timing summaries shared.
+
+## S5642H Hawaii control
+
+NOAA Office of National Marine Sanctuaries and US Navy (2020),
+[SanctSound Raw Passive Acoustic Data](https://doi.org/10.25921/saca-sp25),
+NOAA NCEI. HIHWNMS, NOAA/ONMS and US Navy LMR. Deployment 01 chief
+scientists [HI04](https://storage.googleapis.com/noaa-passive-bioacoustic/sanctsound/audio/hi04/sanctsound_hi04_01/metadata/SanctSound_HI04_01.json)
+Marc Lammers and [HI05](https://storage.googleapis.com/noaa-passive-bioacoustic/sanctsound/audio/hi05/sanctsound_hi05_01/metadata/SanctSound_HI05_01.json)
+Eden Zang. Same program as [S5316H](#s5316h-sanctsound-hawaii).
+Public access, separate reuse terms unclear. No audio redistributed.
+
+[T-5642](theories/current/hi04-noise.md), accessed 2 January 2027.
+[JSON pins and method](experiments/hi04-noise/check.py). Previewed
+HI06 deployment 01 metadata and one November HI04 header for selection.
+SHA-256 of timestamp-ordered FLAC basenames, space, generation and LF per row:
+
+- HI04 (289) `7bf4aa8d895ec49ab8b08697fd4ad946042ff6dd670949eec5abe53aa4d7b3fd`
+- HI05 (1708) `e8fa7996c912d7365e3e696df763a8756a725edc288f1cd5eeb388bea8788ddd`
+- HI05 first 42 bytes concatenated in that order `82c5e6ee7a5944723358587842dd3c3f50a5534ba1e2e88db2935d7715e5f2b8`
+

@@ -1,5 +1,7 @@
 # Current theories
 
+[T-5642 · HI05 control coverage](hi04-noise.md) · [#5642](https://github.com/DenisSergeevitch/whales2human/pull/5642) · Six of 21 dates qualify. No full comparison week.
+
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
 [Does a change of type follow the other voice or the caller's own run?](coherent-dialogues.md) · [#5615](https://github.com/DenisSergeevitch/whales2human/pull/5615) follows [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543). At fixed cues and histories only eight answer slots can move the score. Test switches on new encounters.
