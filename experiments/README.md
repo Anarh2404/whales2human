@@ -2235,6 +2235,8 @@ python3 -ISB experiments/two-parallaxes/run.py
 [T01 · Search restart and vertical movement](recheck-paired-search-restart/README.md) · [#5368](https://github.com/DenisSergeevitch/whales2human/pull/5368) · 11 close-pair windows, no opposing forecasts. The scorer and independent check use pinned S2648R extracts and S160W pressure.
 
 [T01 — Norway #5368 clock-shift vs training-instability decomposition](norway-clock-decomp/results.md) — [#5652](https://github.com/DenisSergeevitch/whales2human/pull/5652) — [Frozen plan](norway-clock-decomp/plan.md), [summary](norway-clock-decomp/summary.txt), [offline replay](norway-clock-decomp/results.md#offline-single-threaded-replay). Pure Python stdlib with external S160W `Supplementary_data.Rdata` via `WHALES_DATA_DIR`. Expect `NO_WRITE_CHECK PASS: 0 differences from summary.txt` and `RECOUNT PASS: verified 212/212 data lines (100.0%, 0 skipped, 0 mismatches)`. Target 241 clock shift accounts for 95.4921% of 81-grid variance; substantive listener status remains unresolved.
+
+[T01 · Restart specificity](../theories/failed/restart-specificity.md) · [#5725](https://github.com/DenisSergeevitch/whales2human/pull/5725) · [Plan](restart-specificity/PLAN.md) · From [restart-specificity](restart-specificity/) run sh replay.sh with the S160W file path. Independent enumeration gives 1/12.
 [T-1254 · Relative range on ADEON](recheck-adeon-differential-range-persistence/README.md) · [Frozen plan](recheck-adeon-differential-range-persistence/plan.md). Replay score.py and check.py with the three pinned CSVs and a private cases file as described in the result. Seven groups fall below the required eight; projection correction reverses 3/229 resolved comparisons beyond rounding.
 [T-3999 · Coda dispersion across dates](../theories/current/idcall-caller-dispersion.md) · [Frozen plan](recheck-idcall-caller-dispersion/plan.md) · [Replay](recheck-idcall-caller-dispersion/README.md#replay-and-limits). The six-call rule covers 2/16 pairs; use the pinned inputs to replay the descriptive contrast and independent check.
 
@@ -58214,6 +58216,19 @@ The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11
 
 Each takes under a minute. Expect 46 hunts, +0.33, p .1944 and `not supported`. The recount gives +0.3305.
 
+## Counting each minute of swimming once
+
+[T-2061 · Counting each swim once](../theories/failed/buzz-once.md) · [Plan and dated additions](buzz-once/plan.md) · [Scores and misses](buzz-once/output.txt) · [Independent count](buzz-once/recount.txt)
+
+Use the unchanged `clall.txt` from Related Files in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), revision f35af43. Keep it outside the checkout in `$D`. Both programs verify SHA-256. Run from the repository root with Python 3.11.16 and NumPy 2.4.6. No manual scoring.
+
+```sh
+python3 -I experiments/buzz-once/score.py "$D/clall.txt"
+python3 -I experiments/buzz-once/recount.py "$D/clall.txt"
+```
+
+The [scorer](buzz-once/score.py) reuses the [within-hunt study](buzz-hunt-control/README.md) and runs the [past-only forecasts](buzz-once/forecast.py). Expect 72 of 93 Dominica minutes, +2.65441 to +9.13639 m. Deleting hunt 9 allows +1.14355 m. The [recount](buzz-once/recount.py) reconstructs those bounds directly. The immediate forecast scores 265 minutes across seven recipients, with no overlap within a recipient. Five beat both comparisons.
+
 ## Comparing buzzes within hunts
 
 [Braking during an approach, T-2061](partner-buzz-approach-braking/README.md) · [Plan](partner-buzz-approach-braking/plan.md) · [Independent check](partner-buzz-approach-braking/check.py). Two Norwegian minute archives and a pinned chart key yield 386 forecasts on three reused dates. Only S148M contributes scored cases. Cue and baseline both give 22.018 m MAE.
@@ -75568,4 +75583,16 @@ python3 -I experiments/openwhale-coda-audit/recount.py
 ```
 
 Expect `NO_WRITE_CHECK PASS: 0 differences from summary.txt` and `RECOUNT PASS: verified 186/186 data lines (100.0%, 0 skipped, 0 mismatches)`, with verdicts `HYGIENE_VERDICT=MATERIAL_CONCENTRATION_AND_ARTIFACTS`, `T5076_VERDICT=FILTER_CONFOUNDED`, `W01_VERDICT=UNDERPOWERED`, and `OVERALL_VERDICT=FILTER_CONFOUNDED`.
+
+### T-4106 · Within-date coda click count vs. primary spectral peak frequency (mean_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-vs-click-count.md) · [plan](s03-pk1-vs-click-count/plan.md) · [scorer](s03-pk1-vs-click-count/score.py) · [stdlib verifier](s03-pk1-vs-click-count/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-vs-click-count/score.py --self-test
+python3 -I experiments/s03-pk1-vs-click-count/score.py --data-dir "$D" --json-out "$D/t4106.json"
+python3 -I experiments/s03-pk1-vs-click-count/check.py --data-dir "$D" --score-json "$D/t4106.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0058`, `p = 0.9210`), and `CHECK_PASS max_diff=1.388e-17`.
 
