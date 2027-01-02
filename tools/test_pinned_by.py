@@ -1,0 +1,114 @@
+"""python3 -I tools/test_pinned_by.py    needs git. A throwaway repository stands in for this one."""
+import hashlib
+import runpy
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+TOOL = runpy.run_path(str(Path(__file__).resolve().with_name("pinned_by.py")))
+OLD, NEW = b"id\n1\n", b"id\n1\n2\n"
+PIN = hashlib.sha256(OLD).hexdigest()
+BLOB = hashlib.sha1(b"blob %d\0" % len(OLD) + OLD).hexdigest()
+STOPS, ADD, SAFE, BY_BLOB = ("stops", "as_published, needs a row in PUBLISHED", "safe (as_published)",
+                             "git blob id (safe if it reads the file from history)")
+
+
+def git(folder, *args):
+    command = ["git", "-C", str(folder), "-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false",
+               "-c", "core.autocrlf=false", *args]
+    return subprocess.run(command, check=True, capture_output=True, text=True).stdout.strip()
+
+
+class PinnedBy(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.repo = Path(folder.name)
+        git(self.repo, "init", "-q")
+        self.write("tools/shared.csv", OLD)
+        self.write("experiments/a/run.py", f"PIN = '{PIN}'\n")
+        self.write("experiments/b/inputs.sha256", f"{PIN}  ../../tools/shared.csv\n")
+        self.write("experiments/b/check.py", "open('inputs.sha256')\n")
+        self.write("experiments/c/run.py", f"BLOB = '{BLOB}'\n")
+        self.write("experiments/d/page.md", PIN)
+        self.write("experiments/d/result.json", PIN)
+        self.write("experiments/d/long.py", f"X = '{PIN}0'\n")        # a longer string is another one
+        self.write("experiments/own/shared.csv", OLD)
+        self.write("experiments/own/run.py", f"PIN = '{PIN}'\n")
+        self.base = self.commit()
+        git(self.repo, "branch", "start")
+
+    def write(self, name, text):
+        path = self.repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(text if isinstance(text, bytes) else text.encode())
+
+    def commit(self):
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-qm", "x")
+        return git(self.repo, "rev-parse", "HEAD")
+
+    def pinners(self, *args):
+        return TOOL["pinners"](str(self.repo), *args)
+
+    def shared(self, *args):
+        return next(r for r in self.pinners(*args) if r[0] == "tools/shared.csv")
+
+    def test_a_changed_file_lists_programs_and_lists_elsewhere(self):
+        self.write("tools/shared.csv", NEW)                                # not committed
+        ((path, differs, sha, groups, own, other),) = self.pinners("start")
+        self.assertEqual((path, differs, sha, own, other), ("tools/shared.csv", True, PIN, 0, 1))
+        self.assertEqual(groups[STOPS], ["experiments/a/run.py", "experiments/b/inputs.sha256, named in check.py",
+                                         "experiments/own/run.py"])
+        self.assertEqual(groups[BY_BLOB], ["experiments/c/run.py"])
+
+    def test_a_study_folder_keeps_its_own_pins_to_itself(self):
+        self.write("experiments/own/shared.csv", NEW)
+        self.commit()
+        ((_, _, _, groups, own, _),) = self.pinners("start")
+        self.assertEqual(own, 1)
+        self.assertNotIn("experiments/own/run.py", groups[STOPS])
+
+    def test_a_page_is_a_list_only_with_checksum_rows_that_a_program_reads(self):
+        self.write("experiments/e/plan.md", f"# Plan\n\n{PIN}  tools/shared.csv\n")
+        self.write("experiments/e/run.py", "open('plan.md')\n")
+        self.commit()
+        self.write("tools/shared.csv", NEW)
+        self.assertIn("experiments/e/plan.md, named in run.py", self.shared("start")[3][STOPS])
+
+    def test_as_published_is_safe_only_with_its_row(self):
+        self.write("experiments/a/run.py", f"from as_published import as_published\nPIN = '{PIN}'\n")
+        self.write("tools/shared.csv", NEW)
+        self.write("tools/as_published.py", "PUBLISHED = {}\n")
+        self.assertEqual(self.shared("start")[3][ADD], ["experiments/a/run.py"])
+        self.write("tools/as_published.py", f'PUBLISHED = {{\n    "{PIN}": ("tools/shared.csv", "{BLOB}"),\n}}\n')
+        self.assertEqual(self.shared("start")[3][SAFE], ["experiments/a/run.py"])
+
+    def test_another_commit_without_checking_it_out(self):
+        git(self.repo, "checkout", "-qb", "other")
+        (self.repo / "tools/shared.csv").unlink()
+        self.write("experiments/a/run.py", "PIN = 'repaired'\n")
+        head = self.commit()
+        git(self.repo, "checkout", "-q", "start")
+        _, differs, _, groups, _, _ = self.shared("start", head)
+        self.assertTrue(differs)
+        self.assertEqual(groups[STOPS], ["experiments/b/inputs.sha256, named in check.py", "experiments/own/run.py"])
+
+    def test_paths_alone_and_many_digests(self):
+        ((_, differs, _, groups, _, _),) = self.pinners(None, None, ["tools/shared.csv"])
+        self.assertFalse(differs)
+        self.assertEqual(len(groups[STOPS]), 3)
+        TOOL["holders"].__globals__["MANY"] = 0                            # one pass for all digests
+        self.addCleanup(TOOL["holders"].__globals__.__setitem__, "MANY", 40)
+        self.assertEqual(self.pinners(None, None, ["tools/shared.csv"])[0][3], groups)
+
+    def test_a_new_file_and_an_unchanged_branch_say_nothing(self):
+        self.assertEqual(self.pinners("start"), [])
+        self.write("tools/new.csv", NEW)
+        self.commit()
+        self.assertEqual(self.pinners("start"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
