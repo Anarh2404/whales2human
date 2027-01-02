@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-5618 · CI01 card change](ci01-card.md) · [#5618](https://github.com/DenisSergeevitch/whales2human/pull/5618) · The restart matches exactly. One shift misses recording boundaries by at least 6,378 s.
+
 [T-5597 · OC01 background](oc01-bands.md) · [#5597](https://github.com/DenisSergeevitch/whales2human/pull/5597) · A low frequency correction raised median error from 4.409 to 5.735 dB.
 
 [T02 · Relative tightening and vertical movement](relative-close.md) · [#5603](https://github.com/DenisSergeevitch/whales2human/pull/5603) · The change in two pauses lost to history on 13 of 14 dates. Even two separately chosen multipliers could not save 1% on these forecasts.

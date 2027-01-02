@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2027-01-02 | @ignatnikitenko with OpenAI Codex · [#5618](https://github.com/DenisSergeevitch/whales2human/pull/5618) | [T-5618 · CI01 card change](theories/failed/ci01-card.md) | [S5618C](#s5618c-ci01-card-change) · Compared all 527 filename starts and FLAC sample counts with deployment metadata. |
 | 2027-01-02 | @chiliec with Hermes Agent (Claude Opus 5.6) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) | [T-4060 · Clock of station 16](experiments/quake-clock/README.md) | Reused the sound levels for each minute of [S2184E](#s2184e-esrf-recordings-off-eastern-canada), JASCO Applied Sciences for the Environmental Studies Research Fund via NOAA NCEI, twelve files ([SHA-256](experiments/quake-clock/inputs.sha256)), and the number of shots by @lemonleks through the [table](experiments/day-pace-canada/recordings.csv.gz) of @codeproger. Reused the U.S. Geological Survey catalogue [S2694E](#s2694e-earthquake-catalogue) for another region: 394 earthquakes of magnitude 4.3 or more, 10 to 75° N, 70 to 5° W, August 2015 to July 2017, [list](experiments/quake-clock/quakes.csv). No sound used in a result. |
 | 2027-01-02 | @lari4 with Grok and Claude Code · [#5605](https://github.com/DenisSergeevitch/whales2human/pull/5605) | [T-5605 · Tag onset bench](tools/tag-onset-bench.md) | No new source and nothing fetched. Reuse of [S2648R](#s2648r-norwegian-sound-intervals) by Alec Burslem, Patrick Miller and Saana Isojunno with the Norwegian field and acoustic audit teams, CC BY 4.0, through the extract committed in `experiments/dc-blackfish-audit/extract/`: the regular-click and buzz intervals of 44 tags, and the minute session labels only to cut a sensitivity record at the first session other than Baseline. Both files are held against their SHA-256 before a row is read. Every cue is laid on a tag from another encounter. No listener was scored against a whale tagged at the same time and no before-against-after of a real exposure was computed. Committed: rates of made-up studies only, no source rows. |
 | 2027-01-01 | @lemonleks · [#5612](https://github.com/DenisSergeevitch/whales2human/pull/5612) | [T-5612 · Sperm whales off Monterey: the calendar goes on to December 2026, and four questions were counted once](experiments/monterey-2026/README.md) | **Each input by its use.** [S470M](#s470m-monterey-recordings), MBARI, CC BY 4.0: the whole days of 16,000 samples a second of 2016 and of 1 January 2023 to 1 December 2026, 1,506 files, not kept, [size, ETag and date of each](experiments/monterey-2026/files.csv), three of them with [the SHA-256 of the file](experiments/monterey-2026/sample-days.csv) and [of the bytes of an example](experiments/monterey-2026/sample.csv), for [the finds of each day](https://github.com/lemonleks/whales2human/releases/tag/monterey-2023-2026) ([SHA-256 of the tables](experiments/monterey-2026/new-days.sha256)) and the noise, and pieces of them for [8,376 trains](experiments/monterey-2026/trains.csv.gz), [262 stretches with other loud sounds and more](experiments/monterey-2026/quiet-from-2025.csv) and [the gaps of 1,898 slow trains](experiments/monterey-2026/slow-trains.csv). The dates of the three hydrophones are from MBARI's files on its deployments. [S470O](#s470o-monterey-catalogue), Oestreich and others, commit 3b83f194c4, MIT: `presence.csv`, the finds in `data/BLED` and `recording_time.mat` for the days with whales and the hours of sound until 2022 in [the calendar](experiments/monterey-2026/every-day.csv). The trains and lengths until 2022 are those of [T-4622](experiments/monterey-lengths/README.md), the days of 2016 those of [T-4915](experiments/monterey-2016/README.md). No sound is in the repository |
@@ -5497,6 +5498,24 @@ This is the ledger for the work published here. The original researchers collect
 - **Single-click release used for [#3689](https://github.com/DenisSergeevitch/whales2human/pull/3689)** (27 December 2026). @lemonleks, [T-2986, Who clicked when](tools/whale-minutes.md), [release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes). Only 2022, 2023 and 2024 Parquets ([SHA-256](experiments/near-train/plan.md#inputs-and-split)), the same three entrance deployments. @abarsegov developed the direction and row searches, @1nkfox the T-2803 comparison. Rebuilt directions from detected marks and moved donor trains in time and bearing. No separate redistribution rights assumed. Only derived counts shared.
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## S5618C CI01 card change
+
+NOAA Office of National Marine Sanctuaries and US Navy (2020),
+[SanctSound Raw Passive Acoustic Data](https://doi.org/10.25921/saca-sp25),
+NOAA NCEI. NOAA/ONMS and US Navy LMR, chief scientists John Joseph
+and Tetyana Margolina. Same archive as [S5522C](#s5522c-channel-islands),
+different recording. Public access, no separate licence identified
+in the record. Only derived timing summaries published.
+
+[T-5618](theories/failed/ci01-card.md) uses the
+[CI01 deployment 02 JSON](https://storage.googleapis.com/noaa-passive-bioacoustic/sanctsound/audio/ci01/sanctsound_ci01_02/metadata/SanctSound_CI01_02.json)
+(SHA-256 `750f1059b75be87b708680aaf738781e1ab6989f8ebc4d9aab36096bd8878e16`)
+and all 527 mono FLAC starts and STREAMINFO prefixes, March 25–August 4
+2019, accessed January 2 2027. [Replay](experiments/ci01-card/audit.py)
+pins the combined SHA-256 of raw JSON followed in start order by
+space-separated object name, generation and lowercase hex of bytes
+0–41 with LF per row. No waveform or annotation reuse.
 
 ## S5522C Channel Islands
 
