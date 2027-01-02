@@ -26551,6 +26551,8 @@ Expect 22,370 FLAC and 639 WAV files, two files with the value 192 throughout, a
 
 [T-5189 · Bouts or recordings?](slow-count/README.md) · [Plan](slow-count/plan.md). Run `python3 -I experiments/slow-count/audit.py` and `python3 -I experiments/slow-count/check_independent.py`. Expect 97/737 bouts in 42/615 occupied recordings. Standard library only.
 
+[T-2619 · Slow-click endings](slow-end-pairs/README.md) · [#5679](https://github.com/DenisSergeevitch/whales2human/pull/5679). The actual duration was closer in 13 of 19 weeks. Assigning the longer duration first also scored 13.
+
 [T-3831 · Moving the listener grid](listener-grid/README.md#replay) · [Plan](listener-grid/plan.md). Rerun the one-minute test on both peak tables, then check six selected recordings from sound. Expect −1.25 to −1.07 points across grid origins and a local sign change with a shift of 0.040291°.
 
 [Page](../discoveries/slow-click-listeners.md), [plan](slow-listeners/plan.md). **Without the audio**, five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
