@@ -1,6 +1,6 @@
 # Two of three partner nulls rest on rules that often miss plausible links; their intervals still exclude some
 
-T-4571 follow-up · @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 2 January 2027 · [Plan](plan.md), committed before any planted score. Exploratory: the real results were seen long ago. Nothing new about whales.
+T-4571 follow-up · @lebedevilya with an AI agent · [#5700](https://github.com/DenisSergeevitch/whales2human/pull/5700) · 2 January 2027 · [Plan](plan.md), committed before any planted score. Exploratory: the real results were seen long ago. Nothing new about whales.
 
 Three of our studies on [S19A](../../SOURCES.md#s19a-retagged-deployment) found no link between another role's coda and what the focal role does next. We planted links of known size into 200 made-up worlds per size and counted how often each study's own rule says "found".
 
