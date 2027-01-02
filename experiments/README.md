@@ -69723,15 +69723,15 @@ Expect 35 tests to pass, no output from any `diff`, `pipeline pass=no`, and `rul
 
 ## Is the bout set of T-2038 an accident of where the bearing grid starts?
 
-[T-5616](slow-bout-grid/README.md) · [Plan](slow-bout-grid/plan.md), public in `1aa9074566` before any start but the published one was computed · [Output](slow-bout-grid/output.txt) · [The 64 rows](slow-bout-grid/starts.csv) · [Two more readings](slow-bout-grid/readings.txt), counted afterwards · Program [grid.py](slow-bout-grid/grid.py), [readings.py](slow-bout-grid/readings.py) and [tests](slow-bout-grid/test_grid.py). Exploratory check of method on the seasons of T-2038: the verdicts hold at all 16 starts, and the p of H2 does not. `DATA` is the folder of the three Parquet files of the single-click release of T-2986; the interpreter needs numpy, scipy, pyarrow and numba.
+[T-5616](slow-bout-grid/README.md) · [Plan](slow-bout-grid/plan.md), public in `1aa9074566` before any start but the published one was computed · [Output](slow-bout-grid/output.txt) · [The 64 rows](slow-bout-grid/starts.csv) · [Two more readings](slow-bout-grid/readings.txt), counted afterwards · Program [grid.py](slow-bout-grid/grid.py), [readings.py](slow-bout-grid/readings.py) and [tests](slow-bout-grid/test_grid.py). Exploratory check of method on the seasons of T-2038: on 2022 with 2024 the verdicts hold at all 16 starts on the full bout set, and the p of H2 does not. `DATA` is the folder of the three Parquet files of the single-click release of T-2986; the interpreter needs numpy, scipy, pyarrow and numba.
 
 ~~~sh
-python3 -I -B experiments/slow-bout-grid/test_grid.py                                                                           # 10 tests, made-up numbers
+python3 -I -B experiments/slow-bout-grid/test_grid.py                                                                           # 11 tests, made-up numbers
 python3 -I -B experiments/slow-bout-grid/grid.py DATA OUT/output.txt OUT/starts.csv                                             # reading1 holds, reading2 mixed, reading3 wider than 0.02
 for r in "admit full" "admit rounded" "reject full" "reject rounded"; do python3 -I -B experiments/slow-bout-grid/readings.py DATA $r; done | diff experiments/slow-bout-grid/readings.txt -
 ~~~
 
-Both files in `OUT` are the same to the byte as the committed ones, and the last command prints nothing. Expect six `check1` lines and fifteen `check2` lines ending in `PASS`, and one line `unmatched corrected 2022 AMAR511.20220812T130110Z 147.42`. About six minutes for the first run and six for each of the four readings. No manual step.
+Both files in `OUT` are the same to the byte as the committed ones, and the last command prints nothing. Expect six `check1` lines and ten `check2` lines ending in `PASS`, four `check2` lines ending in `cases_same true`, and one line `unmatched corrected 2022 AMAR511.20220812T130110Z 147.42`. About six minutes for the first run and six for each of the four readings. No manual step.
 
 ## T-3473 · Own-click masking as a natural experiment
 
