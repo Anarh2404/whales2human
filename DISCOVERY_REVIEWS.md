@@ -2201,6 +2201,8 @@ Reviewed 2026-12-26 in [#3249](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805). No discovery changed and the progress bar is unchanged. [Order of calls beyond repeats](theories/current/call-entropy.md): exploratory, on spent tables. Entropy of order is no meaning.*
 
+2027-01-02 · @spacecatburrito with Claude Code · [#5628](https://github.com/DenisSergeevitch/whales2human/pull/5628) · No discovery changed and the progress bar is unchanged. [T-5628](experiments/t1852-by-recording/README.md) scores the Eastern Caribbean test of T-1852 again with each recording as its own sequence. The verdict by its plan is "cannot tell": the A-B-A excess is +0.028 on half the triples and misses the bar, and cuts at random places often do the same.
+
 *2026-12-22 · @Nafarion · [#1828](https://github.com/DenisSergeevitch/whales2human/pull/1828). No discovery changed. [Personal cycle](theories/failed/personal-cycle.md) found no consistent individual advantage. The review audit found no robust gain for updating the period.*
 
 *Reviewed 2026-12-23 in [#1911](https://github.com/DenisSergeevitch/whales2human/pull/1911), @SeiOkami. No discovery changed and the progress bar is unchanged. The original observed contrast is −21.604 ms. A second review found the original shift null had zero-imputed nonestimable dates; corrected median −19.413 ms, excess −2.191 ms, p .7155. Four invalid original REC excerpts removed 236 rows (12 rows carried invalid labels). The separate exploratory mirror/local-match correction remains negative (E −1.639/−1.967 ms); its whole-REC sensitivity disrupts turn-taking.*
