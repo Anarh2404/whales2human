@@ -18,6 +18,8 @@
 
 [T-4060 · Clock of station 16](quake-clock/README.md) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) · [Plan](quake-clock/plan.md) · Run `python3 -I experiments/quake-clock/clock.py LEVELS score` with numpy and twelve files of sound levels. Expect `-> UTC` six times.
 
+[T-5543 · Early rhythm at click four](fast-entries/README.md) · [#5694](https://github.com/DenisSergeevitch/whales2human/pull/5694) · Rebuild caller histories, [predict from four clicks](fast-entries/README.md#replay-the-four-click-test) and [test the order against a blind forecast](fast-entries/order.md#replay) without selecting on the ending.
+
 [T-5543 follow-up · One type per coda](coherent-dialogues/README.md) · [Plan](coherent-dialogues/plan.md) · [Exact and simulated counts](coherent-dialogues/result.txt). Expect 955 matches against 953.46 at fixed within-role transitions. [Direction check](coherent-dialogues/direction.md#replay): 97 ties and three own repeats in 100 comparisons. Same Dominica recordings.
 
 [T-4240 · Learned count weights](../theories/failed/count-blend.md#replay) · [#5574](https://github.com/DenisSergeevitch/whales2human/pull/5574) · [Plan](count-blend/plan.md) · [Output](count-blend/result.txt) · [Second calculation](count-blend/check.txt). Expect −0.00410 bits per return.

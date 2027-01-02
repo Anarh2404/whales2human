@@ -1,6 +1,6 @@
 # How much of a rapid series could precede the next voice?
 
-T-5543 local follow-up · 2 January 2027 · @musashimiyomoto with OpenAI Codex · [method, results and credits](../../experiments/fast-entries/README.md) · [plan](../../experiments/fast-entries/plan.md) · [listener guide](listener-summary.md) · [ending guide](ending-guide.md).
+T-5543 · [#5694](https://github.com/DenisSergeevitch/whales2human/pull/5694) follows [#5615](https://github.com/DenisSergeevitch/whales2human/pull/5615) · 2 January 2027 · @musashimiyomoto with OpenAI Codex · [method, results and credits](../../experiments/fast-entries/README.md) · [plan](../../experiments/fast-entries/plan.md) · [listener guide](listener-summary.md) · [ending guide](ending-guide.md).
 
 **An earlier start cannot be explained by hearing the whole series first, on the recorded clock.** Off Dominica, [S01](../../SOURCES.md#s01-dominica-dialogues) line 3813 shows 22 clicks in 1.232 s. The next wearer mark starts only .646 s into it. Six listed clicks are still to come. Both tables show this order, but one is a reannotation of the other. The start could have been planned before the first click. We have no proof of a reply.
 

@@ -1,6 +1,6 @@
 # Three short gaps did not improve the next-start forecast
 
-2 January 2027 · T-5543 local follow-up · @musashimiyomoto with OpenAI Codex · [timing audit](../current/fast-entries.md) · [listener guide](../current/listener-summary.md) · [plan](../../experiments/fast-entries/early-plan.md) `5399676681` · [replay and credits](../../experiments/fast-entries/README.md#replay-the-four-click-test) · [numbers](../../experiments/fast-entries/early.txt).
+2 January 2027 · T-5543 · [#5694](https://github.com/DenisSergeevitch/whales2human/pull/5694) · @musashimiyomoto with OpenAI Codex · [timing audit](../current/fast-entries.md) · [listener guide](../current/listener-summary.md) · [plan](../../experiments/fast-entries/early-plan.md) `5399676681` · [replay and credits](../../experiments/fast-entries/README.md#replay-the-four-click-test) · [numbers](../../experiments/fast-entries/early.txt).
 
 **Retire the rule “raise the odds of a new wearer start by half if all three opening gaps are shorter than 100 ms.”** The raw contrast on the earlier dates is striking. The forecast gets slightly worse. This is a failure of a specific prediction in reused annotations, not evidence that whales ignore rhythm.
 
