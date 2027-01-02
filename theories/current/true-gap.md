@@ -3,7 +3,7 @@
 
 **This is no sign that whales follow each other.** It says that this test could not have known.
 
-@rashevskiivv with Claude Code (Claude Opus 5.6) · [#5544](https://github.com/DenisSergeevitch/whales2human/pull/5544) · 1 January 2027 · [Plan](../../experiments/true-gap/plan.md), public before the score, scored once · [Replay](../../experiments/README.md#t-5544-a-whale-that-follows-the-true-gap). An audit on recordings used before. T-2331 is the work of @abarsegov.
+@rashevskiivv with Claude Code (Claude Opus 5.6) · [#5544](https://github.com/DenisSergeevitch/whales2human/pull/5544) · 1 January 2027 · [Plan](../../experiments/true-gap/plan.md), public before the score, scored once · [Replay](../../experiments/README.md#t-5544--a-whale-that-follows-the-true-gap). An audit on recordings used before. T-2331 is the work of @abarsegov.
 ## What was wrong
 To learn what a following whale would look like, T-2331 took real whales and moved each a fifth of the way towards the **measured** speed of its companion. But a measured speed is the true speed plus an error. A whale can only follow the true one. The made-up follower also followed the errors, and the forecast knows these errors. So the follower was too easy to find.
 

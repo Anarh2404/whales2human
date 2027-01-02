@@ -1,4 +1,4 @@
-# [NEW] · Does the call before tell when a rapid call ends, beyond counting?
+# T-1942 · Does the call before tell when a rapid call ends, beyond counting?
 
 @aklto with Claude Code (Claude Opus 5.5) · 22 December 2026 · exploratory reanalysis of reused recordings · [#1942](https://github.com/DenisSergeevitch/whales2human/pull/1942)
 
