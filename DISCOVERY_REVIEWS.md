@@ -10034,3 +10034,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @Djaler with OpenAI Dot · [#5639](https://github.com/DenisSergeevitch/whales2human/pull/5639) · No discovery changed, no progress check moved. [Two clocks](experiments/quiet-two-clocks/README.md) distinguishes observable before-outside incidence from a no-outside intervention in synthetic quiet-listener races. Both planted no-outside intervals still contain zero even with one extra first-event annotation. No field records scored.
 
+2027-01-02 · @691354-sudo with OpenAI Codex · [#5684](https://github.com/DenisSergeevitch/whales2human/pull/5684) · No discovery changed. [T-5497 · Relative clocks and ascent](experiments/w2h50-m26/clocks.md) shows a descriptive sign reversal on six reused encounters, with the T-5371 forecast still retired. No new listener or transfer evidence.
+
