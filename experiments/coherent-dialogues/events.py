@@ -177,10 +177,16 @@ def screens(calls, direct):
     return secondary, suspect | secondary
 
 
-def panels(dialogues, catalogue, retag):
+def inputs(dialogues, catalogue, retag):
     rows = dict(enumerate(table(dialogues, '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'), 2))
-    kinds = classify(table(catalogue, '53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45'), rows)
+    training = table(catalogue, '53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45')
     direct = link(rows, table(retag, '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'))
+    return rows, training, direct
+
+
+def panels(dialogues, catalogue, retag):
+    rows, training, direct = inputs(dialogues, catalogue, retag)
+    kinds = classify(training, rows)
     calls = list(timeline(rows, kinds, direct))
     secondary, bad = screens(calls, direct)
     initial = list(adjacent(calls))
