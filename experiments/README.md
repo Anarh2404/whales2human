@@ -75582,3 +75582,15 @@ python3 -I experiments/openwhale-coda-audit/recount.py
 
 Expect `NO_WRITE_CHECK PASS: 0 differences from summary.txt` and `RECOUNT PASS: verified 186/186 data lines (100.0%, 0 skipped, 0 mismatches)`, with verdicts `HYGIENE_VERDICT=MATERIAL_CONCENTRATION_AND_ARTIFACTS`, `T5076_VERDICT=FILTER_CONFOUNDED`, `W01_VERDICT=UNDERPOWERED`, and `OVERALL_VERDICT=FILTER_CONFOUNDED`.
 
+### T-4106 · Within-date coda click count vs. primary spectral peak frequency (mean_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-vs-click-count.md) · [plan](s03-pk1-vs-click-count/plan.md) · [scorer](s03-pk1-vs-click-count/score.py) · [stdlib verifier](s03-pk1-vs-click-count/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-vs-click-count/score.py --self-test
+python3 -I experiments/s03-pk1-vs-click-count/score.py --data-dir "$D" --json-out "$D/t4106.json"
+python3 -I experiments/s03-pk1-vs-click-count/check.py --data-dir "$D" --score-json "$D/t4106.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0058`, `p = 0.9210`), and `CHECK_PASS max_diff=1.388e-17`.
+
