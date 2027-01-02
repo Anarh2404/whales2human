@@ -313,7 +313,7 @@ def render_theory(d: dict[str, Any]) -> str:
         "",
         "## Dated note, 2 January 2027",
         "",
-        "[A follow-up on reused recordings](../../experiments/allometry-within-whales/README.md) ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM), exploratory) asked this inside single whales and rhythm families. By its rule fixed in advance the compression holds inside 7 named Dominica whales (slope −0.23, 95% −1.23 to 0.78) and inside regular codas of 9 clans (0.54, 0.19 to 0.89). It is not in every group: one whale and the Pacific REG and FP clans show none. The within-whale result can still come from each whale's mix of coda types.",
+        "[A follow-up on reused recordings](../../experiments/allometry-within-whales/README.md) ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM), exploratory) asked this inside single whales and rhythm families. By its planned rule the slope is below 1 inside 7 named Dominica whales (−0.23, 95% −1.23 to 0.78) and inside regular codas of 9 clans (0.54, 0.19 to 0.89). This is not shown to be compression: the negative sign inside whales comes largely from the slow 1+1+3 coda mixed with other types (without it 0.39, −0.20 to 0.97, post hoc). It is not shown in the Pacific FP clan, and the REG clan is near proportional.",
         "",
     ])
     return "\n".join(lines)

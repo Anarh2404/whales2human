@@ -222,7 +222,7 @@ def pooled_only(codas, by):
     return {"pooled": [a, lo, hi], "dates": len({k[1] for k in keys}), "codas": sum(len(cells[k]) for k in keys)}
 
 
-def power(name, cells, groups):
+def power(name, cells, groups, alphas=(1, 0.9, 0.8, 0.5, 0), tau_groups=(0, 0.2)):
     keys = [k for k in sorted(cells) if k[0] in groups]
     ss = df = 0
     for k in keys:
@@ -239,8 +239,8 @@ def power(name, cells, groups):
     w = np.array([moments(cells[k])[0] for k in keys])
     gi = np.array([groups.index(k[0]) for k in keys])
     out = []
-    for alpha in (1, 0.9, 0.8, 0.5, 0):
-        for tg in (0, 0.2):
+    for alpha in alphas:
+        for tg in tau_groups:
             for td in (0, 0.3):
                 rng = np.random.default_rng(SEED)
                 slope = alpha + tg * rng.standard_normal((len(groups), WORLDS))[gi] + td * rng.standard_normal((len(keys), WORLDS))

@@ -2,7 +2,7 @@
 """Second program, written from plan.md. It does not import score.py. It compares with results.json.
 
 python3 -I check.py --s01 DominicaCodas.csv --s02 pacific_coda_data.csv [--results results.json]
-The made-up worlds of power.csv are not redone here.
+Also compares post_hoc.json. The made-up worlds of the two power tables are not redone here.
 """
 import argparse, csv, hashlib, json, math, re, sys
 from pathlib import Path
@@ -234,6 +234,7 @@ def main():
     ap.add_argument("--s01", required=True)
     ap.add_argument("--s02", required=True)
     ap.add_argument("--results", default=HERE / "results.json")
+    ap.add_argument("--post-hoc", default=HERE / "post_hoc.json")
     args = ap.parse_args()
     assert sha(args.s01).startswith("53dd44fbfb0040da") and sha(args.s02).startswith("96bbf264286eadc9") and sha(PAIRS).startswith("61ef598949fd2ba1")
     first, contested = s01(args.s01)
@@ -263,6 +264,38 @@ def main():
     )
     bad, done = [], []
     compare(mine, json.loads(Path(args.results).read_text()), "results", bad, done)
+    # post hoc: the entering whales without the 1+1+3 type
+    own = cells(named, "whale")
+    used = [c for c in named if c["whale"] in whales and own[(c["whale"], c["date"])][0] > 0]
+    medians = {}
+    for name, keep in (("1+1+3", lambda c: c["label"] == "1+1+3"),
+                       ("other_5_clicks", lambda c: c["label"] != "1+1+3" and len(c["gaps"]) + 1 == 5),
+                       ("6_or_more_clicks", lambda c: c["label"] != "1+1+3" and len(c["gaps"]) + 1 >= 6)):
+        secs = sorted(sum(c["gaps"]) for c in used if keep(c))
+        medians[name] = dict(codas=len(secs), median_s=(secs[(len(secs) - 1) // 2] + secs[len(secs) // 2]) / 2)
+    left = cells([c for c in used if c["label"] != "1+1+3"], "whale")
+    table = groups(left)
+    order = sorted(whales)
+    pairs = [(table[g]["alpha"], table[g]["se"] ** 2) for g in order]
+    interval, tau2 = random_effects(pairs)
+    pooled = bootstrap(left)
+    loo = {g: random_effects(pairs[:i] + pairs[i + 1 :])[0][0] for i, g in enumerate(order)}
+    alphas = [a for a, _ in pairs]
+    half = T[len(alphas) - 1] * stdev(alphas) / math.sqrt(len(alphas))
+    holds = interval[2] < 1 and pooled["pooled"][2] < 1 and max(loo.values()) < 1
+    mix = interval[1] > 0.8 and pooled["pooled"][1] > 0.8
+    ec1 = [c["label"] for c in first if c["clan"] == "EC1" and flat(c)]
+    top = sorted(set(ec1), key=ec1.count, reverse=True)[:3]
+    post = dict(
+        whales=order, codas_used=len(used), duration_by_kind=medians,
+        without_113=dict(entering=order, re=interval, tau2=tau2, date_boot=pooled["pooled"], loo=loo,
+                         plain_mean=[mean(alphas), mean(alphas) - half, mean(alphas) + half],
+                         dates=pooled["dates"], codas=pooled["codas"],
+                         small=holds and interval[1] > 0.8 and pooled["pooled"][1] > 0.8,
+                         verdict="HOLDS" if holds else "MIX" if mix else "CANNOT_TELL", groups=table),
+        ec1_regular_codas=len(ec1), ec1_regular_labels={k: ec1.count(k) for k in top},
+    )
+    compare(post, json.loads(Path(args.post_hoc).read_text()), "post_hoc", bad, done)
     if bad:
         print("\n".join(bad[:20]))
         sys.exit(f"MISMATCH: {len(bad)} of {len(done)} values")

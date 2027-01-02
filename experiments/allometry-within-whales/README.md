@@ -1,8 +1,8 @@
-# Long codas stay compressed inside single whales and inside regular codas, but not in every whale or clan
+# Inside single whales the slope is below 1, largely because of one slow coda type
 
-**Yes, by the rule fixed in advance, for both questions. The within-whale result does not show a law of coda production: inside a whale, longer codas are often shorter in seconds, which points to a mix of call types. In the Pacific Regular and FP clans, regular codas show no compression.**
+**The planned rule reads Holds both inside single whales and inside regular codas. This does not show that whales compress long codas. Inside a whale, the negative slope comes from setting the slow 5-click `1+1+3` coda beside other types: without it the slope goes from −0.23 to 0.39 (post hoc). Regular codas have a slope below 1 in seven of nine clans; none is shown in REG or FP.**
 
-T-5002 follow-up · `@lebedevilya` with an AI agent · 2027-01-02 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · **exploratory**, recordings and clan slopes seen before · [plan](plan.md), committed before any slope · [scorer](score.py) · [second program](check.py) · [all numbers](results.json) · [simulation](power.csv)
+T-5002 follow-up · `@lebedevilya` with an AI agent · 2027-01-02 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · **exploratory**, recordings and clan slopes seen before · [plan](plan.md), committed before any slope · [scorer](score.py) · [second program](check.py) · [all numbers](results.json) · [simulation](power.csv) · added later: [post hoc program](post_hoc.py) and [numbers](post_hoc.json)
 
 ## What was compared
 
@@ -54,7 +54,7 @@ Only `IDN` values that are one number count, without 0 and 9999. 50 codas that t
 
 (1) 24 of its codas were recorded [after its tag came off](../tag-off/late-codas.md). It does not enter.
 
-Six of the seven entering whales have α below 0. Whale 5722 is at 1.15, on 3 dates. The whales differ a lot (τ² 1.13), so the combined interval is wide. A slope of one date or a few dates with no standard error or a tiny one is not evidence by itself.
+Six of the seven entering whales have α below 0. Whale 5722 is at 1.15, on 3 dates. The whales differ a lot (SD about 1.06), so the combined interval is wide.
 
 ## Regular codas by clan
 
@@ -72,7 +72,7 @@ Regular: max gap / min gap at most 1.5 ([T-3513's cutoff](../../theories/failed/
 | SH | 567 | 32 | 0.75 | 0.11 | 0.64 |
 | SI | 268 | 15 | 0.82 | 0.02 | 0.61 |
 
-Seven of nine clans are below 1. **REG (7,541 of the 12,008 regular codas) and FP are not.** "Holds" describes the average over clans, not every clan, and not most regular codas.
+Seven of nine clans are below 1. **REG (7,541 of the 12,008 regular codas) is at 1.11. In FP compression is not shown (1.06, standard error 0.18, 316 codas).** "Holds" describes the average over clans, not every clan, and not most regular codas.
 
 ## Descriptive comparisons, no verdict
 
@@ -89,22 +89,40 @@ Pooled slopes with the same date resampling.
 
 Fixing the caller changes the slope of the same whales' codas little (−0.11 with the whale ignored, −0.25 inside whales; different cells, so not a paired test). By the annotators' own labels, the R family cannot be told from proportional, and the D family is slightly above it.
 
+## After the score (post hoc)
+
+Added after review. No verdict rests on it. Codas of the seven whales on the dates used above.
+
+| Kind of coda | Codas | Median duration |
+| --- | ---: | ---: |
+| `1+1+3` (5 clicks) | 532 | 1.19 s |
+| Other 5-click codas | 243 | 0.34 s |
+| Other codas of 6 or more clicks | 263 | 0.70 s |
+
+The common `1+1+3` is much slower than the longer codas, which pulls the slope below zero. Without it (565 codas, 21 dates):
+
+| Whale | 5151 | 5560 | 5722 | 5727 | 5979 | 6035 | 6058 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| α without `1+1+3` | −0.09 | 0.22 | 1.17 | 0.65 | 0.43 | 0.31 | 0.04 |
+
+Random-effects α 0.39 (95% −0.20 to 0.97), pooled 0.44 (0.14 to 0.72), leave-one-whale-out 0.17 to 0.47. The planned rule would still read Holds, by a narrow margin on the first interval. Other types are still mixed in these codas.
+
 ## What the test could detect
 
-[power.csv](power.csv): made-up durations on the real counts, with whale or clan and date differences, 1,000 worlds per row, run before the score.
+Made-up durations on the real counts, 1,000 worlds per row. [power.csv](power.csv), run before the score, gave groups a spread (SD) of at most 0.2. The observed spread is about 1.06 for whales and 0.41 for clans, so [power_post_hoc.csv](power_post_hoc.csv) (post hoc) uses those. Share of worlds reading Holds:
 
-| True α | A: reads Holds | A: reads Mix | B: reads Holds | B: reads Mix |
+| True α | A, planned spread | A, spread 1.06 (post hoc) | B, planned spread | B, spread 0.41 (post hoc) |
 | ---: | --- | --- | --- | --- |
-| 1 | 1 to 3% | 24 to 76% | 1 to 2% | 55 to 99% |
-| 0.9 | 9 to 28% | 10 to 24% | 18 to 100% | 0 to 31% |
-| 0.8 | 26 to 76% | 1 to 2% | 58 to 100% | 0 to 3% |
-| 0.5 | 88 to 100% | 0% | over 99% | 0% |
+| 1 | 1 to 3% | 2% | 1 to 2% | 2% |
+| 0.5 | 88 to 100% | 15 to 17% | over 99% | 83 to 85% |
+| 0 | 100% | 48 to 49% | 100% | 100% |
+
+**The planned 88 to 100% does not apply to these whales.**
 
 ## What this cannot show
 
-- **A mix of call types inside one whale.** A slow 5-click `1+1+3` beside quick long codas gives α below 1 or below 0 with no rule that squeezes long codas. A only says the pattern does not need a mix **between** whales.
-- **That regular codas are one type.** The family holds several tempos. B only says that compression does not need a mix of regular with irregular codas.
-- **Replication.** These recordings and slopes were seen before. [T-1298](../../theories/current/longer-faster.md) had the clan slopes of α − 1, including the flat Regular clan. S01 names and dates are few: 22 dates for A, and dates of one social unit are not independent.
+- **A law of coda production.** Inside a whale a mix of call types gives a low slope by itself. Regular codas are a mix too: EC1's 1,627 regular codas are mostly 5R1 (788), 4R2 (298) and 5R2 (238), with α −0.35, so a slope there can also come from types.
+- **Replication.** These recordings and clan slopes were seen before; [T-1298](../../theories/current/longer-faster.md) had the flat Regular clan. Dates of one social unit are not independent.
 - **Marking errors.** A missed inner click pushes α down ([T-1554](../../theories/current/missed-click-slope.md)). Not screened here.
 - Nothing about meaning, intent or listeners.
 
@@ -119,7 +137,13 @@ python3 -I experiments/allometry-within-whales/score.py $A --out "$D/out"
 python3 -I experiments/allometry-within-whales/check.py $A
 ```
 
-The last line prints `match: 424 values, A HOLDS, B HOLDS`. The score stops unless T-5002's nine clan counts and slopes are reproduced first. `check.py` was written from the plan by the same agent, does not import the scorer and does not redo the simulation.
+Then run the post hoc part:
+
+```sh
+python3 -I experiments/allometry-within-whales/post_hoc.py $A --out "$D/out"
+```
+
+`check.py` prints `match: N values, A HOLDS, B HOLDS`. The score stops unless T-5002's nine clan counts and slopes are reproduced first. `check.py` was written from the plan by the same agent, does not import the scorer and does not redo the simulations. Fixed after the score: the scorer's output had overwritten the per-group table with a list of names (one key renamed), and the checker counted codas of dates with one click count (now the effective dates only, as the plan says). No α, interval or verdict changed.
 
 | Input | SHA-256 |
 | --- | --- |
@@ -131,6 +155,6 @@ The last line prints `match: 424 values, A HOLDS, B HOLDS`. The score stops unle
 
 - [S01](../../SOURCES.md#s01-dominica-dialogues): Sharma, Gero, Payne, Gruber, Rus, Torralba and Andreas (2024), with Project CETI and the Dominica Sperm Whale Project.
 - [S02](../../SOURCES.md#s02-pacific-codas): Hersh and colleagues and the Pacific field teams.
-- Earlier studies: [T-5002](../../theories/current/coda-duration-allometry.md), [T-1298](../../theories/current/longer-faster.md), [T-1489](../../theories/current/longer-faster-caribbean.md), [T-5492](../watkins-opening-gap-test/README.md), the [coda pair list](../../tools/coda-pairs.md). The Menzerath framing follows Youngblood (2025) and Bond (2026) as cited on T-1298.
+- Earlier studies: [T-5002](../../theories/current/coda-duration-allometry.md), [T-1298](../../theories/current/longer-faster.md), [T-1489](../../theories/current/longer-faster-caribbean.md), [T-5492](../watkins-opening-gap-test/README.md), the [coda pair list](../../tools/coda-pairs.md). The Menzerath framing follows Youngblood (2025) and Bond (2026) as cited in [T-1298's plan](../longer-faster-plan.md).
 
 No source rows are included.
