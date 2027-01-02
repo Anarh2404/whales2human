@@ -46,7 +46,8 @@ def read(path):
 
 def partition(rows, rounded):
     rows = sorted(rows, key=lambda x: x[0])
-    blocks = defaultdict(list)
+    blocks = [[]]
+    all_bouts = defaultdict(set)
     block = run = kept = common = extra = missed = 0
     last = None
     for i, (start, bout, heard) in enumerate(rows):
@@ -62,11 +63,13 @@ def partition(rows, rounded):
             extra += pause and not cut
             missed += cut and not pause
         last = start, bout
-        blocks[block]
+        if block == len(blocks):
+            blocks.append([])
+        all_bouts[block].add(bout)
         if heard:
             blocks[block].append((bout, run))
-    joined = {i for i, g in blocks.items() if len(set(r for b, r in g)) > 1}
-    return (kept, common, extra, missed, len(blocks), len(joined)), list(blocks.values())
+    joined = [g for i, g in enumerate(blocks) if len(all_bouts[i]) > 1]
+    return (kept, common, extra, missed, len(blocks), len(joined), sum(map(len, joined))), blocks
 
 
 def score(groups):
@@ -93,11 +96,12 @@ def report(label, groups):
 
 if __name__ == "__main__":
     tags = read(Path(argv[1]))
+    print("rounded kept common pause_only bout_only exchanges joined candidates_in_joined")
     for rounded in (False, True):
         screens, blocks = zip(*(partition(rows, rounded) for rows in tags.values()))
         print("rounded", rounded, *map(sum, zip(*screens)))
         print("five before/after", sum(len(g) >= 5 for gs in blocks for g in gs),
-              sum(n >= 5 for gs in blocks for g in gs for n in Counter(r for b,r in g).values()))
+              sum(n >= 5 for gs in blocks for g in gs for n in Counter(r for b, r in g).values()))
     roster = {}
     for tag, expected in EXPECTED.items():
         groups = [g for g in partition(tags[tag], False)[1] if len(g) >= 5]

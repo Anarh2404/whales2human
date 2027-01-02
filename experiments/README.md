@@ -24697,6 +24697,8 @@ takes 10 s and gives p = .2999.
 to prevent future acceleration entering earlier activity. Expect 2,071 codas and p = .2588.
 The historical commands remain unchanged.
 
+[Which rotations cross recorded bouts?](bout-rotations/README.md) · [#5682](https://github.com/DenisSergeevitch/whales2human/pull/5682). Reconstruct the T-1079 roster from S19A and enumerate all cyclic shifts without movement files.
+
 ## Paired stay-down
 
 [T-325 report](../theories/failed/paired-stay.md) · [plan](paired-stay-plan.md) ·
