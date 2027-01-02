@@ -10,6 +10,10 @@ earlier each passed once, on different calls.
 
 ## What the pressure samples add
 
+The [listener guide](../current/listener-summary.md) asks whether the
+other whale comes nearer. We test the timing of the vertical component
+on the same pair. The horizontal separation remains unknown.
+
 [#3693](which-side.md) by @ormeilu found three cases where the noncaller
 B gained more vertical speed toward the other tag than the absolute change
 of the presumed caller A. Repeating earlier movement predicted the winning
