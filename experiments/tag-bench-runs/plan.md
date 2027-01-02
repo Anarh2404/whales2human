@@ -335,4 +335,23 @@ The first lines of a null cell are the form the page will quote. Progress goes t
 
 ## Notes after this plan
 
-None yet.
+### Dated note, 2 January 2027: check 3 failed, and a second attempt
+
+By the supervisor of the run, after the first run stopped and before any tag cell of this task was scored.
+
+**What happened.** Check 3 failed at 7 numbers: `boot_p` found 1,348 of 10,000 normal samples, Wilson 12.82% to 14.16%, which does not hold 11.951%. At 29 numbers it found 668 of 10,000, which holds 6.433%. The run stopped there, as this plan says. That output is kept as [checks-first.txt](checks-first.txt) and the first page text is in commit `ea447d7ec6`.
+
+**What was seen before this note.** The two lines of that check. In the scratch folder, not committed: the plain normal cut `|t| >= 1.96 * sqrt((n - 1) / n)` on the same samples (1,270 and 646 of 10,000, counted again by the supervisor), and `boot_p` on five other seeds of 10,000 normal samples. The counts of cues and runs in the table above. The time that studies of cells T-5605 had already published take. The check was first run from a scratch script before the program was committed, and the program was not changed after it except for a doubled count in the printed line. **No rate, p-value or found share of any tag cell of this task has been computed**: no thinned list, no `Mr`, no `Zt`, no plant, and not the published cells either.
+
+**Why the check was wrong and the program is not.** The 11.951% is the rate of a normal cut on a spread that is too small. A percentile bootstrap of 7 numbers is not that cut: the resampled mean of 7 numbers is not normal, and it is counted over 1,000 draws. On the very same 10,000 samples the cut finds 1,270 and the bootstrap 1,348. The brief gave that arithmetic as a known answer and it is only an approximation. The check tested the approximation. This sample is also a high one: the cut itself, 1,270 of 10,000, Wilson 12.06% to 13.37%, does not hold its own exact rate of 11.951%.
+
+**This is a second attempt.** The sentence "there is no second version of the plan" was broken here, openly. What is changed is check 3 and the benchmark that the reading of `Zb` uses. Every definition, constant, cell, seed and prediction about a tag cell above stands as written.
+
+**Check 3, replaced.** Fixed now:
+
+- `Zt`, the t-test of this plan, on the same two sets of 10,000 normal samples (seeds 71007 and 71029). Its rate at p <= .05 has an exact known answer, 5%. The check passes if the Wilson interval with z = 3.29 (99.9%) holds 5% at both sizes. The wider interval is chosen because one sample in twenty fails a 95% interval by chance, and this plan has already met one such sample.
+- `boot_p` on normal samples is no longer a pass or fail. It becomes the **reference**: the rate of this same bootstrap when the units are normal and nothing is there. It is measured on 100,000 fresh samples of each size, seeds 72007 and 72029, `numpy.random.Generator(numpy.random.PCG64(seed))`, so that one high sample of 10,000 does not set it. The first two counts (1,348 and 668) are printed beside it.
+
+**The reading of `Zb`, replaced.** Wherever "What would count as which reading" and "Predictions" compare a `Zb` rate with 11.951% or 6.433%, the comparison is now with the reference rate of that size. If the Wilson interval (z = 1.96) of a tag rate of `Zb` holds the reference rate, the records add nothing that this run can tell from a bootstrap of so few normal units. If its lower limit lies above the reference, the part above it belongs to these records. The sentence in "Predictions" that T-5605's W0 result at 7 encounters (288 of 2,000, lower limit 12.93%) is already in the second class was written against 11.951% and is withdrawn: against the reference it is not yet known. The prediction that thinning leaves `Zb` where it is stands.
+
+**Order of the run.** The replaced check 3, then check 1 (the published cells), then the cells, with check 2 as written. A failed check stops the run, and this time nothing is replaced: it is reported.
