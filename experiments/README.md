@@ -75641,3 +75641,16 @@ python3 -I experiments/norway-trains/fragments.py Supplement_data.csv
 
 Expect for the copies 1,600, 1,478, 1,478, 3,018, 37 and 5,042 changed rows with the [six checksums of the plan](norway-trains/plan.md#copies), and then `7,466 regular trains, 1,478 doubtful, 434 of them a single click`. How to run one command again stands [on the page](norway-trains/README.md#use-it).
 
+## T-5732 Gero et al. (2016) Atlantic clans overlap and transfer audit
+
+[Plan (frozen before scoring)](gero2016-atlantic-clans/plan.md), [Manifest](gero2016-atlantic-clans/manifest.csv), [Results](gero2016-atlantic-clans/results.md), [Summary](gero2016-atlantic-clans/summary.txt), [Scorer](gero2016-atlantic-clans/analyze.py), [Independent recount](gero2016-atlantic-clans/recount.py) ([#5732](https://github.com/DenisSergeevitch/whales2human/pull/5732)). Pure Python 3.11+ standard library only. Place the four pinned external files listed in `manifest.csv` ([S5732G](../SOURCES.md#s5732g-gero-2016-atlantic-clans-ici-table), [S01](../SOURCES.md#s01-dominica-dialogues), and [S28V](../SOURCES.md#s28v-caribbean-repertoires)) outside the repository in `$WHALES_DATA_DIR`, then run:
+
+```sh
+python3 -O -I -B experiments/gero2016-atlantic-clans/analyze.py --self-test
+python3 -O -I -B experiments/gero2016-atlantic-clans/recount.py --self-test
+WHALES_DATA_DIR="$WHALES_DATA_DIR" python3 -O -I -B experiments/gero2016-atlantic-clans/analyze.py --no-write
+WHALES_DATA_DIR="$WHALES_DATA_DIR" python3 -O -I -B experiments/gero2016-atlantic-clans/recount.py
+```
+
+Expect `Replay PASS: 0 byte differences across 189 lines`, `Checked 189/189 lines (100%), 0 skipped, 0 mismatches`, and pre-committed verdicts `COMPLETE_OVERLAP_WITH_S01_2005_2012`, `NO_NOVEL_TRANSFER_SAMPLE`, and `STRUCTURALLY_INELIGIBLE_10_CLICK_CAP`.
+
