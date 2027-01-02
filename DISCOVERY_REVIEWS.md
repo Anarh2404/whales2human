@@ -10231,3 +10231,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5769](https://github.com/DenisSergeevitch/whales2human/pull/5769) · [T-5769 · Choosing a later pulse](theories/current/pulse-choice.md). No discovery changed. The printed spacings did not beat either control. Four conflicts remain even with free 0–10 ms advances under a conditional propagation model. No actual losses or identities established. Progress unchanged.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5770](https://github.com/DenisSergeevitch/whales2human/pull/5770) · [T-5770 · Same halves across frequency bands](theories/current/path-band.md). Clarified the [alternate-band row](discoveries/dual-viewpoint-ipi.md). Both match rates reproduce, but only 115 tracks count toward both and 100 of 172 primary matches remain readable on the same halves. Primary discovery, README and progress unchanged.
+
