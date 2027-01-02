@@ -61032,6 +61032,19 @@ Every other run that the page cites is in one script, written on 28 December aft
 python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra.txt -     # 10 minutes on eighteen cores
 ~~~
 
+## Runs of cues and the encounter bootstrap on the tag bench
+
+[T-5632](tag-bench-runs/README.md) · [Plan](tag-bench-runs/plan.md), public in `6d4d313e1a` before any program, second attempt fixed in `94cc2015d0` before any tag cell · [Checks](tag-bench-runs/checks.txt), [the first, failed check](tag-bench-runs/checks-first.txt) · [Output](tag-bench-runs/output.txt) · [Tables](tag-bench-runs/tables.md) · [Second program](tag-bench-runs/recount.txt) · Programs [runs.py](tag-bench-runs/runs.py), [table.py](tag-bench-runs/table.py), [recount.py](tag-bench-runs/recount.py) and [tests](tag-bench-runs/test_runs.py). The next step of T-5605. Needs numpy and scipy; reads the committed extract.
+
+~~~sh
+python3 -I experiments/tag-bench-runs/test_runs.py                                            # made-up numbers, no extract
+python3 -I experiments/tag-bench-runs/runs.py --jobs 12                                       # exits 2: check 2 fails at one of sixteen rates
+python3 -I experiments/tag-bench-runs/table.py                                                # writes tables.md again
+python3 -I experiments/tag-bench-runs/recount.py | diff experiments/tag-bench-runs/recount.txt -
+~~~
+
+The full command rewrites `checks.txt` and `output.txt`, the same to the byte for any number of workers (`git status` stays clean), in about twelve minutes on 12 workers. It writes no `plant.txt`. The last command prints nothing. No manual step.
+
 ## Tag onset bench
 
 [T-5605](../tools/tag-onset-bench.md) · [Plan](tag-onset-bench/plan.md), public in `fdefbdeda7` before any program of this task · [Output](tag-onset-bench/output.txt) · [Bands counted by the nearer side](tag-onset-bench/rank.txt) · [Second program](tag-onset-bench/recount.py) and [its output](tag-onset-bench/recount.txt) · @lari4 · [#5605](https://github.com/DenisSergeevitch/whales2human/pull/5605). Numpy builds the score arrays and the chance sets, so the system Python is not enough. The counts, the hashes, the sign test and the Wilson limits are the standard library. It reads the extract of [S2648R](dc-blackfish-audit/extract/README.md), checks the SHA-256 of the two files it opens, and stops on a mismatch. From the repository root:
