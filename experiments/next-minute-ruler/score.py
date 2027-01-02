@@ -330,10 +330,10 @@ def shared():
         def blocks(columns, names):
             names = np.array(names)
             return dict(zip(np.unique(names), sums(columns, names)))
-        def panels(keep=None, wide=False, **how):
+        def panels(keep=None, wide=False, cols=(0, 1, 2), **how):
             k = np.ones(len(x), bool) if keep is None else keep
             r, _, rec = two_recorders(kind, names=True, **how)
-            return (blocks((x[k, 0], x[k, 1], x[k, 2]), [block(w[0], w[1], wide) for w, q in zip(where, k) if q]),
+            return (blocks([x[k, c] for c in cols], [block(w[0], w[1], wide) for w, q in zip(where, k) if q]),
                     blocks(r.T, [block(*q, wide) for q in rec]))
         M, R = panels()
         W = panels(wide=True)
@@ -346,10 +346,15 @@ def shared():
         names, n = np.unique(days, return_counts=True)
         looks = {"Blake Escarpment only": panels(places == "BLE"), "all other places": panels(places != "BLE"), "without the largest day": panels(days != names[n.argmax()]),
                  "ruler by the rule of four minutes": panels(four=True), "ruler with BLE2018-384 as the table": panels(own="BLE2018-384"),
-                 "ruler with BLE2019-705 as the table": panels(own="BLE2019-705"), "without the largest hundredth of changes": panels(abs(x[:, 2]) <= cut, cut=cut)}
+                 "ruler with BLE2019-705 as the table": panels(own="BLE2019-705"), "without the largest hundredth of changes": panels(abs(x[:, 2]) <= cut, cut=cut),
+                 **{f"without {p}": panels(places != p) for p in np.unique(places)},
+                 "the neighbour's present change": panels(cols=(0, 1, 3)), "its next change, which nobody can answer": panels(cols=(0, 1, 4))}
         for title, (m, r) in looks.items():
             o = together(m, r, 4000)
             print(f"   look: {title:42s} upper ends {name(o['copied'][2])} {name(o['copied, same error'][2])}  {o['word']}")
+        m, r = joint(*panels(cols=(0, 1, 2, 4)))
+        last, after_ = (partial(m, (0, 2), 1, c) / partial(m, (0, 2), c, c) for c in (3, 4))
+        print("   last change less next change, over the real part: {} ({} to {})".format(*map(name, ends(last - after_, real(r)[0]))))
     for title, w in words.items():
         print(f"{title}: falls {w.count('falls')}, stands {w.count('stands')}, cannot tell {w.count('cannot tell')}")
 
