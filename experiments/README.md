@@ -75499,3 +75499,5 @@ shasum -a 256 COPY/S19A.csv COPY/dialogues.csv
 Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues, then `Matched 3799 codas, 0 with another number. Split: 0 recordings of S01, 0 of S19A`. The two sums are `ab2a5f8741134182a2d666852fe8aa02f41b1254fdf38fb2ba072821642e67cf` and `76b5f8b1b98056fc402d30ad1a20b02d4fe7e492f0b195f61322d60f1b39e8ad`. How to run a single command again stands [on the page](conversation-borders/README.md#use-it).
 
 [T-4566 · Causal turn windows at a trained false-alert budget](causal-turn-budget/README.md) · [plan](causal-turn-budget/plan.md) · [decision](causal-turn-budget/results/decision.json). A shorter window recovers more known finite turns; two frozen gates fail on synthetic bearings.
+
+[T-5002 follow-up · Compression inside single whales and rhythm groups](allometry-within-whales/README.md) · [plan](allometry-within-whales/plan.md) · [results](allometry-within-whales/results.json) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). Holds by the planned rule inside 7 named whales and inside regular codas, not in every clan. Exploratory, reused S01 and S02.
