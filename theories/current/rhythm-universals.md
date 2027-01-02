@@ -141,7 +141,7 @@ The exact complete-row rates differ from the earlier rounded 66%, 69%, 64% and 6
 
 ## A fixed within-coda direction rule does not transport
 
-[T-1762 mirror-scale follow-up](../../experiments/coda-mirror-scale/README.md) · [#<PR_NUMBER>](https://github.com/DenisSergeevitch/whales2human/pull/<PR_NUMBER>). A direction classifier fitted only on early S01 gave 98.01% on later S01 but 53.59% (95% date-bootstrap 47.18–59.77) on 4,190 historical Pacific five-click codas on 48 dates, in a screened S20 subset sharing recordings with S02. None of four frozen representations met its absolute transport rule. Inner-order improvement against a below-chance comparator does not rescue the result. The test reuses prior archives, and repertoire, labelling and recording protocol differ; it is a methodological counterexample, not a biological interpretation. New encounter groups with matched recording and annotation are needed. No discovery changed.
+[T-1762 mirror-scale follow-up](../../experiments/coda-mirror-scale/README.md) · [#5758](https://github.com/DenisSergeevitch/whales2human/pull/5758). A direction classifier fitted only on early S01 gave 98.01% on later S01 but 53.59% (95% date-bootstrap 47.18–59.77) on 4,190 historical Pacific five-click codas on 48 dates, in a screened S20 subset sharing recordings with S02. None of four frozen representations met its absolute transport rule. Inner-order improvement against a below-chance comparator does not rescue the result. The test reuses prior archives, and repertoire, labelling and recording protocol differ; it is a methodological counterexample, not a biological interpretation. New encounter groups with matched recording and annotation are needed. No discovery changed.
 
 ## Credit
 
