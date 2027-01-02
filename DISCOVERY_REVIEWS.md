@@ -9978,3 +9978,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @Djaler with OpenAI Dot · [#5608](https://github.com/DenisSergeevitch/whales2human/pull/5608) · No discovery changed, no progress check moved. [Shared activity clock calibration](experiments/quick-reply-shared-activity/README.md): independent gated waits under the narrow gate yield 96/1000 global and 59/1000 true-gate matched scan rejections; the frozen ≥80% sensitivity prediction fails (167/400). Methods-only synthetic counterexample, no whale records or field inference.
 
+
+2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5619](https://github.com/DenisSergeevitch/whales2human/pull/5619) · No discovery changed. At six [CI01 joins](theories/failed/channel-clocks.md#can-a-smooth-join-hide-a-gap) the screen missed 1,124 of 1,188 artificial gaps. Continuity remains unresolved and no progress check moved.
