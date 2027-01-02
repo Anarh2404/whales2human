@@ -52,3 +52,29 @@ half the 709 cases or change the sign of #5368?
    with the second reader and QR as in the main replay. A reversal would
    put interpreting short marks ahead of a tighter clock correction.
    Otherwise report remaining sensitivity and retain both limitations.
+
+## Further check after seeing 486 of 709 recoveries
+
+The join found all 4,339 deduplicated S299R openings in 2017 in
+S2648R, with 21 ambiguous keys. Before projecting the full rule,
+restrict to the eight 2017 tags and keep the original overlap and the
+two original detectors. For each S2648R RC key matching on both local
+endpoints, apply the first S299R row per exact start as above. Apply
+its decision to all repeated S2648R copies of that key. Confirm that
+any colliding S299R keys after deduplication agree, else stop.
+Retain unknown keys and count them. Repeat with all multiply recorded
+or unknown S2648R keys retained regardless of qualification. Compare
+with applying the full rule directly to S299R deduplicated rows,
+where unknown S2648R rows are absent. Count recall and precision,
+including how many of the 233 mismatches are recovered in each case.
+Do not infer missing 2019 counts.
+
+Check whether deleting as many marked spans indiscriminately could
+give similar agreement. For each 2017 tag sample without replacement
+as many distinct S2648R (start, end) keys as the full projection
+removed there, among **all** its distinct RC keys. Delete all copies
+of sampled keys. Sample from sorted keys, tags sorted, Python 3.12
+random.Random(5733), 200 repetitions outermost. Report median and
+maximum recovery of the original 233 and maximum total learned hits.
+This is a size control. It does not preserve duration or dive context.
+No test of a listener. No new forecast selection.
