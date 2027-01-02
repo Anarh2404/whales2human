@@ -15,7 +15,7 @@ The table lists 9,391 click trains of 15 tagged whales off Norway. Four things i
 3. **`BP` does not mean "before any sonar".** 3,018 of the 8,087 rows with this type come after the first sonar of their tag. Most later studies cut each tag there.
 4. **37 rows repeat the tag, the start and the label of an earlier row.**
 
-[The plan](plan.md#what-is-misread) gives the sources for each. [copies.py](copies.py) writes a copy of the table for each of the four, one in which the doubtful trains are left out and not only marked, and one with all four together. We ran the published commands that read the table on all of them.
+[The plan](plan.md#what-is-misread) gives the sources for each. [copies.py](copies.py) writes a copy of the table for each of the four, one in which the doubtful trains are left out and not only marked, and one with all four together. 278 published commands read the table and run here, and we ran them on all six.
 
 ## The words that change
 
@@ -156,7 +156,7 @@ So mixing both sorts makes a weaker first click go with more low-band sound (T-4
 
 ## What was run
 
-395 published commands of 293 programs: every command on a page of this repository whose program names the table, one of its columns, its file or its checksum, or imports a program that does. 278 of them read the table and run here. 257 give another output on at least one copy, and we read those as the [plan](plan.md#how-we-read-it) says.
+395 published commands of 293 programs: every command on a page of this repository whose program names the table, one of its columns, its file or its checksum, or imports a program that does. 278 of them read the table and run here, and 257 of these give another output on at least one copy. We read those as the [plan](plan.md#how-we-read-it) says.
 
 | Copy | The same output | Another output | Stops on the copy |
 | --- | ---: | ---: | ---: |
@@ -172,7 +172,7 @@ So mixing both sorts makes a weaker first click go with more low-band sound (T-4
 - **Checks left out.** 27 commands compare the table with its checksum or with published counts and stop on a copy. We ran them without these checks, and count them only because the published output still comes out on the published table.
 - **By hand.** Three commands need a file beside the table or write there, which the runner does not allow.
 - **Missed at first.** 21 commands came to the list on 2 January. Their programs take the table as an argument and name only its columns, so the first search had passed them over. No word changes in them, but three sentences of T-312 and T-498 do.
-- **Once more.** [replay.py](replay.py) ran the whole list again on 2 January. After that run we changed it: it leaves a program's own checks out only where the list says so, and it knows more input files. The 37 commands that this can concern ran again with the last version. [commands.csv](commands.csv) has what came out last.
+- **Once more.** [replay.py](replay.py) went through the whole list again on 2 January. After that run we changed it: it leaves a program's own checks out only where the list says so, and it knows more input files. The 37 commands that this can concern ran again with the last version. [commands.csv](commands.csv) has what came out last.
 
 ## Who uses Focal
 
