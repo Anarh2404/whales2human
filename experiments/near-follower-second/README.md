@@ -1,6 +1,8 @@
 # A second program for the trial of T-5622
 
-@OWNER · #XXXX · T-XXXX · 2 January 2027 · Exploratory · [plan](plan.md) · [program](second.py) · [gaps](gaps.md) · [count](count.txt) · [truth](truth.txt) · [trial](trial.txt) · [comparison](compare.txt)
+@lari4 · [#5641](https://github.com/DenisSergeevitch/whales2human/pull/5641) · T-5641 · 2 January 2027 · Exploratory · [plan](plan.md) · [program](second.py) · [gaps](gaps.md) · [count](count.txt) · [truth](truth.txt) · [trial](trial.txt) · [comparison](compare.txt)
+
+*Grok (grok-4.7-build) wrote the plan, the list of gaps, the program, the tests and the page from a brief, with the programs of T-5622, T-5544 and T-2331 closed to it, and made the run. Claude Code (Fable 5.2) wrote the brief, which fixed the targets and the band, supervised, read the log of the run for any opening of a closed program and found none, ran every command again with the same output, and [compared the two trial files once more](#compared-once-more) with other code. No person recounted anything.*
 
 The exact targets match. Of 747 statistical pairs, 0 differ. The allowance fixed before the run was 2. The text left four rules open.
 
@@ -32,6 +34,12 @@ The 22-day row is the gate cell. The three day counts are the rows of the table.
 
 The truths on 22 days, 1.2 km and 0.68 m/s are 0.4875, 2.1798, 3.9491 and 7.3058 for shares 0, 0.1, 0.2 and 0.4, the same four decimals as T-5622. Copying the days does not change them. The same match holds for both cuts, all three drawn errors and all four shares.
 
+## Compared once more
+
+Added by the supervisor after the comparison was read. [`pairs.py`](pairs.py) does not import `second.py`. It pairs every cell of the two trial files by its key and applies the band of the plan. The 72 truths are the same to the printed digit. Of the 720 verdict and cover counts none is outside the band. The largest distance is 2.71 standard errors: on 88 days with nobody following, "cannot tell" for a fifth is 3 of 400 in the published trial and 14 of 400 here. [Output](pairs.txt). The 27 "as scored" pairs of `beside.txt` are in [compare.txt](compare.txt) only.
+
+The supervisor also looked up, in the programs that were closed to the run, which reading each open rule takes. `near.py` and `forecast.py` take a forecast at every minute of the 30 with a past and a future window, take the track median over the minutes of the sideways table, and unroll a track only when its bearings span more than 180 degrees. Those are the readings the second program kept because they matched the counts. The plan of T-5622 now says so in a dated note.
+
 ## What this shows
 
 The two programs carry out the same rule on the same tables and the same printed constants. Agreement says the published text was enough to do that, once the open readings above were tried and the one that matched was kept. It does not say the rule is right, and it does not say the made-up world is a true picture of whales. A difference beyond the allowance would have said the text was read differently, or that one program has a bug. It would not have said the made-up world was wrong about whales.
@@ -48,6 +56,7 @@ python3 -I -B experiments/near-follower-second/second.py count
 python3 -I -B experiments/near-follower-second/second.py truth
 python3 -I -B experiments/near-follower-second/second.py trial
 python3 -I -B experiments/near-follower-second/second.py compare
+python3 -I -B experiments/near-follower-second/pairs.py | diff experiments/near-follower-second/pairs.txt -
 ```
 
 The studies use `numpy.random.default_rng(20270104)`. The published trial used `20270102`, so the integers are not the same draw. Each study redraws the days 4,000 times with `default_rng(0)`. One process. The tests use made-up minutes and do not read the tables.

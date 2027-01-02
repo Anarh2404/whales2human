@@ -215,3 +215,14 @@ By the supervisor of the run. Nothing above is changed and the gate is not moved
 **Stops the plan asked for.** `trial` and `score` now make the count and the checks again before anything else and refuse to run if one fails; before, only `count` and `check` did. `score` opens only on a file with exactly one gate line, `GATE open yes`. `expected_parts` can subtract another error than the one drawn, for `beside.py`. Three names that nothing read were removed. Two tests were added, one of them that the made-up follower closes the true gap and not the measured one. `count.txt`, `check.txt` and `trial.txt` come out the same to the byte.
 
 Two fifths is not in the gate. Where nobody follows it is called still excluded in 345 of 400 studies on the 22 days. From the rows a score has, two fifths that are there are called excluded in 80 of 400.
+
+## Dated note, 2 January 2027, rules the text left open
+
+By the supervisor, after a second program was written from this plan with `near.py` closed ([T-5641](../near-follower-second/README.md), [#5641](https://github.com/DenisSergeevitch/whales2human/pull/5641)). It reached every count and every truth of this trial, and it had to try more than one reading of four passages. What the program of this plan does, so that the next reader need not try:
+
+1. **Which minute is a forecast.** A forecast is made at every minute `m` of the 30 for which the whale has at least one minute with a sideways speed among `m−2` and `m−1` and at least one among `m+1` and `m+2`. Minute `m` itself need not be a stored row and need not have a sideways speed.
+2. **The track median for the 15 degree screen** is taken over the minutes of the sideways table, not over every stored minute of the whale.
+3. **When a track is unrolled.** Only when its bearings span more than 180 degrees; the circle is then cut at the track's largest gap. On these tables always unrolling gives the same forecast rows.
+4. **The expected square of the turned companion**, in the truth of the coverage line, is `cos² · (0.136914 + 0.239072 + 0.612632 / n) + v`, where `v` is the nominal variance of the window and already carries `cos²`.
+
+Still not written out in any plan: how the two lines of check 2 are formed (the draws of `world()` of T-5544, its refit and its shortcut). The second program left them out.
