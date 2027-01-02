@@ -140,7 +140,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4475 · From the surface to 200 m](norway-entry.md) · @Billibonk · [#5279](https://github.com/DenisSergeevitch/whales2human/pull/5279) · Only four date groups supported past controls. Test against earlier cycle errors on fresh records.
 
-[T-4475 · Earlier errors and deep entry](entry-residual.md) · @Billibonk · [#5330](https://github.com/DenisSergeevitch/whales2human/pull/5330) · Full transfer copied earlier outcomes on six forecasts. Compare the value of the current mark across all eligible minutes on independent, attributed recordings.
+[T-4475 · Earlier errors and deep entry](entry-residual.md) · @Billibonk · [#5330](https://github.com/DenisSergeevitch/whales2human/pull/5330) · Full transfer copied earlier outcomes on six forecasts. Compare the value of the current mark across all eligible minutes on independent, attributed recordings. The gain over history [reverses with one sound label](entry-residual.md#does-this-gain-depend-on-the-labels).
 
 [T-4429 · Is a whale's own earlier pace its own?](own-other-adeon.md) On the ADEON tables another whale's pace adds +0.17 beside the own in a retrospective fit, but a candidate other whale on the same bearing goes with it about as much as the "own" one. Know the whales by something surer than spacing and direction.
 
