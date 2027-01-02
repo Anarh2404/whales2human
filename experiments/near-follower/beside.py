@@ -78,8 +78,11 @@ def three(a):
 
 
 def main():
-    count()
     loaded = near.load_seasons()
+    why = near.refusal(loaded)  # the plan stops every program when the count or a check fails
+    if why:
+        sys.exit(f"beside refused: {why}")
+    count()
     rows, cat = near.select(loaded, 1e9)
     layout = near.make_layout(rows, cat, 1)
     point, high, gain = cell(layout, 0.0, np.random.default_rng(7))
