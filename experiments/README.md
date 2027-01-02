@@ -75677,6 +75677,7 @@ python3 -I $A/check.py "$S19"
 
 Expect no output from `diff` with the same numpy version, then `match: 1269 codas, answer HOLDS`.
 
+[T-4571 follow-up · What three partner nulls could have seen](partner-test-sensitivity/README.md) · [plan](partner-test-sensitivity/plan.md) · [program](partner-test-sensitivity/sensitivity.py) · [second route](partner-test-sensitivity/check.py) · [results](partner-test-sensitivity/results.json). Exploratory, reused [S19A](../SOURCES.md#s19a-retagged-deployment). Links of known size planted into made-up data: how small a link T-4571, T-4560 and T-4553 could have found.
 ## OpenWhale v1 structural audit and synthetic filter null
 
 [Plan (frozen before scoring)](openwhale-coda-audit/plan.md), [Results](openwhale-coda-audit/results.md), [Summary](openwhale-coda-audit/summary.txt), [Scorer](openwhale-coda-audit/analyze.py), [Independent recount](openwhale-coda-audit/recount.py) ([#5668](https://github.com/DenisSergeevitch/whales2human/pull/5668)). Standard library only (Python 3.11+). Fetch the two pinned OpenWhale v1 CSVs (`expert.csv`, SHA-256 `f04990179fdc7a223f92126f06fd890723385af310ca9d84881e0d4b80f37143`, and `candidates.csv`, SHA-256 `0e4746bcbe43fe72223e57e7db46643cbf7da5f1e4c625e9835d7dde8171afc1`) outside the repository into `$WHALES_DATA_DIR`, then verify:
