@@ -10034,3 +10034,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @Djaler with OpenAI Dot · [#5639](https://github.com/DenisSergeevitch/whales2human/pull/5639) · No discovery changed, no progress check moved. [Two clocks](experiments/quiet-two-clocks/README.md) distinguishes observable before-outside incidence from a no-outside intervention in synthetic quiet-listener races. Both planted no-outside intervals still contain zero even with one extra first-event annotation. No field records scored.
 
+2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5643](https://github.com/DenisSergeevitch/whales2human/pull/5643) · No discovery changed. [HI04 joins](theories/failed/hi04-boundary.md) failed the one-second tolerance on the nominal clock. No listener evidence or progress change.
