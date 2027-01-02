@@ -82,3 +82,11 @@ of the original cut. No intervals count as points. Compare with
 suppressing every warning in the presence of a verified copy. No
 population rates or automatic correction. Keep failures even when
 coverage is very different across pairs.
+
+Implementation note before scoring · 1 January. Use the first differences
+within each 60,000-sample frame. Polarity is fixed from the pooled training
+peak. Test strength uses the absolute value of each side's signed odd-frame
+mean. For fewer than six frames on either side of either channel return
+ambiguous with the original lag contrast. Opposite orientations within one
+channel identify a swap. Subtract the net swap in samples before rounding.
+Use #5577 unchanged for CSV, explicitly note that echoes require audio.
