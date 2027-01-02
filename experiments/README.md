@@ -58214,6 +58214,19 @@ The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11
 
 Each takes under a minute. Expect 46 hunts, +0.33, p .1944 and `not supported`. The recount gives +0.3305.
 
+## Counting each minute of swimming once
+
+[T-2061 · Counting each swim once](../theories/failed/buzz-once.md) · [Plan and dated additions](buzz-once/plan.md) · [Scores and misses](buzz-once/output.txt) · [Independent count](buzz-once/recount.txt)
+
+Use the unchanged `clall.txt` from Related Files in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), revision f35af43. Keep it outside the checkout in `$D`. Both programs verify SHA-256. Run from the repository root with Python 3.11.16 and NumPy 2.4.6. No manual scoring.
+
+```sh
+python3 -I experiments/buzz-once/score.py "$D/clall.txt"
+python3 -I experiments/buzz-once/recount.py "$D/clall.txt"
+```
+
+The [scorer](buzz-once/score.py) reuses the [within-hunt study](buzz-hunt-control/README.md) and runs the [past-only forecasts](buzz-once/forecast.py). Expect 72 of 93 Dominica minutes, +2.65441 to +9.13639 m. Deleting hunt 9 allows +1.14355 m. The [recount](buzz-once/recount.py) reconstructs those bounds directly. The immediate forecast scores 265 minutes across seven recipients, with no overlap within a recipient. Five beat both comparisons.
+
 ## Comparing buzzes within hunts
 
 [Braking during an approach, T-2061](partner-buzz-approach-braking/README.md) · [Plan](partner-buzz-approach-braking/plan.md) · [Independent check](partner-buzz-approach-braking/check.py). Two Norwegian minute archives and a pinned chart key yield 386 forecasts on three reused dates. Only S148M contributes scored cases. Cue and baseline both give 22.018 m MAE.
