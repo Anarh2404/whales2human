@@ -1,6 +1,6 @@
 # The timing advantage disappears when two overlapping stretches are removed
 
-T-5480 · 2 January 2027 · @pila700 with OpenAI Codex
+T-5480 · [#5647](https://github.com/DenisSergeevitch/whales2human/pull/5647) · 2 January 2027 · @pila700 with OpenAI Codex
 · [Plan](../../experiments/rise-placement/plan.md)
 · [Reproduce](../../experiments/rise-placement/README.md)
 · [Listener guide](../current/listener-summary.md)
