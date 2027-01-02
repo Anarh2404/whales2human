@@ -18,6 +18,8 @@
 
 [T-5777 · Calibrating the third hydrophone](third-clock.md) · [#5777](https://github.com/DenisSergeevitch/whales2human/pull/5777) · Direct hits at zero shift 16/2183, 86/1524, 144/1114. Tuning gives 417, 466 and 215. An earlier offset misses the target on I and G. A known recording gap blocks H controls.
 
+[T-5778 · Direction on the voice scale](voice-weights.md) · [#5778](https://github.com/DenisSergeevitch/whales2human/pull/5778) · The direction step goes from 40.93 to 37.17 points on the voice scale, versus 59.82 measured. The 22.66-point residual falls to 2.48 without 31 July.
+
 [T-5706 · CI05 background](ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
 
 [T-5642 · HI05 control coverage](hi04-noise.md) · [#5642](https://github.com/DenisSergeevitch/whales2human/pull/5642) · Six of 21 dates qualify. No full comparison week.

@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5778 · Direction on the voice scale](../theories/current/voice-weights.md) · [#5778](https://github.com/DenisSergeevitch/whales2human/pull/5778) · [Plan](voice-weights/plan.md) · [Weights, omissions and replay](voice-weights/README.md). Accounting for clarity leaves a 22.66-point long-minus-short discrepancy on 286 Hawaiian pairs.
+
 [T-5777 · Calibrating the third hydrophone](../theories/current/third-clock.md) · [#5777](https://github.com/DenisSergeevitch/whales2human/pull/5777) · [Plan](third-clock/plan.md) · [Code](third-clock/check.py). Run `python3 -IB experiments/third-clock/check.py` with NumPy and SciPy. At zero shift the original third-receiver predictions have 16, 86 and 144 direct hits. A shared earlier offset falls short on two receivers.
 
 [T-5776 · A new pursuit during an ongoing buzz](../theories/failed/buzz-interrupt.md) · [#5776](https://github.com/DenisSergeevitch/whales2human/pull/5776) · [Plan](buzz-interrupt/plan.md) · Run `python3 -I experiments/buzz-interrupt/count.py` and `python3 -I experiments/buzz-interrupt/verify.py` with Python 3.11+. All 73 outcomes and 677 earlier links agree. Equal-group gain −.006379561.
