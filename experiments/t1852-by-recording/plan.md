@@ -30,3 +30,9 @@ Measures, as in T-1852: A-B-A excess over the shuffles with its p, the order gai
 - **Cannot tell:** B is not supported, or B misses p ≤ 0.025 without lying in the lowest 2.5% of C. Then cutting alone explains the loss.
 
 Whatever comes out, this says nothing about order inside a recording being the order in time, which [#5625](https://github.com/DenisSergeevitch/whales2human/pull/5625) could not check, and nothing about who called. A return inside one recording can still be two whales taking turns, as T-1852 shows for Dominica.
+
+## Added before any score (second commit of the plan)
+
+- **D** also gives, for the same places in the sequences, the A-B-A rate in the 1,000 shuffles of A. A shuffle moves calls inside blocks of ten and leaves the places where recordings change where they are, so the two kinds of triple each get their own expected rate.
+- **C** is scored with a short program of ours that calls the shuffle and the measures of T-1852 directly (A-B-A excess and order gain, 200 shuffles per draw), without its leave-one-day-out step, which C does not need.
+- The program of T-1852 needs `numpy`. Nothing else is installed.
