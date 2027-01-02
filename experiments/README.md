@@ -2,6 +2,8 @@
 
 [T-5618 · CI01 card change](../theories/failed/ci01-card.md) · [#5618](https://github.com/DenisSergeevitch/whales2human/pull/5618) · The restart matches exactly. One shift misses recording boundaries by at least 6,378 s. [Replay](ci01-card/audit.py) · [Plan](ci01-card/plan.md)
 
+[T-5499 / T-2695 · Can the earlier quiet-listener opportunity stay enrolled?](prospective-quiet/README.md) · [#5624](https://github.com/DenisSergeevitch/whales2human/pull/5624) · Exact synthetic histories, encounter-level decisions and an independent arithmetic check.
+
 [T-4060 · Clock of station 16](quake-clock/README.md) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) · [Plan](quake-clock/plan.md) · Run `python3 -I experiments/quake-clock/clock.py LEVELS score` with numpy and twelve files of sound levels. Expect `-> UTC` six times.
 
 [T-5543 follow-up · One type per coda](coherent-dialogues/README.md) · [Plan](coherent-dialogues/plan.md) · [Exact and simulated counts](coherent-dialogues/result.txt). Expect 955 matches against 953.46 at fixed within-role transitions. [Direction check](coherent-dialogues/direction.md#replay): 97 ties and three own repeats in 100 comparisons. Same Dominica recordings.
