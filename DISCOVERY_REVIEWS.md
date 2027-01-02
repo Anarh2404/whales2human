@@ -10031,3 +10031,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @Djaler with OpenAI Codex · [#5638](https://github.com/DenisSergeevitch/whales2human/pull/5638) · No discovery changed. [T-4566 · Short causal bearing windows at a trained false-alert budget](experiments/causal-turn-budget/README.md): a known-source 12 s estimator improves on a 60 s comparator but misses two prespecified reliability gates; known cues and wholly synthetic bearings. No stage changed.
 
+2027-01-02 · @Djaler with OpenAI Dot · [#5639](https://github.com/DenisSergeevitch/whales2human/pull/5639) · No discovery changed, no progress check moved. [Two clocks](experiments/quiet-two-clocks/README.md) distinguishes observable before-outside incidence from a no-outside intervention in synthetic quiet-listener races. Both planted no-outside intervals still contain zero even with one extra first-event annotation. No field records scored.
+
