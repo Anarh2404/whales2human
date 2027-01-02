@@ -34,6 +34,8 @@
 
 [T-5072 · Tempo at fixed count](still-tempo.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · Scaling prior motion by tempo lost on five dates combined.
 
+[T-5610 · What a fast opening tells a companion](listener-side.md) · [#5610](https://github.com/DenisSergeevitch/whales2human/pull/5610) · It improved on the companion's own movement on 6 of 7 dates, p .070. The fast openings that fitted came from dives already begun.
+
 [T-5072 · First change of depth](still-exit.md) · [#5415](https://github.com/DenisSergeevitch/whales2human/pull/5415) · Tightening gaps lost to travel and mean rate for first sustained two-metre crossings.
 
 [T-5523 · Travel times before the fourth pulse](earlier-paths.md) · [#5523](https://github.com/DenisSergeevitch/whales2human/pull/5523) · @ivanbaluta · Among 42 windows with a feasible final pulse, checking three earlier pulses excluded none. Each pulse could use its own source position.
