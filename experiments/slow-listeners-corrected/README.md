@@ -18,7 +18,11 @@ The release stores each click already multiplied by the corrected array. The ear
 | Mean change, 2023 | −0.011 | **−0.0152** | within 0.020 |
 | Bouts, of 1,069 | 1,069 | 1,044 | not a floor |
 
-The four floors pass. [check.txt](check.txt) has the lines. The turned-back score, printed to three decimals as `score` prints it, is −0.011 (−0.028 to +0.003) on 1,078 listeners and −0.015 (−0.051 to +0.020) on 755 bouts. Both verdicts match the published ones: they go on hunting, and not answered. On 2023 the first verdict matches and the second is open. 2023 is the season the plan of T-2038 was made on. It decides nothing.
+The four floors pass. [check.txt](check.txt) has the lines.
+
+The floor counts a published case as found when its beginning and its listener have a match in the rebuild. That is the count before the 90 s rule runs on the rebuilt bouts. On 2023 one of the 547 is then not scored: in `AMAR700.20230815T124138Z` the published case at 172.47 s has its match, but the rebuild also has a bout at 112.16 s that the publication lacks, 60.31 s earlier, and the rule drops the later one. So 546 of the 559 published cases are among the 574 scored ones. On 2022 with 2024 all 1,006 are among the 1,078 ([recount.txt](recount.txt)). The maintainer found this at review.
+
+The turned-back score, printed to three decimals as `score` prints it, is −0.011 (−0.028 to +0.003) on 1,078 listeners and −0.015 (−0.051 to +0.020) on 755 bouts. Both verdicts match the published ones: they go on hunting, and not answered. On 2023 the first verdict matches and the second is open. 2023 is the season the plan of T-2038 was made on. It decides nothing.
 
 Of the 25 published bouts that are not found, none lack an admitted click in the window, and none lack a click within 6° of the published bearing. All 25 are the screen. Of the 53 published cases that are not found, 48 lose their beginning and 5 keep it and lose the listener within 4°. The release omits 45, 27 and 25 recordings that the tables list. Each has no clicks and no published bout. Admitted clicks with `echo` true are 4,274, 4,137 and 5,291. They are counted and not dropped.
 
@@ -53,6 +57,7 @@ The rows concerned are many: 110,341 with `loud` 11.8, 26,346 with `alike` 0.40 
 | --- | --- | --- |
 | Published cases found, 2022 with 2024 (floor 943) | 1,006 of 1,047 | 977 of 1,047 |
 | Published cases found, 2023 (floor 476) | 547 of 559 | 531 of 559 |
+| Of those, scored in the rebuild, 2022 with 2024 and 2023 | 1,006 and 546 | 977 and 531 |
 | Published bouts found | 1,044 of 1,069 | 1,016 of 1,069 |
 | Turned back, 2022 with 2024 | −1.1 (−2.8 to +0.3), 1,078 | −0.9 (−2.6 to +0.6), 1,026 |
 | Corrected, 2022 with 2024 | **−1.5 (−3.3 to −0.1), 1,065** | **−1.1 (−2.8 to +0.3), 1,015** |
@@ -94,7 +99,7 @@ The listeners that cross the 15° line, 31 of 1,784 and 29 of 1,779, are under 2
 
 The onset reading H2 does not come along. On the turned-back cases it is −0.7293 points, p = 0.1451, on 1,078 cases at 466 beginnings, against the page's −0.66 and p = .20. On 2023 it is −1.1047, p = 0.1083, on 574 cases, against −0.85 and p = .18. The points on 2022 with 2024 are inside 0.10. The other three comparisons are not. The plan says the pipeline did not reproduce H2, and a move on the corrected cases is not attributed to the directions. Those corrected cases read −0.8690, p = 0.0877, and −1.5218, p = 0.0267. [T-5538](../onset-single-clicks/README.md) had reported −1.39, p = .0496, on 2023, on a set that had not passed its case floor. This page cannot say how much of that move the directions make.
 
-The miss is not in the arithmetic. The same function, fed the published tables of T-2038, gives −0.6622 points, p = 0.2029, on 1,047 cases and −0.8463, p = 0.1827, on 559, which are the figures of [T-5183](../../tools/onset-flip.md) ([recount.txt](recount.txt)). What differs is the input: the list of cases, and the click strings of the cases that are found again, which are not the same strings as the published ones. Turning the release back finds 1,006 of the 1,047 published cases on 2022 with 2024 in a set of 1,078, and p goes from .20 to .15. On 2023 it finds 547 of 559 in a set of 574, and p goes from .18 to .11. How much of that is the changed list and how much the changed strings was not counted.
+The miss is not in the arithmetic. The same function, fed the published tables of T-2038, gives −0.6622 points, p = 0.2029, on 1,047 cases and −0.8463, p = 0.1827, on 559, which are the figures of [T-5183](../../tools/onset-flip.md) ([recount.txt](recount.txt)). What differs is the input: the list of cases, and the click strings of the cases that are found again, which are not the same strings as the published ones. On 2022 with 2024 the 1,078 turned-back cases hold 1,006 of the 1,047 published ones, and p goes from .20 to .15. On 2023 the 574 hold 546 of the 559 (547 have a match, and one of them is dropped by the 90 s rule of the rebuild), and p goes from .18 to .11. How much of that is the changed list and how much the changed strings was not counted.
 
 The miss also depends on the reading of a value on a gate. When such a value fails, H2 on the turned-back cases of 2022 with 2024 is −0.67, p = .206, inside the band, and 2023 is −0.69, p = .244, outside it. The second check fails under both readings, on different seasons. Read together with T-5538, the p of H2 on one season moves by several hundredths with choices that no whale made: which clicks on a gate are kept, and which array names the bearings. On 2023 the corrected directions give p = .027 and .031 under the two readings. 2023 is the season the rule was made on, the check before it failed, and it is one of many numbers here. All of this was counted after the outcomes were seen.
 
@@ -108,6 +113,7 @@ Every command of this page was run again by the supervisor of the run, and `chec
 | --- | ---: | ---: |
 | Published cases found, 2022 with 2024 | 1,006 of 1,047 | 1,006 of 1,047 |
 | Published cases found, 2023 | 547 of 559 | 547 of 559 |
+| Of those, scored in the rebuild | not counted | 1,006 and 546 |
 | Published bouts found | 1,044 of 1,069 | 1,044 of 1,069 |
 | Turned back, 2022 with 2024: bouts, beginnings, cases, mean | 755, 528, 1,078, −0.010745 | 755, 528, 1,078, −0.010745 |
 | Turned back, 2023 | 344, 235, 574, −0.015244 | 344, 235, 574, −0.015244 |

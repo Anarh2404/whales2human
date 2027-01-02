@@ -2,14 +2,14 @@ A second count. Its own loading, map, gates and match to the published cases.
 Shared with corrected.py: slow.bouts, slow.listeners, slow.beginnings, slow.exposures, lander.azel, listen.arrays, the hash check
 
 A value stored on a gate: admit (the runs of the plan)
-earlier 2022+2024: published bouts found 720 of 737, published cases found 1006 of 1047 at 512 beginnings; rebuilt bouts 755, beginnings 528, cases 1078, mean change -0.010745
-earlier 2023: published bouts found 324 of 332, published cases found 547 of 559 at 229 beginnings; rebuilt bouts 344, beginnings 235, cases 574, mean change -0.015244
+earlier 2022+2024: published bouts found 720 of 737, published cases found 1006 of 1047 at 512 beginnings, 1006 of them scored in the rebuild; rebuilt bouts 755, beginnings 528, cases 1078, mean change -0.010745
+earlier 2023: published bouts found 324 of 332, published cases found 547 of 559 at 229 beginnings, 546 of them scored in the rebuild; rebuilt bouts 344, beginnings 235, cases 574, mean change -0.015244
 corrected 2022+2024: rebuilt bouts 750, beginnings 523, cases 1065, mean change -0.015336
 corrected 2023: rebuilt bouts 356, beginnings 237, cases 580, mean change -0.022701
 
 A value stored on a gate: reject (the other reading, counted afterwards)
-earlier 2022+2024: published bouts found 699 of 737, published cases found 977 of 1047 at 512 beginnings; rebuilt bouts 724, beginnings 504, cases 1026, mean change -0.008772
-earlier 2023: published bouts found 317 of 332, published cases found 531 of 559 at 229 beginnings; rebuilt bouts 324, beginnings 223, cases 546, mean change -0.010379
+earlier 2022+2024: published bouts found 699 of 737, published cases found 977 of 1047 at 512 beginnings, 977 of them scored in the rebuild; rebuilt bouts 724, beginnings 504, cases 1026, mean change -0.008772
+earlier 2023: published bouts found 317 of 332, published cases found 531 of 559 at 229 beginnings, 531 of them scored in the rebuild; rebuilt bouts 324, beginnings 223, cases 546, mean change -0.010379
 corrected 2022+2024: rebuilt bouts 720, beginnings 499, cases 1015, mean change -0.010837
 corrected 2023: rebuilt bouts 334, beginnings 223, cases 555, mean change -0.016066
 

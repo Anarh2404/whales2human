@@ -80,7 +80,11 @@ def published(years):
 
 
 def found(pub, mine):
-    """Published cases found: the beginning within 0.5 s and 4 degrees (greedy, one to one), a listener within 4 degrees."""
+    """Published cases found: the beginning within 0.5 s and 4 degrees (greedy, one to one), a listener within 4 degrees.
+
+    The last number counts those whose rebuilt bout is also a beginning of the rebuild, and so a scored case there.
+    The 90 s rule runs on the rebuilt bouts, and a bout the rebuild has and the publication lacks can remove one.
+    """
     R, B, L = pub
     _, B2, L2 = mine
     pairs = []
@@ -90,12 +94,13 @@ def found(pub, mine):
                 dt, da = abs(q["exact"] - p["begin"]), abs(float(turn(q["bearing"] - p["bearing"])))  # the match uses the unrounded begin, as the plan says
                 if dt <= 0.5 and da <= 4:
                     pairs.append((dt, da, name, p["begin"], q["exact"], i, j))
-    used_p, used_q = set(), set()
+    used_p, used_q, partner = set(), set(), {}
     for dt, da, name, pb, qb, i, j in sorted(pairs):
         if (name, i) not in used_p and (name, j) not in used_q:
-            used_p.add((name, i)); used_q.add((name, j))
+            used_p.add((name, i)); used_q.add((name, j)); partner[(name, i)] = j
+    scored = {(name, id(v)) for name, v in slow.beginnings(R, B2, slow.WINDOW)}
     bouts_all = sum(map(len, B.values()))
-    cases = hit = begins = 0
+    cases = hit = begins = kept = 0
     for name, v in slow.beginnings(R, B, slow.WINDOW):
         begins += 1
         i = B[name].index(v)
@@ -103,7 +108,8 @@ def found(pub, mine):
             cases += 1
             if (name, i) in used_p and any(abs(float(turn(c - bearing))) <= 4 for _, c, _, _ in L2.get(name, [])):
                 hit += 1
-    return len(used_p), bouts_all, begins, cases, hit
+                kept += (name, id(B2[name][partner[(name, i)]])) in scored
+    return len(used_p), bouts_all, begins, cases, hit, kept
 
 
 def mean_change(mine):
@@ -165,8 +171,8 @@ if __name__ == "__main__":
                 mine = tuple({k: v for y in years for k, v in per[ties][frame][y][s].items()} for s in range(3))
                 line = f"{frame} {'+'.join(years)}:"
                 if frame == "earlier":
-                    fb, nb, begins, cases, hit = found(published(years), mine)
-                    line += f" published bouts found {fb} of {nb}, published cases found {hit} of {cases} at {begins} beginnings;"
+                    fb, nb, begins, cases, hit, kept = found(published(years), mine)
+                    line += f" published bouts found {fb} of {nb}, published cases found {hit} of {cases} at {begins} beginnings, {kept} of them scored in the rebuild;"
                 n, m, nb2, nbeg = mean_change(mine)
                 print(line, f"rebuilt bouts {nb2}, beginnings {nbeg}, cases {n}, mean change {m:+.6f}")
     print()
