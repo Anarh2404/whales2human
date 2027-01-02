@@ -4,9 +4,15 @@
 
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
+[T-5598 · Would our widest listener test have shown a whale that answers?](own-minute.md) · [#5598](https://github.com/DenisSergeevitch/whales2human/pull/5598) · About half of an answer of 10 m a minute. Of the 21 limits of T-1667, 8 hold for it, 11 fall and 2 could not be tried. Planned verdict undecided. An audit, no claim about whales.
+
 [Does a change of type follow the other voice or the caller's own run?](coherent-dialogues.md) · [#5615](https://github.com/DenisSergeevitch/whales2human/pull/5615) follows [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543). At fixed cues and histories only eight answer slots can move the score. Test switches on new encounters.
 
+[T-5666 · Receiver rotation and elevation](ear-window.md) · [#5666](https://github.com/DenisSergeevitch/whales2human/pull/5666) · Roll resolved 1350/1350 mirror choices per layout. Pitch and yaw alone left all tied.
+
 [Can two unused WAV columns supply an independent path?](spare-columns.md) · Times align at shifted offsets. A delay test fails.
+
+[T-5661 · A hidden shared event](shared-event.md) · [#5661](https://github.com/DenisSergeevitch/whales2human/pull/5661) · Both gains are 0.0225 with an uninformative proxy. The planted effects are 0 and 0.30.
 
 [After a leftover Gulf mark that a person takes for a call](gulf-leftover-call.md) · [#5560](https://github.com/DenisSergeevitch/whales2human/pull/5560) · Agent look left 17 scored encounters; floor missed; a person look is still open.
 
