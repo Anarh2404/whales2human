@@ -10,7 +10,7 @@
 
 Calls on the second tag that the first tag lists too, by the depth of the first wearer. Eleven tags, five dates, 2014 to 2016 ([T-1653](../../experiments/listing-share/README.md), [S19A](../../SOURCES.md#s19a-retagged-deployment) and [S06](../../SOURCES.md#s06-depth-and-posture)).
 
-| Depth of the wearer | Calls listed | By date | Mean share per exchange (limits) |
+| Depth of the wearer | Calls listed | By date, dates with ten calls or more | Mean share per exchange (limits) |
 | --- | ---: | ---: | ---: |
 | 0 to 2 m | 23 of 263 (9%) | 0 to 35% | .35 (0 to .50) |
 | **2 to 200 m** | **777 of 840 (93%)** | 12 to 100% | **.91 (.53 to 1)** |
@@ -37,7 +37,7 @@ Three other counts from different sides:
 The words in bold are our short forms, not quotations.
 
 - **Reading 2 to 200 m as complete.** Not away from listed calls. Tag 100b lists 0 of 19 calls that 100a lists while 100b is at that depth, and its nearest listed call is more than 3,200 s away. Tag 078b lists 0 of 4 calls of 078a, and 114a 0 of 7 of 114b ([T-1512](covered-calls.md)). These clocks are written tagging times. On a clock from shared calls 078b lists 5 of 42 ([T-1653](../../experiments/listing-share/README.md)). The 93% above is for tags whose tables share calls, on five dates. It does not bound the loss on other tags and dates.
-- **Reading the deep zeros as a deaf tag.** Of the calls behind 0 of 54, nearly all are about four hours from any listed call on that tag, and one is 40 minutes away. Such figures "do not show" an effect of depth ([T-1512](covered-calls.md)). In all 199 of the other count the two whales were more than 200 m apart in depth, so the zero may mean too far away to hear ([T-1653](../../experiments/listing-share/README.md)).
+- **Reading the deep zeros as a deaf tag.** By the depth at the start of the call, 53 calls of a second tag were given while the first tag was below 400 m, and none is listed. Of these, 52 are about four hours from any listed call on the first tag (18 on 078a, 34 on 091a) and one is 40 minutes away (090b). Such figures "do not show" an effect of depth ([T-1512](covered-calls.md)). The count of 54 takes the deepest point during the call, which puts one more call of 091a below 400 m. In all 199 of the other count the two whales were more than 200 m apart in depth, so the zero may mean too far away to hear ([T-1653](../../experiments/listing-share/README.md)).
 - **5R1 as a call between whales that go down in company.** Withdrawn. In 104 of the 112 dives without company no call of any whale is marked, "and missing marks are not silence". The main result of that page, 5R1 on the way down, is not touched ([T-1947](way-down.md)).
 - **A copied reply that brings no further call: failed became inconclusive**, because the dialogue table is not documented as complete. The sign turns if real further calls were marked only 6.2% less often after a copy than after another reply ([T-131](../failed/matched-reply.md)). A later test with the wearer found no difference and does not supply the coverage that T-131 lacked ([T-959](../failed/matched-wearer.md)).
 - **Two tags as a natural experiment on missed calls.** On the four planned pairs none of the 160 eligible calls was missed, so there was nothing to compare. Counted on all ten pairs without the plan's margins, 112 copies are missing, 26 of them on the planned pairs. In 86 the whales are 300 m or more apart in depth, in 17 less than 100 m. "A call that did not reach the tag and a stretch nobody annotated look the same there" ([T-3272](../failed/listener-tag-gap.md)).
