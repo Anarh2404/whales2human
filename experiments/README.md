@@ -3319,6 +3319,8 @@ Expect `P1: 300s descent OLS | tags=117 dives= 826 ints=351320 | b_tag=-1.4743 (
 
 T-2847 · [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847) · [Plan](dive-call-search/plan.md) · [Replay](dive-call-search/README.md) · [Result](../theories/failed/dive-call-search.md). Run `python3 -I check.py` in `experiments/dive-call-search`. Expect `840 v 425` for the Gulf, `611 v 342` for Palmyra 2006 and `print 30, rhythm search 35, both 23`, and `17 of 1847 calls` for the Gulf with the detector first.
 
+[Reef date audit](reef-dates/README.md) · 187.20 test hours on separate dates at the same 12 deployments.
+
 ## T-3293 · Can a turn remove its own vote in the planned coda test?
 
 [Plan](course-window-audit/plan.md) · [Replay](course-window-audit/README.md) · [Result](../theories/current/course-window-audit.md)
@@ -31311,6 +31313,19 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 **From the audio.** `minutes.py` makes the three tables of minutes from the tracks of `scan.py`, with `heading.py` and `vertical.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). The click intervals come from [the whale ahead or behind](#the-whale-ahead-or-behind). No step needs a manual decision.
 
 [The 5–<15° follow-up](t2331-near-bearing-sideways/README.md) compares recent and older candidate motion on the same minutes and did not meet the coverage rule. Run `python -I experiments/t2331-near-bearing-sideways/check.py` from the repository root. Expect agreement on 336 matched issues across both bearing bands and partitions.
+
+## T-5636 · The follower's share without planting
+
+[T-5636](follower-share/README.md) · [Plan](follower-share/plan.md), public in `a31198c8d5` before any program · [Checks](follower-share/check.txt) · [Trial](follower-share/trial.txt) · [Counted again](follower-share/recount.txt) · Programs [share.py](follower-share/share.py), [recount.py](follower-share/recount.py) and [tests](follower-share/test_share.py). The next step of T-5622. Made-up whales only; there is no score command. Needs numpy; reads the committed forecast tables.
+
+~~~sh
+python3 -I -B experiments/follower-share/test_share.py                                        # made-up arrays
+python3 -I -B experiments/follower-share/share.py check                                       # 23 lines, each PASS, about a second
+python3 -I -B experiments/follower-share/share.py trial                                       # 404 lines; GATE open no is line 395, then 3 DAYS and 6 FADE lines; about two minutes
+python3 -I -B experiments/follower-share/recount.py | diff experiments/follower-share/recount.txt -
+~~~
+
+`check` and `trial` rewrite their files the same to the byte (`git status` stays clean). The last command prints nothing. No manual step.
 
 ## T-5622 · Could the near companions exclude a follower?
 
