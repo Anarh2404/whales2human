@@ -69771,6 +69771,21 @@ python3 -I -B experiments/onset-single-clicks/after.py | diff experiments/onset-
 
 Expect 35 tests to pass, no output from any `diff`, `pipeline pass=no`, and `rule1 set=primary reading=no`. The last line needs only the standard library and no download. `score`, the reading of the real beginnings, refuses to run without the plan commit and a sentence of confirmation, and was not run.
 
+## Does the listener reading of T-2038 stand on the corrected directions?
+
+[T-5613](slow-listeners-corrected/README.md) · [Plan](slow-listeners-corrected/plan.md), public in `35d379a095` before any bout was built from the release · [Check](slow-listeners-corrected/check.txt) · [Reading](slow-listeners-corrected/reading.txt) · [Onset](slow-listeners-corrected/onset.txt) · [Cases](slow-listeners-corrected/cases.csv) · [Both readings of a value on a gate](slow-listeners-corrected/ties.txt) · [Second count](slow-listeners-corrected/recount.py) and [its output](slow-listeners-corrected/recount.txt) · @lari4 · [#5613](https://github.com/DenisSergeevitch/whales2human/pull/5613). Exploratory reproduction of [T-2038](../discoveries/slow-click-listeners.md) on the single clicks of [T-2986](../tools/whale-minutes.md), not a new test. Needs numpy and pyarrow, and numba through the array code that `slow.py` imports, so the system Python is not enough. `DATA` is the folder of `2022.parquet`, `2023.parquet` and `2024.parquet` from the release of T-2986; each file is held against its SHA-256 before a row is read.
+
+~~~sh
+python3 -I -B experiments/slow-listeners-corrected/test_corrected.py                                                            # 17 tests, made-up numbers
+python3 -I -B experiments/slow-listeners-corrected/corrected.py check DATA OUT/check.txt                                        # ends with stage A: PASS
+python3 -I -B experiments/slow-listeners-corrected/corrected.py read DATA OUT/reading.txt OUT/cases.csv                         # The reading stands: yes
+python3 -I -B experiments/slow-listeners-corrected/corrected.py onset DATA OUT/onset.txt                                        # both second-check lines FAIL
+python3 -I -B experiments/slow-listeners-corrected/corrected.py ties DATA OUT/ties.txt                                          # both readings of a value stored on a gate
+python3 -I -B experiments/slow-listeners-corrected/recount.py DATA | diff experiments/slow-listeners-corrected/recount.txt -    # the second count
+~~~
+
+Each of the five files in `OUT` is the same to the byte as the committed one. Expect `cases 2022+2024: 1006 of 1047`, `cases 2023: 547 of 559`, `bouts found: 1044 of 1069` and `Trust: corrected`, and in `ties.txt` the line `published cases found: 977 of 1047 (floor 943), 531 of 559 (floor 476); published bouts found: 1016 of 1069` under `ties: reject`. About four minutes in all on one core. No manual step.
+
 ## T-3473 · Own-click masking as a natural experiment
 
 [Result](../theories/failed/own-click-mask.md) · [Plan](cause-own-click-mask/plan.md) · [Replay, commands and expected lines](cause-own-click-mask/README.md) · input [S19A](../SOURCES.md#s19a-retagged-deployment) SHA-256 `17b37605…`. All 14 S19A dates, all used before, so it is exploratory. Stage 5 `found` is not passed and the sample is too small. The [control with a random phase](cause-own-click-mask/posthoc3.txt) shows that the planned balance test fails even on a coin toss.
