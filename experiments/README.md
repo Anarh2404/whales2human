@@ -68425,7 +68425,7 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
-### T-4857 · Opening click interval (ICI_first) vs. body acceleration (odba_rms) in focal pre-sonar S299R RC trains (SUPPORTED)
+### T-4857 · Opening click interval (ICI_first) vs. body acceleration (odba_rms) in focal pre-sonar S299R RC trains (SUPPORTED by frozen plan; NOT_SUPPORTED after Focal+RC corrections)
 
 - [Theory note](../theories/current/s299r-focal-rc-ici-first-vs-odba.md) · [Frozen plan](s299r-focal-rc-ici-first-vs-odba/plan.md) · [Score](s299r-focal-rc-ici-first-vs-odba/score.py) · [Independent check](s299r-focal-rc-ici-first-vs-odba/check.py) · [PR #4857](https://github.com/DenisSergeevitch/whales2human/pull/4857)
 
