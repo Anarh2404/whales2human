@@ -2352,6 +2352,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
 
+[T-2748 · Overlap after a slow series](../theories/failed/slow-divergence.md) · [#5721](https://github.com/DenisSergeevitch/whales2human/pull/5721) · [Plan](slow-divergence/PLAN.md) · Run sh replay.sh in [slow-divergence](slow-divergence/). The forecast increased error on 42 weeks.
+
 [T-2748 · Predecessor gaps at slow-click onset](pace-certificates/README.md) · [Plan](pace-certificates/plan.md) · [Replay](pace-certificates/audit.py)
 
 [T-3850 · Rounding at two peak filters](listener-rounding/README.md) · [Plan](listener-rounding/plan.md) · [Output](listener-rounding/result.txt) · [Checks](listener-rounding/verify.txt). Exact bounds on the pooled one-minute result and three local counterexamples in reused AEON files.
