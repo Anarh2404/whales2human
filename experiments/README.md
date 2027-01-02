@@ -75517,3 +75517,19 @@ Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues,
 [T-4566 · Causal turn windows at a trained false-alert budget](causal-turn-budget/README.md) · [plan](causal-turn-budget/plan.md) · [decision](causal-turn-budget/results/decision.json). A shorter window recovers more known finite turns; two frozen gates fail on synthetic bearings.
 
 [T-5002 follow-up · Compression inside single whales and rhythm groups](allometry-within-whales/README.md) · [plan](allometry-within-whales/plan.md) · [results](allometry-within-whales/results.json) · [#5648](https://github.com/DenisSergeevitch/whales2human/pull/5648). The slope is below 1 by the planned rule inside 7 named whales and inside regular codas (seven of nine clans below 1). Inside whales this comes largely from mixing the slow 1+1+3 coda with others, so compression is not shown. Exploratory, reused S01 and S02.
+
+## The opening gap inside one rhythm
+
+[T-5076 · inside one rhythm](opening-gap-one-rhythm/README.md) · [#5649](https://github.com/DenisSergeevitch/whales2human/pull/5649) · [Plan](opening-gap-one-rhythm/plan.md). Exploratory. The plan's verdict is holds in both bands; post hoc, the left band's forecast rests on slow codas of one date. Put [S19 IDcall v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) `IDcallR_SpermWhaleCodas.csv` at `$S19`, set `$OUT` to a folder outside the repository and run from the root. The scorer needs numpy (run with 2.6.0), the check only the standard library. About two minutes for the worlds, three for the score, one for the check.
+
+```sh
+A=experiments/opening-gap-one-rhythm
+python3 -I $A/score.py worlds "$S19" --out "$OUT/worlds.json"
+python3 -I $A/score.py score "$S19" --worlds $A/worlds.json --out "$OUT/results.json"
+python3 -I $A/post_hoc.py "$S19" "$OUT/post_hoc.json"
+diff "$OUT/worlds.json" $A/worlds.json && diff "$OUT/results.json" $A/results.json && diff "$OUT/post_hoc.json" $A/post_hoc.json
+python3 -I $A/check.py "$S19"
+```
+
+Expect no output from `diff` with the same numpy version, then `match: 1269 codas, answer HOLDS`.
+
