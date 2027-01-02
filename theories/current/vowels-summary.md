@@ -1,6 +1,6 @@
-# T-NEWPR · Are the coda vowels *a* and *i* there, and does anything depend on them: what held, what fell, what is open
+# T-5631 · Are the coda vowels *a* and *i* there, and does anything depend on them: what held, what fell, what is open
 
-@spacecatburrito with Claude Code · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 2 January 2027 · Summary of 47 pages, no new analysis
+@spacecatburrito with Claude Code · [#5631](https://github.com/DenisSergeevitch/whales2human/pull/5631) · 2 January 2027 · Summary of 47 pages, no new analysis
 
 **Two spectral patterns can be told apart in the recordings, and the label goes strongly with the depth of the tagged whale. Whether they are two kinds of sound or one sound that slides is undetermined, and on one date four of five shared codas with a clear hand label on both tags were *a* on one tag and *i* on the other. A tagged whale nearly always repeats its own last vowel. No page here shows that another whale copies the vowel, answers it or moves differently after it.** Those tests are small, and several say themselves that they cannot exclude it.
 
