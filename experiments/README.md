@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5774 · Time left after the slowdown](../experiments/lead-clock/README.md) · [#5774](https://github.com/DenisSergeevitch/whales2human/pull/5774) · [Plan](lead-clock/plan.md) · [Every deadline transition](lead-clock/result.txt). Run `python3 -I experiments/lead-clock/lead.py S01.csv` on the S01 dialogue table. The daily fixed counter first catches up near 192 ms.
+
 [T-5705 · OC03 noise floor](../theories/failed/oc03-floor.md) · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · Only one of six dates showed the predicted narrowing of the high band against both weeks.
 
 [T-5706 · CI05 background](../theories/current/ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
