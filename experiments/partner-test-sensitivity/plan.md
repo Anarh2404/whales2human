@@ -99,3 +99,7 @@ A planted effect has one form: the same size on every date and whale, acting on 
 - The four notes above were committed after the commit that holds the results, so they are post hoc.
 - The comparison of planted shifts with the published intervals, on the result page, is post hoc too. It was added after a separate review.
 - The planting of T-4571 removes events, which can lower the count of finds. "These sizes are optimistic" above is therefore not the only direction of error.
+
+**2 January 2027, after the review by @DenisSergeevitch.**
+- Sizes are factors, as planned. Where the tables above say 20%, 10% or 5%, that holds for the longer direction. The shorter direction is the inverse factor: 1/1.2 is 16.7% shorter. The first version of the result page called the latency factor 1.2 "a 20% change" in both directions. A 20% shorter gap (factor 0.8) was not planted.
+- "They are not scored again" means that no new verdict on the real data is given. The program does recompute the published point estimates on the real table and stops if they differ.

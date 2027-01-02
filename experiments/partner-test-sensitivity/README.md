@@ -5,10 +5,10 @@ T-4571 follow-up · @lebedevilya with an AI agent · [#5700](https://github.com/
 Three of our studies on [S19A](../../SOURCES.md#s19a-retagged-deployment) found no link between another role's coda and what the focal role does next. We planted links of known size into 200 made-up worlds per size and counted how often each study's own rule says "found".
 
 * **[T-4571, bout end](../../theories/failed/partner-bout-termination.md).** The rule often misses a doubling of the share of codas that end the bout (published share 7%). It found one in 122 of 200 worlds for same type, and in 67 and 53 for partner duration. The published intervals still exclude a doubling for same type in both directions and after shorter partner codas. A doubling after longer partner codas is still open, and so are smaller links.
-* **[T-4553, latency after a same-type answer](../../theories/failed/match-response-latency.md).** The rule found a gap 1.35 times longer or shorter in 115 and 132 of 200 worlds, and a 20% change in 43 and 52. The published interval still excludes a 1.4 times longer gap. A 1.4 times shorter gap and smaller changes are still open.
+* **[T-4553, latency after a same-type answer](../../theories/failed/match-response-latency.md).** Sizes here are factors on the gap: 1.2 means 20% longer or, as 1/1.2, 16.7% shorter. The rule found a factor of 1.35 (35% longer, 26% shorter) in 115 and 132 of 200 worlds, and a factor of 1.2 in 43 and 52. The published interval still excludes a gap longer by a factor of 1.4. A gap shorter by that factor (29% shorter) and smaller changes are still open.
 * **[T-4560, after overlap](../../theories/failed/post-overlap-perturbation.md).** The rule finds a next coda longer by 4.5% or shorter by 5% in 80% of worlds. Its other 80% sizes are 8% to 12% in duration and 8 to 9 points of type switches. Its intervals exclude the largest sizes we call plausible.
 
-No verdict changes.
+No verdict changes. The program recomputes the three published point estimates on the real table, only to confirm that they agree. It gives no new verdict on the real data.
 
 ## How small a link each rule finds
 
@@ -20,9 +20,9 @@ No verdict changes.
 | | more after other | 6.0 | 10.2 | 48 | nothing of plausible size | yes |
 | T-4571: share of bouts ended, longer against shorter partner coda (R 3.5 points, M 7) | more after longer | 8.8 | 12.0 | 14 | nothing of plausible size | yes |
 | | more after shorter | 10.1 | 16.4 | 18 | nothing of plausible size | yes |
-| T-4560 P1: duration of the next coda after overlap (R 5%, M 20%) | longer | factor 1.033 | factor 1.045 | 183 | could have seen this or more | **no** |
+| T-4560 P1: duration of the next coda after overlap (R factor 1.05, M 1.2) | longer | factor 1.033 | factor 1.045 | 183 | could have seen this or more | **no** |
 | | shorter | 1/1.037 | 1/1.052 | 158 | only a large change | yes |
-| T-4560 P2: extra change of the next coda, up or down (R 10%, M 20%) | more change | factor 1.047 | factor 1.078 | 200 | could have seen this or more | yes |
+| T-4560 P2: extra change of the next coda, up or down (R factor 1.1, M 1.2) | more change | factor 1.047 | factor 1.078 | 200 | could have seen this or more | yes |
 | | less change | 1.081 | 1.122 | 148 | only a large change | yes |
 | T-4560 P3: share of type switches (R 5 points, M 15) | more | 5.0 points | 8.2 points | 100 | only a large change | yes |
 | | fewer | 6.9 | 9.4 | 52 | only a large change | yes |
@@ -63,7 +63,7 @@ With nothing planted, worlds of 200 with a find: T-4571 same type 5, duration 6 
 We added a dated note to each of the three pages. The old text stays.
 
 * T-4571's title says partner codas "do not predict" bout end. That is too strong mainly for partner duration and for small links: a doubling after longer partner codas is still allowed. For same type the interval excludes a doubling.
-* T-4553's "does not reliably shorten" and "disappears" must not be read as "no link": a 1.4 times shorter gap and a 20% change either way are still allowed.
+* T-4553's "does not reliably shorten" and "disappears" must not be read as "no link": a gap shorter by a factor of 1.4 (29% shorter) is still allowed, and so is a factor of 1.2 either way (20% longer, 16.7% shorter).
 * T-4560's null stands as "no link of the sizes in the table was found". Its intervals exclude the larger ones.
 
 ## What this cannot show
