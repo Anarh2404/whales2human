@@ -22358,6 +22358,34 @@ mark comparisons and explicit peer rotations. It recovered the
 293 assignments and forecasts. A second enumeration generated
 breakpoints separately for each margin and reproduced both bounds.
 
+## Codas at other places
+
+[Page](../discoveries/coda-new-places.md) · [Tables, columns and programs](coda-new-places/README.md) · [Every count](coda-new-places/count.txt)
+
+**The counts need no sound,** only Python 3.12 and NumPy, and Matplotlib for the picture (about a minute):
+
+```sh
+cd experiments/coda-new-places; D=$(mktemp -d)
+python3 count.py > "$D/count.txt"; cmp "$D/count.txt" count.txt && echo "count.txt is the same"
+python3 surer.py
+python3 surer.py chance > "$D/chance.txt"; cmp "$D/chance.txt" chance.txt && echo "chance.txt is the same"
+curl -sSfL -o "$D/DominicaCodas.csv" https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv
+echo "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45  $D/DominicaCodas.csv" | sha256sum -c -
+python3 rhythms.py "$D/DominicaCodas.csv" > "$D/rhythms.txt"; cmp "$D/rhythms.txt" rhythms.txt && echo "rhythms.txt is the same"
+python3 draw_rhythms.py "$D/rhythms.png" "$D/DominicaCodas.csv"
+```
+
+Expected: "count.txt is the same", "surer-gulf.csv 565 rows is the same", "chance.txt is the same", "OK", "rhythms.txt is the same".
+
+**From the sound,** with SciPy, soundfile and Numba, too. Without names it reads all 968 recordings:
+
+```sh
+python3 find.py "$D/found.csv" Ladd_D_03_090730_032115 Saipan_A_07_160812_165245     # about a minute
+python3 find.py compare "$D/found.csv"
+```
+
+The look at the pictures was made by hand and cannot be replayed.
+
 ## T-387 Third gap transfer
 
 [Plan](gap-transfer-plan.md) · [Results](../theories/current/gap-transfer.md)

@@ -5761,6 +5761,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#1013](https://github.com/DenisSergeevitch/whales2human/pull/1013). No discovery changed. The [coverage audit](experiments/age-spectrum.md) found most preceding callers could not be checked. Even perfect attribution would leave at most four disjoint pairs and one date per class.*
 
+*Reviewed 2027-01-02 in [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) by @Tenischev. Codas added to a catalogue, no discovery about whales changed, the progress bar unchanged. [331 codas from eight other places](discoveries/coda-new-places.md): 968 public recordings, every new row looked at without knowing its source, 116 left open. 565 of 2,242 unsure Gulf codas of T-5722 have a rhythm that clear ones have on three other dates or more, about 170 would by chance. The slow end at Blake Escarpment is credited to T-1524 and T-3213. Exploratory, one judge, species and caller not shown. The stage table of the README links it beside the catalogue.*
+
 *Reviewed 2026-12-22 in [#1600](https://github.com/DenisSergeevitch/whales2human/pull/1600). No discovery changed. [T-1600](theories/current/id-twoarrays.md) Both arrays are at BLE. Clock screening reused all six dates and species labels are inferred.*
 
 *Reviewed 2026-12-22 in [#1017](https://github.com/DenisSergeevitch/whales2human/pull/1017). No discovery changed. [T-1017](theories/current/spectral-imitation.md) is inconclusive under the two-date rule. One exchange cannot resolve imitation across dates or change the paired-start finding.*
