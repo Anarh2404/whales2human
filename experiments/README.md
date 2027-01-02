@@ -75744,3 +75744,16 @@ WHALES_DATA_DIR=/path/to/w2h-cache-w28-alaska python3 -I -B -O experiments/alask
 WHALES_DATA_DIR=/path/to/w2h-cache-w28-alaska python3 -I -B -O experiments/alaska-goals-intake/recount.py
 ```
 
+## Blind 24-minute intake audit of NOAA ONMS American Samoa (as01)
+
+[Plan (frozen before download)](samoa-onms-intake/plan.md), [Results](samoa-onms-intake/results.md), [Summary](samoa-onms-intake/summary.txt), [Manifest](samoa-onms-intake/manifest.csv), [Analyzer](samoa-onms-intake/analyze.py), [Independent recount](samoa-onms-intake/recount.py) ([#5718](https://github.com/DenisSergeevitch/whales2human/pull/5718)). Standard library only (Python 3.11+) plus `flac` CLI (`analyze.py`) and `ffmpeg` CLI (`recount.py`). Fetch the 24 HTTP `Range: bytes=0-10485759` FLAC prefixes listed in `manifest.csv` (`251,658,240` bytes total) outside the repository into `$SAMOA_ONMS_CACHE_DIR`, then verify:
+
+```sh
+python3 -O -I -B experiments/samoa-onms-intake/analyze.py --self-test
+python3 -O -I -B experiments/samoa-onms-intake/recount.py --self-test
+python3 -O -I -B experiments/samoa-onms-intake/analyze.py --cache-dir "$SAMOA_ONMS_CACHE_DIR" --no-write | diff -u experiments/samoa-onms-intake/summary.txt -
+python3 -O -I -B experiments/samoa-onms-intake/recount.py --cache-dir "$SAMOA_ONMS_CACHE_DIR"
+```
+
+Expect `SELF-TEST PASS` for both scripts, zero diff from `summary.txt`, and `RECOUNT PASS: verified 66/66 lines (100.0%, 0 skipped, 0 mismatches)`, with `VERDICT=HARDWARE_OR_UNSUITABLE` (`N_INTEGRITY_FAULT_SLICES=0`, `N_REEF_MASKED_SLICES=24`, `N_WHALE_TRAIN_DATES=0`, `N_WHALE_IPI_DATES=0`).
+
