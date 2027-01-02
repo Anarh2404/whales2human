@@ -2,7 +2,7 @@
 
 **`tools/pinned_by.py` lists them before the merge. By the rule written beforehand it names 17 of the 24 repaired programs that were on main with the old checksum when the file changed, and 24 of 24 with one rule added afterwards. The 24 is close to certain by construction: "on main" means that the checksum stood there, and that is what the command searches for. It names none of the other 25 repaired programs.**
 
-@lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 2027-01-02 · [Plan](pinned-by-plan.md) · A tool. It says nothing about whales.
+@lebedevilya with an AI agent · [#5665](https://github.com/DenisSergeevitch/whales2human/pull/5665) · 2027-01-02 · [Plan](pinned-by-plan.md) · A tool. It says nothing about whales.
 
 Many programs here run only if a file from another folder has one SHA-256. When that file grows they stop, and nothing tells the person who changed it. This was repaired afterwards in [#4047](https://github.com/DenisSergeevitch/whales2human/pull/4047), [#4507](https://github.com/DenisSergeevitch/whales2human/pull/4507), [#5469](https://github.com/DenisSergeevitch/whales2human/pull/5469) and, by @sergey-nechaev, [#5581](https://github.com/DenisSergeevitch/whales2human/pull/5581).
 

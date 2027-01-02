@@ -75436,7 +75436,7 @@ python3 -I -B experiments/air-gun-minority-tail/recount.py
 
 Expect four passing tests, no difference from the three `cmp` commands and `RECOUNT PASS`. The helper never contacts a remote. In a shallow or partial clone a program that needs an old version stops and names the git command that fetches it. A new study that pins a shared file can add its version to the list in the helper once the file changes.
 
-**Note, 2027-01-02** ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)). [pinned_by.py](../tools/pinned-by.md) now lists such programs before a merge. Of 29 program files changed here, 16 were on main when their shared file changed, and it names all 16 (9 by the rule written beforehand). The other 13 came to main afterwards.
+**Note, 2027-01-02** ([#5665](https://github.com/DenisSergeevitch/whales2human/pull/5665)). [pinned_by.py](../tools/pinned-by.md) now lists such programs before a merge. Of 29 program files changed here, 16 were on main when their shared file changed, and it names all 16 (9 by the rule written beforehand). The other 13 came to main afterwards.
 
 ## T-5505 Do studies that T-3399 did not cover hang on the 12.5 ms steps?
 
