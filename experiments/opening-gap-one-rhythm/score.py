@@ -319,6 +319,13 @@ def score(codas, power):
         res["without_largest_date"] = {"date": day, "codas": int(band.size[band.dates.index(day)]),
                                        **{k: left[k] for k in ("r2", "r", "p", "null_r2_median")},
                                        "verdict": verdict(left, power[name])}
+        # post hoc, added after the results were seen: leave out each date in turn
+        res["post_hoc_without_each_date"] = []
+        for other in band.dates:
+            one, _ = test(band_data(codas, name, without=other), np.random.default_rng(SEEDS[name]), SWEEPS, N_NULL)
+            res["post_hoc_without_each_date"].append(
+                {"date": other, **{k: one[k] for k in ("r2", "p", "null_r2_median")},
+                 "verdict": verdict(one, power[name])})
         out["bands"][name] = res
     got = {v["verdict"] for v in out["bands"].values()} - {"NO_VERDICT"}
     out["answer"] = got.pop() if len(got) == 1 else "BAND_BY_BAND"

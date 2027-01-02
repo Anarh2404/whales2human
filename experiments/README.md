@@ -75499,3 +75499,17 @@ shasum -a 256 COPY/S19A.csv COPY/dialogues.csv
 Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues, then `Matched 3799 codas, 0 with another number. Split: 0 recordings of S01, 0 of S19A`. The two sums are `ab2a5f8741134182a2d666852fe8aa02f41b1254fdf38fb2ba072821642e67cf` and `76b5f8b1b98056fc402d30ad1a20b02d4fe7e492f0b195f61322d60f1b39e8ad`. How to run a single command again stands [on the page](conversation-borders/README.md#use-it).
 
 [T-4566 · Causal turn windows at a trained false-alert budget](causal-turn-budget/README.md) · [plan](causal-turn-budget/plan.md) · [decision](causal-turn-budget/results/decision.json). A shorter window recovers more known finite turns; two frozen gates fail on synthetic bearings.
+
+## The opening gap inside one rhythm
+
+[T-5076 · inside one rhythm](opening-gap-one-rhythm/README.md) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](opening-gap-one-rhythm/plan.md). Exploratory. Put [S19 IDcall v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) `IDcallR_SpermWhaleCodas.csv` at `$S19`, set `$OUT` to a folder outside the repository and run from the root. The scorer needs numpy (run with 2.6.0), the check only the standard library. About two minutes for the worlds, three for the score, one for the check.
+
+```sh
+A=experiments/opening-gap-one-rhythm
+python3 -I $A/score.py worlds "$S19" --out "$OUT/worlds.json"
+python3 -I $A/score.py score "$S19" --worlds $A/worlds.json --out "$OUT/results.json"
+diff "$OUT/worlds.json" $A/worlds.json && diff "$OUT/results.json" $A/results.json
+python3 -I $A/check.py "$S19"
+```
+
+Expect no output from `diff` with the same numpy version, then `match: 1269 codas, answer HOLDS`.
