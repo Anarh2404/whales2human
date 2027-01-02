@@ -9,6 +9,25 @@ dep03_s1 longitude: listed -89.5604, DEP3.xlsx row 10 -88.560394, corrected -88.
 dep02_s7 longitude: listed -82.257, DEP2.xlsx row 12 -89.256950, corrected -89.257
 dep04_s7 instrument: listed RH404, DEP4.xlsx row 13 RH410, corrected RH410
 
+DEP3.xlsx, each new recorder against the old one of DEP2.xlsx
+  S01: 243 min dropped after the old one was on deck, 74.1 km apart in the sheets, at least  9.6 knots
+  S03: 157 min dropped after the old one was on deck, 44.8 km apart in the sheets, at least  8.9 knots
+  S06:  18 min dropped before the old one was on deck,  0.4 km apart in the sheets, at least  0.5 knots
+  S07:  10 min dropped before the old one was on deck,  0.2 km apart in the sheets, at least  0.5 knots
+  S09: 206 min dropped before the old one was on deck, 53.4 km apart in the sheets, at least  8.1 knots
+DEP4.xlsx, each new recorder against the old one of DEP3.xlsx
+  S01:  50 min dropped before the old one was on deck, 19.4 km apart in the sheets, at least 11.3 knots
+  S03:  34 min dropped before the old one was on deck, 29.8 km apart in the sheets, at least 24.1 knots
+  S06:  15 min dropped before the old one was on deck, 22.7 km apart in the sheets, at least 35.0 knots
+  S07:  11 min dropped before the old one was on deck, 17.4 km apart in the sheets, at least 33.2 knots
+  S09:  40 min dropped before the old one was on deck, 28.8 km apart in the sheets, at least 20.3 knots
+dep04_s3: the sheet is 29.7 km from the table
+dep04_s6: the sheet is 22.7 km from the table
+dep04_s7: the sheet is 17.4 km from the table
+dep04_s9: the sheet is 28.8 km from the table
+Stations of one period by the table: 39 to 121 km apart
+Stations of one period by the four places of the sheet: 39 to 121 km apart
+
 83 encounters, 78 days on 14 recorders. Wind 0.6 to 9.7 m/s, middle 3.9
 
 How well they go together within a recorder (1 = the same order, 0 = nothing)

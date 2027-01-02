@@ -26,9 +26,33 @@ All three corrections can be read in the crew's own sheets, in the archive's fol
 | [DEP3.xlsx](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep01_s1/docs/2017_HDR_GoMex_80670%20%28Rockhopper%29%20DEP3.xlsx) | 10, S01 | -88.560394 | `dep03_s1` at -89.5604 | `dec4d681bf2019d3b1ad13107f61c80ae4a1797fe03a74dc70b7144950e89c5d` |
 | [DEP4.xlsx](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep01_s1/docs/2017_HDR_GoMex_80670%20%28Rockhopper%29%20DEP4.xlsx) | 13, S07 | unit 410 | `dep04_s7` as RH404 | `6b37e15b459c445ba56cdfecbe6d1c14fabcf9509b0163dba796a66b9e306a36` |
 
-[drops.csv](drops.csv) has rows 10 to 14 of each. [sheets.py](sheets.py) fetches the three files, checks their SHA-256 and compares every row.
+[drops.csv](drops.csv) has rows 10 to 14 of each, with the time on deck from AB and AC. [sheets.py](sheets.py) fetches the three files, checks their SHA-256 and compares every row.
 
-**Take places from [positions-corrected.csv](../deep-gulf/positions-corrected.csv).** [positions.csv](../deep-gulf/positions.csv) stays as the archive has it, because finished programs check its checksum.
+## Why the four fourth places stay
+
+**The crew's fourth sheet, `DEP4.xlsx`, has other places for S3, S6, S7 and S9: 29.7, 22.7, 17.4 and 28.8 km from the table, in rows 11 to 14.** @DenisSergeevitch [found this](https://github.com/DenisSergeevitch/whales2human/pull/5709#pullrequestreview-6590609576). We keep the places of the archive, which are those of the third recorders, and here is why:
+
+- **Both reports say so.** Table 1 of the team's report of February 2021 lists them there. BOEM 2022-074 has "same as Deployment 3" in table D-2, and its section 2.3.1 says that the moorings were "serviced and redeployed at the same locations". These may all go back to one list.
+- **The ship's times say so too, without any list of places.** At each visit the crew dropped the new recorder and took up the old one, and the sheets give both times.
+
+| November 2019 | New one dropped before the old one was on deck | Apart, by the sheets | The ship would need at least |
+| --- | ---: | ---: | ---: |
+| S3 | 34 min | 29.8 km | 24 knots |
+| S6 | 15 min | 22.7 km | 35 knots |
+| S7 | 11 min | 17.4 km | 33 knots |
+| S9 | 40 min | 28.8 km | 20 knots |
+
+In May 2019, when S1, S3 and S9 did move, the same reckoning gives 8 to 10 knots. Six minutes are allowed for the rounding of the times, and none for the old recorder to rise. [swaps.py](swaps.py) has all ten visits.
+
+**How far the times can be trusted.** At S3, S6 and S9 the sheet and the first sound file give the same start of the recording within a minute. At S7 the sheet is an hour late, so a slip in its other times cannot be ruled out, and S7 rests more on the reports.
+
+**What we do not know:** where the sheet's fourth places come from. The S1 of that period has such a place too. It was lost and is not in the table.
+
+**If the sheet were right after all,** the dawn vote of four stations would be -4.0% and not -3.3%, and would still fail. We counted nothing else with those places.
+
+## The table to use
+
+**Take places from [positions-corrected.csv](../deep-gulf/positions-corrected.csv).** [positions.csv](../deep-gulf/positions.csv) stays as the archive has it, because finished programs check its checksum. The two differ in three entries only: the longitudes of `dep03_s1` and `dep02_s7` and the recorder of `dep04_s7`. Every recount below changes only these.
 
 ## What it changes
 
@@ -51,6 +75,7 @@ From the root of the repository:
 ```sh
 python3 -I experiments/gulf-recorder/sheets.py     # the crew's sheets against drops.csv, standard library, fetches 150 kB
 python3 -I experiments/gulf-recorder/where.py      # distances, the ship's speed and the three slips, standard library
+python3 -I experiments/gulf-recorder/swaps.py      # did the fourth recorders stand at the third places, standard library
 python3 experiments/gulf-recorder/waves.py         # echo and wind again, numpy and scipy, seconds
 
 python3 -I experiments/before-gale/files.py > FILES.csv       # the archive's public list of sound files, two minutes
@@ -59,7 +84,7 @@ python3 experiments/gulf-recorder/gale.py FILES.csv           # before a gale ag
 
 Expect [result.txt](result.txt). [weather.csv](weather.csv) has the 14 rows of this recorder read anew from ERA5 at the right place, by the steps of [weather.py](../echo-and-waves/weather.py). At the old place the same steps give the published rows.
 
-The sunrise rows are [deep.py](../twilight/deep.py) and [places.py](../twilight/places.py) as they are, with `positions-corrected.csv` in place of `positions.csv`, after [without.py](../repeated-recordings/without.py). With the old places they give the published numbers.
+The sunrise rows are [deep.py](../twilight/deep.py) and [places.py](../twilight/places.py) as they are, with `positions-corrected.csv` in place of `positions.csv`, after [without.py](../repeated-recordings/without.py). With the old places they give the published numbers. For the line with the fourth sheet, `swaps.py OTHER.csv` writes the table to put in place.
 
 **The gale rows:** [gale.py](gale.py) loads [before.py](../before-gale/before.py) as it is, counts once as published, puts this recorder's own wind in place of point D, and counts again. It checks that the wind of every other recorder stays the same.
 

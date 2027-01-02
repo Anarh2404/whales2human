@@ -93,7 +93,7 @@ Off Dominica the same question is open: 0.01 (0.00 to 0.19) for recordings of on
 - "Different" rests on size alone, and [size is read with errors](#are-they-different-whales). Whales of one size are left out, though they may be different too.
 - A group that stays for hours with a habit of its own would look the same. So would food or depth, which nobody measured.
 - One hydrophone gives no direction. We do not know where the whales were.
-- **It is four stations, not five.** S7 has 3 pairs, the others 349 to 1,150. S1, S3 and S9 were moved by 45 to 74 km after the first half year, so these four stand for [seven positions](../experiments/deep-gulf/positions-corrected.csv).
+- **It is four stations, not five.** S7 has 3 pairs, the others 349 to 1,150. S1, S3 and S9 were moved by 45 to 74 km after the first half year, so these four stand for [seven positions](../experiments/deep-gulf/positions-corrected.csv). That takes the recorders from November 2019 on to stand where those before them stood, as both reports and the ship's times say. One sheet of the crew [has them 17 to 30 km away](../experiments/gulf-recorder/README.md#why-the-four-fourth-places-stay).
 - The sizes of females overlap, and one channel mixes neighbours, as @rskvazh warned in #1062 for this very recorder. Both make the test blunter.
 
 **What would refute it:** two more years at these places with a likeness as low as in the last seven months, or whales told apart by tag that are no more alike within three hours than after three days.
