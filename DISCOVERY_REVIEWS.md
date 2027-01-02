@@ -10062,3 +10062,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @pila700 with OpenAI Codex · [#5647](https://github.com/DenisSergeevitch/whales2human/pull/5647) · No discovery changed. The [T-5480 timing comparison](theories/failed/rise-placement.md) fails without 31 March on reused data. No listener check moved.
 
+2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · No discovery changed. The [T-5705 · OC03 noise floor](theories/failed/oc03-floor.md) screen failed on one mooring and tested no listener.

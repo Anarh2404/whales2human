@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2027-01-02 | @ignatnikitenko with OpenAI Codex · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) | [T-5705 · OC03 noise floor](theories/failed/oc03-floor.md) | [S5705O](#s5705o-sanctsound-oc03) · Measured two bands in 72 FLAC prefixes across 18 dates. |
 | 2027-01-02 | @ignatnikitenko with OpenAI Codex · [#5643](https://github.com/DenisSergeevitch/whales2human/pull/5643) | T-5316 · [HI04 joins](theories/failed/hi04-boundary.md) | [S5643H](#s5643h-sanctsound-hi04) · Compared filename intervals with sample counts at 61 joins. |
 | 2027-01-02 | @ignatnikitenko with OpenAI Codex · [#5642](https://github.com/DenisSergeevitch/whales2human/pull/5642) | [T-5642 · HI05 control coverage](theories/current/hi04-noise.md) | [S5642H](#s5642h-hawaii-control) · Compared January starts with sampling metadata and checked every HI05 duration. |
 | 2027-01-02 | @antonakulov with OpenAI Codex, [#5651](https://github.com/DenisSergeevitch/whales2human/pull/5651) | [T-5150 / T-5600 — Canadian next-train pace audit](experiments/canada-pace-decomp/results.md) | Reused [S2184E](#s2184e-esrf-recordings-off-eastern-canada), JASCO Applied Sciences for ESRF via NOAA NCEI. Matched files and swapped pace readings in @cheack's [T-4020](discoveries/pace-hours-canada.md) and @solucas1's [T-5600](theories/current/two-at-once.md) clear-train tables at eight stations using @levdikpavel's [T-5150 forecast](discoveries/next-train-pace.md). [Input hashes and split](experiments/canada-pace-decomp/plan.md). No new audio or external material. |
@@ -17323,3 +17324,8 @@ SHA-256 of timestamp-ordered FLAC basenames, space, generation and LF per row:
 - HI05 (1708) `e8fa7996c912d7365e3e696df763a8756a725edc288f1cd5eeb388bea8788ddd`
 - HI05 first 42 bytes concatenated in that order `82c5e6ee7a5944723358587842dd3c3f50a5534ba1e2e88db2935d7715e5f2b8`
 
+## S5705O SanctSound OC03
+
+NOAA Office of National Marine Sanctuaries and US Navy (2021), [SanctSound Raw Passive Acoustic Data](https://doi.org/10.25921/saca-sp25), NOAA NCEI. NOAA/ONMS, Naval Postgraduate School and US Navy LMR, chief scientists John Joseph and Tetyana Margolina. SoundTrap 500, [OC03 deployment 02 metadata](https://storage.googleapis.com/noaa-passive-bioacoustic/sanctsound/audio/oc03/sanctsound_oc03_02/metadata/SanctSound_OC03_02.json), SHA-256 `4dc2c459c1e3e0cbfe718e4f5c464d1f195fd68f951a512a4f38f412609ccbee`.
+
+[T-5705](theories/failed/oc03-floor.md), accessed 2 January 2027 UTC. Previewed 1 November header, listed starts and measured seconds 2–12 of four mono files daily on 2–7, 9–14 and 16–21 November 2019. [Generations, first 2 MiB SHA-256 and band levels](experiments/oc03-floor/levels.csv). Adapted [S5627O](#s5627o-sanctsound-oc02) preprocessing on different dates. Possible [S1373P](#s1373p-openwhale-formerly-ear-of-poseidon) overlap. Public archive, separate reuse terms unclear. No audio redistributed.
