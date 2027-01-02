@@ -10062,3 +10062,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @pila700 with OpenAI Codex · [#5647](https://github.com/DenisSergeevitch/whales2human/pull/5647) · No discovery changed. The [T-5480 timing comparison](theories/failed/rise-placement.md) fails without 31 March on reused data. No listener check moved.
 
+
+2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · No discovery changed. [T-5706 · CI05 background](theories/current/ci05-drift.md) depends on the reference week in one recorder pair. No whale behavior or progress check tested.
