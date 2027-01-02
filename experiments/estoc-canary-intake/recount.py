@@ -889,9 +889,9 @@ def compare_line(line_no: int, committed: str, recomputed: str) -> tuple[bool, f
     return (committed == recomputed), (0.0 if committed == recomputed else float("inf"))
 
 
-def extract_plan_rows(plan_text: str) -> list[tuple[int, str, int, str, str, str, str, int, str]]:
-    """Independently parse the 24 frozen sample table entries from plan.md."""
-    entries: list[tuple[int, str, int, str, str, str, str, int, str]] = []
+def extract_plan_rows(plan_text: str) -> list[tuple[int, str, int, str, str, str, str, int, int, int, int, str]]:
+    """Independently parse all 24 frozen sample table entries (including daily WAV counts) from plan.md."""
+    entries: list[tuple[int, str, int, str, str, str, str, int, int, int, int, str]] = []
     for raw_ln in plan_text.splitlines():
         s = raw_ln.strip()
         if not (s.startswith("|") and s.endswith("|")):
@@ -906,14 +906,18 @@ def extract_plan_rows(plan_text: str) -> list[tuple[int, str, int, str, str, str
         fdate = cols[4]
         ustart = cols[5]
         fname = cols[6].strip("`")
+        dm = re.fullmatch(r"(\d+)\s*\((\d+)/(\d+)\)", cols[7])
+        if not dm:
+            raise SystemExit(f"Could not parse day WAV counts in plan.md row {sid}: {cols[7]!r}")
+        d_tot, d_nom, d_off = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
         rbytes = int(cols[8].replace(",", ""))
         brange = cols[9].strip("`")
-        entries.append((sid, dep, depth, month, fdate, ustart, fname, rbytes, brange))
+        entries.append((sid, dep, depth, month, fdate, ustart, fname, d_tot, d_nom, d_off, rbytes, brange))
     return entries
 
 
-def prepass_verify_manifest_and_disk(plan_text: str, manifest_rows: list[dict], data_dir: Path) -> list[tuple[dict, Path, int]]:
-    """Verify all 24 plan rows, manifest uniqueness, file sizes, and SHA-256 digests BEFORE opening WAV #1."""
+def check_manifest_matches_plan(plan_text: str, manifest_rows: list[dict]) -> None:
+    """Verify exact 1-to-1 binding between plan.md and manifest.csv (including local_filename and daily WAV counts)."""
     plan_entries = extract_plan_rows(plan_text)
     if len(plan_entries) != 24:
         raise SystemExit(f"Expected 24 frozen rows in plan.md, parsed {len(plan_entries)}")
@@ -924,7 +928,6 @@ def prepass_verify_manifest_and_disk(plan_text: str, manifest_rows: list[dict], 
     seen_dates: set[str] = set()
     seen_files: set[str] = set()
     seen_digests: set[str] = set()
-    checked: list[tuple[dict, Path, int]] = []
 
     for p_ent, row in zip(plan_entries, manifest_rows, strict=True):
         m_ent = (
@@ -935,12 +938,22 @@ def prepass_verify_manifest_and_disk(plan_text: str, manifest_rows: list[dict], 
             row["folder_date"],
             row["utc_start"],
             row["filename"],
+            int(row["day_wav_total"]),
+            int(row["day_wav_nominal"]),
+            int(row["day_wav_offgrid"]),
             int(row["remote_bytes"]),
             row["byte_range"],
         )
         if m_ent != p_ent:
             raise SystemExit(f"Manifest vs plan.md mismatch at sample {p_ent[0]}: {m_ent} != {p_ent}")
-        sid = m_ent[0]
+        sid, dep, _, _, _, _, fname, _, _, _, _, brange = p_ent
+        if not fname.endswith(".wav") or brange != "0-46080511":
+            raise SystemExit(f"Unexpected filename/byte_range in plan.md at sample {sid}")
+        expected_local = fname if dep == "ESTOC_Feb2024_2025" else f"{fname[:-4]}.bytes{brange}.wav"
+        if row["local_filename"] != expected_local:
+            raise SystemExit(
+                f"Manifest local_filename mismatch at sample {sid}: {row['local_filename']} != {expected_local}"
+            )
         if sid in seen_sids or row["folder_date"] in seen_dates or row["local_filename"] in seen_files or row["sha256"] in seen_digests:
             raise SystemExit(f"Duplicate key in manifest.csv at sample {sid}")
         seen_sids.add(sid)
@@ -948,6 +961,15 @@ def prepass_verify_manifest_and_disk(plan_text: str, manifest_rows: list[dict], 
         seen_files.add(row["local_filename"])
         seen_digests.add(row["sha256"])
 
+    if seen_sids != set(range(1, 25)) or len(seen_dates) != 24:
+        raise SystemExit("Pre-pass uniqueness failure across 24 samples / 24 dates")
+
+
+def prepass_verify_manifest_and_disk(plan_text: str, manifest_rows: list[dict], data_dir: Path) -> list[tuple[dict, Path, int]]:
+    """Verify all 24 plan rows, manifest uniqueness, file sizes, and SHA-256 digests BEFORE opening WAV #1."""
+    check_manifest_matches_plan(plan_text, manifest_rows)
+    checked: list[tuple[dict, Path, int]] = []
+    for row in manifest_rows:
         wav_path = find_wav(data_dir, row["local_filename"])
         sz = wav_path.stat().st_size
         if sz != int(row["fetched_bytes"]) or sz != SLICE_LEN:
@@ -956,9 +978,6 @@ def prepass_verify_manifest_and_disk(plan_text: str, manifest_rows: list[dict], 
         if sha != row["sha256"]:
             raise SystemExit(f"SHA-256 mismatch for {row['local_filename']}: {sha} != {row['sha256']}")
         checked.append((row, wav_path, sz))
-
-    if seen_sids != set(range(1, 25)) or len(seen_dates) != 24:
-        raise SystemExit("Pre-pass uniqueness failure across 24 samples / 24 dates")
     return checked
 
 
@@ -1015,6 +1034,31 @@ def run_self_test() -> None:
         must(not ok, f"compare_line failed to reject {(bad_a, bad_b)}")
     ok_f, d_f = compare_line(1, "a|-62.690", "a|-62.690001")
     must(ok_f and d_f <= FLOAT_TOL, "compare_line rejected valid 1e-6 float match")
+
+    # 1c. Negative pre-pass tests: swapped (local_filename, sha256) and mutated day_wav_total must be rejected
+    plan_txt = PLAN_FILE.read_text(encoding="utf-8")
+    with MANIFEST_FILE.open("r", encoding="utf-8", newline="") as mf:
+        mrows = list(csv.DictReader(mf))
+    check_manifest_matches_plan(plan_txt, mrows)
+
+    swapped = [dict(r) for r in mrows]
+    swapped[0]["local_filename"], swapped[1]["local_filename"] = swapped[1]["local_filename"], swapped[0]["local_filename"]
+    swapped[0]["sha256"], swapped[1]["sha256"] = swapped[1]["sha256"], swapped[0]["sha256"]
+    got_swap_err = False
+    try:
+        check_manifest_matches_plan(plan_txt, swapped)
+    except SystemExit:
+        got_swap_err = True
+    must(got_swap_err, "pre-pass failed to reject swapped (local_filename, sha256)")
+
+    bad_day = [dict(r) for r in mrows]
+    bad_day[12]["day_wav_total"] = "50"
+    got_day_err = False
+    try:
+        check_manifest_matches_plan(plan_txt, bad_day)
+    except SystemExit:
+        got_day_err = True
+    must(got_day_err, "pre-pass failed to reject tampered day_wav_total")
 
     # 2. Verify DIF FFT against direct O(N^2) DFT on length 64
     rng = random.Random(777)

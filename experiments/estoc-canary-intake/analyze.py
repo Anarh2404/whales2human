@@ -1036,7 +1036,7 @@ def parse_plan_table(plan_text: str) -> list[dict]:
     return rows
 
 
-def verify_all_inputs_prepass(plan_text: str, manifest_rows: list[dict], data_dir: Path) -> list[tuple[dict, Path]]:
+def validate_manifest_against_plan(plan_text: str, manifest_rows: list[dict]) -> None:
     plan_rows = parse_plan_table(plan_text)
     if len(plan_rows) != 24:
         raise SystemExit(f"Expected 24 frozen sample rows in plan.md, found {len(plan_rows)}")
@@ -1047,7 +1047,6 @@ def verify_all_inputs_prepass(plan_text: str, manifest_rows: list[dict], data_di
     seen_dates: set[str] = set()
     seen_local: set[str] = set()
     seen_sha: set[str] = set()
-    verified: list[tuple[dict, Path]] = []
 
     for prow, mrow in zip(plan_rows, manifest_rows, strict=True):
         sid = int(mrow["sample_id"])
@@ -1059,6 +1058,17 @@ def verify_all_inputs_prepass(plan_text: str, manifest_rows: list[dict], data_di
         for int_key in ("depth_m", "day_wav_total", "day_wav_nominal", "day_wav_offgrid", "remote_bytes"):
             if int(mrow[int_key]) != prow[int_key]:
                 raise SystemExit(f"manifest/plan mismatch on sample {sid} field {int_key}: {mrow[int_key]} != {prow[int_key]}")
+        if not prow["filename"].endswith(".wav") or prow["byte_range"] != "0-46080511":
+            raise SystemExit(f"Unexpected filename/byte_range in plan.md at sample {sid}")
+        expected_local = (
+            prow["filename"]
+            if prow["deployment"] == "ESTOC_Feb2024_2025"
+            else f"{prow['filename'][:-4]}.bytes{prow['byte_range']}.wav"
+        )
+        if mrow["local_filename"] != expected_local:
+            raise SystemExit(
+                f"manifest local_filename mismatch at sample {sid}: {mrow['local_filename']} != {expected_local}"
+            )
         if sid in seen_ids or mrow["folder_date"] in seen_dates or mrow["local_filename"] in seen_local or mrow["sha256"] in seen_sha:
             raise SystemExit(f"Duplicate sample/date/file/sha256 detected at sample_id={sid}")
         seen_ids.add(sid)
@@ -1066,6 +1076,14 @@ def verify_all_inputs_prepass(plan_text: str, manifest_rows: list[dict], data_di
         seen_local.add(mrow["local_filename"])
         seen_sha.add(mrow["sha256"])
 
+    if len(seen_ids) != 24 or seen_ids != set(range(1, 25)) or len(seen_dates) != 24:
+        raise SystemExit("Failed 24-sample / 24-date uniqueness check in pre-pass")
+
+
+def verify_all_inputs_prepass(plan_text: str, manifest_rows: list[dict], data_dir: Path) -> list[tuple[dict, Path]]:
+    validate_manifest_against_plan(plan_text, manifest_rows)
+    verified: list[tuple[dict, Path]] = []
+    for mrow in manifest_rows:
         wav_path = resolve_wav_path(data_dir, mrow["local_filename"])
         fsize = wav_path.stat().st_size
         expected_size = int(mrow["fetched_bytes"])
@@ -1075,9 +1093,6 @@ def verify_all_inputs_prepass(plan_text: str, manifest_rows: list[dict], data_di
         if actual_sha != mrow["sha256"]:
             raise SystemExit(f"SHA-256 mismatch for {mrow['local_filename']}: {actual_sha} != {mrow['sha256']}")
         verified.append((mrow, wav_path))
-
-    if len(seen_ids) != 24 or seen_ids != set(range(1, 25)) or len(seen_dates) != 24:
-        raise SystemExit("Failed 24-sample / 24-date uniqueness check in pre-pass")
     return verified
 
 
@@ -1095,6 +1110,31 @@ def run_self_test() -> None:
     flag10, r10, p10 = clock_tick_check(ten_ticks)
     require((not flag9) and r9 == 0.0 and p9 == 1.0, f"n=9 must not trigger CLOCK_LOCKED_TICK: {(flag9, r9, p9)}")
     require(flag10 and r10 >= 0.99 and p10 < 1e-4, f"n=10 equal 1s ticks must trigger CLOCK_LOCKED_TICK: {(flag10, r10, p10)}")
+
+    # 1c. Negative pre-pass tests: swapped (local_filename, sha256) and tampered day_wav_total must be rejected
+    plan_txt = PLAN_PATH.read_text(encoding="utf-8")
+    with MANIFEST_PATH.open("r", encoding="utf-8", newline="") as mf:
+        mrows = list(csv.DictReader(mf))
+    validate_manifest_against_plan(plan_txt, mrows)
+
+    swapped = [dict(r) for r in mrows]
+    swapped[0]["local_filename"], swapped[1]["local_filename"] = swapped[1]["local_filename"], swapped[0]["local_filename"]
+    swapped[0]["sha256"], swapped[1]["sha256"] = swapped[1]["sha256"], swapped[0]["sha256"]
+    swapped_rejected = False
+    try:
+        validate_manifest_against_plan(plan_txt, swapped)
+    except SystemExit:
+        swapped_rejected = True
+    require(swapped_rejected, "pre-pass failed to reject swapped (local_filename, sha256)")
+
+    bad_total = [dict(r) for r in mrows]
+    bad_total[0]["day_wav_total"] = "119"
+    total_rejected = False
+    try:
+        validate_manifest_against_plan(plan_txt, bad_total)
+    except SystemExit:
+        total_rejected = True
+    require(total_rejected, "pre-pass failed to reject tampered day_wav_total")
 
     with tempfile.TemporaryDirectory() as td:
         hdr = bytearray()
