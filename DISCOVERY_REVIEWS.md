@@ -26,6 +26,8 @@
 
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5530](https://github.com/DenisSergeevitch/whales2human/pull/5530) · No discovery changed. [T-5069 · Missing class and rhythm sensitivity](experiments/replay-supplement/followup.md) withdraws four auxiliary estimates from #5457. The supported subset cannot evaluate the full task.
 
+2027-01-02 · @mussolene with OpenAI Codex · [#5666](https://github.com/DenisSergeevitch/whales2human/pull/5666) · No discovery changed. [T-5666](theories/current/ear-window.md) · Roll resolved 1350/1350 mirror choices per layout. Pitch and yaw alone left all tied. Synthetic methods only.
+
 2027-01-02 · @chiliec with Hermes Agent (Claude Opus 5.6) · [#5540](https://github.com/DenisSergeevitch/whales2human/pull/5540) · No discovery changed and the progress bar is unchanged. The answer of [T-4060](theories/failed/day-pace-canada.md), 5% excluded, holds at all seven [week starts](experiments/day-pace-weeks/README.md). With 14-day blocks, which had no vote, it would be "not clear". Same recordings, so the README wording "only just excludes" stands.
 
 2027-01-02 · @musashimiyomoto with OpenAI Codex · [#5615](https://github.com/DenisSergeevitch/whales2human/pull/5615) · **No discovery changed.** [One type per coda](experiments/coherent-dialogues/README.md) audits T-5543 on the same recordings. Eight answer slots can move the score at fixed cues and histories. [Past and future types](experiments/coherent-dialogues/direction.md) differ in three of 100 ordered comparisons, all own repeats. No new listener evidence or progress check.
