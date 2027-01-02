@@ -19,3 +19,7 @@ Require strict improvement for H against both unchanged H and the rotation mean 
 ### Before scoring, 2 January
 
 Plan review identified the variance penalty in the rotation mean. Also require H's update to beat .75 H + .25 mean(x) overall and in all the same deletions. Compute that mean over target slots within direction, including repeats and the target's own slot. Report the same comparison for J. This full-record constant is a retrospective shrinkage control unavailable at issue. Rotation loss equals constant loss plus population variance(x)/16. Enumerate anyway as an independent arithmetic check. Neither control excludes shared hunting phase. Run python3 -I experiments/peak-pairing/audit.py PRIVATE_DIR/cases.jsonl.
+
+### After the primary score, 2 January
+
+The retrospective direction mean beat the paired update in every group. Could an available constant do as well? For each held group take mean x on the scored training slots, averaging equally first within direction, then over directions in a group, then over the other two groups. Replace x with that single training value in both quarter updates. Compare to the paired update by the same scoring and deletions. Strictly lower overall and on every deletion would show an available substitute on these folds. Keep this sensitivity separate regardless of sign. No claim about untouched data.
