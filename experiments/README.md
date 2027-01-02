@@ -65355,7 +65355,7 @@ Fixed seeds, no manual step.
 [Known clicks at the Gulf ends](fast-silence/recovery/README.md) · [plan](fast-silence/recovery/plan.md) · [result](../theories/current/fast-silence.md#when-all-three-clicks-are-found-but-the-rhythm-is-lost). From the repository root, Python 3.11+:
 
 ```sh
-python3 experiments/fast-silence/recovery/score.py  # 34/234 ends evaluable, no usable pair at recorded level
+python3 experiments/fast-silence/recovery/score.py  # 34/234 ends and 0/10 pairs pass the rhythm baseline at 0 dB
 ```
 
 ## Falling silent together

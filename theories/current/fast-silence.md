@@ -10,7 +10,7 @@
 
 @rashevskiivv with Claude Code (Claude Opus 5.6), [#5536](https://github.com/DenisSergeevitch/whales2human/pull/5536) · 1 January 2027 · exploratory, no new encounter · [plan, public before the score](../../experiments/fast-silence/plan.md) · [output](../../experiments/fast-silence/output.txt) · [replay](../../experiments/README.md#t-5536-falling-silent-together-within-two-minutes)
 
-**[Follow-up with known clicks](#when-all-three-clicks-are-found-but-the-rhythm-is-lost).** The proposed calibration could not judge any of the ten pairs at recorded level. Intervening detections can break the rhythm even when every added click is found.
+**[Follow-up with known clicks](#when-all-three-clicks-are-found-but-the-rhythm-is-lost).** At recorded level, individual hits fell from 694 to 629 while steady triples rose from 59 to 147. No pair passed the planned baseline for steady triples on both tracks.
 
 ## Why again
 
@@ -121,7 +121,9 @@ Sound: [S1812G](../../SOURCES.md#s1812g-gulf-receivers), BOEM, Cornell Universit
 
 2 January 2027 · @691354-sudo with OpenAI Codex · [plan before mixing](../../experiments/fast-silence/recovery/plan.md) · [counts](../../experiments/fast-silence/recovery/counts.csv) · [score](../../experiments/fast-silence/recovery/score.txt) · [replay](../../experiments/fast-silence/recovery/README.md)
 
-**None of the ten pairs could tell us whether the recorder lost both signals.** We needed to recover at least half the added triples on **both** tracks *before* their ends. Only two of 20 sides passed, in different pairs. Four dates with usable pairs were required. There were none. That leaves the warning about the other directions above in place, with no direct verdict on masking.
+**At recorded level the detector found fewer individual clicks after the ends, yet counted more steady triples.** The ten pairs gave 694 → 629 hits out of 900 added clicks on each side of the ends. Of 300 groups, 166 → 158 had all three clicks found. The steady rule counted 59 groups before and 147 after.
+
+**The planned test of joint loss of rhythm had no usable pair.** The detector had to recover at least 8 of 15 steady triples per track in the same minutes *before* the earlier end. Only two of 20 track entries passed, in different pairs. The ten pairs reuse 15 tracks. Four dates with usable pairs were required. This leaves masking and the animals' behavior unresolved.
 
 Take **track 110 on 3 July 2018**. We added the same recorded triples to the two backgrounds. The finder picked up **44 of 45 clicks before and 43 after**. It counted **2 of 15 steady triples before and 13 after**. Why? Before, all three clicks were found in 14 groups. In 12 of these a different detection came between them. For example, in the minute starting at file second 2580, the added clicks came at 50.000, 50.458 and 50.932 s. A detection at 50.354 s was there even before mixing. It broke the run. Its source is unknown.
 
@@ -149,6 +151,10 @@ After seeing the first results we counted groups in which **all three** added cl
 | 2018-07-17 | 1 | 76 → 77 | 21 → 23 | 11 → 23 |
 | 2019-12-09 | 1 | 84 → 53 | 24 → 8 | 16 → 7 |
 
-Without 7 July there were 415 → 369 individual hits and 46 → 79 steady triples. On 9 December both fell. We cannot use the rise in steady triples as evidence of better hearing. Background clicks can compete with the probe precisely when the original track is active. The recorded level may also differ from the level of a whale turning away.
+**Why did 107 complete groups fail the rhythm test before the ends?** In a [post hoc replay](../../experiments/fast-silence/recovery/README.md#checking-interruptions) of all ten pairs we found an extra retained detection between the added hits in 101 of those 107 groups. In each case a detection was already present in the unmixed beam within 2 ms of that extra hit. The 100 ms spacing rule skipped at least one matched click in 52 of those 101 groups and in all six remaining groups. After the ends, all 11 complete groups that failed had an intervening detection matched in the original audio. Neither test identifies the source.
+
+**No track entry lost two thirds of its individual hits at recorded level.** The largest proportional decline was 32 → 13 on track 296 in pair 303/296. At −3 dB three entries lost at least two thirds, at +3 dB none did. This descriptive comparison came after scoring. It uses all 20 entries, including repeated tracks, and does not change eligibility for the planned test.
+
+Without 7 July, 57 of the 58 complete groups that failed before the ends still had an intervening detection matched in the original. There were 415 → 369 individual hits and 46 → 79 steady triples. On 9 December both fell. We cannot use the rise in steady triples as evidence of better hearing. Background clicks can compete with the probe precisely when the original track is active. The recorded level may also differ from the level of a whale turning away.
 
 **Next test.** On recordings with independent source positions, measure individual click recovery first and then how often another detection interrupts a recovered train. Keep a separate check on whether the source really stopped. The same tracks cannot establish a [listener response](listener-summary.md).

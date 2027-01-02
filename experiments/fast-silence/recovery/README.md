@@ -8,8 +8,9 @@ From this directory, Python 3.11+ with standard library only:
 python3 -I score.py | diff -u score.txt -
 ```
 
-Expect no differences. At recorded level only 34 of 234 ends pass calibration,
-including 11 of the 96 original drops. No pair passes on both sides.
+Expect no differences. At recorded level only 34 of 234 ends pass the
+steady-triple baseline, including 11 of the 96 original drops. No pair
+passes that baseline on both tracks.
 
 ## Replay from NOAA
 
@@ -42,17 +43,46 @@ python3 -I score.py rebuilt.csv
 
 For the full run we cached 2,117 distinct one-minute excerpts as four-channel
 16-bit PCM outside the repository and processed files in parallel. The commands
-above read the same samples directly. No manual choices. Independent code
-using the same detector reproduced the joint counts for both tracks on
-26 June 2018 and 9 December 2019 and track 110 on 3 July 2018 at all gains.
+above read the same samples directly. No manual choices.
 
 **One discrepancy.** Of 2,571 nonempty original minute counts, 2,570 matched.
 In 2018_0710_034239 at second 11730 (track 186, offset −2), we found
-13 instead of 12, also with a fresh direct read. Cause unresolved. We abstain
+13 instead of 12. Seeking directly and reading through from the preceding
+minute gave identical samples. Cause unresolved. We abstain
 on that track. It belongs to neither the ten pairs nor the 30 singles.
 Four more tracks had fewer than three donor triples. Three missing minutes
 cost one slot each. No mixture clipped. Check any platform differences
 before comparing totals.
+
+## Checking interruptions
+
+After the first scores we rechecked all ten pairs from the six NOAA files
+with [interruptions.py](interruptions.py). It shares the range reader and
+original detector, with a second implementation of extraction, insertion
+and matching. Use the same environment as above. No audio is saved.
+
+```sh
+python3 -I interruptions.py | diff -u interruptions.txt -
+```
+
+[Expected output](interruptions.txt) covers 20 track entries, including
+repeats of the same tracks. All 480 counts must agree with counts.csv
+(20 entries × before/after × three gains × hits, background coincidences,
+complete groups and steady triples). This is a computational check on
+shared recordings. The interruption columns are new diagnostics at 0 dB.
+
+- `broken` counts groups with all three hits but no steady triple.
+- `prior` counts those groups with at least one **other retained detection**
+  between the first and last matches that also has a detection within
+  ±2 ms in the same beam before mixing. This is a timing match only.
+- `skip` counts broken groups where the 100 ms spacing rule dropped at
+  least one matched hit. It can overlap `prior`. `skip_only` excludes
+  groups already counted in `prior`.
+
+Before the ends, 101 of 107 broken groups met `prior`, and the other six
+met `skip_only`. After the ends the corresponding counts were 11 of 11
+and zero. The 58 groups flagged by `skip` before the ends include 52
+already counted in `prior`. The [original plan](plan.md) and its decisions are unchanged.
 
 ## Reading counts.csv
 
