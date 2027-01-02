@@ -61,3 +61,13 @@ The strongest rival to a reassuring count: many words may be settled by a number
 ## What it cannot show
 
 A word that survives new seeds is not thereby right. Nothing here checks data, plans, clocks or code. Draws made by other means than `random` and `numpy.random` are not changed. Only our studies are covered. This says nothing new about whales.
+
+## Note of 2 January 2027, after the run with the published seeds and before any other seed
+
+* **One more program.** The current word of [T-4567](../../theories/current/ipi-anatomical-invariance.md) comes from `ipi-anatomical-invariance/repaired.py`, not from `score.py`. It is run too, as a second entry of that study. The study gets the weaker class of the two.
+* **Which numbers are listed.** Those that can turn the word alone (up to three), then those within their window that cannot. If none of either kind exists, the one nearest its limit.
+* **A number compared with zero** that is neither a p nor an end of an interval has no window by the formula. None is listed.
+* **A count** of groups or cells that depends on draws is treated by the count rule, with `n` the number of groups or cells.
+* **Word not printed.** Where a program prints no verdict word (`weber-all-clans`), only the numbers are compared. For `tempo-decades-confounds` the word is the sign of the two slopes of the rule.
+* **Inputs we do not have.** `S01/sperm-whale-dialogues.csv` is not on this machine and nothing may be downloaded. Programs that stop without it are `not run`. `match-response-latency` starts without it but then builds other null worlds: its counts at `K = 0` are not the published ones, so it is `not run` too.
+* **Stage 1 so far.** Only `K = 0` has been run.
