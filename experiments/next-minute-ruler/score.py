@@ -5,6 +5,7 @@
     python score.py rehearse       the program on outcomes drawn by lot and a made-up second reading, no result
     python score.py score          the planned count, reads both.csv.gz
     python score.py after          looks without a vote, planned before the score. With HALVES as a second argument also those that need halves.csv.gz
+    python score.py later          looks chosen after the score, HALVES as above
 
 Needs numpy. Run it in the root of the repository."""
 import csv
@@ -267,6 +268,66 @@ def by_halves(kind, x, where, path):
             print(f"   an answer {late} s later: the test sees {np.mean(seen):.2f} of it ({k.sum()} cases)")
 
 
+def later(halves=None):
+    """looks that were chosen after the score, without a vote"""
+    for kind in KINDS:
+        x, where = cases(kind)
+        r, day = two_recorders(kind)
+        print(f"{kind} #{TESTS[kind]}")
+        rng, days = np.random.default_rng(SEED), np.array([f"{w[0]}|{w[1][:8]}" for w in where])
+        M = drawn(sums(x[:, [0, 1, 2, 4]].T, days), DRAWS, rng)
+        last, after_ = (partial(M, (0, 2), 1, c) / partial(M, (0, 2), c, c) for c in (3, 4))
+        part = real(drawn(sums(r.T, day), DRAWS, rng))[0]
+        for title, f in (("last change less next change, slopes", ends(last - after_, np.ones_like(last))), ("the same over the real part", ends(last - after_, part))):
+            print(f"   {title}: {name(f[0])} ({name(f[1])} to {name(f[2])})")
+        wrong, wday = other_whale(kind)
+        f = real(drawn(sums(wrong.T, wday), 4000, rng))[0]
+        print(f"   ruler with another whale of the same minute on the second recorder: {f[0]:+.3f} ({np.percentile(f[1:], 2.5):+.3f} to {np.percentile(f[1:], 97.5):+.3f}), {len(wrong)} changes on {len(set(wday))} days")
+        if halves and kind in ("pace", "loud"):
+            quick(kind, x, where, halves)
+
+
+def other_whale(kind):
+    """as two_recorders, but the second reading is that of every other matched whale in the same minutes"""
+    n, by = KINDS.index(kind), defaultdict(dict)
+    with gzip.open(HERE / "both.csv.gz", "rt", encoding="utf-8", newline="") as f:
+        for q in csv.DictReader(f):
+            by[q["own"], q["recording"], q["other_recording"], int(q["minute"])][q["whale"]] = [float(q[f"{kind}_{w}"] or "nan") for w in ("table", "other")], q["paced"] == "1"
+    out, day = [], []
+    for (own, rec, oth, m), now in sorted(by.items()):
+        before = by.get((own, rec, oth, m - 1), {})
+        for a, (v, ok) in now.items():
+            for b, (w, _) in now.items():
+                if a != b and ok and a in before and b in before:
+                    d = change(kind, before[a][0][0], v[0]), change(kind, before[b][0][1], w[1])
+                    if np.isfinite(d).all():
+                        out.append(d)
+                        day.append(rec[:8])
+    return np.array(out), np.array(day)
+
+
+def quick(kind, x, where, path):
+    """how much of a quick answer the slope on the neighbour's present change sees"""
+    H = defaultdict(dict)
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+        for q in csv.DictReader(f):
+            if q[f"{kind}_a"]:
+                H[q["recorder"], q["recording"], int(q["whale"])][int(q["minute"])] = float(q[f"{kind}_a"]), float(q[f"{kind}_b"])
+    def d(w, m, z):
+        h = H.get(w[:3], {})
+        return h[m][z] - h[m - 1][z] if m in h and m - 1 in h else np.nan
+    D = np.array([[d(w, w[4] + lag, z) for lag in (-1, 0, 1) for z in (0, 1)] for w in where])
+    k = np.isfinite(D).all(1)
+    y, own, D = x[k, 0], x[k, 1], D[k]
+    def slope(y, own, z):
+        M = sums((y, own, D[:, 4 + z], D[:, 5 - z]), np.zeros(len(y)))
+        return partial(M, (0, 2), 1, 4)[0] / partial(M, (0, 2), 3, 4)[0]
+    for late in (60, 30, 10):
+        u = late / 60
+        seen = [(slope(y + .1 * ((1 - u) * D[:, 4 + z] + u * D[:, 2 + z]), own + .1 * ((1 - u) * D[:, 2 + z] + u * D[:, z]), z) - slope(y, own, z)) / .1 for z in (0, 1)]
+        print(f"   an answer {late} s later: the slope on the present change sees {np.mean(seen):.2f} of it ({k.sum()} cases)")
+
+
 def rehearse(halves=None):
     """score and after with outcomes drawn by lot and a made-up second reading"""
     score(blind=True)
@@ -274,8 +335,9 @@ def rehearse(halves=None):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(newline="\n")
     what = sys.argv[1] if len(sys.argv) > 1 else ""
-    if what in ("count", "test", "score", "after", "rehearse"):
+    if what in ("count", "test", "score", "after", "later", "rehearse"):
         globals()[what](*sys.argv[2:])
     else:
         sys.exit(__doc__)

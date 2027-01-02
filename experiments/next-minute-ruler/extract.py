@@ -191,6 +191,7 @@ BOTH = ["own", "recording", "whale", "other_recording", "other_whale", "minute",
 HALVES = ["recorder", "recording", "whale", "minute"] + [f"{k}_{z}" for k in KINDS[:4] for z in "ab"]
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(newline="\n")
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     if sys.argv[1] in ("both", "count"):
