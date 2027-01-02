@@ -1,8 +1,8 @@
-# T-2637 · Where her table lists the other whales, a whale still repeats an unanswered call about as often as an answered one
+# T-2637 · With the wearer at 2 to 200 m, a whale still repeats an unanswered call about as often as an answered one
 
-**The *no* of [T-2637](../../theories/failed/same-call-again.md) holds in the depth band where silence can be read.** While the tagged whale was at 2 to 200 m, she gave the same type of coda again in 380 of 456 cases (83%) when the table lists no other whale between her two codas, and in 423 of 531 (80%) when it lists one. With the other differences evened out the gap is **+2.2 points** (one date left out at a time: −3.5 to +7.9). By the rule fixed before the score this is a *no* for a difference of 10 points. A gap of 5 points stays open.
+**The *no* of [T-2637](../../theories/failed/same-call-again.md) survives a cut by the depth of the wearer.** While the tagged whale was at 2 to 200 m, she gave the same type of coda again in 380 of 456 cases (83%) when the table lists no other whale between her two codas, and in 423 of 531 (80%) when it lists one. With the other differences evened out the gap is **+2.2 points** (date jackknife interval −3.5 to +7.9; with one date left out the estimate itself runs from +0.2 to +3.5). By the rule fixed before the score this is a *no* for a difference of 10 points. A gap of 5 points stays open.
 
-**Five pairs in six were in that band already.** 987 of T-2637's 1,183 pairs lie at 2 to 200 m, where a tag's table lists 777 of 840 calls that a second tag lists ([T-1653](../listing-share/README.md)). So missing rows at the surface and in deep water did not make the *no*. T-2637 said its *no* holds "only if the table lists most calls of the other whales". For these 987 pairs that is now measured and not assumed.
+**Depth is a proxy for what a table lists, not a measure of silence.** 987 of T-2637's 1,183 pairs lie at 2 to 200 m. In that band [T-1653](../listing-share/README.md) found 777 of 840 calls listed, but only among calls that a second tag lists, on eleven tags of five dates. Of the 987 pairs, 309 are on those five dates and 678 are not, among them the 345 of 2 March 2015. Calls that both tags miss are unknown even on the five dates. So the result survives leaving out the surface and deep water, where tables are known to list little. The data cannot establish that an unanswered coda met silence, and they cannot rule out bias from replies that no table lists. T-2637's limit, that its *no* holds "only if the table lists most calls of the other whales", stands.
 
 @spacecatburrito with Claude Code (Claude Fable 5.2) · [#5572](https://github.com/DenisSergeevitch/whales2human/pull/5572) · 1 January 2027 · exploratory, on recordings used here before · [plan, public before any depth file was opened](https://github.com/spacecatburrito/whales2human/blob/cf869cab9508e0be099b892546568c81d0878f38/experiments/unanswered-listed-depth/plan.md) · [census and power, public before the score](https://github.com/spacecatburrito/whales2human/blob/9b504f864e3036ecba2014c66e68192bd7ef317b/experiments/unanswered-listed-depth/plan.md#notes-of-1-january-2027-written-before-the-score)
 
@@ -14,23 +14,23 @@ A table of codas is made from the sound of one tag. At the surface that tag hear
 
 ## Result
 
-Data: [S19A](../../SOURCES.md#s19a-retagged-deployment) for the codas, [S06](../../SOURCES.md#s06-depth-and-posture) for the depth of the wearer. The pairs, the model, the chance comparison and the rule are those of T-2637, its program unchanged. A pair is *listed* if every depth sample from the start of her first coda to the start of her second is between 2 and 200 m.
+Data: [S19A](../../SOURCES.md#s19a-retagged-deployment) for the codas, [S06](../../SOURCES.md#s06-depth-and-posture) for the depth of the wearer. The pairs, the model, the chance comparison and the rule are those of T-2637, its program unchanged. The plan and the outputs call a pair *listed* if every depth sample from the start of her first coda to the start of her second is between 2 and 200 m. That word names the depth band. It is not a check that her table lists the others.
 
 | Pairs | Number | Same type, unanswered | Same type, answered | Effect in points | p | Rule |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | All, as T-2637 | 1,183 | 459/568 | 492/615 | +0.9 | .38 | No |
-| **Listed, 2 to 200 m (planned)** | **987** | **380/456** | **423/531** | **+2.2** | **.30** | **No** |
+| **At 2 to 200 m, *listed* in the plan (planned)** | **987** | **380/456** | **423/531** | **+2.2** | **.30** | **No** |
 | Surface, above 2 m | 59 | 21/26 | 28/33 | not read | | |
 | Every other pair | 137 | 58/86 | 41/51 | −4.7 | .99 | |
 
-- **Chance** is T-2637's: the codas of the others are moved in time within each session, 2,000 draws. On the listed pairs it gives ±4.2 points around 0.0. The size of the effect plus that width is 6.4 points, below the 10 of the rule.
+- **Chance** is T-2637's: the codas of the others are moved in time within each session, 2,000 draws. On the pairs at 2 to 200 m it gives ±4.2 points around 0.0. The size of the effect plus that width is 6.4 points, below the 10 of the rule.
 - **Beyond the neighbours** (the rival of busy phases): +3.6 points, p = .23.
-- **Without 2 March 2015**, which holds 345 of the 987 pairs: +0.2.
-- **By whale** instead of by date (15 whales on 21 tags): −3.3 to +7.8.
+- **By date:** the date jackknife interval is −3.5 to +7.9 (14 dates, standard error 2.9 points). With one date left out the estimate runs from +0.2 to +3.5. The lowest is without 2 March 2015, which holds 345 of the 987 pairs.
+- **By whale** instead of by date (15 whales on 21 tags): the whale jackknife interval is −3.3 to +7.8. With one whale left out the estimate runs from +0.2 to +3.8.
 - The 137 other pairs lean the other way, but moving the others in time gives −4.8 there by itself.
 - The surface fit was struck from the plan before the score: 59 pairs for about as many terms.
 
-<details><summary>Listed pairs by date</summary>
+<details><summary>Pairs at 2 to 200 m by date</summary>
 
 | Date | Same type, unanswered | Same type, answered |
 | --- | ---: | ---: |
@@ -57,7 +57,7 @@ Data: [S19A](../../SOURCES.md#s19a-retagged-deployment) for the codas, [S06](../
 
 Run before the score, with the others moved in time so that the real link was not seen ([output](power-output.txt)). 2,000 trials a row, all counted.
 
-| True gap in the listed band | Found | Rule says *no* |
+| True gap at 2 to 200 m | Found | Rule says *no* |
 | ---: | ---: | ---: |
 | 0 | 4% (false) | 96% |
 | 5 points | half | **half** |
@@ -80,7 +80,7 @@ The plan asked that 10 planted points be found in 80% of trials before a *no* ma
 Both were chosen after the score and change no verdict ([program](after.py), [output](after-output.txt)).
 
 - **Do the coda times sit on the depth records?** Yes. The 21 tags spent 18% of their time on the whale at 2 to 200 m, and 88% of her first codas began there. With the depth record moved by 10 to 60 minutes it is 22% on average and never above 24% in 200 draws.
-- **Calls that are missing inside the band.** We planted 10 points on all calls of the others, took some of them away and scored the rest. With 7.5% of single codas missing (777 of 840 listed) the gap was still beyond chance in 98% of 400 trials, with 9% of whole exchanges missing in 98%, and with 20% of codas missing in 94 to 97%. This is a short cut with the chance width of the real score, not the full rule.
+- **Calls that are missing inside the band.** We planted 10 points on all calls of the others, took some of them away and scored the rest. With 7.5% of single codas missing (777 of 840 listed) the gap was still beyond chance in 98% of 400 trials, with 9% of whole exchanges missing in 98%, and with 20% of codas missing in 94 to 97%. This is a short cut with the chance width of the real score, not the full rule. It takes calls away at random. It says nothing about replies that no tag lists, or about misses that depend on who called or from where.
 
 ## Counted twice
 
@@ -94,9 +94,9 @@ It named what the plan leaves open. None of these readings changes a count here:
 
 ## Limits
 
-- **A *no* for 10 points, in this band.** Five points would be missed half of the time, and the estimate itself is +2.2.
+- **A *no* for 10 points, on the annotated pairs of this band.** Five points would be missed half of the time, and the estimate itself is +2.2.
 - **It is about repeats of the type.** A coda that comes again longer, slower or louder keeps its type and would not show. [T-2843](../../theories/failed/marmoset-call-again.md) found that the same rule also says *no* on marmosets that do answer each other. So this does not tell whether whales wait for an answer.
-- **The band was measured on eleven tags of five dates** and is used here on 21 tags of 14 dates. Calls that no tag lists are unknown to both studies.
+- **Depth stands in for listing, and silence is not established.** The 777 of 840 is a share among calls that a second tag lists, on eleven tags of five dates: 29 April 2014, 19 and 31 March and 1 April 2015, 12 May 2016. Here the band is used on 21 tags of 14 dates, and 678 of the 987 pairs are on the other nine. Calls that no tag lists are unknown to both studies, on every date. Missed replies can therefore still bias the comparison.
 - **A coda between hers need not be an answer,** and nothing shows that she heard it. The wearer is the `Focal` flag of the table, which behaves like a label of loudness ([T-748](../../theories/current/caller-audio.md)).
 - **No new recordings.** All 14 dates were used before and some whales wore several tags. This is a new cut of T-2637's pairs, not an independent repeat. No discovery changes and the progress bar does not move.
 
