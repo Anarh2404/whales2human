@@ -22942,6 +22942,33 @@ Expect **319** calls in **41** recordings and **526** qualifying pairs, with **3
 - The shuffle uses a fixed seed, so p values repeat exactly. With labels rotated instead of shuffled expect p = 0.0145 by draws and **2024 of 135240** alignments by exact count, p = 0.0150.
 - The last three blocks were added after the planned count. The final one, added after the maintainer's review, lists the arrival difference by label where there is contrast. For `sw091a003_15145` expect 8 calls at −196.2 ms within 0.6 ms and 7 at −201.0 ms, six of them within 0.6 ms. With a 0.5 ms contrast expect 57/134 against 36/219. With the [tag motion allowance](../theories/current/role-arrival.md#the-rule-had-no-allowance-for-tag-motion) of 2 ms plus 6 ms per second expect **1/162** against 0/344, rows 2720/2790 and 2721/2791.
 
+## A coda catalogue for the Gulf and the Pacific Islands
+
+[Page](../discoveries/coda-catalogue.md) · [Tables, columns and programs](coda-catalogue/README.md) · [Every count](coda-catalogue/count.txt)
+
+**The counts need no sound,** only Python 3.12 and NumPy, and Matplotlib for the picture (under a minute):
+
+```sh
+cd experiments/coda-catalogue; D=$(mktemp -d)
+python3 count.py > "$D/count.txt"; cmp "$D/count.txt" count.txt && echo "count.txt is the same"
+for f in codas-gulf codas-pacific left-out-gulf left-out-pacific; do python3 grade.py $f.csv; done
+python3 unite.py paths
+python3 figure.py "$D/catalogue.png"
+python3 finder-test/recount.py        # both rounds of the finder's test from their single records
+```
+
+Expected: "count.txt is the same", the grade the same in all rows but the 154 and 116 that are second paths, and 11,905 of 11,908 second paths the same, and for the finder's test "the same in 24 of 24 lines" three times.
+
+**From the sound,** with SciPy, soundfile and Numba, too:
+
+```sh
+cut -d, -f1,2 recordings.csv > "$D/hours.csv"
+python3 finder.py "$D/hours.csv" "$D/found" 14000 4     # about two hours on four processor cores; add a number to read only the first ones
+python3 finder.py "$D/found" "$D/finds.csv"
+python3 unite.py found "$D/finds.csv" "$D/all.csv"
+python3 grade.py codas-gulf.csv sound 20                # measures the marks of 20 rows drawn by lot again
+```
+
 ## Approaching the other opening
 
 [T02 report](../theories/failed/approach-three.md) · [Frozen rules](approach-three-plan.md). Keep the inputs outside the clone. Get the [S01 CSV](#start-with-one-file) and exactly the 27 [S04 worksheets](#other-recordings) in their original formats. Save the [S19A table](../SOURCES.md#s19a-retagged-deployment) as indicated below. The programs verify the file versions. Source data and audio are not bundled. Python 3.11+ and xlrd 2.0.2 suffice. Run from the repository root, with D set to your external input directory.
