@@ -18,7 +18,7 @@ Hunting sperm whales click once or twice a second. [T-1978](../../discoveries/sh
 
 Both seasons had been scored for pace before T-2150, as its plan says. Nothing here is about listening.
 
-**Plan and order.** The plan and the program were committed together before the program was run, and became public only with the result. After an independent check by a second model, which counted everything again with its own program, we added three things the plan had asked for (the program now stops if T-2150's rows do not come back, and "both seasons" has its two side rows) and drew the difference between the seasons as T-2150 draws days (upper end 1.39, first 1.29). The seasons are `2017-2018` up to October 2018 and `2019-2020` from November 2019.
+**Plan and order.** The plan and the program were committed together before the program was run, and became public only with the result. After an independent check by a second model, which counted everything again with its own program, we added two things the plan had asked for (the program now stops if T-2150's rows do not come back, and "both seasons" has its two side rows) and drew the difference between the seasons as T-2150 draws days (upper end 1.39, first 1.29). The seasons are `2017-2018` up to October 2018 and `2019-2020` from November 2019.
 
 ```sh
 python3 experiments/blake-pace-seasons/split.py     # numpy, some seconds, prints split.txt
