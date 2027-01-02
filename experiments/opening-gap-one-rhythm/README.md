@@ -2,7 +2,7 @@
 
 **The plan's verdict is "holds" in both rhythm bands. After scoring, that stands only for one of them.** In the right band (604 five-click Watkins codas of 1981 to 1995) the first gap did better than the band rule alone makes it do, also with each date left out and with the codas split by speed. In the left band (229 codas) the forecast came from telling slow codas, nearly all of one date, from ordinary ones: on the 194 ordinary-speed codas it was worse than the mean (post hoc). A coda that is simply faster or slower as a whole would give the right-band result. That is not ruled out.
 
-T-5076 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · `@lebedevilya` with an AI agent · 2027-01-02 · exploratory · [plan written before scoring](plan.md) · [results](results.json) · [made-up worlds](worlds.json)
+T-5076 · [#5649](https://github.com/DenisSergeevitch/whales2human/pull/5649) · `@lebedevilya` with an AI agent · 2027-01-02 · exploratory · [plan written before scoring](plan.md) · [results](results.json) · [made-up worlds](worlds.json)
 
 ## The question
 
