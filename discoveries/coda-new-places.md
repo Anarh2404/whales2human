@@ -2,7 +2,7 @@
 
 2 January 2027 · @Tenischev with Claude Code · [#5738](https://github.com/DenisSergeevitch/whales2human/pull/5738) · [Tables and programs](../experiments/coda-new-places/README.md) · [Replay](../experiments/README.md#codas-at-other-places)
 
-**This goes on from our [coda catalogue](coda-catalogue.md) and is no finding about what whales do.** The same program read 968 more recordings, 366 hours, at ten places that the catalogue does not have. **331 codas passed a blind look at every single one,** 268 of them at Ladd Seamount in the Pacific and at Blake Escarpment in the Atlantic. 116 more stay open. And of 2,242 unsure Gulf codas, **565 have a rhythm that clear ones have on three other dates or more.** About 170 of these would by chance.
+**This goes on from our [coda catalogue](coda-catalogue.md) and is no finding about what whales do.** The same program read 968 more recordings, 366 hours, at ten places that the catalogue does not have. **331 codas passed a blind look at every single one,** 268 of them at Ladd Seamount in the Pacific and at Blake Escarpment in the Atlantic. 116 more stay open. And of 2,242 unsure Gulf codas, **565 have a rhythm that clear ones have on three other dates or more.** By two ways to reckon, 170 to 370 of these would anyway, so the mark helps only a little.
 
 ![Three rhythms, each with fourteen single codas and the middle one on the left, and its share at six places on the right. Slows at the end: 50 of 100 long slow codas at Blake Escarpment, under 9 elsewhere. Gets faster: 34 of 100 codas of six clicks in the Gulf. Even, pause, one more: rare everywhere.](../experiments/coda-new-places/rhythms.png)
 
@@ -61,7 +61,10 @@ The catalogue has 2,242 Gulf rows of 5 to 10 clicks with the grade "likely" or "
 
 **They look more like calls, too.** Of 36 with a known rhythm 26 looked like a call and none like no call. Of 36 without, 8 and 12.
 
-- **The grades of the catalogue stay.** [surer-gulf.csv](../experiments/coda-new-places/surer-gulf.csv) is an extra mark: 357 likely and 208 doubtful rows. Take them if a few wrong ones do no harm.
+**How many would match anyway?** With the gaps in another order 7.7 of 100, that is about 170 of the 565. @cheack [counted the table again](https://github.com/DenisSergeevitch/whales2human/pull/5738), got the same numbers and showed that this is too kind. Pieces of long rows are faster than the unsure codas (middle gap 72 against 96 ms), and slow rows match more often. Weighted to the same number of clicks and pace, 12.5 of 100 pieces match (8.6 to 16.2 with their recordings drawn again), with finer steps of pace 16.5 (11.7 to 21.2), by the count of @cheack 14.7 to 15.8. That would be 280 to 370 of the 565. Some pieces may be real calls, which makes this too high. [Output](../experiments/coda-new-places/pace.txt), made after the comment.
+
+- **Below 100 ms the mark says more:** 23.1 of 100 unsure codas against 4.9 of the pieces. **From 100 to 200 ms it says little:** 29.1 against 20.2, with only 119 pieces. Do not take a slow unsure row for safe because of it.
+- **The grades of the catalogue stay.** [surer-gulf.csv](../experiments/coda-new-places/surer-gulf.csv) is an extra mark: 357 likely and 208 doubtful rows. Take them only where wrong ones do no harm.
 - **It does not work in the Pacific.** There 2.0 of 100 unsure rows have a known rhythm, and as few of the clear ones.
 - **It is not a test that rhythms come back.** That test, [locked before we opened new Gulf dates](https://github.com/Tenischev/whales2human/tree/gulf-rhythms/experiments/gulf-rhythms), did not show it. Here all sound was known.
 
