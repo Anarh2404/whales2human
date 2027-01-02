@@ -10235,3 +10235,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5771](https://github.com/DenisSergeevitch/whales2human/pull/5771) · [T-5771 · First surface departure mark in the Gulf](experiments/gulf-first-start/README.md). No discovery changed. The 15 fitted starts against 6.3 are reproduced. The narrower question of the first start gives 10 in minutes 6–12 and no clear lead over the next six. No independent replication or progress change.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5772](https://github.com/DenisSergeevitch/whales2human/pull/5772) · [T-5772 · Can stranger similarity settle the Gulf test?](theories/current/one-low-mark.md). No discovery changed. This bounds one method of counting same-voice activity on reused Gulf rows. W01 and progress unchanged.
+
