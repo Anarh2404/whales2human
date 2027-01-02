@@ -5,6 +5,8 @@
 
 [T-5660 · Four receivers and a delayed emitter](path-pairs.md) · [#5660](https://github.com/DenisSergeevitch/whales2human/pull/5660) · 0 of 24 one-degree cases exceeded one sample. All 96 pairs passed the same timing gate.
 
+[T02 · Frequency balance and the next click](sparring-spectrum-gap.md) · [#5658](https://github.com/DenisSergeevitch/whales2human/pull/5658) · Adding the other track’s spectral balance raised timing error from 40.11 to 43.03 ms off Mauritius.
+
 [T-5630 · Florida Keys file boundaries](fk-file-phase.md) · [#5630](https://github.com/DenisSergeevitch/whales2human/pull/5630) · The difference between stations hides two joins with over six hours unexplained.
 
 [T-5626 · FK01 background](fk01-turnover.md) · [#5626](https://github.com/DenisSergeevitch/whales2human/pull/5626) · Upright minus compromised after subtracting FK02 gave 0.951 and 3.034 dB against 3 required at both transitions.
