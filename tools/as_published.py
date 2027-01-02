@@ -24,6 +24,8 @@ PUBLISHED = {
     "ed537ed2999cc279830cafca421fe6d26ceda0210f13296c2ba57771d68d4049": ("tools/known-faults.csv", "d3f73385fc2e56e02d4aa0fe21149502b647b8a2"),
     "7dfe2926e01b40ab0552cba2aaf760402dd727e9675e2101cb70e132d12fd139": ("tools/s06.py", "38e501dc144dc17870d261506bb619ed9f178783"),
     "8b8f1088ce7c7d3f60a476c839350a12c2680c49f4d7087fe890307aaebb742e": ("experiments/inputs.sha256", "2ca525a5127ac0554baa6b31da005111811aa941"),
+    "fcee32a0aad62fc88d7bd7cd75db8f8ff3fb4c261dc82912148551de8bac3b82": ("experiments/whale-minutes/days.csv", "979bb811468db14a08badaf42c1a185fb8d970ed"),
+    "637fe5fc14e8ea93b43a0b6aef68ae3355b984a856d78b776a1943786c976da1": ("experiments/whale-minutes/recorders.csv", "78bdab48614f40a2277bdffbb958859fdcb62e4d"),
 }
 
 
