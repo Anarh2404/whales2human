@@ -40,11 +40,11 @@ gap-entropy-scaling,number,cross_cohort_12.primary_Delta_E.n_sig_negative,groups
 ipi-anatomical-invariance,word,decision.verdict,verdict as planned,INVARIANT_WITHIN_WHALE,,,,,,
 ipi-anatomical-invariance,number,primary_focal1_mean_ipi.test2_lndur_given_nclicks.boot_ci95.1,upper end of the tempo slope interval,0.0075,<,0,ci,1999,0.116,yes
 ipi-anatomical-invariance,number,primary_focal1_mean_ipi.test2_lndur_given_nclicks.p_perm_two_sided,p of the tempo slope,0.0145,<,0.01,p,1999,,no
-ipi-anatomical-invariance:repaired,word,all_repairs.verdict,"verdict, all repairs",(run pending),,,,,,
-ipi-anatomical-invariance:repaired,word,tag_off_one_wearer.verdict,"verdict, two repairs",(run pending),,,,,,
-ipi-anatomical-invariance:repaired,number,all_repairs.mean_ipi.test1_nclicks.p_perm_two_sided,"click count p, all repairs",(run pending),<,0.05,p,1999,,yes
-ipi-anatomical-invariance:repaired,number,all_repairs.mean_ipi.test1_nclicks.boot_ci95.0,"lower end of the click count slope, all repairs",(run pending),>,0,ci,1999,0.0204,yes
-ipi-anatomical-invariance:repaired,number,tag_off_one_wearer.mean_ipi.test1_nclicks.p_perm_two_sided,"click count p, two repairs",(run pending),<,0.05,p,1999,,yes
+ipi-anatomical-invariance:repaired,word,all_repairs.verdict,"verdict, all repairs",MIXED_OR_OVERLAP_ARTIFACT,,,,,,
+ipi-anatomical-invariance:repaired,word,tag_off_one_wearer.verdict,"verdict, two repairs",MIXED_OR_OVERLAP_ARTIFACT,,,,,,
+ipi-anatomical-invariance:repaired,number,all_repairs.mean_ipi.test1_nclicks.p_perm_two_sided,"click count p, all repairs",0.048,<,0.05,p,1999,,yes
+ipi-anatomical-invariance:repaired,number,all_repairs.mean_ipi.test1_nclicks.boot_ci95.0,"lower end of the click count slope, all repairs",0.0009253,>,0,ci,1999,0.0204,yes
+ipi-anatomical-invariance:repaired,number,tag_off_one_wearer.mean_ipi.test1_nclicks.p_perm_two_sided,"click count p, two repairs",0.038,<,0.05,p,1999,,yes
 min-ici-refractory-floor,word,verdict,verdict,COMPRESSES_BEYOND_IID,,,,,,
 min-ici-refractory-floor,number,meta_primary_delta.p_re,p of the pooled slope,0.004072,<,0.01,other,2000,,yes
 near-collision-cross-ocean,word,verdict_summary.verdict,verdict,REPLICATED_WITH_RESIDUAL,,,,,,
