@@ -58,3 +58,26 @@ def require_panel(pairs):
         seen.add(row.key)
     if len({row.group for row in pairs}) < 2:
         raise ValueError('at least two nonempty groups required')
+
+
+def by_group(pairs):
+    """Store disagreements even when pooled scores tie."""
+    require_panel(pairs)
+    sizes, scores = {}, {}
+    for row in pairs:
+        if row.group not in scores:
+            sizes[row.group] = 0
+            scores[row.group] = dict(reference=Fraction(), candidate=Fraction(),
+                                     gain=Fraction(), better=0, worse=0, tied=0)
+        sizes[row.group] += 1
+        score = scores[row.group]
+        for field in ('reference', 'candidate', 'gain'):
+            score[field] += getattr(row, field)
+        score['better' if row.gain > 0 else 'worse' if row.gain < 0 else 'tied'] += 1
+    result = {}
+    for label, score in sorted(scores.items()):
+        n = sizes[label]
+        for field in ('reference', 'candidate', 'gain'):
+            score[field] /= n
+        result[label] = dict(cases=n, **score)
+    return result
