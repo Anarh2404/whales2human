@@ -50,6 +50,8 @@
 
 2027-01-02 · @mussolene with OpenAI Codex · [#5667](https://github.com/DenisSergeevitch/whales2human/pull/5667) · No discovery changed. [T-5667](theories/failed/passive-target.md) · At 1.7 m excursion the grid search hit 80/80 grid targets but only 5/80 shifted targets within 0.5 m. Synthetic methods only.
 
+2027-01-02 · @musashimiyomoto with OpenAI Codex · [#5694](https://github.com/DenisSergeevitch/whales2human/pull/5694) · **No discovery changed.** [Fast entries](theories/current/fast-entries.md) constrain recorded order, not a reaction. The [four-click wager](theories/failed/fast-four.md) lost; [the apparent May gain](experiments/fast-entries/order.md) was identical with gap order hidden. No progress check.
+
 2027-01-02 · @musashimiyomoto with OpenAI Codex · [#5615](https://github.com/DenisSergeevitch/whales2human/pull/5615) · **No discovery changed.** [One type per coda](experiments/coherent-dialogues/README.md) audits T-5543 on the same recordings. Eight answer slots can move the score at fixed cues and histories. [Past and future types](experiments/coherent-dialogues/direction.md) differ in three of 100 ordered comparisons, all own repeats. No new listener evidence or progress check.
 
 2027-01-01 · @maximlafe with OpenAI Codex · [#5533](https://github.com/DenisSergeevitch/whales2human/pull/5533) · No discovery changed. [Same-day tag attempts](experiments/tag-coverage/README.md) leave common coverage unresolved. Only synthetic intervals were tested.
