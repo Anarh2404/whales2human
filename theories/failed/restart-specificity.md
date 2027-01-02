@@ -85,6 +85,50 @@ the new baseline gives +0.024129. This calculation diagnoses a
 sampling boundary. It does not show that the clock is off by 15 s
 or that a physical change occurred in a millisecond.
 
+## What if B was already responding?
+
+[#5598](https://github.com/DenisSergeevitch/whales2human/pull/5598)
+showed how earlier motion can absorb part of an injected response in a
+different test. Our last B measurement at forecast time t follows a
+restart by 20 to 80 s. We [fixed a second comparison](https://github.com/maximlafe/whales2human/blob/7e0f507f05558ccbf807e579103a601ee0cd0ab6/experiments/restart-specificity/HISTORY.md)
+after seeing the primary scores. We kept both forecasts at t, but
+rebuilt B movement through the last observation available by t−80 s.
+The target and eligibility still depend on B at t. This tests the
+predictors only, conditional on the original screen.
+
+Requiring both histories retained 0/1 calibration rows on 182, 18/18
+on 186 and 16/17 on 259. On 241 we retained all seven restarts and
+three of four continued pauses. We refit twice on the same 34 rows.
+
+| B movement cutoff | Brier C | Brier F | C minus F | Update on every issue U | At least as good / possible |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| t | .178744 | .146611 | +.032133 | .169613 | 1 / 6 |
+| t−80 s | .207001 | .178558 | +.028443 | .191584 | 1 / 20 |
+
+The incremental gain survives at native clocks and both ±1 s stresses.
+Dropping recent movement worsens absolute F loss. Each comparison
+changes just one binary forecast on these ten issues. At −20 s gains
+are +.018191 and +.014680 on ten issues. At +20 s both are negative
+(−.009701 and −.013348 on fourteen). These clock settings reselect rows.
+
+**Why does 1/20 appear?** In a further diagnostic after scoring,
+we crossed the two matching rules with the two sets of forecasts.
+Three B motion signs change. Both forecasts rank first of 20 using
+the earlier sign, first of six using the current sign and first of six
+requiring both. Thus the apparent 5% boundary follows the matching rule.
+Omitting one of six half-hour blocks at a time leaves 6–20 allocations
+for the earlier sign, with 20 in only one deletion. The absolute gain
+in Brier score stays positive across these omissions. Neither the
+restricted sample nor this additional comparison changes the original
+specificity decision. Keep recent motion for forecasting. Record motion
+before the cue interval separately to study responses already underway.
+
+[Implementation](../../experiments/restart-specificity/history.py) and
+[results](../../experiments/restart-specificity/history.txt) are included
+in the replay below. Both joins agree on the inputs. Independent QR
+predictions and full binary enumeration check both main comparisons at
+all five clock settings.
+
 ## Data and replay
 
 [All primary results](../../experiments/restart-specificity/results.txt).
