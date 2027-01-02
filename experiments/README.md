@@ -824,7 +824,7 @@ python3 -IB experiments/one-channel-split/check.py
 
 [T-4303 · Search after a feeding mark](../theories/failed/search-layer.md) · [Plan](search-layer/plan.md) · [Replay](../theories/failed/search-layer.md#replay) · [Independent count](search-layer/check.txt). Using S148M, reproduce 135 and 169 forecasts and the effect of adding both tags’ earlier feeding depths.
 
-[T01 · The next 20 seconds of search](../theories/failed/prompt-search.md#replay) · [#5756](https://github.com/DenisSergeevitch/whales2human/pull/5756) · [Method](prompt-search/PLAN.md) · [Results](prompt-search/results.txt) · [Order](prompt-search/order.txt). Run sh experiments/prompt-search/replay.sh with the absolute input folder. Adding the buzz improved one of seven pairs overall.
+[T01 · The next 20 seconds of search](../theories/failed/prompt-search.md#replay) · [#5756](https://github.com/DenisSergeevitch/whales2human/pull/5756) · [Method](prompt-search/PLAN.md) · [Results](prompt-search/results.txt) · [Order](prompt-search/order.txt). Run sh experiments/prompt-search/replay.sh with the absolute input folder. Adding the buzz improved one of seven pairs overall. [Alert timing](prompt-search/prefix.txt) checks first click against completion.
 
 [T-3590 · A common prey layer improves prediction between independent simulated hunters](prey-layer-control/README.md) · [Plan](prey-layer-control/plan.md) · [Output](prey-layer-control/result.txt). With no response planted, the common layer gave 1.484 s and 2.228 m gains. Exact layer adjustment gave −0.002 s and −0.002 m. Noisy adjustment left 0.563 s and 0.843 m.
 
