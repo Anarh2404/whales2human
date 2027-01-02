@@ -72475,6 +72475,10 @@ python3 experiments/s429c-seg-elapsed-gap-vs-next-ici-med/check.py --data-dir "$
 
 Expect: `NOT_SUPPORTED`, `P1=-0.0581` (`p=0.2434`, `86` units, `1024` items), `CHECK_PASS max_diff=2.082e-17`.
 
+## T01 Coda spacing and hunting pace across two regions
+
+[#5779](https://github.com/DenisSergeevitch/whales2human/pull/5779) · [Result and replay](../theories/failed/coda-tempo-transfer.md#replay) · [Plan](coda-tempo-transfer/PLAN.md) · [Scores](coda-tempo-transfer/results.txt) · [Check](coda-tempo-transfer/check.txt). Run python3 -I -B experiments/coda-tempo-transfer/transfer.py from the root with NumPy. Both transfer gains were negative.
+
 ## T-4480 Pace after a call in the Gulf of Mexico
 
 [Result](../theories/failed/pace-after-a-call.md) · recorded [count](pace-after-call/count.txt), [every listener](pace-after-call/rows.csv) and [figure](pace-after-call/pace-after-call.png) · [plan](pace-after-call/plan.md) · [the calls](pace-after-call/calls.csv) · [the listeners](pace-after-call/listeners.csv) · [program](pace-after-call/pace.py) and [a second one](pace-after-call/second.py) · recorded [rehearsal](pace-after-call/rehearse.txt), [test of fainter clicks](pace-after-call/faint.txt), [test of rows that pass to another whale](pace-after-call/silent.txt) and [count on tags](pace-after-call/own-calls.txt) · for a second count: [calls](pace-after-call/second-calls.csv), [program](pace-after-call/second_calls.py), [what it can see](pace-after-call/second-power.txt)
