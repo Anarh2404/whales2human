@@ -33,3 +33,9 @@ swap in either direction without any splice. This is outside the
 fixed-copy model. Keep every false step warning. Assess point and
 size as before and check the sign convention in both directions.
 No independent encounters, threshold changes or hardware diagnosis.
+
+Implementation note · 1 January. Ignore the final partial second on
+each channel. Use min(12, floor((whole seconds − 8)/2)) edge frames.
+The moving copy has reversed polarity as well. Its interpolation delay
+increases from d to d+120 samples inclusive. The moving-copy net path
+field is left blank because the delay is changing.

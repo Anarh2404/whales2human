@@ -43,6 +43,10 @@ def dominance(frame, lag, polarity):
 def inspect_channel(wave, before_ms, after_ms):
     sides = [list(frames(wave, cut, sign))
              for cut, sign in ((before_ms, -1), (after_ms, 1))]
+    return inspect_frames(sides)
+
+
+def inspect_frames(sides):
     counts = [len(side) for side in sides]
     if min(counts) < 6:
         return dict(state="unavailable", frames=counts)
@@ -74,7 +78,13 @@ def inspect_channel(wave, before_ms, after_ms):
 def review(a, b, fit):
     """Retain the original lag fit and separate it from a possible clock change."""
     if fit["status"] not in ("step", "ambiguous"):
-        return dict(fit, echo_check="not_triggered")
+        ca, cb = channel_edges(a), channel_edges(b)
+        out = dict(fit, echo_check="channel_edges", echo_a=ca, echo_b=cb)
+        if "switch" in (ca["state"], cb["state"]):
+            out.update(baseline_status=fit["status"], baseline_reason=fit["reason"],
+                       status="echo_unresolved", reason="channel_switch_only",
+                       lag_ms=None, b_drift_ms=None, step_ms=None, time_a_ms=None)
+        return out
     cut = fit["trial_cut_ms"]
     ca = inspect_channel(a, cut, cut)
     cb = inspect_channel(b, cut - fit["trial_left_ms"], cut - fit["trial_right_ms"])
@@ -105,3 +115,15 @@ def review(a, b, fit):
         out.update(status="ambiguous", reason="unresolved_after_switch",
                    step_ms=None, time_a_ms=None)
     return out
+
+
+def channel_edges(wave):
+    """Use only the ends of one channel. This cannot measure clock offsets."""
+    whole = len(wave) // RATE
+    count = min(12, (whole - 8) // 2)
+    if count < 6:
+        return dict(state="unavailable", frames=[0, 0])
+    # Count from the two outer edges towards the middle.
+    sides = [[np.diff(wave[i*RATE:(i+1)*RATE].astype(np.float64)) for i in indices]
+             for indices in (range(count), range(whole-1, whole-count-1, -1))]
+    return inspect_frames(sides)
