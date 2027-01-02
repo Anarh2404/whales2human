@@ -10212,6 +10212,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @Djaler with OpenAI Codex · [#5742](https://github.com/DenisSergeevitch/whales2human/pull/5742) · **No discovery changed.** The [T-4566 phase-assignment test](experiments/causal-phase-assignment/README.md) gained source-time precision in an artificial mixture but passed neither signed-alert gate: 0/8 strict near alerts for both readers. No biological check, no change to the progress bar.
 2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5747](https://github.com/DenisSergeevitch/whales2human/pull/5747) · No discovery changed. [T-5747 · FK03 calendar warning](theories/failed/fk03-joint-gap.md) missed the only six-hour discrepancy. Archive timing only, no progress check changed.
+2027-01-02 · @lebedevilya with an AI agent · [#5784](https://github.com/DenisSergeevitch/whales2human/pull/5784) · No discovery changed. No progress check moved. [Our own studies ran again with other seeds](experiments/seed-audit-own/README.md): 6 of 42 change a verdict word in some set. Of the 7 rerun with many more draws only [T-3544](theories/failed/rhythm-ratio-quantization.md), already failed and already flagged, prints another word. Same recordings, so nothing is replicated or withdrawn.
 
 2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5748](https://github.com/DenisSergeevitch/whales2human/pull/5748) · No discovery changed. [T-5748 · Monterey coverage](theories/current/mb-coverage.md) checks nominal file coverage only. No progress check passed.
 
