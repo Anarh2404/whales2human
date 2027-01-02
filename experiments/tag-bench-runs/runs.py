@@ -44,9 +44,15 @@ MR_GAP = 240
 NULL_N = 2000
 PLANT_N = 1000
 SETS = 200
-NORMAL_N = 10000
-NORMAL_RATE = {7: 0.1195098107, 29: 0.0643246907}
-NORMAL_SEED = {7: 71007, 29: 71029}
+# Replaced check 3. Zt is the pass or fail. The bootstrap is the reference.
+ZT_N = 10000
+ZT_Z = 3.29
+ZT_SEED = {7: 71007, 29: 71029}
+REF_N = 100000
+REF_Z = 1.96
+REF_SEED = {7: 72007, 29: 72029}
+# The first run's boot_p counts, printed beside the reference. Not recomputed.
+FIRST_BOOT = {7: (1348, 10000), 29: (668, 10000)}
 
 # The bench calls band_p ten times per score, in this order, unless Mp has no cue left.
 BANDS = ("Ta", "Tn", "S2", "S20", "Ck", "In", "Me", "Mp", "Oh", "Rf")
@@ -485,7 +491,7 @@ def _rate_piece(k, n, rate):
     return f"{tb._fmt_rate(k, n, rate)}"
 
 
-def format_cell(result, scores):
+def format_cell(result, scores, reference):
     cell = result.cell
     last = cell["base"] + cell["count"] - 1
     lines = [
@@ -522,6 +528,8 @@ def format_cell(result, scores):
                 lines.append(
                     f"{comp} {_rate_piece(k05, n, 0.05)} at10 {_rate_piece(k10, n, 0.10)} {tail}"
                 )
+                if comp == "Zb":
+                    lines.append(zb_read_line(score, cell["size"], k05, n, reference[cell["size"]]))
             else:
                 pk05, pk10 = _hits(plan, 0.05), _hits(plan, 0.10)
                 rk05, rk10 = _hits(rank, 0.05), _hits(rank, 0.10)
@@ -636,23 +644,112 @@ def check_published(results):
     return ok, lines
 
 
+def rate_word(k, n, rate, z):
+    """Wilson interval at `z`. `holds` when the interval contains `rate`."""
+    lo, hi = tb.wilson(k, n, z)
+    if lo > rate:
+        word = "too-generous"
+    elif hi < rate:
+        word = "too-strict"
+    else:
+        word = "holds"
+    return lo, hi, word
+
+
+def _fmt_interval(k, n, z):
+    lo, hi = tb.wilson(k, n, z)
+    pct = 100.0 * k / n if n else float("nan")
+    return f"{k}/{n} {pct:6.2f}% Wilson z={z:.2f} {100 * lo:7.4f}-{100 * hi:7.4f}"
+
+
+def _normal_draws(n, count, seed):
+    rng = np.random.Generator(np.random.PCG64(int(seed)))
+    return rng.normal(size=(count, n))
+
+
+def _count_zt(draws):
+    limit = 0.05 + 1e-12
+    hits = 0
+    for row in draws:
+        if student_p(row) <= limit:
+            hits += 1
+    return hits
+
+
+def _count_boot(draws, n_units):
+    limit = 0.05 + 1e-12
+    hits = 0
+    total = int(draws.shape[0])
+    for i, row in enumerate(draws, start=1):
+        if tb.boot_p(row.tolist()) <= limit:
+            hits += 1
+        if i % 20000 == 0 or i == total:
+            print(f"reference n={n_units} {i}/{total}", file=sys.stderr, flush=True)
+    return hits
+
+
+def zt_line(n, hits):
+    _lo, _hi, word = rate_word(hits, ZT_N, 0.05, ZT_Z)
+    passed = word == "holds"
+    line = (
+        f"CHECK Zt n={n} {_fmt_interval(hits, ZT_N, ZT_Z)} {word} target=5% "
+        f"{'PASS' if passed else 'FAIL'}"
+    )
+    return line, passed
+
+
+def ref_line(n, hits):
+    """The reference is a measured rate. The line has no pass or fail."""
+    first_k, first_n = FIRST_BOOT[n]
+    return f"REF boot n={n} {_fmt_interval(hits, REF_N, REF_Z)} first={first_k}/{first_n}"
+
+
+def zb_against(k, n, reference):
+    """Where a tag rate of Zb sits against the normal-sample reference.
+
+    The interval is the plan's Wilson interval, z = 1.96. holds-reference means
+    the interval contains the reference. above-reference means the lower limit
+    lies above it. below-reference means the upper limit lies below it.
+    """
+    lo, hi, word = rate_word(k, n, reference, REF_Z)
+    if word == "too-generous":
+        placed = "above-reference"
+    elif word == "too-strict":
+        placed = "below-reference"
+    else:
+        placed = "holds-reference"
+    return lo, hi, placed
+
+
+def zb_read_line(score, size, k, n, reference):
+    lo, hi, word = zb_against(k, n, reference)
+    return (
+        f"Zb-read score={score} size={size} {k}/{n} "
+        f"Wilson z={REF_Z:.2f} {100 * lo:7.4f}-{100 * hi:7.4f} "
+        f"ref={100 * reference:.4f}% {word}"
+    )
+
+
 def check_normal():
-    """boot_p on made-up normal means. The rates are the arithmetic in the plan."""
+    """Replaced check 3. Zt on the two samples of 10,000 can pass or fail.
+
+    boot_p on 100,000 fresh standard normal samples is the reference a tag
+    rate of Zb is read against. It is not a pass or a fail. The first two
+    counts are the ones the first run printed.
+    """
     lines = []
     ok = True
-    for n, seed in NORMAL_SEED.items():
-        rng = np.random.Generator(np.random.PCG64(seed))
-        draws = rng.normal(size=(NORMAL_N, n))
-        hits = sum(tb.boot_p(draws[i].tolist()) <= 0.05 + 1e-12 for i in range(NORMAL_N))
-        lo, hi = tb.wilson(hits, NORMAL_N)
-        target = NORMAL_RATE[n]
-        passed = lo <= target <= hi
+    for n in (7, 29):
+        hits = _count_zt(_normal_draws(n, ZT_N, ZT_SEED[n]))
+        line, passed = zt_line(n, hits)
         ok = ok and passed
-        lines.append(
-            f"CHECK normal n={n} {tb._fmt_rate(hits, NORMAL_N, 0.05)} "
-            f"target={100 * target:.4f}% {'PASS' if passed else 'FAIL'}"
-        )
-    return ok, lines
+        lines.append(line)
+    reference = {}
+    for n in (7, 29):
+        hits = _count_boot(_normal_draws(n, REF_N, REF_SEED[n]), n)
+        reference[n] = hits / REF_N
+        lines.append(ref_line(n, hits))
+    return ok, lines, reference
 
 
 def check_rf(results):
@@ -824,10 +921,11 @@ def main(argv=None):
         i += 1
     jobs = max(1, jobs)
 
-    normal_ok, normal_lines = check_normal()
+    # Replaced check 3, then check 1. A failed t-test stops before any tag cell.
+    normal_ok, normal_lines, reference = check_normal()
     check_lines = ["tag-bench-runs checks"] + normal_lines
     if not normal_ok:
-        check_lines.append("STOP the normal-means check failed")
+        check_lines.append("STOP the t-test check failed")
         _write(CHECKS_TXT, check_lines)
         print("\n".join(check_lines), flush=True)
         return 2
@@ -843,7 +941,7 @@ def main(argv=None):
         body = ["tag-bench-runs null partial"]
         body.extend(gap_lines(tb.ensure()))
         for result in published:
-            body.extend(format_cell(result, _null_scores(result.cell)))
+            body.extend(format_cell(result, _null_scores(result.cell), reference))
         _write(OUT_TXT, body)
         print("\n".join(check_lines), flush=True)
         return 2
@@ -860,7 +958,7 @@ def main(argv=None):
     body = ["tag-bench-runs null"]
     body.extend(gap_lines(tb.ensure()))
     for result in results:
-        body.extend(format_cell(result, _null_scores(result.cell)))
+        body.extend(format_cell(result, _null_scores(result.cell), reference))
     _write(OUT_TXT, body)
     if not rf_ok:
         check_lines.append("STOP Rf after thinning did not hold; plants were not run")

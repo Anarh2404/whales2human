@@ -1,6 +1,8 @@
-"""Made-up numbers for the run rule, the rigid move, and the t-test.
+"""Made-up numbers for the run rule, the rigid move, the t-test, and the replaced check.
 
-No extract. The cases are the ones fixed in experiments/tag-bench-runs/plan.md.
+No extract. The run cases are the ones fixed in experiments/tag-bench-runs/plan.md.
+The check cases are the replaced check 3: the t-test interval, the reference line,
+and the reading of a Zb count against a reference rate.
 """
 
 import sys
@@ -52,7 +54,82 @@ def main():
     check("symmetric", runs.student_p([-2, -1, 0, 1, 2]), 1.0)
     check("one number", runs.student_p([5]), 1.0)
     check("none", runs.student_p([]), 1.0)
-    print("ok 14")
+
+    check(
+        "t-test seeds",
+        (runs.ZT_SEED[7], runs.ZT_SEED[29], runs.ZT_N, runs.ZT_Z),
+        (71007, 71029, 10000, 3.29),
+    )
+    check(
+        "reference seeds",
+        (runs.REF_SEED[7], runs.REF_SEED[29], runs.REF_N, runs.REF_Z),
+        (72007, 72029, 100000, 1.96),
+    )
+    check("first counts", runs.FIRST_BOOT, {7: (1348, 10000), 29: (668, 10000)})
+    check("exact 5% holds at z=3.29", runs.rate_word(500, 10000, 0.05, 3.29)[2], "holds")
+    check(
+        "800 of 10000 is too generous at z=3.29",
+        runs.rate_word(800, 10000, 0.05, 3.29)[2],
+        "too-generous",
+    )
+    check(
+        "100 of 10000 is too strict at z=3.29",
+        runs.rate_word(100, 10000, 0.05, 3.29)[2],
+        "too-strict",
+    )
+    line, passed = runs.zt_line(7, 500)
+    check("t-test line passes at 500", passed, True)
+    check("t-test line names z=3.29", "z=3.29" in line and "target=5%" in line, True)
+    check("t-test line ends PASS", line.endswith("PASS"), True)
+    line, passed = runs.zt_line(29, 800)
+    check("t-test line fails at 800", passed, False)
+    check("failed t-test line ends FAIL", line.endswith("FAIL"), True)
+
+    line = runs.ref_line(7, 13000)
+    check("reference line carries the first count at 7", "first=1348/10000" in line, True)
+    check("reference line names z=1.96", "z=1.96" in line, True)
+    check("reference line is not a verdict", "PASS" not in line and "FAIL" not in line, True)
+    line = runs.ref_line(29, 6500)
+    check("reference line carries the first count at 29", "first=668/10000" in line, True)
+
+    check("100 of 2000 holds a reference of 5%", runs.zb_against(100, 2000, 0.05)[2], "holds-reference")
+    check("300 of 2000 lies above a reference of 5%", runs.zb_against(300, 2000, 0.05)[2], "above-reference")
+    check("50 of 2000 lies below a reference of 15%", runs.zb_against(50, 2000, 0.15)[2], "below-reference")
+    # A target equal to a limit still counts as inside the interval.
+    lo, _hi, _word = runs.rate_word(300, 2000, 0.05, 1.96)
+    check("touching the lower limit holds", runs.zb_against(300, 2000, lo)[2], "holds-reference")
+
+    cell = {
+        "world": "W0",
+        "size": 7,
+        "gap": 240,
+        "how": None,
+        "share": None,
+        "base": 0,
+        "count": 2,
+        "n_sets": 200,
+    }
+    result = runs.CellResult(cell)
+
+    def block(p):
+        return {comp: {"plan": p, "rank": p, "mean": 0.0, "entered": 7} for comp in runs.ORDER}
+
+    for p in (0.01, 0.20):
+        result.add(
+            {
+                "cues": 10,
+                "runs": 2,
+                "cross": 0,
+                "mr_kept": 9,
+                "scored": {"buzz": block(p), "click": block(p)},
+            }
+        )
+    text = "\n".join(runs.format_cell(result, ("buzz", "click"), {7: 0.05, 29: 0.06}))
+    word = runs.zb_against(1, 2, 0.05)[2]
+    check("format emits the buzz reading", f"Zb-read score=buzz size=7 1/2 " in text, True)
+    check("format emits the click reading", f"Zb-read score=click size=7 1/2 " in text, True)
+    check("format uses the reading of that count", f"ref=5.0000% {word}" in text, True)
+    print("ok added")
     return 0
 
 
