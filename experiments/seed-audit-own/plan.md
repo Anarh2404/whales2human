@@ -71,3 +71,10 @@ A word that survives new seeds is not thereby right. Nothing here checks data, p
 * **Word not printed.** Where a program prints no verdict word (`weber-all-clans`), only the numbers are compared. For `tempo-decades-confounds` the word is the sign of the two slopes of the rule.
 * **Inputs we do not have.** `S01/sperm-whale-dialogues.csv` is not on this machine and nothing may be downloaded. Programs that stop without it are `not run`. `match-response-latency` starts without it but then builds other null worlds: its counts at `K = 0` are not the published ones, so it is `not run` too.
 * **Stage 1 so far.** Only `K = 0` has been run.
+
+## Note of 2 January 2027, the twelve studies that lacked the dialogues table
+
+* **What changed.** `S01/sperm-whale-dialogues.csv` (SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`) came to this machine after the results of stages 1 and 2 for the other studies, and part of stage 3, had been seen.
+* **Which studies are added.** The twelve that the note above calls `not run` for a missing input. They are chosen only by whether the input is there. No other input was missing.
+* **Rules.** The same as for all others: the published seeds first, the deciding numbers committed before any other seed, the same seed sets, windows and time limit. One run at a time while another stage is going.
+* **Null worlds.** A program that needs the worlds of `tools/no_answer.py` builds them itself in its own work folder, under the seed set of the run.
