@@ -94,3 +94,8 @@ A planted effect has one form: the same size on every date and whale, acting on 
 2. T-4571 realised size: the share of `stop` in the positive group minus the share in the other group, each computed on the events of the planted world (medians too).
 3. The faster T-4553 route is compared on worlds 1 to 3 of each kind at s = 0, ±ln 1.35 and ±ln 2.0 (30 worlds).
 4. `check.py` plants and scores worlds turned 1 and 58 and family 23 and 91.
+
+**2 January 2027, added later.**
+- The four notes above were committed after the commit that holds the results, so they are post hoc.
+- The comparison of planted shifts with the published intervals, on the result page, is post hoc too. It was added after a separate review.
+- The planting of T-4571 removes events, which can lower the count of finds. "These sizes are optimistic" above is therefore not the only direction of error.

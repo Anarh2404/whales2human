@@ -280,6 +280,34 @@ def recompute(study, target, d):
         same(f"{target} {name} verdict", word, v["verdict"])
 
 
+LABELS = {"type_match": ("T-4571 same type", "more after same", "more after other"),
+          "ln_dur_partner": ("T-4571 partner duration", "more after longer", "more after shorter"),
+          "P1_Delta_tempo": ("T-4560 P1", "longer", "shorter"), "P2_Delta_abs_tempo": ("T-4560 P2", "more change", "less change"),
+          "P3_Delta_switch": ("T-4560 P3", "more", "fewer"), "E3b": ("T-4553 gap", "longer", "shorter")}
+
+
+def interval_rows(res):
+    """Post hoc table of the result page: mean estimate shift at R and M against the published 95% interval."""
+    rows = []
+    for block in res["studies"].values():
+        for target, d in block["targets"].items():
+            lo, hi = d["published_ci95"]
+            for n, name in enumerate(("positive", "negative")):
+                cells = d["directions"][name]["cells"]
+                pts = [(abs(c["size"]), statistics.fmean(c["estimates"]) - statistics.fmean(cells[0]["estimates"]),
+                        c["found"].count("1")) for c in cells]
+                out = []
+                for size in RM[target]:
+                    i = next(i for i in range(1, len(pts)) if size <= pts[i][0] + 1e-12)
+                    (x0, y0, n0), (x1, y1, n1) = pts[i - 1], pts[i]
+                    shift = y0 + (y1 - y0) * (size - x0) / (x1 - x0)
+                    found = str(n1) if abs(size - x1) < 1e-9 else f"{n0} at {math.exp(x0):.2f}"
+                    word = "excluded" if (shift > hi if shift > 0 else shift < lo) else "allowed"
+                    out.append(f"{shift:+.3f} {word}, {found}")
+                rows.append(f"| {LABELS[target][0]} | {LABELS[target][n + 1]} | {lo:+.3f} to {hi:+.3f} | {out[0]} | {out[1]} |")
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path, required=True)
@@ -303,6 +331,11 @@ def main():
         zeros = [d["directions"]["positive"]["cells"][0]["found"] for d in targets.values()]
         same(f"{study} any false alarm", sum("1" in w for w in zip(*zeros)),
              res["studies"][study]["false_alarm_worlds_any"])
+
+    page = (HERE / "README.md").read_text(encoding="utf-8")
+    for row in interval_rows(res):
+        print(row)
+        same("interval row on the page", row if row in page.splitlines() else None, row)
 
     args.work.mkdir(parents=True, exist_ok=True)
     tmp = args.work / "check-planted.csv"
