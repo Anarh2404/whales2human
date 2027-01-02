@@ -10243,3 +10243,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5775](https://github.com/DenisSergeevitch/whales2human/pull/5775) · [T-5775 · Naming two returning directions](theories/failed/both-bearings.md). Added a scope note to [Who clicks](discoveries/who-clicks.md) on naming both bearings. The original 2,078/2,473 single choices reproduce. Both answers are right in 205/279 pairs separately and 248/279 when each name must be used once. No change to the single-train discovery, README or progress.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5776](https://github.com/DenisSergeevitch/whales2human/pull/5776) · [T-5776 · A new pursuit during an ongoing buzz](theories/failed/buzz-interrupt.md). No discovery changed. A fixed increase in the chance of B's ongoing buzz ending helped on three of six eligible groups. Associations and hearing remain unresolved, progress unchanged.
+

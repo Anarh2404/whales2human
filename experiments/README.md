@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5776 · A new pursuit during an ongoing buzz](../theories/failed/buzz-interrupt.md) · [#5776](https://github.com/DenisSergeevitch/whales2human/pull/5776) · [Plan](buzz-interrupt/plan.md) · Run `python3 -I experiments/buzz-interrupt/count.py` and `python3 -I experiments/buzz-interrupt/verify.py` with Python 3.11+. All 73 outcomes and 677 earlier links agree. Equal-group gain −.006379561.
+
 [T-5775 · Naming two returning directions](../theories/failed/both-bearings.md) · [#5775](https://github.com/DenisSergeevitch/whales2human/pull/5775) · [Plan](both-bearings/plan.md) · [Replay](both-bearings/check.py). Run `python3 -IB experiments/both-bearings/check.py`. Separate choices assign 72/279 returning pairs to one reference. Ranking both spacings fixes 43 of those.
 
 [T-5774 · Time left after the slowdown](../experiments/lead-clock/README.md) · [#5774](https://github.com/DenisSergeevitch/whales2human/pull/5774) · [Plan](lead-clock/plan.md) · [Every deadline transition](lead-clock/result.txt). Run `python3 -I experiments/lead-clock/lead.py S01.csv` on the S01 dialogue table. The daily fixed counter first catches up near 192 ms.
