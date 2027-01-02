@@ -10258,3 +10258,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5783](https://github.com/DenisSergeevitch/whales2human/pull/5783) · [T-5783 · Missing next depths](theories/current/missing-minute.md). No discovery changed. This bounds hypothetical missing changes in the same ADEON table. The observed-depth result stands. Qualified the movement guide. Progress unchanged.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5785](https://github.com/DenisSergeevitch/whales2human/pull/5785) · [T-5785 · Five-click share at matched pressure](theories/failed/pressure-five.md). No discovery changed. The predicted two-tag shortfall failed its bounds on a selected date. No biological identity or progress result.
+
