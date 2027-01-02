@@ -61182,6 +61182,21 @@ python3 -I experiments/tag-onset-bench/recount.py | diff experiments/tag-onset-b
 
 No output of `diff` means that every cell came out again. Seeds are fixed and stdout does not depend on the number of processes: the committed output was written on 8 threads and a run on 18 processes gave the same lines. `--quick` does not decide a stopping check. Grok wrote the plan, the program and the page from a brief. Claude Code supervised, added `rank.py` and `recount.py` after the run, and corrected three sentences of the page. `recount.py` was written from the plan alone and recounts the census and the readings against zero for studies of all 29 encounters. No band is recounted and no person recounted.
 
+## Real pairs of tags between the bench's two worlds
+
+[T-5677](tag-pair-worlds/README.md) · [Plan](tag-pair-worlds/plan.md), public in `6de9d20457` before any program · [Output](tag-pair-worlds/pairs.txt) · [Tables](tag-pair-worlds/tables.md) · [Recount](tag-pair-worlds/recount.txt) · [One clock error per pair](tag-pair-worlds/clock.txt) · [First output](tag-pair-worlds/pairs.first.txt), before the shift set was corrected · Programs [pairs.py](tag-pair-worlds/pairs.py), [table.py](tag-pair-worlds/table.py), [recount.py](tag-pair-worlds/recount.py), [clock.py](tag-pair-worlds/clock.py) and tests [of the program](tag-pair-worlds/test_pairs.py) and [of the tables](tag-pair-worlds/test_table.py) · @lari4 · [#5677](https://github.com/DenisSergeevitch/whales2human/pull/5677). `pairs.py` needs numpy and reads the committed extract through the bench of T-5605; the recount and the tables are the standard library.
+
+~~~sh
+python3 -I experiments/tag-pair-worlds/test_pairs.py                                          # made-up records, no extract
+python3 -I experiments/tag-pair-worlds/pairs.py measure                                       # writes pairs.txt again, the same bytes
+python3 -I experiments/tag-pair-worlds/test_table.py
+python3 -I experiments/tag-pair-worlds/table.py                                               # writes tables.md again
+python3 -I -B experiments/tag-pair-worlds/recount.py | diff experiments/tag-pair-worlds/recount.txt -
+python3 -I -B experiments/tag-pair-worlds/clock.py | diff experiments/tag-pair-worlds/clock.txt -
+~~~
+
+Under a minute in all. The last two commands print nothing. No manual step.
+
 ## Onset bench with a shared state
 
 [T-4582](../tools/onset-state.md) · [Plan](onset-shared-state/plan.md), public in `149f433331` before any run, with twelve notes in `8226a93e1f` before the first. Standard library only, tested with Python 3.13. It reads the same tables as the [Onset bench](#onset-bench), checks their SHA-256 and stops on any other file. The worlds are in `tools/onset_bench.py`. From the repository root:
