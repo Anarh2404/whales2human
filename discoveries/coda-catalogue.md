@@ -29,19 +29,19 @@ The project's two large tables of codas come from [Dominica](../SOURCES.md#s01-d
 - **Columns:** clicks and gaps stand as in the Dominica table (`nClicks`, `Duration`, `ICI1` to `ICI9` in seconds). Then come place, recorder, recording, second, time in UTC, loudness, grade and who found it. One Kona recorder rests inside its files, so its rows have no clock time.
 - **What is missing:** the name of the caller, and the type of the coda.
 
-Our earlier lists ([Gulf](../experiments/coda-catalogue/../gulf-fast-start/calls.csv), [Pacific](../experiments/coda-catalogue/../deep-callers/whole.csv)) were made for quick calls of 5 to 9 clicks. Under the grades of this page 548 of their 4,589 rows are pieces of longer rows or echo copies, and 87 more are one call heard twice. We have not counted the pages that use them again. Their own rules and looks stay as they are.
+Our earlier lists ([Gulf](../experiments/coda-catalogue/../gulf-fast-start/calls.csv), [Pacific](../experiments/coda-catalogue/../deep-callers/whole.csv)) were made for quick calls of 5 to 9 clicks. They hold 4,590 rows. Two of them, lines 535 and 536 of the Pacific list, are one call here (P1809), so that leaves 4,589 calls. Under the grades of this page 548 of these are pieces of longer rows or echo copies, and 87 more are one call heard twice. We have not counted the pages that use them again. Their own rules and looks stay as they are.
 
 ## How a coda gets in
 
 1. **Find.** [finder.py](../experiments/coda-catalogue/finder.py) puts clicks together that are alike, in two ways: by the click alone, and by the click with what comes back from the sea floor in the 14 ms after it. Then it asks whether the same voice goes on clicking before and after. If it does, this is no coda.
-2. **Join.** Calls of our two earlier lists that the finder missed are added: 2,701. 1,888 were found by both. Each call counts once.
+2. **Join.** Of the 4,589 calls of our two earlier lists the finder has 1,888, too. The 2,701 that it missed are added. Each call counts once.
 3. **Take echoes out.** A fainter call with the same gaps as a louder one within .6 s is its echo. With calls heard over two paths that takes out 1,360 rows.
 4. **Take pieces of rows out.** If three or more clicks go on at the same pace and as loud, the "coda" is a piece of a long row: 1,278 go.
 5. **Grade.** **Clear:** no click goes on at its pace, and no click 3 dB louder stands within a second of its middle. If both finders have it, up to three louder ones may. **Likely:** up to two clicks go on, or up to three louder ones stand near. **Doubtful:** more louder ones. The 2,507 doubtful ones are not in the catalogue.
 
 All 5,145 rows left out stand in tables of their own, each with the reason.
 
-**Does the finder gain from the echo?** We hid codas in real sound and asked how many come back whole at 10 chance finds an hour. By the click alone 26.8 of 100 come back, with the ground echo 31.6, and with the question about the voice, too, 45.0 (2,649 codas in 143 recordings). On other pieces of sound it was 20.7, 25.8 and 42.9 (2,658 in 135). So most of the gain comes from both together, not from the echo alone. Of real calls on our earlier lists 43.0 instead of 37.4 came back in the first round (+5.6, −3.4 to +13.7) and 34.1 instead of 27.3 in the second (+6.8, +.2 to +13.5). In the Pacific alone no gain is shown for real calls. [All numbers](../experiments/coda-catalogue/finder-test/first.txt), [second round](../experiments/coda-catalogue/finder-test/second.txt).
+**Does the finder gain from the echo?** We hid codas in real sound and asked how many come back whole at 10 chance finds an hour. By the click alone 26.8 of 100 come back, with the ground echo 31.6, and with the question about the voice, too, 45.0 (2,649 codas in 143 recordings). On other pieces of sound it was 20.7, 25.8 and 42.9 (2,681 in 135). So most of the gain comes from both together, not from the echo alone. Of real calls on our earlier lists 43.0 instead of 37.4 came back in the first round (+5.6, −3.4 to +13.7) and 33.9 instead of 27.1 in the second (+6.8, +.2 to +13.4). In the Pacific alone no gain is shown for real calls. All numbers: [first round](../experiments/coda-catalogue/finder-test/first.txt), [second round](../experiments/coda-catalogue/finder-test/second.txt). [Every hidden coda, every real call and the false finds](../experiments/coda-catalogue/finder-test/README.md) stand there with the score of each method, so that limits, shares and ranges can be counted again. The ranges draw whole recordings again.
 
 ## How sure are the grades?
 
@@ -54,10 +54,16 @@ We looked at pictures like those above, mixed, without the grade or the source, 
 | Doubtful (left out) | 15 | 5 | 5 | 5 |
 | Made up | 21 | 3 | 3 | 15 |
 
-One more picture showed a call heard twice. 46 of 48 means 86 to 99 of 100 in all clear ones, 17 of 32 means 36 to 69.
+One more picture showed a call heard twice.
+
+**How the 117 were drawn:** by lot, without those of the first two looks. In each of the two seas 24 clear, 16 likely and 8 doubtful rows. For the made-up ones we drew rows of any kind by lot and put together other clicks from 10 seconds before to 10 after it, with gaps within a quarter of those of the row and loudness within 5 dB of their first click. Where that was not possible, there is no picture. The 48 clear ones come from 40 recordings, the 32 likely ones from 32.
+
+**So the shares hold for these pictures.** Both seas have the same weight here, but not in the catalogue, and some pictures share a recording. We give no range for all rows.
 
 - **One judge, and no person.** The pictures were looked at by Claude Code alone. Over all three looks it took 8 of 62 made-up calls for real.
 - **The judge likes what the rule likes.** "Clear" asks for quiet around a call, and a call with quiet around it is easy to believe. So this look tells whether clear rows look like calls. It cannot prove that they are.
+- **The first two looks were a little less good for the clear ones:** 60 of 62 and 47 of 57 looked like calls, 2 of the 57 did not. They were used to make the rules.
+- **Three times one row goes straight on into the next** at the same pace and as loud: G2946 and G2947, G3490 and G3491, P2579 and P2580. They may be one longer row each. In none of the three are both clear. @cheack found them and [counted the tables again](https://github.com/DenisSergeevitch/whales2human/pull/5722).
 - **The rules throw real calls away, too.** Of 24 pieces of rows in the first two looks 6 looked like real calls.
 
 ## What it does not say
