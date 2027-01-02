@@ -1,6 +1,6 @@
 # Do verdicts of our own studies hang on the random numbers?
 
-**Yes, for 6 of the 42 studies we could judge: another set of random numbers gives another verdict word. With many more draws and the published seeds, one published word differs: [T-3544](../../theories/failed/rhythm-ratio-quantization.md) prints `MIXED`, not `ISOCHRONY_ONLY`.** That one was already known ([#5526](https://github.com/DenisSergeevitch/whales2human/pull/5526)). 34 studies hold, 28 of them on three sets of seeds only.
+**Yes, for 6 of the 42 studies we could judge: another set of random numbers gives another verdict word. Eight studies with a word or a number that changed were sent to one run with many more draws. Seven finished, and only [T-3544](../../theories/failed/rhythm-ratio-quantization.md) then prints another word: `MIXED`, not `ISOCHRONY_ONLY`.** That one was already known ([#5526](https://github.com/DenisSergeevitch/whales2human/pull/5526)). 34 studies hold, 28 of them on three sets of seeds only.
 
 [@lebedevilya](https://github.com/lebedevilya) with an AI agent, 2 January 2027. Exploratory: the same programs on the same recordings, and some results were known before. Follow-up to [T-2702](../seed-audit/README.md) by [Danikanik](https://github.com/DenisSergeevitch/whales2human/pull/2702), whose [`seeded.py`](../seed-audit/seeded.py) changes the seeds from outside without editing a program. [Plan](plan.md), committed before any score, with dated notes.
 
@@ -16,7 +16,7 @@
 | over 600 s, not run (`marking-error-4click`, `t2018-circularity`) | 2 |
 | **judged** | **42** |
 
-[studies.csv](studies.csv) names every one. Of the 42, 25 have a deciding number that could turn the word by itself. In the others fixed numbers or a second failed condition settle it.
+Left out: `coda-copies-recount` and `test_manifest_rows.py` (step 3, no random call of their own), `final-gap-latency` (step 4), and by step 5 the measuring tool `null-bench` and the reruns `mediterranean-repeats-pooled`, `pacific-steps-later` and `s19a-faults-own-studies`. `paired-starts-copies` and `watkins-opening-gap-test` have no draw in their rule. [studies.csv](studies.csv) names every study. Of the 42, 25 have a deciding number that could turn the word by itself. In the others fixed numbers or a second failed condition settle it.
 
 | Result over the seed sets | Studies |
 | --- | ---: |
@@ -38,9 +38,11 @@
 | [T-4567 pulse intervals, repaired](../../theories/current/ipi-anatomical-invariance.md) | `MIXED_OR_OVERLAP_ARTIFACT` | 3/26 `INVARIANT_WITHIN_WHALE` in one or both repairs | lower end +.0009, -.0004 to +.0011 (limit 0) | +.0005, same word |
 | [15 s tempo step](../../theories/current/tempo-agreement-windows.md) | `BROAD_15S_LOCAL` | 1/26 `INCONCLUSIVE` | lower end +.0027, -.0004 to +.0051 (limit 0) | +.0030, same word |
 
-Two of these pages already said so: T-3544 ([section 7](../../theories/failed/rhythm-ratio-quantization.md#7-added-after-scoring-27-december-2026)), and the two-tempo page (2 of 20 other seeds change its planned word). The gap entropy page gave the same for one slope (negative with 43 of 200 seeds). The 4 of 26 for clan packing, the 3 of 26 for pulse intervals and the 1 of 26 for the 15 s step we had not counted before. The clan page already says for other reasons that `EXPANSION` is not robust ([#5467](https://github.com/DenisSergeevitch/whales2human/pull/5467)).
+Two of these pages already said so: T-3544 ([section 7](../../theories/failed/rhythm-ratio-quantization.md#7-added-after-scoring-27-december-2026)), and the two-tempo page (2 of 20 other seeds change its planned word). The gap entropy page gave the same for one slope (negative with 43 of 200 seeds). For the 15 s step @Danikanik had shown it in [T-2598](../text-after-rule/README.md): 96% of 1,000 other seeds give the published word. @sergey-nechaev then found in [#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592) that with every click counted once all 1,000 do. The 4 of 26 for clan packing and the 3 of 26 for pulse intervals we had not counted before. In one of these 3 the word turns on the interval after both repairs, which is not among the listed numbers. The clan page already says for other reasons that `EXPANSION` is not robust ([#5467](https://github.com/DenisSergeevitch/whales2human/pull/5467)).
 
 **A number crosses, the word stays.** `coda-transition-irreversibility`: the Dominica direction p is .054 as published (limit .05), .030 to .055 over the sets, under .05 in 18 of 27, and .0499 with 9,999 draws. It cannot turn the word. `coda-type-novelty-timing`: the lower end for the Mediterranean is +.00018, -.00023 to +.00025 over the sets.
+
+**What the pages say now.** We tested the word that the program prints. Some pages have since qualified it. The two-tempo page gives `HETEROGENEOUS_OR_DATE_ARTIFACT` with each coda counted once. The 15 s page gives `INCONCLUSIVE` with other ways of sorting calls by rhythm. `coda-profile-transfer-cross-ocean` holds here as `SUPPORTED`, but its result is read as `CANNOT_TELL`, because its controls pass too.
 
 Only T-3544 got a dated note on its page. The plan asks for one where the word with many more draws differs. No published number is replaced, no discovery changes and no progress check moves.
 

@@ -111,7 +111,7 @@ def table(work):
             for row, v, side in zip(numbers, vals, sides):
                 values.append([entry, k, row["name"], f"{v:.10g}", row["op"], row["limit"], "met" if side else "not met", row["turns"]])
         if not numbers:
-            got = dict(study=study, status="no draw in the rule", result="", sets=0, words=0, sides=0, late=0, more="")
+            got = dict(study=study, status="no draw in the rule", result="", sets=0, words=0, sides=0, more="")
         else:
             name, n, words, sides = judge(runs)
             more = ""
@@ -120,12 +120,12 @@ def table(work):
                     "another word" if runs["more"][0] != runs["0"][0] else "same word, a number on the other side"
             elif "more" in lost:
                 more = "not run"
-            got = dict(study=study, status="run", result=name, sets=n + 1, words=words, sides=sides, late=len([k for k in lost if k != "more"]), more=more)
+            got = dict(study=study, status="run", result=name, sets=n + 1, words=words, sides=sides, more=more)
         old = studies.get(study)
         if old and old["status"] == "run" and order.index(old["result"]) >= order.index(got["result"]):
             got = old | {"more": "; ".join(x for x in (old["more"], got["more"]) if x)}
         studies[study] = got
-    empty = dict(result="", sets=0, words=0, sides=0, late=0, more="")
+    empty = dict(result="", sets=0, words=0, sides=0, more="")
     for study, why in NOT_RUN.items():
         studies[study] = dict(study=study, status=f"not run: {why}", **empty)
     for study, why in LEFT_OUT.items():
