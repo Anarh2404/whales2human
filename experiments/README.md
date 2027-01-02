@@ -190,6 +190,8 @@ python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
 [T-1887 follow-up · Opening gap order](../theories/failed/uneven-opening-order.md) · [Plan and pinned inputs](uneven-opening-order/plan.md) · [Score](uneven-opening-order/score.py) · [Independent check](uneven-opening-order/check.py). With the S01 dialogue file, expect exact agreement on 140 decisions and 90 returns before the additional screens. Scored primary sample 65, actual order .04691 vs own order .04396.
 [T-297 · One path through two calls](../theories/failed/continuous-range.md#coverage-checks-and-replay) · [Plan](continuous-range/plan.md) · [Bounds](continuous-range/output.txt). Verify eight paths and a common clock through 13 marks on dm091.
 
+[T-5554 · When should a second reader review whole scenes?](annotation-budget/README.md) · [#5554](https://github.com/DenisSergeevitch/whales2human/pull/5554) · 115/140 conflicting times had a nearby companion of the same kind. Before bias correction, mark review and scene review both qualified in 0/50 settings with the original seeds and 4/50 with fresh seeds. Each run used 5,000 simulated panels. Eligibility alone cannot establish a winner. [Sensitivity check](annotation-budget/calibration.md). In the fresh run, the known mean bias correction raised the number of eligible designs from 6 to 28 of 120.
+
 [T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
 
 [T-5031 · Check the Pacific subset and Q3 seed](ipi-seed-replay.md) · [#5031](https://github.com/DenisSergeevitch/whales2human/pull/5031). Apply three scorer edits and one summary label correction to [#5029](https://github.com/DenisSergeevitch/whales2human/pull/5029) at ef2af08e71 and verify both files without importing the scorer.
@@ -445,6 +447,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 [T-3922 · A Gulf tag recorded a played coda](../theories/current/gulf-playback.md) · [Plan](gulf-playback/plan.md) · [Replay](gulf-playback/README.md). Includes two tests of crossing-time feasibility, source pages and synthetic boundaries.
 
 [T-4912 · All common copying windows](../theories/failed/count-window.md) · [Plan](count-at-entry/window-plan.md) · [Program](count-at-entry/window.py)
+
+[T-5582 · Shared misses under twenty grid decisions](joint-blind-audit/README.md) · [#5582](https://github.com/DenisSergeevitch/whales2human/pull/5582) · All views missed 1,899 of 2,000 weak targets. The equal-cell gap above the product of miss rates was 17.74 percentage points (grouped interval 13.79 to 21.55). The union raised 66 background alarms versus 19 for F0 at offset zero.
 
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch/results.md) ([#3915](https://github.com/DenisSergeevitch/whales2human/pull/3915)), @antonakulov with OpenAI Codex. [Plan](s299r-buzz-opening-pitch/plan.md) and [open question](../theories/current/s299r-buzz-opening-pitch.md). Set CSV to the pinned external [S299R](../SOURCES.md#s299r-regular-search-trains) supplement. Use Python 3.12 or later with the standard library.
 
