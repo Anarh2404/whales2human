@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4060 · Clock of station 16](quake-clock/README.md) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) · [Plan](quake-clock/plan.md) · Run `python3 -I experiments/quake-clock/clock.py LEVELS score` with numpy and twelve files of sound levels. Expect `-> UTC` six times.
+
 [T-4240 · Learned count weights](../theories/failed/count-blend.md#replay) · [#5574](https://github.com/DenisSergeevitch/whales2human/pull/5574) · [Plan](count-blend/plan.md) · [Output](count-blend/result.txt) · [Second calculation](count-blend/check.txt). Expect −0.00410 bits per return.
 
 [T-2331 · Size of the next vertical move](../theories/failed/vertical-distance.md#replay) · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · [Plan](vertical-distance/plan.md) · [Date scores](vertical-distance/scores.txt) · Run `python3 -I experiments/vertical-distance/score.py` and `python3 -I experiments/vertical-distance/check.py` with NumPy. The latest step lost to memory on 1,096 comparisons pooled.
@@ -23,6 +25,8 @@
 [T-5560 · Leftover Gulf marks after a blind look](gulf-eye-check/README.md) · [#5560](https://github.com/DenisSergeevitch/whales2human/pull/5560) · [Plan](gulf-eye-check/plan.md) · Look took 18 of 53 marks for calls. Rest-and-quiet score +.016 on 17 encounters; floor missed; inconclusive.
 
 [T01 · Check clocks on two tags](tag-sync/README.md) · [Table plan](tag-sync/plan.md) · [Audio plan](tag-sync/audio-plan.md) · [Pair audit](tag-sync/results/pairs.csv). Check 253 combinations and 64 waveform pairings.
+
+[T-5573 · Visible counts and longer returns](../theories/failed/visible-overrun.md) · [Plan](visible-overrun/plan.md) · [Score](visible-overrun/score.py) · [#5573](https://github.com/DenisSergeevitch/whales2human/pull/5573)
 
 [T-5356 · SB02 coverage](stellwagen-flanks/README.md) · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · All 56 extended windows cross a file boundary.
 
