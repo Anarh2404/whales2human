@@ -205,7 +205,7 @@ def combine(cells, groups, s=None):
         return holds, mix
     half = T975[len(groups) - 2] * a.std(0, ddof=1) / math.sqrt(len(groups))
     verdict = "HOLDS" if holds[0] else "MIX" if mix[0] else "CANNOT_TELL"
-    return {"groups": list(groups), "re": [mean[0], lo[0], hi[0]], "tau2": tau2[0],
+    return {"entering": list(groups), "re": [mean[0], lo[0], hi[0]], "tau2": tau2[0],
             "date_boot": [pooled[0], blo[0], bhi[0]], "loo": dict(zip(groups, loo[:, 0].tolist())),
             "plain_mean": [a.mean(0)[0], (a.mean(0) - half)[0], (a.mean(0) + half)[0]],
             "dates": len({k[1] for k in keys}), "codas": sum(len(cells[k]) for k in keys),

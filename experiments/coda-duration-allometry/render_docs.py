@@ -311,6 +311,10 @@ def render_theory(d: dict[str, Any]) -> str:
         "",
         "**Next:** Test whether sub-linear duration compression holds **within single identified callers** and **within-coda-type or within-rhythm-family subsets** on independent caller-attributed multi-ocean recordings.",
         "",
+        "## Dated note, 2 January 2027",
+        "",
+        "[A follow-up on reused recordings](../../experiments/allometry-within-whales/README.md) ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM), exploratory) asked this inside single whales and rhythm families. By its rule fixed in advance the compression holds inside 7 named Dominica whales (slope −0.23, 95% −1.23 to 0.78) and inside regular codas of 9 clans (0.54, 0.19 to 0.89). It is not in every group: one whale and the Pacific REG and FP clans show none. The within-whale result can still come from each whale's mix of coda types.",
+        "",
     ])
     return "\n".join(lines)
 
