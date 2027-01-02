@@ -4,15 +4,26 @@
 
 ## Result
 
-Applying T-1894’s rule on the 16 eligible tags in our subset gave a mean `sideways.fit` slope **−1.048530**, negative on **16/16** eligible tags. But the direct adjacent-click step estimate had higher residual RMS of log step than the original 20-second turn-rate × median-gap product. The equal-tag difference, `D = RMS(log A) − RMS(log P)`, was **+0.065573 RMS(log) units** (95% whole-deployment bootstrap **+0.055927 to +0.075120**, 10,000 draws). At the same time, same-window residuals aligned strongly (`r = +0.917004`); a within-dive circular phase shift did not reproduce that alignment (**p = .0010**, 999 shifts; shifted 2.5–97.5% **−0.096438 to −0.009423**).
+Applying T-1894’s rule on the 16 eligible tags in our subset gave a mean `sideways.fit` slope **−1.048530**, negative on **16/16** eligible tags. But the direct adjacent-click step estimate had higher residual RMS of log step than the original 20-second turn-rate × median-gap product. The equal-tag difference, `D = RMS(log A) − RMS(log P)`, was **+0.065573 RMS(log) units** (95% whole-deployment bootstrap **+0.055927 to +0.075120**, 10,000 draws). At the same time, same-window residuals aligned strongly (`r = +0.917004`). Both within-dive circular phase controls gave **p = .0010**.
 
 The frozen decision rule is **inconclusive**. At this filter setting, neither endpoint distinguishes a fixed step from the window product: residual dispersion favors the product, while actual-window alignment beats the shifted control. These outcomes do not weigh against an even step. They qualify what can be inferred from a 0.08 Hz smoothed trace and provide no held-out confirmation or unsmoothed movement per click.
+
+## Phase-control correction · 2027-01-02
+
+The [January 1 review](https://github.com/DenisSergeevitch/whales2human/pull/2282#pullrequestreview-6580187820) found a deviation from [plan 3](../plan-3.md#score-uncertainty-and-shifted-control). The original scorer rotated the fitted `log(A)` residuals. The plan rotates `log(A)` first, then fits it against the original window controls, with `log(P)` residuals held fixed. Both replays now report both controls on the same 999 seed-9 draws. Three dives with fewer than five paired windows receive no rotation in either control.
+
+| Within-dive phase control | Full null range | Central 95% | One-sided p |
+| --- | ---: | ---: | ---: |
+| Planned rotation of `log(A)`, then refit | −0.124589 to +0.038669 | −0.096162 to −0.007732 | .0010 |
+| Original rotation of fitted residuals (plan deviation) | −0.129139 to +0.032203 | −0.096438 to −0.009423 | .0010 |
+
+The observed r exceeds every draw under both controls. The planned replay gives the same inconclusive verdict.
 
 ## Post hoc diagnostics after review
 
 The [independent review](https://github.com/DenisSergeevitch/whales2human/pull/2282#pullrequestreview-6485424497) replicated the primary values. A separate diagnostic script, `posthoc_diagnostics.py`, then reproduced these controls using the same pinned recordings and nuisance adjustment. Arithmetic mean absolute adjacent-click increments compared with the original product gave D **+0.002105** (deployment bootstrap 95% **−0.002906 to +0.006552**) and r **+0.987586**. The mean of each absolute increment divided by its actual gap, multiplied by that window's median gap, gave D **+0.001663** (95% **−0.004913 to +0.006712**) and r **+0.991797**. Both overlap zero and align strongly with the product. An even grid sampled from the original left edge, `s + arange(0, 20, median_gap)`, using the median grid increment gave D **+0.064354** and r **+0.923453**. The reviewer obtained about +0.068 and r=.920. The review did not specify the grid origin, so we cannot attribute the small difference to a particular implementation choice. The grid control preserves the dispersion difference, while alignment remains high; neither endpoint discriminates at this smoothing level.
 
-The exact 999 seed-9 circular-shift null for the primary median statistic spans **−0.129139 to +0.032203** (central 95% below zero), so its full range is not below zero; observed r remains above all shifts, p=.001. The reviewer also reports shuffled-gap and half-gap controls, r=.916 and r=.914 respectively; these are reviewer-reported values, not recomputed here. At the frozen filter, the two-pass Butterworth amplitude response is about **2.5% at 0.2 Hz** and **0.06% at 0.5 Hz**, showing that faster motion is largely removed.
+The reviewer also reports shuffled-gap and half-gap controls, r=.916 and r=.914 respectively. At the frozen filter, the two-pass Butterworth amplitude response is about **2.5% at 0.2 Hz** and **0.06% at 0.5 Hz**, showing that faster motion is largely removed.
 
 The 18-tag frozen roster excluded `sw16_134a` because that S429C label is a Norwegian whale. Adding the three pinned S06 files `sw15_061a`, `sw15_061c`, and `sw15_090c` gives 19 tags, 12 groups, 2,583 paired windows; D **+0.062516**, r **+0.916681**, and mean slope under the original formula **−0.999183**, negative on 18/19 tags. This is the 19-tag sensitivity without the Dominica alias. None of the 84,285 increments was zero. Some windows on `sw15_090b` and `sw15_100b` contained just seven intervals. The precision of a median varies with the number of intervals.
 
@@ -29,6 +40,19 @@ With the alias, the post hoc panel gives **20 tags, 13 deployment groups and 2,6
 ```sh
 python -I -X utf8 experiments/scan-step/posthoc_134ad.py "$D/clall.txt" "$D/S06" "$D/S06-extra"
 ```
+
+### Independent cross-dive check · 2027-01-02
+
+In a [January 1 recount](https://github.com/DenisSergeevitch/whales2human/pull/2282#pullrequestreview-6582605055), @YevgeniyMovsesov with Claude Code independently recovered the primary slope, D, r and the 20-tag sensitivity on the same pinned recordings. Their post hoc control assigned each dive clicks from another randomly chosen dive in 100 trials. With those substitute clicks, D stayed positive (+0.034 to +0.061) and r stayed high (+0.916 to +0.940). The reviewer also fit the slope of `log(A)` on log median gap with the same window controls.
+
+| Click times | Slope of `log(A)` on log gap | Slope of sideways turning on log gap |
+| --- | ---: | ---: |
+| Recorded clicks, 16 tags | −0.12 (date bounds −0.41 to +0.09) | −1.05 |
+| Clicks from another dive, trial mean | +0.89 (reported bounds +0.46 to +1.28) | −0.01 (reported bounds −0.36 to +0.33) |
+
+A fixed step predicts a slope near zero for `log(A)`. If turning rate is independent of the gap, the angle covered scales with the gap, giving a slope near +1. The change under click substitution is compatible with an even step in the smoothed 20-second windows. It uses the same turning and timing as the T-1894 slope and cannot distinguish scanning from gaze.
+
+The recount also reports sensitivity to known source faults. False depths left the slope unchanged. The worn-time, 078c skip and posture-frame corrections applied separately gave slopes of about −1.04 to −1.05, the 091a clock correction gave −1.11, and applying the corrections together gave −1.12. With repaired posture frames the slopes for 061b and 090a were −0.80 and −1.60, respectively, and all 20 tags were negative in that panel. The reviewer also independently obtained −0.87, −0.88 and +0.06 for the posture-repaired second-plan trio, close to the [#3765 audit](https://github.com/DenisSergeevitch/whales2human/pull/3765). The cross-dive control, its slopes and these fault sensitivities are reviewer-reported post hoc results.
 
 ## Sample and exclusions
 
@@ -62,7 +86,7 @@ python -I experiments/scan-step/adjacent_step.py ../private/clall.txt ../private
 python -I experiments/scan-step/adjacent_step_check.py ../private/clall.txt ../private/S06
 ```
 
-The independent direct-loop check, which imports no scorer code, matched **16 tags, 12 groups, 2,223 paired windows, 84,285 intervals, D +0.065573, interval +0.055927 to +0.075120, r +0.917004, shifted p .0010, three short dives left unshifted, and original mean slope −1.048530 (16/16 negative)**. The coordinator’s separate dive count found **111 contributing dives**, including the same 3 unshifted short dives.
+The independent direct-loop check, which imports no scorer code, matched **16 tags, 12 groups, 2,223 paired windows, 84,285 intervals, D +0.065573, interval +0.055927 to +0.075120, r +0.917004, both phase-control ranges and p-values in the table above, three short dives left unshifted, and original mean slope −1.048530 (16/16 negative)**. The coordinator’s separate dive count found **111 contributing dives**, including the same 3 unshifted short dives.
 
 Failures retained in the development history: the first scorer attempt selected the wrong `clall.txt` fields and stopped before computing outcomes; a dated pre-score plan correction records that the data lines carry an unlabelled leading ordinal. After that fix, a first run computed but failed to print because the Windows console encoding lacked U+2212; UTF-8 output was committed and the same frozen rule rerun. The first independent check recomputed the result but stopped at an unpacking error before printing; that checker bug was committed and the independent recount then passed. No failed attempt produced a published score. Earlier malformed-plan commit `f42b969f29ccccdd20ecaf2ea7fd554c64ccdd3d` was also preserved and disclosed; the complete frozen plan is the following corrective commit `b3473b69f6d1a332dc60e1531d888f55eca37868`, amended before scoring for roster, windows, comparator and parser details.
 

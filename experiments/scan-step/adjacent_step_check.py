@@ -156,22 +156,32 @@ def calc(clpath, folder):
         for date in rng.choice(dates,size=len(dates),replace=True): vals.extend([x[3]-x[4] for x in by[date]])
         boot.append(np.mean(vals))
     al=np.concatenate([x[5] for x in data]); pl=np.concatenate([x[6] for x in data]); obs=float(np.corrcoef(al,pl)[0,1])
-    rng=np.random.default_rng(9); null=[]
+    rng=np.random.default_rng(9); planned=[]; deviation=[]
     for _ in range(999):
-        shifted=[]
-        for item in data:
-            tag,w,a,ra,rp,slope=item[0],item[1],item[2],item[5],item[6],item[7]
-            x=ra.copy()
+        refitted=[]; rotated_residuals=[]
+        for tag,w,a,rmsA,rmsP,ra,rp,slope in data:
+            loga=np.log(a[:,0])
+            shifted_log=loga.copy(); shifted_ra=ra.copy()
             for d in np.unique(w[:,0]):
                 ids=np.flatnonzero(w[:,0]==d)
                 if len(ids)>=5:
-                    offset=int(rng.integers(2,len(ids)-1)); x[ids]=np.roll(x[ids],offset)
-            shifted.extend(x)
-        null.append(float(np.corrcoef(shifted,pl)[0,1]))
-    pv=(1+sum(x>=obs for x in null))/1000
+                    offset=int(rng.integers(2,len(ids)-1))
+                    for dest, src in enumerate(np.roll(ids, offset)):
+                        shifted_log[ids[dest]]=loga[src]
+                        shifted_ra[ids[dest]]=ra[src]
+            refitted.extend(ctrl_resid(shifted_log,w,a[:,2],a[:,3]))
+            rotated_residuals.extend(shifted_ra)
+        planned.append(float(np.corrcoef(refitted,pl)[0,1]))
+        deviation.append(float(np.corrcoef(rotated_residuals,pl)[0,1]))
     print(f"CHECK: {len(data)} tags; {len(dates)} deployment groups; {sum(x[1].shape[0] for x in data)} paired windows; {sum(int(x[2][:,4].sum()) for x in data)} adjacent intervals")
     print("CHECK: below 40-window gate: "+(", ".join(f"{t} ({n})" for t,n in ineligible) if ineligible else "none"))
-    print(f"CHECK: D {D:+.6f}; date bootstrap {np.quantile(boot,.025):+.6f} to {np.quantile(boot,.975):+.6f}; r {obs:+.6f}; shifted p {pv:.4f}")
+    print(f"CHECK: D {D:+.6f}; date bootstrap {np.quantile(boot,.025):+.6f} to {np.quantile(boot,.975):+.6f}; r {obs:+.6f}")
+    for label, values in [("planned log(A) rotation before refitting", planned),
+                          ("original residual rotation (plan deviation)", deviation)]:
+        pv=(1+sum(x>=obs for x in values))/1000
+        lo,hi=np.quantile(values,[.025,.975])
+        print(f"CHECK: {label}: p={pv:.4f}; full null range {min(values):+.6f} to {max(values):+.6f}; "
+              f"central 95% {lo:+.6f} to {hi:+.6f} (999 shifts).")
     print(f"CHECK: eligible dives with fewer than 5 paired windows left unshifted: {short_dive_count}")
     print(f"CHECK: exact T-1894 sideways.fit mean slope {np.mean([x[7] for x in data]):+.6f}; negative on {sum(x[7]<0 for x in data)}/{len(data)}")
 

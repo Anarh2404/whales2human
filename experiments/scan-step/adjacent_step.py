@@ -107,7 +107,11 @@ def original_windows(p, one_hz, t):
 
 def center_by_dive(w, y):
     y = np.asarray(y, float)
-    return y - np.asarray([y[w[:, 0] == d].mean() for d in w[:, 0]])
+    centered = y.copy()
+    for dive in np.unique(w[:, 0]):
+        k = w[:, 0] == dive
+        centered[k] -= y[k].mean()
+    return centered
 
 
 def rest(w, y):
@@ -172,6 +176,37 @@ def tag_rms(d):
            float(np.sqrt(np.mean(residual(np.log(d["P"]), d["w"], d["tilt"], d["abstilt"]) ** 2)))
 
 
+def phase_controls(rows, pres, obs):
+    # Apply the same draw to log(A) (planned) and to its fitted residuals (original).
+    phases = []
+    for d, ar, pr, ra, rp in rows:
+        dives = [np.flatnonzero(d["w"][:, 0] == dive) for dive in np.unique(d["w"][:, 0])]
+        phases.append((d, np.log(d["A"]), ra, [k for k in dives if len(k) >= 5]))
+    rng = np.random.default_rng(9)
+    planned, deviation = [], []
+    for _ in range(999):
+        refitted, rotated_residuals = [], []
+        for d, loga, ra, dives in phases:
+            shifted_loga = loga.copy()
+            shifted_ra = ra.copy()
+            for k in dives:
+                offset = int(rng.integers(2, len(k) - 1))
+                shifted_loga[k] = np.roll(loga[k], offset)
+                shifted_ra[k] = np.roll(ra[k], offset)
+            refitted.append(residual(shifted_loga, d["w"], d["tilt"], d["abstilt"]))
+            rotated_residuals.append(shifted_ra)
+        planned.append(float(np.corrcoef(np.concatenate(refitted), pres)[0, 1]))
+        deviation.append(float(np.corrcoef(np.concatenate(rotated_residuals), pres)[0, 1]))
+    lines = []
+    for label, values in [("Planned log(A) rotation before refitting", planned),
+                          ("Original residual rotation (plan deviation)", deviation)]:
+        p = (1 + np.sum(np.asarray(values) >= obs)) / 1000
+        lo, hi = np.quantile(values, [.025, .975])
+        lines.append(f"{label}: p={p:.4f}; full null range {min(values):+.6f} to {max(values):+.6f}; "
+                     f"central 95% {lo:+.6f} to {hi:+.6f} (999 shifts).")
+    return lines
+
+
 def run(clpath, directory):
     if sha(clpath) != CLALL_SHA:
         raise SystemExit("S429C clall.txt hash mismatch")
@@ -217,18 +252,6 @@ def run(clpath, directory):
     lo, hi = np.quantile(boot, [.025,.975])
     ares = np.concatenate([r[3] for r in rows]); pres = np.concatenate([r[4] for r in rows])
     obs = float(np.corrcoef(ares,pres)[0,1])
-    rng = np.random.default_rng(9); null=[]
-    for _ in range(999):
-        shuffled=[]
-        for d, ar, pr, ra, rp in rows:
-            v=ra.copy()
-            for dive in np.unique(d["w"][:,0]):
-                k=np.flatnonzero(d["w"][:,0]==dive); n=len(k)
-                if n>=5:
-                    v[k]=np.roll(v[k], int(rng.integers(2,n-1)))
-            shuffled.append(v)
-        null.append(float(np.corrcoef(np.concatenate(shuffled),pres)[0,1]))
-    p=(1+np.sum(np.asarray(null)>=obs))/1000
     slopes=np.asarray([r[0]["original_slope"] for r in rows])
     out=[]
     out.append("T-1894 adjacent-click sideways-step audit — same-recording exploratory result")
@@ -236,7 +259,8 @@ def run(clpath, directory):
     out.append(f"Eligible: {len(data)} tags, {len(dates)} deployment/date groups, {sum(d['all_windows'] for d in data)} original-eligible windows, {sum(d['paired'] for d in data)} paired-positive windows, {sum(d['excluded'] for d in data)} paired exclusions, {sum(int(d['interval_n'].sum()) for d in data)} direct adjacent-click intervals.")
     out.append(f"Retained-roster tags below the frozen 40-window gate: {', '.join(f'{t} ({n})' for t,n in ineligible) if ineligible else 'none'}; zero direct estimates: {sum(d['zeroA'] for d in data)}; nonfinite/zero paired exclusions: {sum(d['excluded'] for d in data)}.")
     out.append(f"Primary D = mean tag RMS(log A) − RMS(log P): {D:+.6f} (whole-deployment bootstrap 95% {lo:+.6f} to {hi:+.6f}; 10,000 draws).")
-    out.append(f"Residual correlation A/P observed {obs:+.6f}; within-dive rotations p={p:.4f}; shifted 2.5–97.5% {np.quantile(null,.025):+.6f} to {np.quantile(null,.975):+.6f} (999 shifts).")
+    out.append(f"Residual correlation A/P observed {obs:+.6f}.")
+    out.extend(phase_controls(rows, pres, obs))
     out.append(f"Eligible dives with fewer than 5 paired windows left unshifted: {short_dive_count}.")
     out.append(f"Exact T-1894 sideways.fit comparator on the same eligible paired windows: mean slope {slopes.mean():+.6f}, negative on {(slopes<0).sum()}/{len(slopes)} tags.")
     out.append("Per tag: tag, date/deployment, windows, paired, excluded, RMS_A, RMS_P, original_slope")

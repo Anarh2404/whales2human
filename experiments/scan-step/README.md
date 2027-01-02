@@ -2,7 +2,7 @@
 
 [Result](../../theories/current/scan-step.md) · [Plan](plan.md) · [Second plan](plan-2.md) · [Saved output](results/)
 
-The [adjacent-click audit in #2282](results/adjacent-step.md) is an exploratory follow-up under [plan 3](plan-3.md), not a new sample. It checks exact S429C/S06 pins, uses the 18-tag roster defined there, reproduces the original sideways slope comparator, and independently recounts adjacent-click dispersion.
+The [adjacent-click audit in #2282](results/adjacent-step.md) is an exploratory follow-up under [plan 3](plan-3.md), not a new sample. It checks exact S429C/S06 pins, uses the 18-tag roster defined there, reproduces the original sideways slope comparator, and independently recounts adjacent-click dispersion and the two phase controls.
 
 Python 3.11 or newer with NumPy, pandas and SciPy, Matplotlib for the figure. Inputs: `clall.txt` of [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and the files `sw*prh*.mat` of [S06](../../SOURCES.md#s06-depth-and-posture) in two folders. Each program takes one to two minutes.
 
@@ -35,9 +35,9 @@ python3 -I experiments/scan-step/adjacent_step.py "$D/clall.txt" "$D/S06"
 python3 -I experiments/scan-step/adjacent_step_check.py "$D/clall.txt" "$D/S06"
 ```
 
-The expected summaries are **16 tags, 12 deployment groups, 2,223 paired windows, 84,285 adjacent intervals**, `D = +0.065573` (date-bootstrap 95% `+0.055927` to `+0.075120`), residual correlation `+0.917004`, shifted-control `p = .0010`, and subset mean sideways slope `−1.048530` (negative on 16/16). The independent check prints the same decisive values; see the [full aggregate result](results/adjacent-step.md).
+The expected summaries are **16 tags, 12 deployment groups, 2,223 paired windows, 84,285 adjacent intervals**, `D = +0.065573` (date-bootstrap 95% `+0.055927` to `+0.075120`), residual correlation `+0.917004`, `p = .0010` for each phase control, and subset mean sideways slope `−1.048530` (negative on 16/16). Both replays give the full null range `−0.124589 to +0.038669` for the planned `log(A)` rotation and `−0.129139 to +0.032203` for the original residual rotation (plan deviation). See the [full aggregate result](results/adjacent-step.md).
 
-After independent review, `posthoc_diagnostics.py` checks alternate aggregations and explicitly defined clock/roster sensitivities. It uses the same filter, sample rules and nuisance adjustment; the original plan, scorer and checker remain unchanged.
+After independent review, `posthoc_diagnostics.py` checks alternate aggregations and explicitly defined clock/roster sensitivities. It uses the same filter, sample rules and nuisance adjustment. Its printed null summarizes the original residual rotation.
 
 ```sh
 python3 -X utf8 -I experiments/scan-step/posthoc_diagnostics.py "$D/clall.txt" "$D/S06"

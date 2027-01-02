@@ -1,4 +1,4 @@
-"""Post hoc aggregation/clock diagnostics; does not alter frozen primary scripts."""
+"""Post hoc aggregation, clock and roster diagnostics using the original residual rotation."""
 import argparse
 from pathlib import Path
 import runpy
@@ -92,7 +92,7 @@ def main():
     for name,x,y in [('median', 'med','P'),('mean increments','mean','P'),('mean pair rate × median gap','rate','P'),('left-edge even grid','grid','P')]:
         if (a.expanded or a.clock_091a) and name!='median': continue
         D,lo,hi,r,p,nlo,nhi=stat(data,x,y,name=='median')
-        suffix=f', shift p={p:.3f}, null [{nlo:+.6f},{nhi:+.6f}]' if p is not None else ''
+        suffix=f', residual rotation (plan deviation) p={p:.3f}, full null range [{nlo:+.6f},{nhi:+.6f}]' if p is not None else ''
         print(f'{name}: D={D:+.6f} [{lo:+.6f},{hi:+.6f}], r={r:+.6f}{suffix}')
     print(f'Original-code comparator mean slope {np.mean([d["slope"] for d in data]):+.6f}, negative {sum(d["slope"]<0 for d in data)}/{len(data)}.')
     from scipy.signal import butter,sosfreqz
