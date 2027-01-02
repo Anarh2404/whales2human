@@ -155,7 +155,12 @@ def hunt_share(seconds, listener):
 
 
 def shift_offsets(n):
-    """Distinct circle shifts of 600 s whose shorter way to 0 is at least 1800 s."""
+    """Distinct circle shifts of 600 s whose shorter way to 0 is at least 1800 s.
+
+    Multiples smaller than the circle, forward and backward: less than one turn each way.
+    The plan does not say how far the multiples go. With every turn the set would be all
+    multiples of gcd(600, n); recount.py prints that count beside this one.
+    """
     if n <= 0:
         return []
     offsets = set()

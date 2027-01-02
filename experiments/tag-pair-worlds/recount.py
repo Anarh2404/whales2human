@@ -8,11 +8,17 @@ whether the program printed the same two counts. It does not place strangers, so
 made-up worlds and the positions are not recounted here.
 
 Added after a review found that the program made only half of the plan's shifts: the shift
-comparison is counted here too, on the plan's grid of whole seconds. A shift is every second
-`s` of the circle that a multiple of 600 s reaches, forward or backward, with the shorter way
-back to zero at least 1,800 s. The line says how many shifts there are, how many leave at
-least as many buzzes inside a hunt as the real timing does, and whether pairs.txt prints the
-same two numbers.
+comparison is counted here too, on the plan's grid of whole seconds. A shift is a multiple of
+600 s smaller than the circle, forward or backward, with the shorter way back to zero at least
+1,800 s: less than one turn each way, which is what the program makes. The line says how many
+shifts there are, how many leave at least as many buzzes inside a hunt as the real timing does,
+and whether pairs.txt prints the same two numbers.
+
+The plan's sentence can also be read without that limit: every multiple of 600 s, however many
+turns, taken modulo the length of the circle. That set is every multiple of the greatest common
+divisor of 600 and the length, which on most of these pairs is a step of a few seconds. The last
+part of each line gives the count under that reading, "every turn", so that both are on record.
+It is this file's count alone: the program does not make it.
 
 One difference is known in advance. The program tests a buzz on a grid of whole seconds, and
 this file tests the raw time against the raw ends of a hunt. A buzz within a second of an edge
@@ -91,7 +97,16 @@ def shifts_of(a, b, left, right):
         k += 1
     real = inside(seconds)
     at_or_above = sum(1 for s in steps if inside([g_left + (c - g_left + s) % n for c in seconds]) >= real)
-    return len(steps), at_or_above
+    # Every turn: all multiples of gcd(600, n). A table of the circle makes the count quick.
+    on_hunt = bytearray(n)
+    for lo, hi in spans:
+        for c in range(max(lo, g_left), min(hi, g_right) + 1):
+            on_hunt[c - g_left] = 1
+    places = [c - g_left for c in seconds]
+    step = math.gcd(600, n)
+    every = [s for s in range(step, n, step) if min(s, n - s) >= 1800]
+    every_above = sum(1 for s in every if sum(on_hunt[(i + s) % n] for i in places) >= real)
+    return len(steps), at_or_above, len(every), every_above
 
 names = sorted(tags)
 same = near = far = 0
@@ -114,7 +129,7 @@ for a in names:
             word = "same" if gap == 0 else ("near" if gap <= 2 else "DIFFERS")
             same, near, far = same + (gap == 0), near + (0 < gap <= 2), far + (gap > 2)
             word += f" (program {theirs}/{got[0]})"
-        n_shifts, at_or_above = shifts_of(a, b, left, right)
+        n_shifts, at_or_above, n_every, every_above = shifts_of(a, b, left, right)
         mine = (str(n_shifts), str(at_or_above) if n_shifts else "none")
         if got is not None and mine == (got[2], got[3]):
             shift_word = "same"
@@ -124,7 +139,9 @@ for a in names:
             shift_far += 1
         print(
             f"{a} -> {b} shared {right - left:.0f} s, kept {len(kept)}, in a hunt {inside}, {word}; "
-            f"shifts {n_shifts}, at or above {mine[1]}, {shift_word}"
+            f"shifts {n_shifts}, at or above {mine[1]}, {shift_word}; "
+            f"every turn {every_above} of {n_every}"
+            + (f", rank {(every_above + 1) / (n_every + 1):.6f}" if n_every else "")
         )
 print(f"ordered pairs {same + near + far}: same {same}, near {near}, differs {far}")
 print(f"shift comparison: same {shift_same}, differs {shift_far}")

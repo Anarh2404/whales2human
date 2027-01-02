@@ -2,8 +2,9 @@
 
 By the supervisor, after a review. The plan's clock readings move the caller's buzzes by
 -300 s or by +300 s in both directions of a pair. Those two directions are then opposite
-errors of one tag's clock against the other's, and their mean is not what any single error
-would give. This file reads pairs.txt and recombines what is already printed. "First tag
+errors of one tag's clock against the other's, and where both directions enter the mean it
+is not what any single error would give. (In `sw17_182a` only one direction enters, so its
+planned means are already single-error values.) This file reads pairs.txt and recombines what is already printed. "First tag
 early" takes `a -> b` from the -300 s reading and `b -> a` from the +300 s reading, where `a`
 is the tag the census names first. "First tag late" takes the other two. The encounter mean,
 the median, the leave-one-out medians and the reading follow the plan's rules. A direction
@@ -86,6 +87,8 @@ def reading(by):
 
 for name in parts:
     mine = means(lambda a, b, name=name: ((name, a, b), (name, b, a)))
+    if set(mine) != {enc for part, enc in printed if part == name}:
+        raise SystemExit(f"the encounters of reading {name} are not the program's")
     for enc, value in mine.items():
         if abs(value - printed[(name, enc)]) > 2e-6:
             raise SystemExit(f"the program's mean of {enc} in reading {name} is not rebuilt")
