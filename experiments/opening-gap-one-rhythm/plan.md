@@ -94,3 +94,5 @@ Read only the number of codas per (date, band), no gaps. Gap k of a made-up coda
 ## Dated notes, before any score on real codas
 
 **2027-01-02, after the made-up worlds, before scoring.** [worlds.json](worlds.json) holds them. Both bands that can qualify by the published counts see a planted relation of the smaller size in at least 98% of worlds, and "hold" with none in at most 3%. With no relation the band rule alone made a median r of 0.10 in the left band. Two details the text left open, copied from #5492: a held-out date is skipped if the other dates have fewer than two codas of the band or no date with differing first gaps; a singleton cell counts for the training means and for the held-out error, not for the slope or r.
+
+**2027-01-02, post hoc: written after the score and after a review.** The floor of R² ≥ 0.0493 did no work. Selection alone already gave a median R² of 0.158 (left) and 0.462 (right), so each verdict rested on p ≤ 0.05 alone, with no minimum excess over selection. The verdicts are left as the plan gives them. The split by duration in [post_hoc.py](post_hoc.py) was also added afterwards.

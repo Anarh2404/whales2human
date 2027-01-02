@@ -1,6 +1,6 @@
-# The opening gap still foretold the rest of a coda inside one rhythm
+# Inside one of two rhythms the first gap still foretold the rest of a coda; in the other the forecast rests on slow codas
 
-**Yes by the rule fixed in advance, clearly in one rhythm and weakly in the other.** On five-click Watkins codas of 1981 to 1995, the first gap did better inside both rhythm bands that could be judged than the band rule alone makes it do. In the right band (604 codas) the result did not depend on any one date. In the left band (229 codas) it did: **found after scoring**, without the codas of 12 November 1981 the first gap added nothing there.
+**The plan's verdict is "holds" in both rhythm bands. After scoring, that stands only for one of them.** In the right band (604 five-click Watkins codas of 1981 to 1995) the first gap did better than the band rule alone makes it do, also with each date left out and with the codas split by speed. In the left band (229 codas) the forecast came from telling slow codas, nearly all of one date, from ordinary ones: on the 194 ordinary-speed codas it was worse than the mean (post hoc). A coda that is simply faster or slower as a whole would give the right-band result. That is not ruled out.
 
 T-5076 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · `@lebedevilya` with an AI agent · 2027-01-02 · exploratory · [plan written before scoring](plan.md) · [results](results.json) · [made-up worlds](worlds.json)
 
@@ -11,6 +11,8 @@ T-5076 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) 
 The band rule uses all four gaps, so it ties the first gap to the rest by itself. The comparison therefore shuffles the other three gaps among codas of the same date and band, and keeps only shuffles where every coda stays in its band ([plan](plan.md#comparison-that-carries-the-same-selection)). With no planted relation at all, made-up data in the left band already gave a median r of 0.10. On the real codas the band rule alone gave much more.
 
 ## Result
+
+The planned floor of R² ≥ 0.0493 did no work: selection alone already gave 0.158 and 0.462. So each "holds" rests on p ≤ 0.05 alone, with no minimum excess ([dated note](plan.md#dated-notes-before-any-score-on-real-codas)).
 
 Held-date R² is the share of squared error removed, against the mean of the same band on other dates. r is taken within dates. "Selection alone" is the median over 1,999 admissible shuffles.
 
@@ -35,13 +37,30 @@ So the left band passed the fixed test, but its intervals do not exclude no gain
 
 **Without the largest date** (2 April 1990, fixed in the plan): left R² 0.250 against 0.174, p = 0.0035; right R² 0.901 against 0.466, p = 0.0005. Both still hold.
 
-## After scoring: each date left out
+## After the score (post hoc)
 
-This was not in the plan. The verdicts use the made-up worlds of all dates.
+None of this was in the plan.
 
-- **Right band:** it held without each of the 13 dates.
-- **Left band:** without 12 November 1981, R² fell to −0.23, the same as selection alone (p = 0.29). The fixed rule would then say "only tells the rhythm". Without 27 April 1995, which has three left-band codas, R² was 0.03, above selection alone but below the bar ("cannot tell"). It held without each of the other 11 dates.
-- 35 of the 229 left-band codas last more than twice the band's median of 0.49 s, and 34 of them are from 12 November 1981. So the left band holds two speeds of one rhythm, and much of its skill is the first gap telling them apart.
+**Split by speed** ([post_hoc.py](post_hoc.py), [post_hoc.json](post_hoc.json)). Each side is scored as a band of its own, and a shuffled coda must stay on its side. No right-band coda lasts more than twice its band's median (1.07 s), so that rule leaves the right band as it was. So both bands are also cut at their median.
+
+| Codas | Number (scored) | R² | Selection alone | p | r | r, selection alone |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Left, up to twice the median 0.49 s | 194 (194) | −0.22 | −0.18 | 1.000 | 0.19 | 0.05 |
+| Left, over twice the median | 35 (**1**) | 0.86 | 0.03 | 0.0005 | 0.60 | 0.01 |
+| Left, lower half | 115 (115) | −0.07 | −0.13 | 0.18 | 0.35 | 0.16 |
+| Left, upper half | 114 (114) | 0.32 | 0.23 | 0.0005 | 0.64 | 0.59 |
+| Right, all (none over twice the median) | 604 (604) | 0.90 | 0.46 | 0.0005 | 0.93 | 0.55 |
+| Right, lower half | 302 (302) | 0.66 | 0.13 | 0.0005 | 0.79 | 0.30 |
+| Right, upper half | 302 (302) | 0.80 | 0.41 | 0.0005 | 0.85 | 0.48 |
+
+- 34 of the 35 slow left-band codas are from 12 November 1981 and one is from 27 April 1995. Only that one coda can be forecast from another date, so the R² of 0.86 is one coda. Their r of 0.60 is within 12 November 1981.
+- The ordinary left-band codas keep a weak relation within dates (r 0.19; the 95th percentile of selection alone is 0.10). The planned measure, held-date R², shows none.
+
+**Each date left out** (the verdicts use the made-up worlds of all dates).
+
+- Right band: it held without each of the 13 dates.
+- Left band: without 12 November 1981, R² was −0.23, as from selection alone (p = 0.29). Without 27 April 1995 (three left-band codas) it was 0.03, above selection alone but below the floor. It held without each of the other 11.
+- The left R² also swings the other way. Without 15 October 1990 it rises from 0.26 to 0.63, and selection alone to 0.52. That date held out has an R² of −5.65.
 
 ## How much of the pooled gain is the band
 
@@ -69,6 +88,7 @@ The worlds have tidy tempo and gap noise. They do not have the two speeds of the
 
 ## What this cannot show
 
+- **p is not evidence from 604 or 229 independent cases.** The shuffle treats the codas of one date as exchangeable, but neighbouring codas are alike: on the seven right-band dates with more than 20 codas, the first gaps of neighbours in file order correlate 0.41 to 0.61. Codas may be repeats by one whale. Some dates are consecutive days.
 - **Why.** One speed per coda would give this inside a rhythm too. It is not ruled out. It is what T-5076 describes.
 - **That a band is one rhythm.** A band fixes one ratio. The two gaps of each half can still differ, and several coda types may sit in one band.
 - **A new sample.** These recordings gave #5492 and T-1762. Some whales may also be in the Dominica catalogue.
@@ -77,7 +97,12 @@ The worlds have tidy tempo and gap noise. They do not have the two speeds of the
 
 ## How to repeat
 
-Commands, times and expected output are in the [experiments index](../README.md#the-opening-gap-inside-one-rhythm). Input: `IDcallR_SpermWhaleCodas.csv` v2 of [S19](../../SOURCES.md#s19-idcall-watkins-and-balearic-codas), SHA-256 `9386f61bfe74cee4165578c5e8eac72eacee59613f7d54581c1a7d4395e5e7c4`. [check.py](check.py) was written from the plan, uses only the standard library and imports nothing from the scorer. It recomputes the intake, R², r, each date, the band table and the verdicts, and draws the comparison with its own sampler and seed (999 shuffles). It does not recompute the intervals, the 95th percentiles, the made-up worlds or the leave-one-date-out runs. The post hoc runs were added to the scorer after the first results; the other numbers did not change.
+Commands, times and expected output are in the [experiments index](../README.md#the-opening-gap-inside-one-rhythm). Input: `IDcallR_SpermWhaleCodas.csv` v2 of [S19](../../SOURCES.md#s19-idcall-watkins-and-balearic-codas), SHA-256 `9386f61bfe74cee4165578c5e8eac72eacee59613f7d54581c1a7d4395e5e7c4`. [check.py](check.py) was written from the plan, uses only the standard library and imports nothing from the scorer.
+
+- **It recomputes:** the intake counts; which bands qualify; R² and r per band; codas and held-out R² per date; p and the median R² under selection alone, with its own sampler, seed and 999 shuffles; the verdicts; the band-alone table; in the post hoc split, counts, codas scored, R², r, p and median R² under selection; the neighbour correlations.
+- **It does not recompute:** the numbers of usable dates and codas per band; any interval; the 95th percentiles; r under selection alone (per band, per date, in the split); r per date; observed minus selection; the shares of swaps made and gaps moved; the 200-sweep run; the run without the largest date; the leave-one-date-out runs; the made-up worlds (it reads their shares from [worlds.json](worlds.json)).
+
+The leave-one-date-out runs, the split and the neighbour correlations were added after the first results. The planned numbers did not change. A separate reviewing agent also recounted the planned numbers from the plan text with its own program.
 
 ## Credit
 

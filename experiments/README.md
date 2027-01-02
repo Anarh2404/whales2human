@@ -75502,13 +75502,14 @@ Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues,
 
 ## The opening gap inside one rhythm
 
-[T-5076 · inside one rhythm](opening-gap-one-rhythm/README.md) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](opening-gap-one-rhythm/plan.md). Exploratory. Put [S19 IDcall v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) `IDcallR_SpermWhaleCodas.csv` at `$S19`, set `$OUT` to a folder outside the repository and run from the root. The scorer needs numpy (run with 2.6.0), the check only the standard library. About two minutes for the worlds, three for the score, one for the check.
+[T-5076 · inside one rhythm](opening-gap-one-rhythm/README.md) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](opening-gap-one-rhythm/plan.md). Exploratory. The plan's verdict is holds in both bands; post hoc, the left band's forecast rests on slow codas of one date. Put [S19 IDcall v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) `IDcallR_SpermWhaleCodas.csv` at `$S19`, set `$OUT` to a folder outside the repository and run from the root. The scorer needs numpy (run with 2.6.0), the check only the standard library. About two minutes for the worlds, three for the score, one for the check.
 
 ```sh
 A=experiments/opening-gap-one-rhythm
 python3 -I $A/score.py worlds "$S19" --out "$OUT/worlds.json"
 python3 -I $A/score.py score "$S19" --worlds $A/worlds.json --out "$OUT/results.json"
-diff "$OUT/worlds.json" $A/worlds.json && diff "$OUT/results.json" $A/results.json
+python3 -I $A/post_hoc.py "$S19" "$OUT/post_hoc.json"
+diff "$OUT/worlds.json" $A/worlds.json && diff "$OUT/results.json" $A/results.json && diff "$OUT/post_hoc.json" $A/post_hoc.json
 python3 -I $A/check.py "$S19"
 ```
 

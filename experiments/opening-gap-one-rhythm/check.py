@@ -114,7 +114,11 @@ def within_r(points):
     return sxy / math.sqrt(sxx * syy)
 
 
-def null(codas, name, n_chains, sweeps, seed):
+def duration(c):
+    return c[3][0] + c[3][1] + c[3][2] + c[3][3]
+
+
+def null(codas, name, n_chains, sweeps, seed, allowed=lambda d: True):
     """Own sampler of the plan's null. Returns the R^2 of each chain."""
     rng = random.Random(seed)
     rows = sorted((c for c in codas if c[2] == name), key=lambda c: c[0])
@@ -125,7 +129,8 @@ def null(codas, name, n_chains, sweeps, seed):
         cells.setdefault(c[0], []).append(i)
 
     def fits(head, tail):
-        return lo <= (g[head][0] + g[tail][1]) / (g[tail][2] + g[tail][3]) < hi
+        return (lo <= (g[head][0] + g[tail][1]) / (g[tail][2] + g[tail][3]) < hi
+                and allowed(g[head][0] + g[tail][1] + g[tail][2] + g[tail][3]))
 
     def run(state):
         for _ in range(sweeps):
@@ -174,6 +179,46 @@ def null(codas, name, n_chains, sweeps, seed):
 def close(what, got, want, tol=2e-6):
     if abs(got - want) > tol:
         sys.exit(f"MISMATCH {what}: check {got} results {want}")
+
+
+def post_hoc(codas, res):
+    """The split by duration and the neighbour correlations of post_hoc.json."""
+    for name in ("left", "right"):
+        rows = [c for c in codas if c[2] == name]
+        d = sorted(map(duration, rows))
+        median = (d[(len(d) - 1) // 2] + d[len(d) // 2]) / 2
+        close(name + " median", median, res[name]["median_duration_s"])
+        for label, cut, above in (("up_to_twice_median", 2 * median, False), ("over_twice_median", 2 * median, True),
+                                  ("lower_half", median, False), ("upper_half", median, True)):
+            sub = [c for c in rows if (duration(c) > cut) == above]
+            want = res[name][label]
+            close(f"{name} {label} codas", len(sub), want["codas"], 0)
+            if not sub:
+                continue
+            pts = [(c[0], name, math.log(c[3][0]), math.log(sum(c[3][1:]))) for c in sub]
+            r2, r = skill(pts), within_r(pts)
+            errors = held_out(pts, None, None)
+            scored = sum(p[0] in errors and errors[p[0]][0] > 0 for p in pts)
+            close(f"{name} {label} R2", r2, want["r2"])
+            close(f"{name} {label} r", r, want["r"])
+            close(f"{name} {label} scored", scored, want["codas_scored"], 0)
+            draws = sorted(null(sub, name, 999, 50, 7, lambda v: (v > cut) == above))
+            p = (1 + sum(v >= r2 - 1e-12 for v in draws)) / 1000
+            close(f"{name} {label} null median R2", draws[499], want["null_r2_median"], 0.015)
+            close(f"{name} {label} p", p, want["p"], 0.03)
+            print(f"{name} {label}: {len(sub)} codas ({scored} scored), R2 {r2:.4f}, null {draws[499]:.4f}, p {p:.4f}")
+        got = {}
+        for day in sorted({c[0] for c in rows}):
+            x = [math.log(c[3][0]) for c in rows if c[0] == day]
+            if len(x) > 20:
+                a, b = x[:-1], x[1:]
+                ma, mb = mean(a), mean(b)
+                got[day] = (sum((u - ma) * (v - mb) for u, v in zip(a, b))
+                            / math.sqrt(sum((u - ma) ** 2 for u in a) * sum((v - mb) ** 2 for v in b)))
+        if sorted(got) != sorted(res[name]["neighbour_first_gap_r"]):
+            sys.exit(f"MISMATCH {name} neighbour dates")
+        for day, value in got.items():
+            close(f"{name} neighbours {day}", value, res[name]["neighbour_first_gap_r"][day])
 
 
 def main():
@@ -234,6 +279,7 @@ def main():
     for key, value in (("first_gap", 1 - sse_x / sse0), ("band_mean", 1 - sse_b / sse0),
                        ("band_mean_plus_first_gap", 1 - sse_bx / sse0), ("first_gap_over_band_mean", 1 - sse_bx / sse_b)):
         close("band alone " + key, value, alone[key])
+    post_hoc(codas, json.loads((here / "post_hoc.json").read_text()))
     print(f"match: {len(codas)} codas, answer {answer}")
 
 
