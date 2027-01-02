@@ -65459,6 +65459,12 @@ python3 review.py read new-review.csv
 
 Fixed seeds, no manual step.
 
+[Known clicks at the Gulf ends](fast-silence/recovery/README.md) · [plan](fast-silence/recovery/plan.md) · [result](../theories/current/fast-silence.md#when-all-three-clicks-are-found-but-the-rhythm-is-lost). From the repository root, Python 3.11+:
+
+```sh
+python3 experiments/fast-silence/recovery/score.py  # 34/234 ends and 0/10 pairs pass the rhythm baseline at 0 dB
+```
+
 ## Falling silent together
 
 [T-2599](../theories/current/joint-silence.md) asks whether hunting whales of the Gulf of Mexico stop clicking together. [Plan](joint-silence/plan.md). Python 3.11+ and NumPy (2.5.5 tested), for the noise also SciPy and soundfile. The inputs are tables of [#2560](https://github.com/DenisSergeevitch/whales2human/pull/2560), kept outside the checkout in a folder `$D`.
