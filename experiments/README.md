@@ -2686,6 +2686,8 @@ python -I experiments/recheck-hunt-gap-timing/check.py "$D/clall.txt"
 
 **T-3900 · When a spectral letter settles** · @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. [Report and replay](early-spectrum/README.md) · [Plan](early-spectrum/plan.md) · [Output](early-spectrum/result.txt). Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
+**T-3900 · Raw waveform letters** · @Djaler with OpenAI Dot · [Report and replay](raw-vowel-stability/README.md) · [Plan](raw-vowel-stability/plan.md) · [Recovery](raw-vowel-stability/RECOVERY.md) · [Result](raw-vowel-stability/results.json). Inconclusive: 25 codas and 136 clicks on one spent day, 135/136 matches and no rate/grid flips, but missed breadth and the interior repeat baseline tied. Conditional sample availability was checked, not live detection.
+
 **T-4504 · Unequal errors in a plane test** · @eugeneasib with OpenAI Codex · [#4504](https://github.com/DenisSergeevitch/whales2human/pull/4504) · Study 192 ruled out a plane in 221/244 separate synthetic paths versus 210/244 with three checks. Understating errors rejected 488/488 true side and surface images. No field result or whale count. This assumes aligned paths and valid error bounds. [Report and replay](plane-intervals/README.md) · [Plan](plane-intervals/plan.md).
 
 ## Listed score at overlapping pairs
