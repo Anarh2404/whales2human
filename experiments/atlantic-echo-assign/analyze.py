@@ -118,8 +118,7 @@ def load_bytes(rev: str, rel_path: str, expected_sha256: str, data_dir: Path | N
     return raw
 
 
-def read_gz_csv(rev: str, rel_path: str, expected_sha256: str, data_dir: Path | None) -> list[dict[str, str]]:
-    blob = load_bytes(rev, rel_path, expected_sha256, data_dir)
+def parse_gz_csv_bytes(blob: bytes) -> list[dict[str, str]]:
     with io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(blob)), encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))
 
@@ -370,82 +369,122 @@ def canonical_min_residual_matching(
     if not tied:
         return False, sorted(matched, key=lambda pair: (right_meta[pair[1]], left_meta[pair[0]][0]))
 
-    # Residual tie exists: solve exact max-score subject to residual <= best_res + 1e-9,
-    # then exact lexicographic (minute_id, line_id) by target-by-target fixing.
+    # Residual tie exists: exact 2-pass SPFA-bounded Branch-and-Bound over all full
+    # maximum-cardinality matchings strictly satisfying sum_residual <= best_res + 1e-9.
     res_map = {(i, j): r for i, j, r in edges}
-
-    def best_score_given(
-        used_l: set[int],
-        used_r: set[int],
-        rem_card: int,
-        rem_res_budget: float,
-    ) -> float | None:
-        # First check minimum achievable residual on remaining subgraph
-        fl, min_r, _ = spfa_min_cost_max_flow(n_left, n_right, edges, forbid_left=used_l, forbid_right=used_r)
-        if fl != rem_card or min_r > rem_res_budget + 1e-12:
-            return None
-        # Since all tied optimal matchings have residual <= best_res + 1e-9, we test with
-        # exact residual-first then score-second composite scaling (1e6 * residual - score)
-        # only as a lower bound check, or enumerate over edges with residual slack <= 1e-9.
-        # Keep only edges that can appear in some matching within rem_res_budget.
-        tight_edges = []
-        for i, j, r in edges:
-            if i in used_l or j in used_r:
-                continue
-            fl2, min_r2, _ = spfa_min_cost_max_flow(
-                n_left, n_right, edges, forbid_left=used_l | {i}, forbid_right=used_r | {j}
-            )
-            if fl2 == rem_card - 1 and r + min_r2 <= rem_res_budget + 1e-12:
-                tight_edges.append((i, j, -left_meta[i][1]))
-        fl_s, neg_score, _ = spfa_min_cost_max_flow(
-            n_left, n_right, tight_edges, forbid_left=used_l, forbid_right=used_r
-        )
-        if fl_s != rem_card:
-            return None
-        return -neg_score
-
-    best_score = best_score_given(set(), set(), expected_card, best_res + RESIDUAL_TOL)
-    if best_score is None:
-        raise RuntimeError("Failed to determine best score on residual-tied window")
-
-    # Fix targets in ascending minute_id order, trying candidates in ascending line_id order.
+    budget = best_res + RESIDUAL_TOL
     right_order = sorted(range(n_right), key=lambda j: right_meta[j])
-    left_order = sorted(range(n_left), key=lambda i: left_meta[i][0])
-    chosen: list[tuple[int, int]] = []
-    used_l: set[int] = set()
-    used_r: set[int] = set()
-    acc_res = 0.0
-    acc_score = 0.0
-    rem_card = expected_card
+    adj_r: dict[int, list[int]] = {j: [] for j in range(n_right)}
+    for i, j, _ in edges:
+        adj_r[j].append(i)
+    for j in adj_r:
+        adj_r[j].sort(key=lambda i: left_meta[i][0])
+    scores = [left_meta[i][1] for i in range(n_left)]
+    left_by_score_desc = sorted(range(n_left), key=lambda i: scores[i], reverse=True)
 
-    for j in right_order:
-        if rem_card == 0:
-            break
-        picked = False
-        for i in left_order:
-            if i in used_l or (i, j) not in res_map:
+    def score_upper_bound(used_l: set[int], rem_need: int) -> float:
+        if rem_need == 0:
+            return 0.0
+        total = 0.0
+        taken = 0
+        for i in left_by_score_desc:
+            if i not in used_l:
+                total += scores[i]
+                taken += 1
+                if taken == rem_need:
+                    break
+        return total if taken == rem_need else -math.inf
+
+    def min_rem_residual(pos: int, used_l: set[int], rem_need: int) -> float | None:
+        if rem_need == 0:
+            return 0.0
+        forbid_r = set(right_order[:pos])
+        fl, min_r, _ = spfa_min_cost_max_flow(
+            n_left, n_right, edges, forbid_left=used_l, forbid_right=forbid_r
+        )
+        if fl != rem_need:
+            return None
+        return min_r
+
+    # Pass 1: exact maximum total score over all full matchings with sum_residual <= budget.
+    best_score = -math.inf
+
+    def dfs_max_score(pos: int, used_l: set[int], rem_need: int, acc_res: float, acc_score: float) -> None:
+        nonlocal best_score
+        if rem_need == 0:
+            if acc_res <= budget + 1e-12 and acc_score > best_score:
+                best_score = acc_score
+            return
+        if n_right - pos < rem_need:
+            return
+        if acc_score + score_upper_bound(used_l, rem_need) <= best_score - 1e-12:
+            return
+        rem_min = min_rem_residual(pos, used_l, rem_need)
+        if rem_min is None or acc_res + rem_min > budget + 1e-12:
+            return
+        j = right_order[pos]
+        for i in adj_r[j]:
+            if i in used_l:
                 continue
             r_ij = res_map[(i, j)]
-            s_i = left_meta[i][1]
-            rem_budget = (best_res + RESIDUAL_TOL) - (acc_res + r_ij)
-            if rem_budget < -1e-12:
-                continue
-            rem_sc = best_score_given(used_l | {i}, used_r | {j}, rem_card - 1, rem_budget)
-            if rem_sc is not None and (acc_score + s_i + rem_sc) >= best_score - SCORE_TOL:
-                chosen.append((i, j))
+            if acc_res + r_ij <= budget + 1e-12:
                 used_l.add(i)
-                used_r.add(j)
-                acc_res += r_ij
-                acc_score += s_i
-                rem_card -= 1
-                picked = True
-                break
-        if not picked:
-            # Target j remains unmatched in lexicographically smallest canonical matching;
-            # verify rem_card is still achievable without target j.
-            used_r.add(j)
-    if len(chosen) != expected_card:
-        raise RuntimeError(f"Canonical tie-breaker failed: got {len(chosen)} != {expected_card}")
+                dfs_max_score(pos + 1, used_l, rem_need - 1, acc_res + r_ij, acc_score + scores[i])
+                used_l.remove(i)
+        if n_right - (pos + 1) >= rem_need:
+            dfs_max_score(pos + 1, used_l, rem_need, acc_res, acc_score)
+
+    dfs_max_score(0, set(), expected_card, 0.0, 0.0)
+    if not math.isfinite(best_score):
+        raise RuntimeError("Failed to determine exact max score on residual-tied window")
+
+    # Pass 2: exact lexicographically smallest sorted ((minute_id, line_id), ...) among all
+    # full matchings with sum_residual <= budget and sum_score >= best_score - 1e-9.
+    def dfs_lex_first(
+        pos: int,
+        used_l: set[int],
+        chosen: list[tuple[int, int]],
+        rem_need: int,
+        acc_res: float,
+        acc_score: float,
+    ) -> list[tuple[int, int]] | None:
+        if rem_need == 0:
+            full_res = sum(res_map[e] for e in chosen)
+            full_sc = sum(scores[i] for i, _ in chosen)
+            if full_res <= budget + 1e-12 and full_sc >= best_score - SCORE_TOL - 1e-12:
+                return list(chosen)
+            return None
+        if n_right - pos < rem_need:
+            return None
+        if acc_score + score_upper_bound(used_l, rem_need) < best_score - SCORE_TOL - 1e-12:
+            return None
+        rem_min = min_rem_residual(pos, used_l, rem_need)
+        if rem_min is None or acc_res + rem_min > budget + 1e-12:
+            return None
+        j = right_order[pos]
+        for i in adj_r[j]:
+            if i in used_l:
+                continue
+            r_ij = res_map[(i, j)]
+            if acc_res + r_ij <= budget + 1e-12:
+                used_l.add(i)
+                chosen.append((i, j))
+                found = dfs_lex_first(
+                    pos + 1, used_l, chosen, rem_need - 1, acc_res + r_ij, acc_score + scores[i]
+                )
+                chosen.pop()
+                used_l.remove(i)
+                if found is not None:
+                    return found
+        if n_right - (pos + 1) >= rem_need:
+            return dfs_lex_first(pos + 1, used_l, chosen, rem_need, acc_res, acc_score)
+        return None
+
+    chosen = dfs_lex_first(0, set(), [], expected_card, 0.0, 0.0)
+    if chosen is None or len(chosen) != expected_card:
+        raise RuntimeError("Canonical tie-breaker failed to find exact optimal matching")
+    if sum(res_map[e] for e in chosen) > budget + 1e-12:
+        raise RuntimeError("Canonical tie-breaker violated full-matching residual budget")
     return True, sorted(chosen, key=lambda pair: (right_meta[pair[1]], left_meta[pair[0]][0]))
 
 
@@ -542,6 +581,7 @@ def solve_window(
     min_res_tied = False
     canon_hit_targets: list[int] = []
     canon_used_lines: list[int] = []
+    canon_pairs_out: tuple[tuple[int, int], ...] = ()
     if need_canonical and card > 0:
         left_meta = [(row[0], row[4]) for row in left_lines]
         right_meta = [row[0] for row in right_targets]
@@ -550,6 +590,7 @@ def solve_window(
         )
         canon_hit_targets = [right_targets[j][0] for _, j in canon_pairs]
         canon_used_lines = [left_lines[i][0] for i, _ in canon_pairs]
+        canon_pairs_out = tuple((right_targets[j][0], left_lines[i][0]) for i, j in canon_pairs)
 
     return {
         "n_targets": n_right,
@@ -567,23 +608,27 @@ def solve_window(
         "canon_hit_targets": set(canon_hit_targets),
         "many_used_lines": set(many_used_lines),
         "canon_used_lines": set(canon_used_lines),
+        "canon_pairs": canon_pairs_out,
     }
 
 
 # ---------------------------------------------------------------------------
-# Data preparation, Cohort Evaluation, and Clustered Bootstrap
+# Data preparation, Strict Pre-Scoring #5251 Gate, and Cohort Evaluation
 # ---------------------------------------------------------------------------
 
 def load_all_inputs(data_dir: Path | None) -> dict:
-    # Verify frozen plan.md SHA-256 first
+    # Step 1: Verify frozen plan.md SHA-256 and ALL 13 input SHA-256 digests BEFORE parsing any row.
     plan_bytes = PLAN_PATH.read_bytes()
     plan_sha = hashlib.sha256(plan_bytes).hexdigest()
     if plan_sha != PLAN_SHA256:
         raise ValueError(f"plan.md SHA-256 mismatch: expected {PLAN_SHA256}, got {plan_sha}")
 
-    by_path = {}
+    raw_blobs = {}
     for rev, rel, sha in PINNED_INPUTS:
-        by_path[rel] = read_gz_csv(rev, rel, sha, data_dir)
+        raw_blobs[rel] = load_bytes(rev, rel, sha, data_dir)
+
+    # Step 2: Only after all 14 SHA-256 digests pass, decompress and parse CSV tables.
+    by_path = {rel: parse_gz_csv_bytes(blob) for rel, blob in raw_blobs.items()}
 
     recordings = by_path["experiments/echo-version-4/new/atlantic-recordings.csv.gz"]
     lines_raw = by_path["experiments/echo-version-4/new/atlantic-lines.csv.gz"]
@@ -1263,15 +1308,242 @@ def run_self_tests() -> None:
     assert rc["canon_hit_targets"] == {2, 3}
 
     # Case D: Per-echo slope distinguishes old vs right geometry!
-    # Whale clicks only in first half (t=40..50) with slope +1 ms/s, line follows exact slope:
-    # At t=40: g=80; at t=50: g=90 -> median(g)=85 stored as ms_T at mid=60.
-    # Line at mid=60 has ms_L=101 (so ms_L-1 = 100 at t=60, slope +1 -> at t=40: 80, at t=50: 90).
-    # Old rule checks |100 - 85| = 15 >= 4 (MISS); right rule checks median(|0|) = 0 < 4 (HIT)!
     lines_d = [(20, 60.0, 101.0, 1.0, 5.0)]
     targets_d = [(4, "0", 60.0, 85.0, [(40.0, 80.0), (45.0, 85.0), (50.0, 90.0)])]
     rd_old = solve_window(lines_d, targets_d, "old", 0.0)
     rd_right = solve_window(lines_d, targets_d, "right", 0.0)
     assert rd_old["many_hits"] == 0 and rd_right["many_hits"] == 1
+
+    # Case E: Residual-tie counterexample (edge-union trap: combining edges from two
+    # distinct optimal-residual matchings yields higher score 20 but residual 4 > 3).
+    # Must enforce full-matching sum_residual <= 3 ms and pick lexicographic ((2, 2), (3, 3)).
+    astra_targets = [
+        (2, "0", 60.0, 100.0, [(float(t), 100.0) for t in range(52, 61)]),
+        (3, "1", 60.0, 102.0, [(float(t), 102.0) for t in range(52, 61)]),
+    ]
+    astra_lines = [
+        (2, 60.0, 99.0, 0.0, 10.0),
+        (3, 60.0, 102.0, 0.0, 1.0),
+        (4, 60.0, 105.0, 0.0, 10.0),
+    ]
+    for geom in ("old", "right"):
+        re_res = solve_window(astra_lines, astra_targets, geom, 0.0, need_canonical=True)
+        assert re_res["one_to_one_hits"] == 2
+        assert re_res["min_res_tied"] is True
+        assert re_res["canon_pairs"] == ((2, 2), (3, 3)), f"Failed Astra counterexample ({geom}): {re_res['canon_pairs']}"
+
+    # Case F: Asymmetric-score variant of Case E (L4 score=12 -> M2 has score 13 > 11 at res=3;
+    # M3 still violates residual budget 4 > 3, so canonical must switch to ((2, 3), (3, 4))).
+    astra_lines_asym = [
+        (2, 60.0, 99.0, 0.0, 10.0),
+        (3, 60.0, 102.0, 0.0, 1.0),
+        (4, 60.0, 105.0, 0.0, 12.0),
+    ]
+    for geom in ("old", "right"):
+        rf_res = solve_window(astra_lines_asym, astra_targets, geom, 0.0, need_canonical=True)
+        assert rf_res["one_to_one_hits"] == 2
+        assert rf_res["min_res_tied"] is True
+        assert rf_res["canon_pairs"] == ((2, 3), (3, 4)), f"Failed asymmetric variant ({geom}): {rf_res['canon_pairs']}"
+
+    # Case G: Fail-closed baseline gate check rejects perturbed #5251 values.
+    good_probe = {
+        "prop_recs": 6, "prop_lines": 745, "prop_mins": 3, "missed_props": 0,
+        "dates": 108, "dates_with_min": 49, "active_recs": 115, "abstentions": 0,
+        "win_total": 429, "win_single": 298, "win_multi": 131,
+        "n": 736, "v4": 333, "v3": 236, "gain_str": "+13.179",
+        "both": 196, "v4_only": 137, "v3_only": 40, "neither": 363,
+        "ci_lo": "+6.194", "ci_hi": "+22.240", "ci_inv": 0,
+        "bk_v4_b": 1003, "bk_v4_l": 1410, "bk_v4_i": 2178,
+        "bk_v3_b": 561, "bk_v3_l": 791, "bk_v3_i": 1078,
+        "bk_delta_str": "+0.212", "bk_ci_lo": "-4.024", "bk_ci_hi": "+4.365", "bk_ci_inv": 0,
+        "dom_date": "20190616", "nd_n": 649, "nd_v4": 290, "nd_v3": 194, "nd_gain_str": "+14.792",
+        "nd_bk_v4_b": 956, "nd_bk_v4_l": 1344, "nd_bk_v3_b": 520, "nd_bk_v3_l": 734, "nd_bk_delta_str": "+0.286",
+    }
+    assert check_baseline_5251_probe(good_probe) == []
+    bad_probe = dict(good_probe, v4=332)
+    assert len(check_baseline_5251_probe(bad_probe)) > 0
+
+
+def check_baseline_5251_probe(p: dict) -> list[str]:
+    """Return list of exact #5251 reproduction gate failures (empty iff 100% exact match)."""
+    expected = {
+        "prop_recs": 6, "prop_lines": 745, "prop_mins": 3, "missed_props": 0,
+        "dates": 108, "dates_with_min": 49, "active_recs": 115, "abstentions": 0,
+        "win_total": 429, "win_single": 298, "win_multi": 131,
+        "n": 736, "v4": 333, "v3": 236, "gain_str": "+13.179",
+        "both": 196, "v4_only": 137, "v3_only": 40, "neither": 363,
+        "ci_lo": "+6.194", "ci_hi": "+22.240", "ci_inv": 0,
+        "bk_v4_b": 1003, "bk_v4_l": 1410, "bk_v4_i": 2178,
+        "bk_v3_b": 561, "bk_v3_l": 791, "bk_v3_i": 1078,
+        "bk_delta_str": "+0.212", "bk_ci_lo": "-4.024", "bk_ci_hi": "+4.365", "bk_ci_inv": 0,
+        "dom_date": "20190616", "nd_n": 649, "nd_v4": 290, "nd_v3": 194, "nd_gain_str": "+14.792",
+        "nd_bk_v4_b": 956, "nd_bk_v4_l": 1344, "nd_bk_v3_b": 520, "nd_bk_v3_l": 734, "nd_bk_delta_str": "+0.286",
+    }
+    return [f"{k}: got {p.get(k)!r}, expected {v!r}" for k, v in expected.items() if p.get(k) != v]
+
+
+def verify_baseline_5251_gate(data: dict) -> None:
+    """Strictly evaluate ONLY the published #5251 old_many + backing baseline and #5447
+    echo integrity gate BEFORE any new cell (old_1to1, right_*, +/-40 ms) is computed.
+    Stops immediately (fail-closed) on any discrepancy.
+    """
+    if data["echo_missing"] != 0 or data["echo_pair_mismatch"] != 0 or data["echo_median_mismatch"] != 0:
+        raise SystemExit(
+            f"INCONCLUSIVE: #5447 echo integrity gate failed "
+            f"(missing={data['echo_missing']}, pair_mismatch={data['echo_pair_mismatch']}, "
+            f"median_mismatch={data['echo_median_mismatch']})"
+        )
+
+    def score_old_many_only(excluded: set[str], with_boot: bool) -> dict:
+        rec_dates = data["recording_dates"]
+        lines_by_rec = data["lines_by_rec"]
+        mins_by_rec = data["minutes_by_rec"]
+        active = sorted(k for k in rec_dates if k not in excluded and (lines_by_rec[k] or mins_by_rec[k]))
+        by_d: dict[str, list[str]] = defaultdict(list)
+        for k in active:
+            by_d[rec_dates[k]].append(k)
+        dates = sorted(by_d)
+        old_d: dict[str, list[int]] = defaultdict(list)
+        new_d: dict[str, list[tuple[float, int]]] = defaultdict(list)
+        for d in dates:
+            for k in by_d[d]:
+                for _, f, _, _, _, sc, lb in lines_by_rec[k]:
+                    if lb != -1:
+                        if f == "old":
+                            old_d[d].append(lb)
+                        else:
+                            new_d[d].append((sc, lb))
+
+        tallies = {}
+        abst = 0
+        win_counts: Counter = Counter()
+        for d in dates:
+            tr_o = [x for y in dates if y != d for x in old_d[y]]
+            tr_n = [x for y in dates if y != d for x in new_d[y]]
+            cut = select_cutoff(tr_o, tr_n)
+            if cut is None:
+                abst += 1
+            st = Counter()
+            for k in by_d[d]:
+                em = {"old": [], "new": []}
+                for lid, f, mid, ms, way, sc, lb in lines_by_rec[k]:
+                    if f == "old" or (cut is not None and sc >= cut):
+                        em[f].append((mid, ms, way))
+                        st[f"{f}_i"] += 1
+                        if lb >= 0:
+                            st[f"{f}_l"] += 1
+                            if lb == 1:
+                                st[f"{f}_b"] += 1
+                for _, _, mid_t, ms_t, _ in mins_by_rec[k]:
+                    win_counts[(k, mid_t)] += 1
+                    o = any(abs(mid_t - lm) <= 20.0 and abs(lms + lway * (mid_t - lm) - 1.0 - ms_t) < 4.0
+                            for lm, lms, lway in em["old"])
+                    n = any(abs(mid_t - lm) <= 20.0 and abs(lms + lway * (mid_t - lm) - 1.0 - ms_t) < 4.0
+                            for lm, lms, lway in em["new"])
+                    st["n"] += 1
+                    st["v3"] += int(o)
+                    st["v4"] += int(n)
+                    st["both" if (o and n) else "v4_only" if n else "v3_only" if o else "neither"] += 1
+            tallies[d] = st
+
+        tot = Counter()
+        for st in tallies.values():
+            tot.update(st)
+        dom = min(dates, key=lambda d: (-tallies[d]["n"], d))
+        ci_g = ci_b = None
+        inv_g = inv_b = 0
+        if with_boot:
+            rng = random.Random(SEED)
+            arr = [tallies[d] for d in dates]
+            m = len(arr)
+            gs: list[float] = []
+            bs: list[float] = []
+            for _ in range(DRAWS):
+                sn = sv4 = sv3 = b4 = l4 = b3 = l3 = 0
+                for _j in range(m):
+                    s = arr[rng.randrange(m)]
+                    sn += s["n"]; sv4 += s["v4"]; sv3 += s["v3"]
+                    b4 += s["new_b"]; l4 += s["new_l"]; b3 += s["old_b"]; l3 += s["old_l"]
+                if sn:
+                    gs.append(100.0 * (sv4 - sv3) / sn)
+                if l4 and l3:
+                    bs.append(100.0 * (b4 / l4 - b3 / l3))
+
+            def q95(vs: list[float]) -> tuple[tuple[float, float] | None, int]:
+                inv = DRAWS - len(vs)
+                if not vs:
+                    return None, inv
+                sv = sorted(vs)
+                out = []
+                for p in (0.025, 0.975):
+                    idx = (len(sv) - 1) * p
+                    lo, hi = math.floor(idx), math.ceil(idx)
+                    out.append(sv[lo] + (idx - lo) * (sv[hi] - sv[lo]))
+                return (out[0], out[1]), inv
+
+            ci_g, inv_g = q95(gs)
+            ci_b, inv_b = q95(bs)
+
+        return {
+            "dates": len(dates),
+            "dates_with_min": sum(1 for st in tallies.values() if st["n"] > 0),
+            "active_recs": len(active),
+            "abstentions": abst,
+            "win_total": len(win_counts),
+            "win_single": sum(1 for c in win_counts.values() if c == 1),
+            "win_multi": sum(1 for c in win_counts.values() if c >= 2),
+            "tot": tot,
+            "dom": dom,
+            "ci_g": ci_g, "inv_g": inv_g,
+            "ci_b": ci_b, "inv_b": inv_b,
+        }
+
+    b_main = score_old_many_only(data["propeller_keys"], with_boot=True)
+    dom_date = b_main["dom"]
+    dom_recs = {k for k, d in data["recording_dates"].items() if d == dom_date}
+    b_nd = score_old_many_only(data["propeller_keys"] | dom_recs, with_boot=False)
+    tm = b_main["tot"]
+    tn = b_nd["tot"]
+
+    gain_m = 100.0 * (tm["v4"] - tm["v3"]) / tm["n"] if tm["n"] else None
+    back_m = 100.0 * (tm["new_b"] / tm["new_l"] - tm["old_b"] / tm["old_l"]) if (tm["new_l"] and tm["old_l"]) else None
+    gain_nd = 100.0 * (tn["v4"] - tn["v3"]) / tn["n"] if tn["n"] else None
+    back_nd = 100.0 * (tn["new_b"] / tn["new_l"] - tn["old_b"] / tn["old_l"]) if (tn["new_l"] and tn["old_l"]) else None
+
+    probe = {
+        "prop_recs": len(data["prop_in_scope"]),
+        "prop_lines": sum(len(data["lines_by_rec"][k]) for k in data["prop_in_scope"]),
+        "prop_mins": sum(len(data["minutes_by_rec"][k]) for k in data["prop_in_scope"]),
+        "missed_props": len(data["missed_in_scope"]),
+        "dates": b_main["dates"],
+        "dates_with_min": b_main["dates_with_min"],
+        "active_recs": b_main["active_recs"],
+        "abstentions": b_main["abstentions"],
+        "win_total": b_main["win_total"],
+        "win_single": b_main["win_single"],
+        "win_multi": b_main["win_multi"],
+        "n": tm["n"], "v4": tm["v4"], "v3": tm["v3"],
+        "gain_str": fmt_signed(gain_m),
+        "both": tm["both"], "v4_only": tm["v4_only"], "v3_only": tm["v3_only"], "neither": tm["neither"],
+        "ci_lo": fmt_signed(b_main["ci_g"][0]) if b_main["ci_g"] else "NA",
+        "ci_hi": fmt_signed(b_main["ci_g"][1]) if b_main["ci_g"] else "NA",
+        "ci_inv": b_main["inv_g"],
+        "bk_v4_b": tm["new_b"], "bk_v4_l": tm["new_l"], "bk_v4_i": tm["new_i"],
+        "bk_v3_b": tm["old_b"], "bk_v3_l": tm["old_l"], "bk_v3_i": tm["old_i"],
+        "bk_delta_str": fmt_signed(back_m),
+        "bk_ci_lo": fmt_signed(b_main["ci_b"][0]) if b_main["ci_b"] else "NA",
+        "bk_ci_hi": fmt_signed(b_main["ci_b"][1]) if b_main["ci_b"] else "NA",
+        "bk_ci_inv": b_main["inv_b"],
+        "dom_date": dom_date,
+        "nd_n": tn["n"], "nd_v4": tn["v4"], "nd_v3": tn["v3"],
+        "nd_gain_str": fmt_signed(gain_nd),
+        "nd_bk_v4_b": tn["new_b"], "nd_bk_v4_l": tn["new_l"],
+        "nd_bk_v3_b": tn["old_b"], "nd_bk_v3_l": tn["old_l"],
+        "nd_bk_delta_str": fmt_signed(back_nd),
+    }
+    diffs = check_baseline_5251_probe(probe)
+    if diffs:
+        raise SystemExit("INCONCLUSIVE: #5251 baseline reproduction gate failed before new scoring: " + "; ".join(diffs))
 
 
 # ---------------------------------------------------------------------------
@@ -1304,6 +1576,10 @@ def build_summary(data_dir: Path | None) -> str:
     run_self_tests()
     data = load_all_inputs(data_dir)
 
+    # Hard pre-scoring gate: verify #5447 echo integrity and exact #5251 old_many reproduction
+    # BEFORE evaluating any new cell (old_1to1, right_many, right_1to1, +/-40 ms).
+    verify_baseline_5251_gate(data)
+
     # 1. Primary screened cohort (propeller exclusions active)
     screened = evaluate_cohort(data, data["propeller_keys"], pooled=False, compute_bootstrap=True)
 
@@ -1316,7 +1592,7 @@ def build_summary(data_dir: Path | None) -> str:
     unscreened = evaluate_cohort(data, set(), pooled=False, compute_bootstrap=True)
     pooled = evaluate_cohort(data, data["propeller_keys"], pooled=True, compute_bootstrap=False)
 
-    # Check exact #5251 baseline reproduction gate
+    # Re-confirm exact consistency between full cohort old_many and the pre-scoring baseline gate
     om = screened["all"]["cells"]["old_many"]
     om_ci, om_inv = screened["boot"]["date"]["gain"][("all", "old_many")]
     bk = screened["backing"]
@@ -1324,30 +1600,40 @@ def build_summary(data_dir: Path | None) -> str:
     nd_om = no_dom["all"]["cells"]["old_many"]
     nd_bk = no_dom["backing"]
 
-    baseline_checks = [
-        len(data["prop_in_scope"]) == 6,
-        sum(len(data["lines_by_rec"][k]) for k in data["prop_in_scope"]) == 745,
-        sum(len(data["minutes_by_rec"][k]) for k in data["prop_in_scope"]) == 3,
-        len(data["missed_in_scope"]) == 0,
-        screened["n_dates"] == 108,
-        screened["n_dates_with_minutes"] == 49,
-        screened["n_active_recs"] == 115,
-        screened["abstentions"] == 0,
-        screened["all"]["n_windows"] == 429,
-        screened["single"]["n_windows"] == 298,
-        screened["multi"]["n_windows"] == 131,
-        om["n"] == 736 and om["v4_0"] == 333 and om["v3_0"] == 236,
-        om["both"] == 196 and om["v4_only"] == 137 and om["v3_only"] == 40 and om["neither"] == 363,
-        om_ci is not None and abs(om_ci[0] - 6.194) < 0.002 and abs(om_ci[1] - 22.240) < 0.002 and om_inv == 0,
-        bk["v4_backed"] == 1003 and bk["v4_labelled"] == 1410 and bk["v4_issued"] == 2178,
-        bk["v3_backed"] == 561 and bk["v3_labelled"] == 791 and bk["v3_issued"] == 1078,
-        bk_ci is not None and abs(bk_ci[0] - (-4.024)) < 0.002 and abs(bk_ci[1] - 4.365) < 0.002 and bk_inv == 0,
-        dom_date == "20190616",
-        nd_om["n"] == 649 and nd_om["v4_0"] == 290 and nd_om["v3_0"] == 194,
-        nd_bk["v4_backed"] == 956 and nd_bk["v4_labelled"] == 1344,
-        nd_bk["v3_backed"] == 520 and nd_bk["v3_labelled"] == 734,
-    ]
-    baseline_pass = all(baseline_checks)
+    full_probe = {
+        "prop_recs": len(data["prop_in_scope"]),
+        "prop_lines": sum(len(data["lines_by_rec"][k]) for k in data["prop_in_scope"]),
+        "prop_mins": sum(len(data["minutes_by_rec"][k]) for k in data["prop_in_scope"]),
+        "missed_props": len(data["missed_in_scope"]),
+        "dates": screened["n_dates"],
+        "dates_with_min": screened["n_dates_with_minutes"],
+        "active_recs": screened["n_active_recs"],
+        "abstentions": screened["abstentions"],
+        "win_total": screened["all"]["n_windows"],
+        "win_single": screened["single"]["n_windows"],
+        "win_multi": screened["multi"]["n_windows"],
+        "n": om["n"], "v4": om["v4_0"], "v3": om["v3_0"],
+        "gain_str": fmt_signed(om["gain_pp"]),
+        "both": om["both"], "v4_only": om["v4_only"], "v3_only": om["v3_only"], "neither": om["neither"],
+        "ci_lo": fmt_signed(om_ci[0]) if om_ci else "NA",
+        "ci_hi": fmt_signed(om_ci[1]) if om_ci else "NA",
+        "ci_inv": om_inv,
+        "bk_v4_b": bk["v4_backed"], "bk_v4_l": bk["v4_labelled"], "bk_v4_i": bk["v4_issued"],
+        "bk_v3_b": bk["v3_backed"], "bk_v3_l": bk["v3_labelled"], "bk_v3_i": bk["v3_issued"],
+        "bk_delta_str": fmt_signed(bk["delta_pp"]),
+        "bk_ci_lo": fmt_signed(bk_ci[0]) if bk_ci else "NA",
+        "bk_ci_hi": fmt_signed(bk_ci[1]) if bk_ci else "NA",
+        "bk_ci_inv": bk_inv,
+        "dom_date": dom_date,
+        "nd_n": nd_om["n"], "nd_v4": nd_om["v4_0"], "nd_v3": nd_om["v3_0"],
+        "nd_gain_str": fmt_signed(nd_om["gain_pp"]),
+        "nd_bk_v4_b": nd_bk["v4_backed"], "nd_bk_v4_l": nd_bk["v4_labelled"],
+        "nd_bk_v3_b": nd_bk["v3_backed"], "nd_bk_v3_l": nd_bk["v3_labelled"],
+        "nd_bk_delta_str": fmt_signed(nd_bk["delta_pp"]),
+    }
+    baseline_pass = len(check_baseline_5251_probe(full_probe)) == 0
+    if not baseline_pass:
+        raise SystemExit("INCONCLUSIVE: full-cohort old_many diverged from pre-scoring #5251 gate")
 
     echo_integrity_pass = (
         data["echo_missing"] == 0

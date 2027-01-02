@@ -31,7 +31,7 @@ Four-microphone backing among adjudicable issued lines is invariant to matching 
 
 ## 2. Single-target vs multi-target windows and assignment ambiguity
 
-Splitting the 429 window centers by target multiplicity reveals a sharp contrast between isolated whales and concurrent multi-whale minutes:
+Splitting the 429 window centers by eligible reference-target multiplicity reveals a sharp contrast between single-target windows and concurrent multi-target windows (a single eligible reference row does not prove a physically isolated lone whale, only that one tracked whale met the four-microphone reference criteria in that minute):
 
 | Stratum and cell | Windows / rows | v4 hits | v3 hits | v4 - v3 (pp) | UTC date-group 95% CI | Recording 95% CI | Naive window 95% CI (no vote) |
 | --- | ---: | ---: | ---: | ---: | --- | --- | --- |
@@ -55,7 +55,7 @@ Exact unweighted bipartite ambiguity counts (across all 429 windows; single-targ
 | `right`, v3 | 219 | 3 / 3 | 6 | 87 (34 + 53) | 3 | 4 | 281 / 6 / 449 |
 
 Two distinct mechanisms drive assignment ambiguity:
-1. **Target-subset ambiguity (competing whales in one window):** Under `right` geometry, v4 has 10 multi-target windows (20 reference rows) where unweighted 1-to-1 maximum cardinality cannot even decide which reference whale receives credit (vs 3 windows / 6 rows for v3). While `nu(G_W)` and all aggregate hit rates are completely invariant to tie-breaking, individual whale attribution inside those windows is not determined by the `< 4 ms` gate alone.
+1. **Target-subset ambiguity (competing whales in one window):** Under `right` geometry, v4 has 10 multi-target windows (containing 40 reference rows in total, of which 20 rows are specifically ambiguous targets while the other 20 are forced hits or forced misses) where unweighted 1-to-1 maximum cardinality cannot even decide which reference whale receives credit (vs 3 windows containing 10 total rows, of which 6 are ambiguous target rows, for v3). While `nu(G_W)` and all aggregate hit rates are completely invariant to tie-breaking, individual whale attribution inside those windows is not determined by the `< 4 ms` gate alone. (Implementation note on [plan.md](plan.md): under the residual orientation `M` as `U -> V` and `E \ M` as `V -> U` stated there, alternating reachability from unmatched targets `U_free` to matched targets `U(M)` traverses the reverse direction, `U -> V` along `E \ M` and `V -> U` along `M`, which is what [recount.py](recount.py) implements.)
 2. **Line-grid multiplicity (why v3 has 87 ambiguous-matching windows vs 20 for v4):** Inspection of the locked line timestamps shows that v4 emits lines exclusively on the 30 s grid (`mid % 30 == 0`), whereas v3 emits lines on a 5 s grid (`mid % 30 in {0, 5, 10, 15, 20, 25}`). Consequently, multiple adjacent v3 lines regularly fall within `+/-20 s` of a single target, producing 87 windows with multiple equally good unweighted maximum matchings and 4 single-target windows with exact minimum-residual ties (zero-slope v3 lines at identical delay across adjacent timestamps).
 
 ## 3. Delay-shift controls (`+/-40 ms`) and dominant-date (`2019-06-16`) refit
@@ -67,7 +67,7 @@ Two distinct mechanisms drive assignment ambiguity:
 | `right_many` | 22 vs 19 (+0.408 pp) | 15 vs 8 (+0.951 pp) | +18.071 | +10.751 to +26.841 | +17.799 | +10.596 to +26.441 |
 | **`right_1to1`** | **22 vs 19 (+0.408 pp)** | **15 vs 8 (+0.951 pp)** | **+17.120** | **+10.000 to +25.793** | **+16.848** | **+9.852 to +25.317** |
 
-The `#5447` echo-time rule simultaneously increases true hits and **reduces** shifted chance hits (`+40 ms`: 35 to 22 for v4, 28 to 19 for v3; `-40 ms`: 20 to 15 for v4, 14 to 8 for v3). At `+/-40 ms`, 1-to-1 matching changes zero chance hits (identical counts for `many` and `1to1`).
+The `#5447` echo-time rule simultaneously increases unshifted reference matches and **reduces** shifted chance hits (`+40 ms`: 35 to 22 for v4, 28 to 19 for v3; `-40 ms`: 20 to 15 for v4, 14 to 8 for v3). At `+/-40 ms`, 1-to-1 matching changes zero chance hits (identical counts for `many` and `1to1`).
 
 Removing the dominant UTC date group **`20190616`** (87 reference rows, all residing in 16 multi-target windows) and strictly refitting all out-of-fold v4 cutoffs on the remaining 107 UTC date groups (48 with minutes, 114 active recordings, 0 abstentions, 649 rows, 413 windows: 298 single-target + 115 multi-target) **increases** the overall gain across all four cells:
 
@@ -109,7 +109,10 @@ Run from the repository root with Python 3.11+ standard library only (no downloa
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMEXPR_MAX_THREADS=1
 nice -n 10 python3 -I -B experiments/atlantic-echo-assign/analyze.py --self-test
 nice -n 10 python3 -I -B experiments/atlantic-echo-assign/analyze.py --no-write
+nice -n 10 python3 -I -B experiments/atlantic-echo-assign/recount.py --self-test
 nice -n 10 python3 -I -B experiments/atlantic-echo-assign/recount.py
 ```
 
-[analyze.py](analyze.py) uses descending cross-product cutoff sweeps, Hopcroft-Karp maximum bipartite matching, direct `G \ {e}` / `G - u` deletion ambiguity checks, and Bellman-Ford min-cost max-flow tie-breaking. [recount.py](recount.py) shares zero code or imports with it and independently recomputes all 166 lines of [summary.txt](summary.txt) using Union-Find midnight grouping, `fractions.Fraction` ascending cutoff scans, Kuhn DFS certified on every window by Konig's minimum vertex cover theorem (`|M| == |MVC|`), Dulmage-Mendelsohn alternating-graph BFS + Tarjan SCC cycle detection, and the Hungarian algorithm, achieving 100% coverage with 0 skips and 0 mismatches.
+[analyze.py](analyze.py) and [recount.py](recount.py) are two independent implementations with zero shared imports. [analyze.py](analyze.py) uses descending cross-product cutoff sweeps, Hopcroft-Karp maximum bipartite matching, direct `G \ {e}` / `G - u` deletion ambiguity checks, and Bellman-Ford min-cost max-flow with exact SPFA-bounded branch-and-bound canonical tie resolution. [recount.py](recount.py) runs its own independent synthetic self-test suite (including the residual-tie counterexample) and independently recomputes all 166 lines of [summary.txt](summary.txt) using Union-Find midnight grouping, `fractions.Fraction` ascending cutoff scans, Kuhn DFS certified on every window by Konig's minimum vertex cover theorem (`|M| == |MVC|`), Dulmage-Mendelsohn alternating-graph BFS + Tarjan SCC cycle detection, and the Hungarian algorithm with Murty disjoint-subspace partitioning for exact residual-tie resolution, achieving 100% coverage with 0 skips and 0 mismatches.
+
+**Audit implementation note:** The initial implementation parsed each CSV immediately after verifying that file's SHA-256 and computed all four 2x2 cells before checking the `#5251` baseline reproduction gate. Following independent code audit, both scripts were tightened (without altering inputs, frozen [plan.md](plan.md), or any numerical output in [summary.txt](summary.txt)) so that all 13 input SHA-256 digests and `plan.md` are verified before parsing any CSV row, the `#5447` echo-integrity and exact `#5251` `old_many` baseline gates execute and fail closed before scoring any new cell, and minimum-residual tie resolution enforces the full-matching residual budget strictly.
