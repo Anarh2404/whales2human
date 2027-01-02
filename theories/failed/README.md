@@ -2,6 +2,8 @@
 
 [T-5480 · Timing of a rise forecast](rise-placement.md) · [#5647](https://github.com/DenisSergeevitch/whales2human/pull/5647) · Removing two overlapping stretches on 31 March reversed the advantage over rotating coda marks locally.
 
+[T-5660 · Four receivers and a delayed emitter](path-pairs.md) · [#5660](https://github.com/DenisSergeevitch/whales2human/pull/5660) · 0 of 24 one-degree cases exceeded one sample. All 96 pairs passed the same timing gate.
+
 [T-5630 · Florida Keys file boundaries](fk-file-phase.md) · [#5630](https://github.com/DenisSergeevitch/whales2human/pull/5630) · The difference between stations hides two joins with over six hours unexplained.
 
 [T-5626 · FK01 background](fk01-turnover.md) · [#5626](https://github.com/DenisSergeevitch/whales2human/pull/5626) · Upright minus compromised after subtracting FK02 gave 0.951 and 3.034 dB against 3 required at both transitions.
@@ -10,6 +12,8 @@
 
 [T-5627 · OC02 spectral step](oc02-step.md) · [#5627](https://github.com/DenisSergeevitch/whales2human/pull/5627) · A rise at 2.4 kHz beat both controls on 13 dates but cleared the full test on five.
 
+[T-5662 · Two waveform scores on the same path changes](path-scores.md) · [#5662](https://github.com/DenisSergeevitch/whales2human/pull/5662) · On the step FIR found 64/64 copies and correlation 0/64. The predicted loss ranking failed.
+
 [T-5597 · OC01 background](oc01-bands.md) · [#5597](https://github.com/DenisSergeevitch/whales2human/pull/5597) · A low frequency correction raised median error from 4.409 to 5.735 dB.
 
 [T02 · Relative tightening and vertical movement](relative-close.md) · [#5603](https://github.com/DenisSergeevitch/whales2human/pull/5603) · The change in two pauses lost to history on 13 of 14 dates. Even two separately chosen multipliers could not save 1% on these forecasts.
@@ -17,6 +21,8 @@
 [T-5480 · Smaller rise corrections](rise-blend.md) · [#5606](https://github.com/DenisSergeevitch/whales2human/pull/5606) · Every positive weight on the recent-coda forecast raised error on all six dates pooled.
 
 [T-5531 · Final click brightness](final-brightness.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · A within-file association did not improve forecasts on other days.
+
+[T-5667 · Passive echo localization](passive-target.md) · [#5667](https://github.com/DenisSergeevitch/whales2human/pull/5667) · At 1.7 m excursion the grid search hit 80/80 grid targets but only 5/80 shifted targets within 0.5 m.
 
 [T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours. Both double starts leave short gaps at nominal rate ([#5596](https://github.com/DenisSergeevitch/whales2human/pull/5596)).
 
