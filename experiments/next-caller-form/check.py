@@ -52,7 +52,7 @@ def cases(rows):
             x[4], x[5] = sum(part[:2]), math.sqrt(sum((p - m) ** 2 for p in part) / len(part)) / m
             if part[-1] > 0: x[6] = part[0] / part[-1]
             for j, p in enumerate(part): x[8 + j] = p
-        out.append((line, r["REC"], r["REC"][2:5], (r["REC"], talk, r["Whale"]), r["Whale"] != q["Whale"], rhythm, x, long, x[4], at))
+        out.append((line, r["REC"], r["REC"][2:5], (r["REC"], talk, r["Whale"]), r["Whale"] != q["Whale"], rhythm, x, long, x[4], at, talk == fixed[name(q)][3]))
     return out
 
 
@@ -114,6 +114,31 @@ def both(table, unit=1):
 real = cases(first); lines, mine = both(real); print("planned:", *lines, sep="\n  ")
 strict = [r for r in real if r[0] not in LEFT_OUT and not (r[1].startswith("sw106a") and r[9] > 30625)]
 print("strict:", *both(strict, 2)[0], sep="\n  ")
+
+
+def less_own_mean(table):
+    """Check C: what is left of the 36 numbers when the mean of the caller in this recording is taken off."""
+    X = np.array([r[6] for r in table]); out = np.zeros_like(X); mine = {}
+    for i, r in enumerate(table): mine.setdefault(r[3], []).append(i)
+    for v in mine.values():
+        for c in range(X.shape[1]):
+            known = [i for i in v if not math.isnan(X[i, c])]
+            for i in known: out[i, c] = X[i, c] - sum(X[j, c] for j in known) / len(known)
+    return [(*r[:6], list(x), *r[7:]) for r, x in zip(table, out)]
+
+
+def new_fits(table, unit):
+    """Check B: the mean inside when a day is gone before the model learns."""
+    days = sorted({r[2] for r in table}); n = len(days); full = both(table, unit)[1][1]
+    drop = [both([r for r in table if r[2] != d], unit)[1][1] for d in days]
+    e = stats.t.ppf(.975, n - 1) * math.sqrt((n - 1) / n * sum((o - sum(drop) / n) ** 2 for o in drop))
+    return f"new fits {full - e:.4f} to {full + e:.4f}, without one day {min(drop):.4f} to {max(drop):.4f}"
+
+
+print("after the review:")
+for title, table, unit in (("as planned", real, 1), ("A, without borders", [r for r in real if r[10]], 1), ("strict", strict, 2), ("A, strict without borders", [r for r in strict if r[10]], 2)):
+    for line, rows in (("published", table), ("departures", less_own_mean(table))):
+        print(f"  {title}, {line}: {both(rows, unit)[0][0]} · B, {new_fits(rows, unit)}", flush=True)
 if len(sys.argv) > 2:
     moved = np.array([both(cases(read(f)))[1] for f in sorted(glob(sys.argv[2] + "/turned*/sperm-whale-dialogues.csv"))])
     for n, r, c in zip(("forecast", "forecast inside", "long codas", "long codas inside"), mine, moved.T):

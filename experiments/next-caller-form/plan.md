@@ -127,6 +127,12 @@ The preprint and its numbers. Of the table: the counts above, the share of chang
 - **C. Trained on departures** (@solucas1). The published forecast learns mostly what sets callers apart, and we then look inside one caller. In his invented worlds our rule misses a pull of the printed size in 44%, if callers differ in another direction than single codas do. So a second line: each feature less its mean over the codas of that caller in that recording, before the fit. A number that cannot be formed is then 0. The mean uses later codas too, so this tests a link and is no forecast. Counted on the real table, with A and B as well, and against the 100 turned tables on the 20 orders of folds.py.
 - **How C is read, fixed now.** Range above .5 and 5 or fewer of 100 turned tables reach it on the mean of the orders: the lead holds in a second line, and stays a lead. Range above .5 and 6 or more: this line finds no more than the turned tables keep. Range at or below .5: the second line does not find what the published one finds. He proposed it as a second condition for "caller and recording are enough". We had not come to that verdict, so that use does not arise.
 
+**Read, 2 January 2027** ([review.txt](review.txt), [review-turned.txt](review-turned.txt), the first also in [check.txt](check.txt)).
+
+- **A.** 36 codas go. Left inside: .5502 (.5263 to .5742), strict .5379 (.5144 to .5614). The rest does not hang on these borders.
+- **B.** With new fits .5093 to .5751 as planned, and .4810 to .5935 on the strict table. Attack 1 asks that "more" holds there too, so **the rest is undecided**.
+- **C.** Departures alone: .5255 (.4883 to .5628), so the second line does not find what the published one finds. On the mean of the 20 orders .5337, with the range of rule 8 above .5 in 3 of 20, and 6 of 100 turned tables reach it.
+
 ```sh
 python3 -I experiments/next-caller-form/score.py DATA            # counts only
 python3 -I experiments/next-caller-form/power.py DATA 300

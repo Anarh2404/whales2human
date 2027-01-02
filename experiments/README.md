@@ -67927,6 +67927,8 @@ python3 -I "$N/score.py" "$D" --turned "$D/turned"             # the numbers of 
 python3 -I "$N/more.py" "$D"                                   # attack 3, as more.txt
 python3 -I "$N/length.py" "$D" "$D/turned"                     # as length.txt
 python3 -I "$N/folds.py" "$D" "$D/turned"                      # as folds.txt, 10 to 20 minutes
+python3 -I "$N/review.py" "$D"                                 # checks A to C after the review, as review.txt, half a minute
+python3 -I "$N/review.py" "$D" "$D/turned"                     # check C on the turned tables, as review-turned.txt, 10 minutes
 python3 -I "$N/power.py" "$D" 300                              # as power.txt, 3 to 5 minutes, no real answer is read
 ```
 
