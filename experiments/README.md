@@ -4101,6 +4101,9 @@ The [fixed-start reply-window audit](recheck-cue-tempo-window/README.md#replay)
 checks the implied cue ends under the two class-preserving controls on
 both spent T-269 panels. The independent check agrees on 722 pairs and
 417 incompatible transfers across the two controls.
+[Keeping answers and prior tempos fixed](fixed-reply-histories/README.md#replay)
+leaves 0 and 15 movable cues on the six later dates. The replay scores
+all 34,560 within-class assignments.
 
 ## T-2795 · One wait across two stretches
 
