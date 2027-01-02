@@ -55,6 +55,10 @@ def scan(raw,offset):
         raise ValueError('Invalid offset')
     x,y = (diff(v) for v in raw)
     aa,bb = packets(raw[0],x),packets(raw[1],y)
+    return join(x,y,aa,bb,offset)
+
+
+def join(x,y,aa,bb,offset):
     times = [entry[0] for entry in bb]
     pairs = []
     for t,d,p,kind in aa:
