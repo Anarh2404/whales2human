@@ -52,3 +52,17 @@ samples. Each transition alone shows what survives deleting the other.
 Hours are correlated. Check arithmetic by differencing sites first.
 Replay with python3 -I experiments/fk01-turnover/check.py --extract
 and pin generation and prefix digest per file.
+
+## 2 January 2027 amendment before any levels
+
+Inventory rejected the original grid. Only 32 unique nearest files for
+64 targets, with FK01 March starts more than an hour from every target.
+Keep that test inconclusive. For a separate exploratory comparison use
+all four starts per day per site, one per six-hour UTC block [0,6),
+[6,12), [12,18), [18,24). Require exactly one in each or abstain.
+Pair by block, leaving 32 files, 16 site pairs and four changes per
+transition. Same extraction, contrasts, threshold and deletions.
+This compares similar hours within each station. March stations differ
+by nearly four hours so the control addresses broad day changes only.
+As a check on that pairing rotate FK02 forward one block (use the next
+block, wrapping within day) and report the high-band median too.
