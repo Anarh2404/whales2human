@@ -529,7 +529,7 @@ def main():
 def equivalence(job):
     kind, seed, size = job
     path = CTX.work / "nulls" / f"{kind}{seed:02d}" / "retag.csv"
-    tmp = CTX.work / f"eq-{kind}{seed}.csv"
+    tmp = CTX.work / f"eq-{kind}{seed}-{size:.4f}.csv"
     head, rows = read_table(path)
     parsed = M.load_s19a_rows(path)
     write_table(tmp, head, plant_4553(rows, parsed, M.build_pairs(parsed, CTX.ids), size))
