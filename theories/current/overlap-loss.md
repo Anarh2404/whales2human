@@ -37,7 +37,7 @@ We took real codas out of the sound of 19 July 2017, copied each beside another 
 
 The reading is the same. Codas that overlap in time are not lost more often (0.95) than codas that follow each other within the second (0.90).
 ## Trying to break it
-600 pairs each, less than 4 degrees apart ([output](../../experiments/overlap-loss/attacks.txt)). The plan had named these checks.
+601 pairs each, less than 4 degrees apart ([output](../../experiments/overlap-loss/attacks.txt)). The plan had named these checks.
 
 | Changed | Kept within 1 s | 3 to 10 s apart | *K* |
 | --- | ---: | ---: | --- |
@@ -55,6 +55,6 @@ The reading is the same. Codas that overlap in time are not lost more often (0.9
 - Ten joint starts among close whales in one encounter are few. Sound needs up to a second across the group.
 - All recordings were used before. Exploratory, no check of the progress bar.
 ## What next
-**No other public night can settle the gap between close and wider whales.** We looked, without reading any lag under 3 s. The four other rich nights of this cruise were already counted by [T-1437](near-join.md). Together they hold 36 local pairs at 1.5 to 4 degrees and 61 at 4 to 15, where 19 July holds 82 and 124. A contrast as large as 0.68 against 1.64 would show there in about one case in eight. It takes new nights of an array beside calling groups, six times these four or more.
+**The four other rich encounters of this cruise cannot settle the gap between close and wider whales.** We counted their pairs without reading any lag under 3 s ([nights.py](../../experiments/overlap-loss/nights.py), [nights.txt](../../experiments/overlap-loss/nights.txt)): calls and echo filter of [T-1437](near-join.md), which had already scored them, at least 0.4 ms of delay between two calls, angles as in T-1475. Together they hold 34 local pairs at 1.5 to 4 degrees and 54 at 4 to 15, where 19 July holds 82 and 124. A gap as large as 0.68 against 1.64 would show there in 11 of 100 made-up studies, and in 79 of 100 with six times as many pairs. That is the best case, with independent pairs and a known *K*. We did not examine other encounters or other arrays. So it takes new encounters beside calling groups, with the split at 4 degrees fixed before and *K* measured there.
 
 Sound: NOAA Pacific Islands Fisheries Science Center, HICEAS 2017 ([S08](../../SOURCES.md#s08-hawaiian-array)). Finder and table by @lemonleks ([#1090](https://github.com/DenisSergeevitch/whales2human/pull/1090)), pair rules and counts by @svetamorag ([#1475](https://github.com/DenisSergeevitch/whales2human/pull/1475)). Pulse spacings as in T-1475.

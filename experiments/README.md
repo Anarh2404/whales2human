@@ -60657,6 +60657,7 @@ python3 -I experiments/overlap-loss/attack.py overlap "$D/out"  # as overlap.txt
 for a in short long faint loud seed; do python3 -I experiments/overlap-loss/attack.py "$D" $a; done   # as attacks.txt, 5 minutes each
 python3 -I experiments/overlap-loss/check.py table "$D/out"     # second program on the same plants
 python3 -I experiments/overlap-loss/border.py                   # as border.txt, a few seconds, no sound needed: 0.11
+python3 -I experiments/overlap-loss/nights.py                   # as nights.txt, a few seconds, no sound needed: 34 and 54 pairs, 11%
 python3 -I experiments/overlap-loss/check.py again "$D" 1500    # second program, its own plants, as check.txt
 ```
 
