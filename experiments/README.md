@@ -75411,3 +75411,16 @@ python3 tables.py sample
 ```
 
 Expected: [gates](two-at-once/gates.txt), [score](two-at-once/score.txt), [after](two-at-once/after.txt), [more](two-at-once/more.txt), [tables](two-at-once/tables.txt), [sample](two-at-once/sample.txt).
+
+## Conversations that end inside a recording
+
+[Result](conversation-borders/README.md) · [Plan with dated notes](conversation-borders/plan.md) · [The 60 sentences](conversation-borders/sentences.csv) · [Every command of the first list](conversation-borders/commands.csv), [of the second](conversation-borders/commands-rest.csv), [those that our search had missed](conversation-borders/commands-late.csv). On 2 March 2015 one recording of [S19A](../SOURCES.md#s19a-retagged-deployment) holds 37 conversations, and [S01](../SOURCES.md#s01-dominica-dialogues) has them in three parts. [make.py](conversation-borders/make.py) writes copies of both tables in which each conversation is a recording of its own, [check.py](conversation-borders/check.py) compares the two tables of a copy, and [replay.py](conversation-borders/replay.py) runs a published command on the tables and on the copy. `$D` holds `dswp-2014-2016-retagged-maor-2025.csv` and `sperm-whale-dialogues.csv` in the versions [named on the page](conversation-borders/README.md#the-two-tables), and `COPY` is a new folder. Standard library, but for the programs that `replay.py` starts.
+
+```sh
+A=experiments/conversation-borders
+python3 -I $A/make.py "$D/dswp-2014-2016-retagged-maor-2025.csv" "$D/sperm-whale-dialogues.csv" COPY both
+python3 -I $A/check.py "$D/dswp-2014-2016-retagged-maor-2025.csv" "$D/sperm-whale-dialogues.csv" COPY
+shasum -a 256 COPY/S19A.csv COPY/dialogues.csv
+```
+
+Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues, then `Matched 3799 codas, 0 with another number. Split: 0 recordings of S01, 0 of S19A`. The two sums are `ab2a5f8741134182a2d666852fe8aa02f41b1254fdf38fb2ba072821642e67cf` and `76b5f8b1b98056fc402d30ad1a20b02d4fe7e492f0b195f61322d60f1b39e8ad`. How to run a single command again stands [on the page](conversation-borders/README.md#use-it).
