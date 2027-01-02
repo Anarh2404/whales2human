@@ -75482,3 +75482,14 @@ shasum -a 256 COPY/S19A.csv COPY/dialogues.csv
 ```
 
 Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues, then `Matched 3799 codas, 0 with another number. Split: 0 recordings of S01, 0 of S19A`. The two sums are `ab2a5f8741134182a2d666852fe8aa02f41b1254fdf38fb2ba072821642e67cf` and `76b5f8b1b98056fc402d30ad1a20b02d4fe7e492f0b195f61322d60f1b39e8ad`. How to run a single command again stands [on the page](conversation-borders/README.md#use-it).
+
+## Norwegian click trains read as their authors read them
+
+[Result](norway-trains/README.md) · [Plan with dated notes](norway-trains/plan.md) · [The changed words, sentences and effects](norway-trains/changes.csv) · [Every command](norway-trains/commands.csv) · [Days, whales and trains behind each word](norway-trains/denominators.csv). In [S299R](../SOURCES.md#s299r-regular-search-trains) `Focal` does not say whose clicks a train holds, and one regular train in five is a fragment that the authors leave out. [copies.py](norway-trains/copies.py) writes six copies of the table that read these marks as the authors do, [replay.py](norway-trains/replay.py) runs a published command on the table and on the copies, [denominators.py](norway-trains/denominators.py) counts what stands behind a word, and [fragments.py](norway-trains/fragments.py) compares the fragments with the other trains. `Supplement_data.csv` is the file pinned in the source entry, and `OUT` a new folder. Python 3.9 or later. Only the programs that `replay.py` and `denominators.py` start need packages.
+
+```sh
+python3 -I experiments/norway-trains/copies.py Supplement_data.csv OUT
+python3 -I experiments/norway-trains/fragments.py Supplement_data.csv
+```
+
+Expect for the copies 1,600, 1,478, 1,478, 3,018, 37 and 5,042 changed rows with the [six checksums of the plan](norway-trains/plan.md#copies), and then `7,466 regular trains, 1,478 doubtful, 434 of them a single click`. How to run one command again stands [on the page](norway-trains/README.md#use-it).

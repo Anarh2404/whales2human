@@ -9560,6 +9560,10 @@ No separate data license identified. No source rows or positions included.
 
 **The table also carries the clock of the sonar.** `sfromtot` minus 60 × `ExposureTime` gives the start of a session. The source level `SL` rises by 1 dB with each ping for 20 minutes, and in all 34 sessions with such rows it fits "ping n leaves at 20 × n seconds". `SELmax` changes between neighboring rows when that clock says a ping came between them ([T-2652](theories/current/ping-step.md), [counts](experiments/ping-step/plan.md#data)). The error of the tag clocks and the true distance of the ship are not given.
 
+**`Focal` does not say whose clicks a train holds.** It is `FALSE` in all 1,600 rows of `sw17_182a` and `sw17_186a` and in no other row. These two were the second whales of their pairs, and the ship worked on their partners. Keep all 15 whales. 29 studies here had asked for `TRUE` and lost two of them ([T-5512](experiments/norway-trains/README.md#who-uses-focal)).
+
+**One regular train in five is none that the authors would count.** They keep trains with more than 5 clicks and at most 5 clicks a second ([2_GAMM_analysis.R, lines 94 to 96](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/2_GAMM_analysis.R#L94-L96)). That leaves out 1,478 of the 7,466 `RC` rows, and 899 of these stand straight after a buzz. 37 rows repeat the tag, the start and the label of an earlier one. [copies.py](experiments/norway-trains/copies.py) writes the table without them, and [T-5512](experiments/norway-trains/README.md) lists the results that change.
+
 T-1659 also checked the same authors' [accepted manuscript](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf)
 lines 143–149 for manual audit methods (SHA-256
 `24bd2ac99250df46ee44fd18dab0e268e7facf01eed902b00e1148b1f25c269f`).
