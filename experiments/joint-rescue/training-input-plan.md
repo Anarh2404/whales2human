@@ -36,3 +36,17 @@ for the two models evaluating the same native matrix, plus scoring-only
 and simultaneous changes. Report both directions, including zeros. No
 selection of a cutoff, no alert accuracy estimate on training examples.
 Changes to a training mask cannot by themselves explain field or panel rates.
+
+## Localizing the intervention, after the search
+
+An independent agent scanned the normal sampler with two arithmetic
+paths and found one separating draw in mode 5, pair 458, normal index
+12365 (zero-based). It already saw a match of the 12 integer columns.
+This is a post hoc witness. Before checking the fits, replay that
+one proposal from the two actual random words, checking the numerical
+comparison by exact rational arithmetic. Continue the same stream
+including its state after the requested noise block. Compare both
+possible paths to the unmodified pair and rebuild just its block in
+each case, leaving every other training row unchanged. Use the same
+class labels and original model.train. Include S-or-X, the original
+alert rule, as well as S and X separately. No test panels.
