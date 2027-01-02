@@ -243,4 +243,10 @@ python3 -I -B experiments/near-follower-second/test_second.py
 
 ## Dated notes
 
-None yet. A rule settled while coding is appended here before the cell it affects is run.
+### 2027-01-02 — median, before any count
+
+The body above says the unrolled median is one reading. The two source paragraphs it cites also carry a condition this restatement dropped. `experiments/depth-order/plan.md` ("Rebuild the corrected depth row") unrolls only "If the span exceeds 180°". `experiments/recheck-depth-hour-pooling/plan.md` unrolls only "Where the range of bearings is greater than 180°". Neither paragraph defines span with a formula. Read as the ordinary range of the stored degrees, `max − min > 180`, the median is the unrolled one when that holds and the ordinary median of the stored degrees otherwise. Read as this plan's restatement, the unrolled cut is used on every track.
+
+Both readings are run, crossed with the six minute-and-median-set readings, so the count tries twelve geometries. Names: `C-always` for the unrolled cut on every track, `C-range` for the ordinary median unless `max − min > 180`. The trial still runs only on a geometry whose full totals are 3,353 and 1,565 and whose near counts match the known answers. If two such geometries remain and their near rows differ, both trials are run. If their near rows are the same rows, one trial is run and the output says so. This note is written before any forecast total of this task.
+
+No closed program has been opened.

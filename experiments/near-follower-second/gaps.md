@@ -44,3 +44,20 @@ Looked in: `experiments/near-follower/plan.md`, "Known-answer checks", item 2; `
 What the text says: a copy of `world()` for the sideways speed, 200 studies, `default_rng(3)`, `V` equal to half the critical squared error at which a fifth falls to 3.9, and normal draws at scales `0.8`, `0.3`, `0.4`, and `0.1` times the weighted root-mean-square of the companion. The no-error line uses the same "three normal lines" with `default_rng(11)` and no measurement error. The lines themselves, the refit, and the shortcut are not written out. `world.txt` prints 5.58 and 5.55 only.
 
 Left out. Not a reason to open a program.
+
+## 4. When the unrolled median is used
+
+Added 2 January 2027, before any forecast total of this task. The program file was still uncommitted. No closed program has been opened.
+
+Needed: the track median that decides the 15° screen.
+
+Looked in: `experiments/near-follower-second/plan.md`, "Unrolled median"; `experiments/depth-order/plan.md`, "Rebuild the corrected depth row"; `experiments/recheck-depth-hour-pooling/plan.md`, the paragraph that cites the corrected circular rule. `experiments/forecast/forecast.py` was not opened.
+
+What the text says: the depth-order plan unrolls only "If the span exceeds 180°". The recheck plan unrolls only "Where the range of bearings is greater than 180°", then cuts at the first largest circular gap, wrap considered last. The restatement in this task's plan omitted that condition and always unrolled. "Span" and "range" are not given a formula. The reading used here is the ordinary range of the stored degrees.
+
+Both readings are run before either is dropped:
+
+- **C-always.** Unrolled cut on every track.
+- **C-range.** Ordinary median of the stored degrees, unless `max − min > 180`, in which case the unrolled cut.
+
+A geometry is used for the trial only when its full totals and its near counts match the published numbers. If none do, the trial is not run.
