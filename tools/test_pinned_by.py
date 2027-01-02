@@ -2,15 +2,17 @@
 import hashlib
 import runpy
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-TOOL = runpy.run_path(str(Path(__file__).resolve().with_name("pinned_by.py")))
+SCRIPT = str(Path(__file__).resolve().with_name("pinned_by.py"))
+TOOL = runpy.run_path(SCRIPT)
 OLD, NEW = b"id\n1\n", b"id\n1\n2\n"
 PIN = hashlib.sha256(OLD).hexdigest()
 BLOB = hashlib.sha1(b"blob %d\0" % len(OLD) + OLD).hexdigest()
-STOPS, ADD, SAFE, BY_BLOB = ("stops", "as_published, needs a row in PUBLISHED", "safe (as_published)",
+PINS, ADD, SAFE, BY_BLOB = ("pin the old version", "as_published, needs a row in PUBLISHED", "safe (as_published)",
                              "git blob id (safe if it reads the file from history)")
 
 
@@ -57,9 +59,9 @@ class PinnedBy(unittest.TestCase):
 
     def test_a_changed_file_lists_programs_and_lists_elsewhere(self):
         self.write("tools/shared.csv", NEW)                                # not committed
-        ((path, differs, sha, groups, own, other),) = self.pinners("start")
-        self.assertEqual((path, differs, sha, own, other), ("tools/shared.csv", True, PIN, 0, 1))
-        self.assertEqual(groups[STOPS], ["experiments/a/run.py", "experiments/b/inputs.sha256, named in check.py",
+        ((path, status, sha, groups, own, other),) = self.pinners("start")
+        self.assertEqual((path, status, sha, own, other), ("tools/shared.csv", "changed", PIN, 0, 1))
+        self.assertEqual(groups[PINS], ["experiments/a/run.py", "experiments/b/inputs.sha256, named in check.py",
                                          "experiments/own/run.py"])
         self.assertEqual(groups[BY_BLOB], ["experiments/c/run.py"])
 
@@ -68,14 +70,14 @@ class PinnedBy(unittest.TestCase):
         self.commit()
         ((_, _, _, groups, own, _),) = self.pinners("start")
         self.assertEqual(own, 1)
-        self.assertNotIn("experiments/own/run.py", groups[STOPS])
+        self.assertNotIn("experiments/own/run.py", groups[PINS])
 
     def test_a_page_is_a_list_only_with_checksum_rows_that_a_program_reads(self):
         self.write("experiments/e/plan.md", f"# Plan\n\n{PIN}  tools/shared.csv\n")
         self.write("experiments/e/run.py", "open('plan.md')\n")
         self.commit()
         self.write("tools/shared.csv", NEW)
-        self.assertIn("experiments/e/plan.md, named in run.py", self.shared("start")[3][STOPS])
+        self.assertIn("experiments/e/plan.md, named in run.py", self.shared("start")[3][PINS])
 
     def test_as_published_is_safe_only_with_its_row(self):
         self.write("experiments/a/run.py", f"from as_published import as_published\nPIN = '{PIN}'\n")
@@ -91,17 +93,34 @@ class PinnedBy(unittest.TestCase):
         self.write("experiments/a/run.py", "PIN = 'repaired'\n")
         head = self.commit()
         git(self.repo, "checkout", "-q", "start")
-        _, differs, _, groups, _, _ = self.shared("start", head)
-        self.assertTrue(differs)
-        self.assertEqual(groups[STOPS], ["experiments/b/inputs.sha256, named in check.py", "experiments/own/run.py"])
+        _, status, _, groups, _, _ = self.shared("start", head)
+        self.assertEqual(status, "deleted")
+        self.assertEqual(groups[PINS], ["experiments/b/inputs.sha256, named in check.py", "experiments/own/run.py"])
 
     def test_paths_alone_and_many_digests(self):
-        ((_, differs, _, groups, _, _),) = self.pinners(None, None, ["tools/shared.csv"])
-        self.assertFalse(differs)
-        self.assertEqual(len(groups[STOPS]), 3)
+        ((_, status, _, groups, _, _),) = self.pinners(None, None, ["tools/shared.csv"])
+        self.assertEqual(status, "unchanged")
+        self.assertEqual(len(groups[PINS]), 3)
         TOOL["holders"].__globals__["MANY"] = 0                            # one pass for all digests
         self.addCleanup(TOOL["holders"].__globals__.__setitem__, "MANY", 40)
         self.assertEqual(self.pinners(None, None, ["tools/shared.csv"])[0][3], groups)
+
+    def test_paths_from_a_subfolder_and_absolute_paths(self):
+        for path in ("../../tools/shared.csv", str(self.repo / "tools/shared.csv")):
+            command = [sys.executable, "-I", SCRIPT, path]
+            out = subprocess.run(command, cwd=self.repo / "experiments/a", check=True, capture_output=True, text=True).stdout
+            self.assertIn("tools/shared.csv  (base", out)
+            self.assertIn("    experiments/a/  1: run.py\n", out)
+
+    def test_readme_and_results_beside_a_listed_program_are_not_holders(self):
+        for name in ("a/README.md", "a/results.json"):
+            self.write(f"experiments/{name}", f"{PIN}  tools/shared.csv\n")
+        self.write("experiments/a/run.py", f"PIN = '{PIN}'  # README.md results.json\n")
+        self.commit()
+        self.write("tools/shared.csv", NEW)
+        _, _, _, groups, _, other = self.shared("start")
+        self.assertEqual([h for h in groups[PINS] if h.startswith("experiments/a/")], ["experiments/a/run.py"])
+        self.assertEqual(other, 3)
 
     def test_a_new_file_and_an_unchanged_branch_say_nothing(self):
         self.assertEqual(self.pinners("start"), [])

@@ -52,7 +52,8 @@ def moves():
 
 def main():
     out = csv.writer(sys.stdout, lineterminator="\n")
-    out.writerow(["repair", "program", "repaired", "state", "named_planned_rule", "named_with_pages", "first_group"])
+    out.writerow(["repair", "program", "repaired", "state", "named_planned_rule", "named_with_pages", "first_group",
+                  "merge_held_at_the_time"])
     all_moves = list(moves())
     for repair, merge in REPAIRS.items():
         before = f"{merge}^1"
@@ -63,7 +64,8 @@ def main():
                            and q.endswith((".sha256", ".txt", ".tsv", ".md"))
                            and q.rsplit("/", 1)[1].encode() in blob(f"{before}:{p}")] for p in repaired}
         current = {name: digests(blob(f"{before}:{name}")) for name in SHARED}
-        state, breaking = {p: "no digest of the file" for p in repaired}, set()
+        # breaking: by the text of the plan. held_then: also required that the version was held at the merge's first parent
+        state, breaking, held_then = {p: "no digest of the file" for p in repaired}, set(), set()
         for p in repaired:
             held = {q: held_in(before, q) for q in lists[p]}
             for moved, name, old in all_moves:
@@ -74,11 +76,12 @@ def main():
                     continue
                 if state[p] != "on main":
                     state[p] = "came later"
+                breaking.add(moved)
                 if any(held_in(f"{moved}^1", q) & old for q in holders):
-                    breaking.add(moved)
+                    held_then.add(moved)
                     if blob(f"{moved}^1:{p}") is not None:
                         state[p] = "on main"
-        named, pages = {}, set()
+        named, pages, then = {}, set(), set()
         for moved in sorted(breaking):
             for path, _, _, groups, _, _ in tool["pinners"](".", f"{moved}^1", moved):
                 if path not in SHARED:
@@ -92,10 +95,13 @@ def main():
                                 named.setdefault(program, group.split(" (")[0])
                                 if not holder.endswith(".md"):
                                     pages.add(program)
+                                if moved in held_then:
+                                    then.add(program)
         for p in sorted(set(repaired) | set(named)):
             out.writerow([repair, p, "yes" if p in repaired else "no", state.get(p, ""),
-                          "yes" if p in pages else "no", "yes" if p in named else "no", named.get(p, "")])
-        print(repair, len(repaired), "repaired,", len(breaking), "breaking merges", file=sys.stderr)
+                          "yes" if p in pages else "no", "yes" if p in named else "no", named.get(p, ""),
+                          "yes" if p in then else "no" if p in named else ""])
+        print(repair, len(repaired), "repaired,", len(breaking), "breaking merges,", len(held_then), "with the version held at the time", file=sys.stderr)
 
 
 if __name__ == "__main__":

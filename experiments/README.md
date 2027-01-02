@@ -9344,7 +9344,7 @@ The optional [five questions](../tools/five-questions.md) try your pass rule on 
 
 The optional [affected-studies lookup](../tools/affected.md) lists the studies that a dataset error may have touched.
 
-**If you change a file that studies share,** [tools/pinned_by.py](../tools/pinned-by.md) lists the programs that pin its checksum and would stop: `python3 -I tools/pinned_by.py --base origin/main`.
+**If you change a file that studies share,** [tools/pinned_by.py](../tools/pinned-by.md) lists the programs that pin its old checksum: `python3 -I tools/pinned_by.py --base origin/main`.
 
 The optional [cutoff check](../tools/cutoff-check.md) shows whether a forecast counts the event it predicts.
 
@@ -75411,8 +75411,6 @@ Expect `VERDICT: HETEROGENEOUS_OR_NULL -> theories/failed/terminal-gap-ratio-sca
 
 "Whole run" alone is ours. For 17 studies @sergey-nechaev had the source tables and [ran the published commands](https://github.com/DenisSergeevitch/whales2human/pull/5469#pullrequestreview-6582142820) with this change: all print the published text, except one zero in `end_swap.py` that prints without its minus sign. We checked these 17 only as far as their input check and have not repeated those runs. @sergey-nechaev also found the last two studies by @weals-theater that stop, and wrote their repair. In the row of coda in progress "check" means that the function which reads the shared file was run, with a placeholder for NumPy. **No field score was computed there.** The method of falling back to git was already used by @weals-theater in [separate-windows](separate-windows/readers.py).
 
-**Note, 2027-01-02** ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)). [pinned_by.py](../tools/pinned-by.md) now lists such programs before a merge. Of 29 program files changed here, 16 were on main when their shared file changed, and it names all 16 (9 by the rule written beforehand). The other 13 came to main afterwards.
-
 The last two rows came with [#5581](https://github.com/DenisSergeevitch/whales2human/pull/5581) by @sergey-nechaev. These two studies keep the checksums in a list beside the program, and the first search had looked into programs only. Nothing that they use has changed.
 
 * The movement windows check 23 source files against the old [inputs.sha256](inputs.sha256), in `verified_source` of [first.py](first-turn-time/first.py): the codas of [S19A](../SOURCES.md#s19a-retagged-deployment), listed as `retag.csv`, and the depth and posture records of 22 tags from [S06](../SOURCES.md#s06-depth-and-posture), listed as `S06/sw….mat`. All 23 checksums stand unchanged in the list of 1 January 2027. It has only gained three lines, for files on narwhals, as `git cat-file blob 2ca525a5127ac0554baa6b31da005111811aa941 | diff - experiments/inputs.sha256` shows.
@@ -75437,6 +75435,8 @@ python3 -I -B experiments/air-gun-minority-tail/recount.py
 ```
 
 Expect four passing tests, no difference from the three `cmp` commands and `RECOUNT PASS`. The helper never contacts a remote. In a shallow or partial clone a program that needs an old version stops and names the git command that fetches it. A new study that pins a shared file can add its version to the list in the helper once the file changes.
+
+**Note, 2027-01-02** ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)). [pinned_by.py](../tools/pinned-by.md) now lists such programs before a merge. Of 29 program files changed here, 16 were on main when their shared file changed, and it names all 16 (9 by the rule written beforehand). The other 13 came to main afterwards.
 
 ## T-5505 Do studies that T-3399 did not cover hang on the 12.5 ms steps?
 

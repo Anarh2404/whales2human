@@ -7,6 +7,7 @@
 It lists and does not block. See tools/pinned-by.md."""
 import argparse
 import hashlib
+import os
 import re
 import subprocess
 from pathlib import PurePosixPath
@@ -15,6 +16,7 @@ PROGRAMS = (".py", ".sh", ".mjs", ".js", ".r", ".R", ".jl", ".ipynb")
 SHARED = ("tools", "experiments")      # their own files are pinned by many studies that live beside them
 HELPER = "tools/as_published.py"
 MANY = 40                              # digests searched as fixed strings
+PINS = "pin the old version"
 
 
 def git(root, *args, stdin=None):
@@ -76,7 +78,7 @@ def readers(root, head, listed):
 
 
 def pinners(root, base, head=None, paths=()):
-    """[(changed file, whether it differs now, {group: [lines]})]"""
+    """[(file, changed, deleted or unchanged, base SHA-256, {group: [holders]}, own, other)]"""
     if base:
         base = git(root, "merge-base", base, head or "HEAD").decode().strip()
         diff = ["diff", "--name-only", "--no-renames", "--diff-filter=a", "-z", base, *([head] if head else []), "--", *paths]
@@ -92,7 +94,8 @@ def pinners(root, base, head=None, paths=()):
             raise SystemExit(f"{path}: not a file at the base")
         sha = hashlib.sha256(old).hexdigest()
         blob = hashlib.sha1(b"blob %d\0" % len(old) + old).hexdigest()
-        files[path] = (sha, blob, read(root, head, path) != old)
+        new = read(root, head, path)
+        files[path] = (sha, blob, "deleted" if new is None else "changed" if new != old else "unchanged")
     if not files:
         return []
     found = holders(root, head, {d for sha, blob, _ in files.values() for d in (sha, blob)})
@@ -105,12 +108,14 @@ def pinners(root, base, head=None, paths=()):
         return b"as_published" in texts[program]
 
     result = []
-    for path, (sha, blob, differs) in files.items():
+    for path, (sha, blob, status) in files.items():
         folder = str(PurePosixPath(path).parent)
-        groups = {"stops": [], "as_published, needs a row in PUBLISHED": [], "safe (as_published)": [],
+        groups = {PINS: [], "as_published, needs a row in PUBLISHED": [], "safe (as_published)": [],
                   "git blob id (safe if it reads the file from history)": []}
         own = other = 0
-        for holder in sorted(found.get(sha, set()) | found.get(blob, set())):
+        held = found.get(sha, set()) | found.get(blob, set())
+        beside = {str(PurePosixPath(h).parent) for h in held if h.endswith(PROGRAMS)}
+        for holder in sorted(held):
             if holder in (path, HELPER):
                 continue
             if str(PurePosixPath(holder).parent) == folder and folder not in SHARED:
@@ -119,6 +124,10 @@ def pinners(root, base, head=None, paths=()):
             if holder.endswith(PROGRAMS):
                 line, programs = holder, [holder]
             else:
+                name = PurePosixPath(holder).name
+                if name == "README.md" or name == "results.json" and str(PurePosixPath(holder).parent) in beside:
+                    other += 1                  # a page for readers, or the output of a program that is listed
+                    continue
                 if holder not in named:
                     named[holder] = readers(root, head, holder)
                 programs = named[holder]
@@ -129,14 +138,24 @@ def pinners(root, base, head=None, paths=()):
             if holder not in found.get(sha, set()):
                 group = "git blob id (safe if it reads the file from history)"
             elif not any(mentions(p) for p in programs):
-                group = "stops"
+                group = PINS
             elif published.get(sha) == path:
                 group = "safe (as_published)"
             else:
                 group = "as_published, needs a row in PUBLISHED"
             groups[group].append(line)
-        result.append((path, differs, sha, groups, own, other))
+        result.append((path, status, sha, groups, own, other))
     return result
+
+
+def by_folder(lines):
+    """One line for each study folder: how many holders, and their names unless there are many"""
+    folders = {}
+    for line in lines:
+        holder, _, programs = line.partition(", named in ")
+        folder, _, name = holder.rpartition("/")
+        folders.setdefault(folder or ".", []).append(name + (f" (named in {programs})" if programs else ""))
+    return [f"{folder}/  {len(held)}" + (": " + ", ".join(held) if len(held) <= 4 else " files") for folder, held in folders.items()]
 
 
 def main(argv=None):
@@ -150,18 +169,19 @@ def main(argv=None):
     if args.head and not args.base:
         parser.error("--head needs --base")
     root = git(".", "rev-parse", "--show-toplevel").decode().strip()
-    prefix = git(".", "rev-parse", "--show-prefix").decode().strip()
-    paths = [str(PurePosixPath(prefix, p)) for p in args.paths]
+    top = os.path.realpath(root)
+    full = [os.path.abspath(p) for p in args.paths]
+    paths = [os.path.relpath(os.path.join(os.path.realpath(os.path.dirname(p)), os.path.basename(p)), top) for p in full]
     listed = 0
-    for path, differs, sha, groups, own, other in pinners(root, args.base, args.head, paths):
+    for path, status, sha, groups, own, other in pinners(root, args.base, args.head, paths):
         if not any(groups.values()):
             continue
         listed += 1
-        print(f"{path}  (base {sha[:12]}, {'changed' if differs else 'unchanged: these pin it'})")
+        print(f"{path}  (base {sha[:12]}, {status})")
         for group, lines in groups.items():
             if lines:
-                print(f"  {group if differs or group != 'stops' else 'would stop if it changes'}: {len(lines)}")
-                for line in lines:
+                print(f"  {'pin it' if status == 'unchanged' and group == PINS else group}: {len(lines)}")
+                for line in by_folder(lines):
                     print(f"    {line}")
         if own or other:
             print(f"  not listed: {own} in its own folder, {other} other records")
