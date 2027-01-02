@@ -10049,3 +10049,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5643](https://github.com/DenisSergeevitch/whales2human/pull/5643) · No discovery changed. [HI04 joins](theories/failed/hi04-boundary.md) failed the one-second tolerance on the nominal clock. No listener evidence or progress change.
 2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5642](https://github.com/DenisSergeevitch/whales2human/pull/5642) · No discovery changed. [T-5642 · HI05 control coverage](theories/current/hi04-noise.md) limits one proposed noise comparison. No call or progress check was scored.
 
+2027-01-02 · @pila700 with OpenAI Codex · [#5647](https://github.com/DenisSergeevitch/whales2human/pull/5647) · No discovery changed. The [T-5480 timing comparison](theories/failed/rise-placement.md) fails without 31 March on reused data. No listener check moved.
+
