@@ -91,15 +91,18 @@ def summarize(groups, equal):
             for field in ('reference', 'candidate', 'gain')}
 
 
-def audit(pairs):
+def audit(pairs, margin=Fraction(0)):
+    if not isinstance(margin, (int, Fraction)) or margin < 0:
+        raise ValueError('expected a nonnegative exact margin')
     groups = by_group(pairs)
-    out = dict(groups=groups)
+    out = dict(groups=groups, margin=margin)
     for field in ('cases', 'better', 'worse', 'tied'):
         out[field] = sum(g[field] for g in groups.values())
     for equal, label in ((False, 'per_case'), (True, 'per_group')):
         out[label] = summarize(groups, equal)
         row = out[label]
         row['omit'] = omissions(groups, row['gain'], equal)
+        row['erase'] = erase(groups, margin, equal)
     return out
 
 
@@ -111,3 +114,18 @@ def omissions(groups, mean, equal):
         remaining = (mean * size - g['gain'] * weight) / (size - weight)
         deleted[key] = dict(gain=remaining, shift=remaining - mean)
     return deleted
+
+
+def erase(groups, margin, equal):
+    """A strict gain survives iff total weighted excess is positive."""
+    excess = {key: (g['gain'] - margin)*(1 if equal else g['cases'])
+              for key, g in groups.items()}
+    total = sum(excess.values())
+    if total <= 0:
+        return []
+    order = sorted(excess, key=lambda key: (-excess[key], key))
+    for count, key in enumerate(order[:-1], 1):
+        total -= excess[key]
+        if total <= 0:
+            return order[:count]
+    return None
