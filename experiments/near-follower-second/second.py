@@ -1037,26 +1037,9 @@ def write_compare(out_path):
     our_count = (HERE / "count.txt").read_text().splitlines()
     lines = ["near-follower-second compare"]
     exact_bad = 0
-    # File totals from the used block: the last run of file/pool/split lines.
-    our_files = {}
-    our_pools = []
-    capture = False
-    for line in our_count:
-        if line.startswith("used M-") or line.startswith("used-reading "):
-            capture = True
-            continue
-        if line.startswith("used none") or line.startswith("used many"):
-            capture = line.startswith("used many")
-            continue
-        if not capture:
-            continue
-        if line.startswith("tried ") or line.startswith("geometry "):
-            break
-        matched = re.match(r"file (\d{4}-\d{4}) forecasts (\d+)$", line)
-        if matched:
-            our_files[matched.group(1)] = int(matched.group(2))
-        elif line.startswith("pool ") or line.startswith("split "):
-            our_pools.append(line)
+    def integers(line):
+        return [int(n) for n in re.findall(r"\d+", line)]
+
     pub_files = {}
     pub_pools = []
     for line in published_count:
@@ -1064,48 +1047,63 @@ def write_compare(out_path):
         if matched:
             pub_files[matched.group(1)] = int(matched.group(2))
         elif line.startswith("pool "):
-            # Drop the published wording; compare the integers in order.
             pub_pools.append(line)
-    for season in ("2017-2018", "2019-2020", "2018-2019"):
-        pub = pub_files.get(season)
-        ours = our_files.get(season)
-        word = "MATCH" if pub == ours else "DIFFER"
-        if word != "MATCH":
-            exact_bad += 1
-        lines.append(f"exact file {season} published {pub} ours {ours} {word}")
-
-    def integers(line):
-        return [int(n) for n in re.findall(r"\d+", line)]
-
-    # Published pool lines and our pool lines should pair in the same order.
-    if len(pub_pools) != len([p for p in our_pools if p.startswith("pool ")]):
-        lines.append(
-            f"exact pool-lines published {len(pub_pools)} ours {len(our_pools)} DIFFER"
-        )
+    # One block per geometry that matched the full totals. Two geometries
+    # can print the same numbers. Compare each block on its own.
+    blocks = []
+    current = None
+    for line in our_count:
+        if line.startswith("used-reading ") or line.startswith("used M-"):
+            current = {"name": line.strip(), "files": {}, "pools": [], "split": None}
+            blocks.append(current)
+            continue
+        if current is None:
+            continue
+        matched = re.match(r"file (\d{4}-\d{4}) forecasts (\d+)$", line)
+        if matched:
+            current["files"][matched.group(1)] = int(matched.group(2))
+        elif line.startswith("pool "):
+            current["pools"].append(line)
+        elif line.startswith("split "):
+            current["split"] = line
+    if not blocks:
+        lines.append("exact count used none DIFFER")
         exact_bad += 1
-    else:
-        ours_pool = [p for p in our_pools if p.startswith("pool ")]
-        for pub, ours in zip(pub_pools, ours_pool):
-            same = integers(pub) == integers(ours)
-            word = "MATCH" if same else "DIFFER"
-            if not same:
+    for block in blocks:
+        for season in ("2017-2018", "2019-2020", "2018-2019"):
+            pub = pub_files.get(season)
+            ours = block["files"].get(season)
+            word = "MATCH" if pub == ours else "DIFFER"
+            if word != "MATCH":
                 exact_bad += 1
-            lines.append(f"exact pool published {pub.strip()} | ours {ours.strip()} {word}")
-    split = [p for p in our_pools if p.startswith("split ")]
-    if split:
-        nums = integers(split[-1])
-        # file years and the two forecast counts are in the line
-        got = {2017: None, 2019: None}
-        # "2017-2018" yields 2017 and 2018. Take the forecast counts, which follow each year-pair.
-        found = re.findall(r"file (\d{4})-\d{4} forecasts (\d+)", split[-1])
-        ok = dict(found) == {"2017": "396", "2019": "143"}
-        # found keys are the first year only if the regex is file (\d{4})
-        found_map = {year: int(n) for year, n in found}
-        ok = found_map.get("2017") == 396 and found_map.get("2019") == 143
-        word = "MATCH" if ok else "DIFFER"
-        if not ok:
+            lines.append(
+                f"exact file {block['name']} {season} published {pub} ours {ours} {word}"
+            )
+        if len(pub_pools) != len(block["pools"]):
+            lines.append(
+                f"exact pool-lines {block['name']} published {len(pub_pools)} "
+                f"ours {len(block['pools'])} DIFFER"
+            )
             exact_bad += 1
-        lines.append(f"exact split 396 143 ours {found_map} {word}")
+        else:
+            for pub, ours in zip(pub_pools, block["pools"]):
+                same = integers(pub) == integers(ours)
+                word = "MATCH" if same else "DIFFER"
+                if not same:
+                    exact_bad += 1
+                lines.append(
+                    f"exact pool {block['name']} published {pub.strip()} | "
+                    f"ours {ours.strip()} {word}"
+                )
+        split = block["split"]
+        if split:
+            found = re.findall(r"file (\d{4})-\d{4} forecasts (\d+)", split)
+            found_map = {year: int(n) for year, n in found}
+            ok = found_map.get("2017") == 396 and found_map.get("2019") == 143
+            word = "MATCH" if ok else "DIFFER"
+            if not ok:
+                exact_bad += 1
+            lines.append(f"exact split {block['name']} 396 143 ours {found_map} {word}")
 
     # Truth, both readings, from truth.txt if present.
     truth_path = HERE / "truth.txt"
