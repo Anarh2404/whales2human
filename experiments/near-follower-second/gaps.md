@@ -61,3 +61,12 @@ Both readings are run before either is dropped:
 - **C-range.** Ordinary median of the stored degrees, unless `max − min > 180`, in which case the unrolled cut.
 
 A geometry is used for the trial only when its full totals and its near counts match the published numbers. If none do, the trial is not run.
+
+## What the run selected
+
+Recorded after the count and the trial. No rule was changed after a count was seen. No closed program was opened.
+
+- **Minute and median set.** Only `M-grid` with `B-side` has the full totals 3,353 and 1,565 and the near counts in `count.txt`. `M-row` gives 3,319 test forecasts. `M-side` gives 3,233. `B-all` gives 3,350. The other ten geometries are in [count.txt](count.txt) and were not used for the trial.
+- **Expected square.** `X2-scaled` matches all 24 printed truths. `X2-plain` matches none. Coverage uses `X2-scaled`.
+- **Median condition.** `C-always` and `C-range` produced the same 4,918 forecast rows. One trial was run, on `C-always`. The output says the other geometry is the same rows.
+- **Check 2.** Still left out.
