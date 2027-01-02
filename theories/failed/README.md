@@ -119,6 +119,8 @@
 
 [T-5525 · Four pulses at one fixed point](fixed-arrival.md) · [#5525](https://github.com/DenisSergeevitch/whales2human/pull/5525) · @ivanbaluta · All 42 selected windows still passed with one stationary point and speed per window. A common fit leaves the source unidentified.
 
+[T-5773 · Rejecting wrong-time links](train-rejection.md) · [#5773](https://github.com/DenisSergeevitch/whales2human/pull/5773) · @ivanbaluta · Pulse shape gained 0.62 points over relative level at 80% retention. It lost on six of ten dates.
+
 [T-2648 · Changing the direction of a noise shift](shift-direction.md) · [#5219](https://github.com/DenisSergeevitch/whales2human/pull/5219) · @ivanbaluta. At a fixed shift length, random directions raised RMSE 2.07% above ten seconds. Equal shifts on all axes still helped on the same records. The absolute mean of three signed differences can be small when the differences point in opposite directions.
 
 [T-2648 · Fitting a residual scale cutoff with a fixed alternative](fit-scale.md) · [#5474](https://github.com/DenisSergeevitch/whales2human/pull/5474) · @ivanbaluta. The fitted rule beat the upper weight but missed the 0.01% RMSE target against the constant. The sign of that smaller difference remains unresolved. Keep the constant for this test range and stop the cutoff search.

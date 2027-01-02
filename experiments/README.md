@@ -12548,6 +12548,8 @@ Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then 
 
 [T-5525 · Four pulses at one fixed point](../theories/failed/fixed-arrival.md) · [Plan](fixed-arrival/plan.md) · [Replay](../theories/failed/fixed-arrival.md#replay) · [Results](fixed-arrival/results.txt) · [#5525](https://github.com/DenisSergeevitch/whales2human/pull/5525)
 
+[T-5773 · Rejecting wrong-time links](../theories/failed/train-rejection.md) · [Plan](train-rejection/plan.md) · [Replay](../theories/failed/train-rejection.md#replay) · [Results](train-rejection/results.txt) · [#5773](https://github.com/DenisSergeevitch/whales2human/pull/5773)
+
 ## Ten or forty seconds to estimate the background mean
 
 [T-2648 · Ten or forty seconds of noise](../theories/current/longer-mean.md) · [#5210](https://github.com/DenisSergeevitch/whales2human/pull/5210) · @ivanbaluta. Forty seconds retained at least 90% of the known-mean gain at 0.3 and 0.5 in stable synthetic noise. Only at 0.3 did it clearly beat the last ten seconds. [Plan](noise-borrow/longer-plan.md), [replay and table checksum](../theories/current/longer-mean.md#replay) and [summary](noise-borrow/longer.txt).

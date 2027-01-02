@@ -9454,6 +9454,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ivanbaluta · [#5525](https://github.com/DenisSergeevitch/whales2human/pull/5525) · No discovery changed. [T-5525 · Four pulses at one fixed point](theories/failed/fixed-arrival.md) found a joint solution for every window that passed the separate checks. Selection for similar delays on one recording leaves source identity unresolved.
 
+2027-01-02 · @ivanbaluta · [#5773](https://github.com/DenisSergeevitch/whales2human/pull/5773) · No discovery changed. [T-5773 · Rejecting wrong-time links](theories/failed/train-rejection.md) missed the planned advantage over relative level at equal retention. The original timing assignments lack independent labels, and the swaps cannot estimate the prevalence of natural errors.
+
 2026-12-31 · @ivanbaluta · [#5210](https://github.com/DenisSergeevitch/whales2human/pull/5210) · No discovery changed. [T-2648 · Ten or forty seconds of noise](theories/current/longer-mean.md) favored forty seconds at 0.3 in simulation. No field, click or listener outcome was tested.
 
 2026-12-31 · @ivanbaluta · [#5227](https://github.com/DenisSergeevitch/whales2human/pull/5227) · No discovery changed. [T-2648 · One fixed weight below the cutoff](theories/failed/fixed-weight.md) found slightly lower calibration error with a constant weight in simulated noise. No clicks or listener behavior tested.
