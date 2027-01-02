@@ -87,12 +87,12 @@ mean -0.007150
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw05_199a | sw05_199b | 93 | 63 | 0.677419 | 0.667463 | 0.400000 | 0.956522 | 1.000000 | 77 | 0.663455 | 0.505376 | 0.817204 | 38 | 39/78 = 0.500000 | no | no | 0.029940 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199b | sw05_199a | 201 | 167 | 0.830846 | 0.881632 | 0.631579 | 1.000000 | 1.000000 | 77 | 0.881502 | 0.736318 | 0.960199 | 64 | 65/78 = 0.833333 | no | no | -0.429051 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199a | sw05_199c | 87 | 47 | 0.540230 | 0.442133 | 0.089431 | 1.000000 | 1.000000 | 74 | 0.406337 | 0.206897 | 0.689655 | 12 | 13/75 = 0.173333 | no | no | 0.175842 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199c | sw05_199a | 243 | 227 | 0.934156 | 0.881632 | 0.631579 | 1.000000 | 1.000000 | 74 | 0.864198 | 0.720165 | 1.000000 | 12 | 13/75 = 0.173333 | no | no | 0.443739 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199b | sw05_199c | 173 | 38 | 0.219653 | 0.442133 | 0.089431 | 1.000000 | 1.000000 | 63 | 0.447472 | 0.161850 | 0.722543 | 61 | 62/64 = 0.968750 | no | no | -0.398805 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199c | sw05_199b | 240 | 171 | 0.712500 | 0.667463 | 0.400000 | 0.956522 | 1.000000 | 63 | 0.617857 | 0.395833 | 0.833333 | 13 | 14/64 = 0.218750 | no | no | 0.135434 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199a | sw05_199b | 93 | 63 | 0.677419 | 0.667463 | 0.400000 | 0.956522 | 1.000000 | 154 | 0.661360 | 0.451613 | 0.827957 | 73 | 74/155 = 0.477419 | no | no | 0.029940 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199b | sw05_199a | 201 | 167 | 0.830846 | 0.881632 | 0.631579 | 1.000000 | 1.000000 | 154 | 0.880597 | 0.731343 | 0.975124 | 128 | 129/155 = 0.832258 | no | no | -0.429051 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199a | sw05_199c | 87 | 47 | 0.540230 | 0.442133 | 0.089431 | 1.000000 | 1.000000 | 148 | 0.407735 | 0.195402 | 0.689655 | 22 | 23/149 = 0.154362 | no | no | 0.175842 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199c | sw05_199a | 243 | 227 | 0.934156 | 0.881632 | 0.631579 | 1.000000 | 1.000000 | 148 | 0.865143 | 0.720165 | 1.000000 | 22 | 23/149 = 0.154362 | no | no | 0.443739 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199b | sw05_199c | 173 | 38 | 0.219653 | 0.442133 | 0.089431 | 1.000000 | 1.000000 | 126 | 0.448390 | 0.161850 | 0.722543 | 122 | 123/127 = 0.968504 | no | no | -0.398805 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199c | sw05_199b | 240 | 171 | 0.712500 | 0.667463 | 0.400000 | 0.956522 | 1.000000 | 126 | 0.617097 | 0.395833 | 0.837500 | 25 | 26/127 = 0.204724 | no | no | 0.135434 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
 
 ### sw17_182a
 
@@ -100,8 +100,8 @@ mean -0.042372
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw17_182a | sw17_182b | 79 | 78 | 0.987342 | 0.977765 | 0.652174 | 1.000000 | 1.000000 | 72 | 0.972750 | 0.860759 | 1.000000 | 40 | 41/73 = 0.561644 | no | no | undefined, denominator 0.022235 | no | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw17_182b | sw17_182a | 88 | 52 | 0.590909 | 0.607539 | 0.187135 | 0.836066 | 1.000000 | 72 | 0.498895 | 0.352273 | 0.681818 | 8 | 9/73 = 0.123288 | no | no | -0.042372 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw17_182a | sw17_182b | 79 | 78 | 0.987342 | 0.977765 | 0.652174 | 1.000000 | 1.000000 | 144 | 0.972310 | 0.848101 | 1.000000 | 80 | 81/145 = 0.558621 | no | no | undefined, denominator 0.022235 | no | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw17_182b | sw17_182a | 88 | 52 | 0.590909 | 0.607539 | 0.187135 | 0.836066 | 1.000000 | 144 | 0.498895 | 0.329545 | 0.681818 | 14 | 15/145 = 0.103448 | no | no | -0.042372 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
 
 ### sw17_186b
 
@@ -109,8 +109,8 @@ mean -0.075767
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw17_186a | sw17_186b | 150 | 82 | 0.546667 | 0.581787 | 0.315789 | 0.810526 | 1.000000 | 67 | 0.577413 | 0.446667 | 0.720000 | 45 | 46/68 = 0.676471 | no | no | -0.083978 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart |
-| sw17_186b | sw17_186a | 250 | 185 | 0.740000 | 0.756453 | 0.418750 | 0.961538 | 1.000000 | 67 | 0.715403 | 0.540000 | 0.864000 | 27 | 28/68 = 0.411765 | no | no | -0.067556 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart |
+| sw17_186a | sw17_186b | 150 | 82 | 0.546667 | 0.581787 | 0.315789 | 0.810526 | 1.000000 | 134 | 0.575970 | 0.393333 | 0.733333 | 91 | 92/135 = 0.681481 | no | no | -0.083978 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart |
+| sw17_186b | sw17_186a | 250 | 185 | 0.740000 | 0.756453 | 0.418750 | 0.961538 | 1.000000 | 134 | 0.715075 | 0.540000 | 0.864000 | 51 | 52/135 = 0.385185 | no | no | -0.067556 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart |
 
 ### sw19_241a
 
@@ -118,8 +118,8 @@ mean 0.567601
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw19_241a | sw19_241b | 399 | 334 | 0.837093 | 0.607971 | 0.304511 | 0.966102 | 1.000000 | 120 | 0.628801 | 0.436090 | 0.867168 | 1 | 2/121 = 0.016529 | yes | yes | 0.584451 | yes | clock-fault:norway-minutes-apart |
-| sw19_241b | sw19_241a | 387 | 320 | 0.826873 | 0.614631 | 0.361290 | 0.982456 | 1.000000 | 120 | 0.603208 | 0.459948 | 0.824289 | 0 | 1/121 = 0.008264 | yes | yes | 0.550752 | yes | clock-fault:norway-minutes-apart |
+| sw19_241a | sw19_241b | 399 | 334 | 0.837093 | 0.607971 | 0.304511 | 0.966102 | 1.000000 | 240 | 0.627987 | 0.436090 | 0.867168 | 2 | 3/241 = 0.012448 | yes | yes | 0.584451 | yes | clock-fault:norway-minutes-apart |
+| sw19_241b | sw19_241a | 387 | 320 | 0.826873 | 0.614631 | 0.361290 | 0.982456 | 1.000000 | 240 | 0.603122 | 0.459948 | 0.852713 | 1 | 2/241 = 0.008299 | yes | yes | 0.550752 | yes | clock-fault:norway-minutes-apart |
 
 ### sw19_244a
 
@@ -127,8 +127,8 @@ mean 0.272544
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw19_244a | sw19_245a | 208 | 163 | 0.783654 | 0.799718 | 0.478261 | 1.000000 | 1.000000 | 41 | 0.822115 | 0.625000 | 0.961538 | 27 | 28/42 = 0.666667 | no | no | -0.080208 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_245a | sw19_244a | 80 | 65 | 0.812500 | 0.499605 | 0.236686 | 0.752101 | 1.000000 | 41 | 0.687500 | 0.475000 | 0.912500 | 6 | 7/42 = 0.166667 | no | no | 0.625296 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_244a | sw19_245a | 208 | 163 | 0.783654 | 0.799718 | 0.478261 | 1.000000 | 1.000000 | 82 | 0.822995 | 0.625000 | 0.971154 | 55 | 56/83 = 0.674699 | no | no | -0.080208 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_245a | sw19_244a | 80 | 65 | 0.812500 | 0.499605 | 0.236686 | 0.752101 | 1.000000 | 82 | 0.685976 | 0.462500 | 0.912500 | 10 | 11/83 = 0.132530 | no | no | 0.625296 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
 
 ### sw19_253c
 
@@ -145,18 +145,18 @@ mean -0.347530
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw19_254a | sw19_255b | 182 | 58 | 0.318681 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 35 | 0.623705 | 0.252747 | 0.994505 | 30 | 31/36 = 0.861111 | no | no | -0.564086 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255b | sw19_254a | 219 | 52 | 0.237443 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 35 | 0.569602 | 0.105023 | 0.954338 | 29 | 30/36 = 0.833333 | no | no | -1.190198 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_254a | sw19_255c | 159 | 87 | 0.547170 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 30 | 0.579036 | 0.232704 | 0.918239 | 15 | 16/31 = 0.516129 | no | no | -0.190319 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255c | sw19_254a | 207 | 83 | 0.400966 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 30 | 0.573752 | 0.144928 | 0.971014 | 20 | 21/31 = 0.677419 | no | no | -0.720531 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_254a | sw19_255d | 146 | 84 | 0.575342 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 27 | 0.728057 | 0.589041 | 0.876712 | 27 | 28/28 = 1.000000 | no | no | -0.065339 | yes | clock-fault:norway-minutes-apart |
-| sw19_255d | sw19_254a | 190 | 86 | 0.452632 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 27 | 0.585770 | 0.389474 | 0.763158 | 24 | 25/28 = 0.892857 | no | no | -0.572139 | yes | clock-fault:norway-minutes-apart |
-| sw19_255b | sw19_255c | 246 | 91 | 0.369919 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 44 | 0.599871 | 0.174797 | 0.971545 | 38 | 39/45 = 0.866667 | no | no | -0.656246 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255c | sw19_255b | 296 | 165 | 0.557432 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 44 | 0.615018 | 0.263514 | 0.949324 | 26 | 27/45 = 0.600000 | no | no | -0.015991 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255b | sw19_255d | 308 | 214 | 0.694805 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 93 | 0.593283 | 0.386364 | 0.922078 | 21 | 22/94 = 0.234043 | no | no | 0.234357 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255d | sw19_255b | 404 | 216 | 0.534653 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 93 | 0.562866 | 0.428218 | 0.789604 | 54 | 55/94 = 0.585106 | no | no | -0.068284 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255c | sw19_255d | 275 | 174 | 0.632727 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 41 | 0.691264 | 0.545455 | 0.832727 | 30 | 31/42 = 0.738095 | no | no | 0.078623 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255d | sw19_255c | 261 | 118 | 0.452107 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 41 | 0.572376 | 0.436782 | 0.689655 | 39 | 40/42 = 0.952381 | no | no | -0.440203 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_254a | sw19_255b | 182 | 58 | 0.318681 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 70 | 0.624254 | 0.252747 | 0.994505 | 61 | 62/71 = 0.873239 | no | no | -0.564086 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255b | sw19_254a | 219 | 52 | 0.237443 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 70 | 0.568232 | 0.105023 | 0.954338 | 57 | 58/71 = 0.816901 | no | no | -1.190198 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_254a | sw19_255c | 159 | 87 | 0.547170 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 60 | 0.577254 | 0.232704 | 0.918239 | 30 | 31/61 = 0.508197 | no | no | -0.190319 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255c | sw19_254a | 207 | 83 | 0.400966 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 60 | 0.574960 | 0.144928 | 0.971014 | 40 | 41/61 = 0.672131 | no | no | -0.720531 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_254a | sw19_255d | 146 | 84 | 0.575342 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 54 | 0.728945 | 0.568493 | 0.876712 | 53 | 54/55 = 0.981818 | no | no | -0.065339 | yes | clock-fault:norway-minutes-apart |
+| sw19_255d | sw19_254a | 190 | 86 | 0.452632 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 54 | 0.585088 | 0.389474 | 0.768421 | 49 | 50/55 = 0.909091 | no | no | -0.572139 | yes | clock-fault:norway-minutes-apart |
+| sw19_255b | sw19_255c | 246 | 91 | 0.369919 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 88 | 0.601210 | 0.174797 | 0.971545 | 74 | 75/89 = 0.842697 | no | no | -0.656246 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255c | sw19_255b | 296 | 165 | 0.557432 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 88 | 0.614327 | 0.260135 | 0.949324 | 53 | 54/89 = 0.606742 | no | no | -0.015991 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255b | sw19_255d | 308 | 214 | 0.694805 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 186 | 0.593632 | 0.386364 | 0.922078 | 42 | 43/187 = 0.229947 | no | no | 0.234357 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255d | sw19_255b | 404 | 216 | 0.534653 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 186 | 0.562746 | 0.423267 | 0.794554 | 107 | 108/187 = 0.577540 | no | no | -0.068284 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255c | sw19_255d | 275 | 174 | 0.632727 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 82 | 0.690732 | 0.538182 | 0.847273 | 60 | 61/83 = 0.734940 | no | no | 0.078623 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255d | sw19_255c | 261 | 118 | 0.452107 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 82 | 0.573124 | 0.436782 | 0.701149 | 79 | 80/83 = 0.963855 | no | no | -0.440203 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
 
 ### sw19_259b
 
@@ -164,8 +164,8 @@ mean 0.839818
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw19_259a | sw19_259b | 111 | 105 | 0.945946 | 0.681848 | 0.536364 | 0.870000 | 1.000000 | 17 | 0.700583 | 0.522523 | 0.873874 | 0 | 1/18 = 0.055556 | yes | no | 0.830100 | yes | clock-fault:norway-minutes-apart |
-| sw19_259b | sw19_259a | 117 | 111 | 0.948718 | 0.659172 | 0.300000 | 1.000000 | 1.000000 | 17 | 0.673705 | 0.435897 | 0.846154 | 0 | 1/18 = 0.055556 | yes | no | 0.849537 | yes | clock-fault:norway-minutes-apart |
+| sw19_259a | sw19_259b | 111 | 105 | 0.945946 | 0.681848 | 0.536364 | 0.870000 | 1.000000 | 34 | 0.702438 | 0.522523 | 0.882883 | 0 | 1/35 = 0.028571 | yes | yes | 0.830100 | yes | clock-fault:norway-minutes-apart |
+| sw19_259b | sw19_259a | 117 | 111 | 0.948718 | 0.659172 | 0.300000 | 1.000000 | 1.000000 | 34 | 0.674208 | 0.435897 | 0.863248 | 0 | 1/35 = 0.028571 | yes | yes | 0.849537 | yes | clock-fault:norway-minutes-apart |
 
 ## Position in the four readings
 

@@ -102,6 +102,12 @@ class ShiftTests(unittest.TestCase):
             [1800, 2400, 3000, 3600, 4200, 4800, 5400],
         )
         self.assertEqual(pairs.shift_offsets(3600), [1800])
+        # 7000 is not a multiple of 600, so a step back lands between the steps forward.
+        # Forward: 1800 through 4800. Backward: 7000 - 1800 = 5200 down to 7000 - 4800 = 2200.
+        self.assertEqual(
+            pairs.shift_offsets(7000),
+            [1800, 2200, 2400, 2800, 3000, 3400, 3600, 4000, 4200, 4600, 4800, 5200],
+        )
         self.assertEqual(pairs.shift_offsets(3599), [])
         share, total = pairs.hunt_share(seconds, listener)
         self.assertEqual((share, total), (1.0, 3))
@@ -144,6 +150,26 @@ class PositionTests(unittest.TestCase):
         self.assertEqual(worlds["w1_not_1"], 0)
         self.assertEqual(pairs.position(0.0, worlds["w0_mean"], worlds["w1"]), 0.0)
         self.assertEqual(pairs.position(1.0, worlds["w0_mean"], worlds["w1"]), 1.0)
+
+
+    def test_worlds_over_three_strangers(self):
+        # Same listener: 20,000 s, one hunt on 1000..5000.
+        # s1 places one cue by the clock at 15600, outside the hunt: share 0 of 1.
+        # s2 places three at 2000, 3000 and 6000: share 2 of 3.
+        # s3 has no clock place on the listener's record, so W0 skips it. W1 still places it.
+        # The W0 mean is the mean of the two shares, 1/3, not the pooled 2 of 4.
+        listener = tag("hear", 0, 20000, [(1000.0, 5000.0)], [])
+        s1 = tag("s1", 100000, 5000, [(100000.0, 104000.0)], buzzes((102000,)))
+        s2 = tag("s2", 88000, 6000, [(88000.0, 93000.0)], buzzes((88400, 89400, 92400)))
+        s3 = tag("s3", 136000, 2000, [(136000.0, 137000.0)], buzzes((136400,)))
+        self.assertEqual(list(bench.cue_indices(s2, listener, "W0", "buzz")), [2000, 3000, 6000])
+        self.assertEqual(list(bench.cue_indices(s3, listener, "W0", "buzz")), [])
+        worlds = pairs.world_summary(listener, ["s1", "s2", "s3"], {"s1": s1, "s2": s2, "s3": s3})
+        self.assertEqual((worlds["n"], worlds["skip0"], worlds["skip1"]), (3, 1, 0))
+        self.assertTrue(math.isclose(worlds["w0_mean"], 1.0 / 3.0))
+        self.assertEqual(worlds["w0_lo"], 0.0)
+        self.assertTrue(math.isclose(worlds["w0_hi"], 2.0 / 3.0))
+        self.assertEqual((worlds["w1"], worlds["w1_not_1"]), (1.0, 0))
 
 
 class EncounterTests(unittest.TestCase):

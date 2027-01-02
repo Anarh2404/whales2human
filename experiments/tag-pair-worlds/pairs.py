@@ -158,13 +158,15 @@ def shift_offsets(n):
     """Distinct circle shifts of 600 s whose shorter way to 0 is at least 1800 s."""
     if n <= 0:
         return []
-    offsets = []
+    offsets = set()
     step = SHIFT_STEP
     while step < n:
-        if min(step, n - step) >= SHIFT_MIN:
-            offsets.append(step)
+        # A multiple of 600 s forward, and the same multiple backward, which is n - step.
+        for value in (step, n - step):
+            if min(value, n - value) >= SHIFT_MIN:
+                offsets.add(value)
         step += SHIFT_STEP
-    return offsets
+    return sorted(offsets)
 
 
 def shift_summary(seconds, listener, g0, n):

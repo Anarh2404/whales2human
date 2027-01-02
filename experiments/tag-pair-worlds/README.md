@@ -1,6 +1,6 @@
 # These seven encounters of Norwegian tags sit nearer the clock world on shared hunting time
 
-@lari4 · [#5677](https://github.com/DenisSergeevitch/whales2human/pull/5677) · T-5677 · 2 January 2027 · Exploratory · [plan](plan.md) · [program](pairs.py) · [tests](test_pairs.py) · [table tests](test_table.py) · [output](pairs.txt) · [tables](tables.md) · [recount](recount.txt)
+@lari4 · [#5677](https://github.com/DenisSergeevitch/whales2human/pull/5677) · T-5677 · 2 January 2027 · Exploratory · [plan](plan.md) · [program](pairs.py) · [tests](test_pairs.py) · [table tests](test_table.py) · [output](pairs.txt) · [tables](tables.md) · [recount](recount.txt) · [first output](pairs.first.txt) · [one clock error per pair](clock.txt)
 
 *Grok (grok-4.7-build) wrote the plan with its predictions, the program, the tests, the tables and this page, in two sessions from two briefs. Claude Code (Fable 5.2) wrote the briefs, which fixed the figure, the unit, the comparison, the reading rule and what is not computed; ran the measure between the two sessions, twice with the same bytes; read the logs of both sessions (in the first, only the tests and the census were run before the plan and the program were committed; no push, no network); and wrote [the recount](#counted-once-more). No person recounted anything.*
 
@@ -10,7 +10,7 @@ On the main reading the median of the seven encounters is -0.007150. Five of the
 
 Two calls in the plan are wrong. The plan's table calls `sw19_259b` "under 0.5". The printed mean is 0.839818, over 0.5. The plan says "Above the whole W0 range: the two ordered pairs `sw19_241a -> sw19_241b` and `sw19_241b -> sw19_241a` only." Those two shares are 0.837093 and 0.826873, under the listeners' maxima 0.966102 and 0.982456. The shares that sit above a listener's maximum are `sw19_245a -> sw19_244a` (0.812500 against 0.752101) and `sw19_259a -> sw19_259b` (0.945946 against 0.870000). The other eight calls match the printed file, including the summary call "nearer the clock world".
 
-The figure is shared timing of hunting. It is not a response. The page claims nothing about a whale answering another, and nothing about distance causing the figure. A high share is what two whales on the same prey patch at the same hour would give, and what one whale tagged twice gives: the abstaining pair prints 35 of 35 in both directions. A low share is what tags kilometres apart give. The plan lists earlier pages on these encounters. This is a description on used dates. It cannot move the progress bar. "Above the whole W0 range" is a weak check on this file, because several listeners have a W0 maximum of 1 and a share of kept buzzes cannot exceed 1. On `sw19_259a` / `sw19_259b` the shift comparison has 17 shifts. 0 of 17 at or above is the smallest count that comparison can give. Counted as a rank it is 1 of 18, which is not under 5%. The shared time of that pair is 13393.150 s, with 4 hunts of each tag.
+The figure is shared timing of hunting. It is not a response. The page claims nothing about a whale answering another, and nothing about distance causing the figure. A high share is what two whales on the same prey patch at the same hour would give, and what one whale tagged twice gives: the abstaining pair prints 35 of 35 in both directions. A low share is what tags kilometres apart give. The plan lists earlier pages on these encounters. This is a description on used dates. It cannot move the progress bar. "Above the whole W0 range" is a weak check on this file, because several listeners have a W0 maximum of 1 and a share of kept buzzes cannot exceed 1. On `sw19_259a` / `sw19_259b` the shift comparison has 34 shifts and 0 of them at or above, which as a rank is 1 of 35. The shifts are 600 s apart inside 13393.150 s of shared time with 4 hunts of each tag, so they are not 34 separate trials. The first run of the program made half of the plan's shifts, and one clock error inside a pair puts a third encounter, `sw19_244a`, over 0.5 (0.577006) without changing the reading: see [Corrected after a review](#corrected-after-a-review).
 
 ## What was measured and on what
 
@@ -160,12 +160,12 @@ mean -0.007150
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw05_199a | sw05_199b | 93 | 63 | 0.677419 | 0.667463 | 0.400000 | 0.956522 | 1.000000 | 77 | 0.663455 | 0.505376 | 0.817204 | 38 | 39/78 = 0.500000 | no | no | 0.029940 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199b | sw05_199a | 201 | 167 | 0.830846 | 0.881632 | 0.631579 | 1.000000 | 1.000000 | 77 | 0.881502 | 0.736318 | 0.960199 | 64 | 65/78 = 0.833333 | no | no | -0.429051 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199a | sw05_199c | 87 | 47 | 0.540230 | 0.442133 | 0.089431 | 1.000000 | 1.000000 | 74 | 0.406337 | 0.206897 | 0.689655 | 12 | 13/75 = 0.173333 | no | no | 0.175842 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199c | sw05_199a | 243 | 227 | 0.934156 | 0.881632 | 0.631579 | 1.000000 | 1.000000 | 74 | 0.864198 | 0.720165 | 1.000000 | 12 | 13/75 = 0.173333 | no | no | 0.443739 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199b | sw05_199c | 173 | 38 | 0.219653 | 0.442133 | 0.089431 | 1.000000 | 1.000000 | 63 | 0.447472 | 0.161850 | 0.722543 | 61 | 62/64 = 0.968750 | no | no | -0.398805 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw05_199c | sw05_199b | 240 | 171 | 0.712500 | 0.667463 | 0.400000 | 0.956522 | 1.000000 | 63 | 0.617857 | 0.395833 | 0.833333 | 13 | 14/64 = 0.218750 | no | no | 0.135434 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199a | sw05_199b | 93 | 63 | 0.677419 | 0.667463 | 0.400000 | 0.956522 | 1.000000 | 154 | 0.661360 | 0.451613 | 0.827957 | 73 | 74/155 = 0.477419 | no | no | 0.029940 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199b | sw05_199a | 201 | 167 | 0.830846 | 0.881632 | 0.631579 | 1.000000 | 1.000000 | 154 | 0.880597 | 0.731343 | 0.975124 | 128 | 129/155 = 0.832258 | no | no | -0.429051 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199a | sw05_199c | 87 | 47 | 0.540230 | 0.442133 | 0.089431 | 1.000000 | 1.000000 | 148 | 0.407735 | 0.195402 | 0.689655 | 22 | 23/149 = 0.154362 | no | no | 0.175842 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199c | sw05_199a | 243 | 227 | 0.934156 | 0.881632 | 0.631579 | 1.000000 | 1.000000 | 148 | 0.865143 | 0.720165 | 1.000000 | 22 | 23/149 = 0.154362 | no | no | 0.443739 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199b | sw05_199c | 173 | 38 | 0.219653 | 0.442133 | 0.089431 | 1.000000 | 1.000000 | 126 | 0.448390 | 0.161850 | 0.722543 | 122 | 123/127 = 0.968504 | no | no | -0.398805 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw05_199c | sw05_199b | 240 | 171 | 0.712500 | 0.667463 | 0.400000 | 0.956522 | 1.000000 | 126 | 0.617097 | 0.395833 | 0.837500 | 25 | 26/127 = 0.204724 | no | no | 0.135434 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
 
 ### sw17_182a
 
@@ -173,8 +173,8 @@ mean -0.042372
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw17_182a | sw17_182b | 79 | 78 | 0.987342 | 0.977765 | 0.652174 | 1.000000 | 1.000000 | 72 | 0.972750 | 0.860759 | 1.000000 | 40 | 41/73 = 0.561644 | no | no | undefined, denominator 0.022235 | no | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw17_182b | sw17_182a | 88 | 52 | 0.590909 | 0.607539 | 0.187135 | 0.836066 | 1.000000 | 72 | 0.498895 | 0.352273 | 0.681818 | 8 | 9/73 = 0.123288 | no | no | -0.042372 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw17_182a | sw17_182b | 79 | 78 | 0.987342 | 0.977765 | 0.652174 | 1.000000 | 1.000000 | 144 | 0.972310 | 0.848101 | 1.000000 | 80 | 81/145 = 0.558621 | no | no | undefined, denominator 0.022235 | no | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw17_182b | sw17_182a | 88 | 52 | 0.590909 | 0.607539 | 0.187135 | 0.836066 | 1.000000 | 144 | 0.498895 | 0.329545 | 0.681818 | 14 | 15/145 = 0.103448 | no | no | -0.042372 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart,exposure-before-cut |
 
 ### sw17_186b
 
@@ -182,8 +182,8 @@ mean -0.075767
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw17_186a | sw17_186b | 150 | 82 | 0.546667 | 0.581787 | 0.315789 | 0.810526 | 1.000000 | 67 | 0.577413 | 0.446667 | 0.720000 | 45 | 46/68 = 0.676471 | no | no | -0.083978 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart |
-| sw17_186b | sw17_186a | 250 | 185 | 0.740000 | 0.756453 | 0.418750 | 0.961538 | 1.000000 | 67 | 0.715403 | 0.540000 | 0.864000 | 27 | 28/68 = 0.411765 | no | no | -0.067556 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart |
+| sw17_186a | sw17_186b | 150 | 82 | 0.546667 | 0.581787 | 0.315789 | 0.810526 | 1.000000 | 134 | 0.575970 | 0.393333 | 0.733333 | 91 | 92/135 = 0.681481 | no | no | -0.083978 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart |
+| sw17_186b | sw17_186a | 250 | 185 | 0.740000 | 0.756453 | 0.418750 | 0.961538 | 1.000000 | 134 | 0.715075 | 0.540000 | 0.864000 | 51 | 52/135 = 0.385185 | no | no | -0.067556 | yes | clock-fault:norway-attachment,clock-fault:norway-minutes-apart |
 
 ### sw19_241a
 
@@ -191,8 +191,8 @@ mean 0.567601
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw19_241a | sw19_241b | 399 | 334 | 0.837093 | 0.607971 | 0.304511 | 0.966102 | 1.000000 | 120 | 0.628801 | 0.436090 | 0.867168 | 1 | 2/121 = 0.016529 | yes | yes | 0.584451 | yes | clock-fault:norway-minutes-apart |
-| sw19_241b | sw19_241a | 387 | 320 | 0.826873 | 0.614631 | 0.361290 | 0.982456 | 1.000000 | 120 | 0.603208 | 0.459948 | 0.824289 | 0 | 1/121 = 0.008264 | yes | yes | 0.550752 | yes | clock-fault:norway-minutes-apart |
+| sw19_241a | sw19_241b | 399 | 334 | 0.837093 | 0.607971 | 0.304511 | 0.966102 | 1.000000 | 240 | 0.627987 | 0.436090 | 0.867168 | 2 | 3/241 = 0.012448 | yes | yes | 0.584451 | yes | clock-fault:norway-minutes-apart |
+| sw19_241b | sw19_241a | 387 | 320 | 0.826873 | 0.614631 | 0.361290 | 0.982456 | 1.000000 | 240 | 0.603122 | 0.459948 | 0.852713 | 1 | 2/241 = 0.008299 | yes | yes | 0.550752 | yes | clock-fault:norway-minutes-apart |
 
 ### sw19_244a
 
@@ -200,8 +200,8 @@ mean 0.272544
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw19_244a | sw19_245a | 208 | 163 | 0.783654 | 0.799718 | 0.478261 | 1.000000 | 1.000000 | 41 | 0.822115 | 0.625000 | 0.961538 | 27 | 28/42 = 0.666667 | no | no | -0.080208 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_245a | sw19_244a | 80 | 65 | 0.812500 | 0.499605 | 0.236686 | 0.752101 | 1.000000 | 41 | 0.687500 | 0.475000 | 0.912500 | 6 | 7/42 = 0.166667 | no | no | 0.625296 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_244a | sw19_245a | 208 | 163 | 0.783654 | 0.799718 | 0.478261 | 1.000000 | 1.000000 | 82 | 0.822995 | 0.625000 | 0.971154 | 55 | 56/83 = 0.674699 | no | no | -0.080208 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_245a | sw19_244a | 80 | 65 | 0.812500 | 0.499605 | 0.236686 | 0.752101 | 1.000000 | 82 | 0.685976 | 0.462500 | 0.912500 | 10 | 11/83 = 0.132530 | no | no | 0.625296 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
 
 ### sw19_253c
 
@@ -218,18 +218,18 @@ mean -0.347530
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw19_254a | sw19_255b | 182 | 58 | 0.318681 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 35 | 0.623705 | 0.252747 | 0.994505 | 30 | 31/36 = 0.861111 | no | no | -0.564086 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255b | sw19_254a | 219 | 52 | 0.237443 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 35 | 0.569602 | 0.105023 | 0.954338 | 29 | 30/36 = 0.833333 | no | no | -1.190198 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_254a | sw19_255c | 159 | 87 | 0.547170 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 30 | 0.579036 | 0.232704 | 0.918239 | 15 | 16/31 = 0.516129 | no | no | -0.190319 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255c | sw19_254a | 207 | 83 | 0.400966 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 30 | 0.573752 | 0.144928 | 0.971014 | 20 | 21/31 = 0.677419 | no | no | -0.720531 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_254a | sw19_255d | 146 | 84 | 0.575342 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 27 | 0.728057 | 0.589041 | 0.876712 | 27 | 28/28 = 1.000000 | no | no | -0.065339 | yes | clock-fault:norway-minutes-apart |
-| sw19_255d | sw19_254a | 190 | 86 | 0.452632 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 27 | 0.585770 | 0.389474 | 0.763158 | 24 | 25/28 = 0.892857 | no | no | -0.572139 | yes | clock-fault:norway-minutes-apart |
-| sw19_255b | sw19_255c | 246 | 91 | 0.369919 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 44 | 0.599871 | 0.174797 | 0.971545 | 38 | 39/45 = 0.866667 | no | no | -0.656246 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255c | sw19_255b | 296 | 165 | 0.557432 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 44 | 0.615018 | 0.263514 | 0.949324 | 26 | 27/45 = 0.600000 | no | no | -0.015991 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255b | sw19_255d | 308 | 214 | 0.694805 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 93 | 0.593283 | 0.386364 | 0.922078 | 21 | 22/94 = 0.234043 | no | no | 0.234357 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255d | sw19_255b | 404 | 216 | 0.534653 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 93 | 0.562866 | 0.428218 | 0.789604 | 54 | 55/94 = 0.585106 | no | no | -0.068284 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255c | sw19_255d | 275 | 174 | 0.632727 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 41 | 0.691264 | 0.545455 | 0.832727 | 30 | 31/42 = 0.738095 | no | no | 0.078623 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
-| sw19_255d | sw19_255c | 261 | 118 | 0.452107 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 41 | 0.572376 | 0.436782 | 0.689655 | 39 | 40/42 = 0.952381 | no | no | -0.440203 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_254a | sw19_255b | 182 | 58 | 0.318681 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 70 | 0.624254 | 0.252747 | 0.994505 | 61 | 62/71 = 0.873239 | no | no | -0.564086 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255b | sw19_254a | 219 | 52 | 0.237443 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 70 | 0.568232 | 0.105023 | 0.954338 | 57 | 58/71 = 0.816901 | no | no | -1.190198 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_254a | sw19_255c | 159 | 87 | 0.547170 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 60 | 0.577254 | 0.232704 | 0.918239 | 30 | 31/61 = 0.508197 | no | no | -0.190319 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255c | sw19_254a | 207 | 83 | 0.400966 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 60 | 0.574960 | 0.144928 | 0.971014 | 40 | 41/61 = 0.672131 | no | no | -0.720531 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_254a | sw19_255d | 146 | 84 | 0.575342 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 54 | 0.728945 | 0.568493 | 0.876712 | 53 | 54/55 = 0.981818 | no | no | -0.065339 | yes | clock-fault:norway-minutes-apart |
+| sw19_255d | sw19_254a | 190 | 86 | 0.452632 | 0.651832 | 0.178571 | 0.875969 | 1.000000 | 54 | 0.585088 | 0.389474 | 0.768421 | 49 | 50/55 = 0.909091 | no | no | -0.572139 | yes | clock-fault:norway-minutes-apart |
+| sw19_255b | sw19_255c | 246 | 91 | 0.369919 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 88 | 0.601210 | 0.174797 | 0.971545 | 74 | 75/89 = 0.842697 | no | no | -0.656246 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255c | sw19_255b | 296 | 165 | 0.557432 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 88 | 0.614327 | 0.260135 | 0.949324 | 53 | 54/89 = 0.606742 | no | no | -0.015991 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255b | sw19_255d | 308 | 214 | 0.694805 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 186 | 0.593632 | 0.386364 | 0.922078 | 42 | 43/187 = 0.229947 | no | no | 0.234357 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255d | sw19_255b | 404 | 216 | 0.534653 | 0.564398 | 0.295858 | 0.984127 | 1.000000 | 186 | 0.562746 | 0.423267 | 0.794554 | 107 | 108/187 = 0.577540 | no | no | -0.068284 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255c | sw19_255d | 275 | 174 | 0.632727 | 0.601387 | 0.283333 | 1.000000 | 1.000000 | 82 | 0.690732 | 0.538182 | 0.847273 | 60 | 61/83 = 0.734940 | no | no | 0.078623 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
+| sw19_255d | sw19_255c | 261 | 118 | 0.452107 | 0.619573 | 0.263158 | 1.000000 | 1.000000 | 82 | 0.573124 | 0.436782 | 0.701149 | 79 | 80/83 = 0.963855 | no | no | -0.440203 | yes | clock-fault:norway-minutes-apart,exposure-before-cut |
 
 ### sw19_259b
 
@@ -237,8 +237,8 @@ mean 0.839818
 
 | Caller | Listener | Kept | Inside | Share | W0 mean | W0 minimum | W0 maximum | W1 | Shifts | Shift mean | Shift minimum | Shift maximum | At or above | Rank | Plan under 5% | Rank under 5% | Position | In the mean | Marks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sw19_259a | sw19_259b | 111 | 105 | 0.945946 | 0.681848 | 0.536364 | 0.870000 | 1.000000 | 17 | 0.700583 | 0.522523 | 0.873874 | 0 | 1/18 = 0.055556 | yes | no | 0.830100 | yes | clock-fault:norway-minutes-apart |
-| sw19_259b | sw19_259a | 117 | 111 | 0.948718 | 0.659172 | 0.300000 | 1.000000 | 1.000000 | 17 | 0.673705 | 0.435897 | 0.846154 | 0 | 1/18 = 0.055556 | yes | no | 0.849537 | yes | clock-fault:norway-minutes-apart |
+| sw19_259a | sw19_259b | 111 | 105 | 0.945946 | 0.681848 | 0.536364 | 0.870000 | 1.000000 | 34 | 0.702438 | 0.522523 | 0.882883 | 0 | 1/35 = 0.028571 | yes | yes | 0.830100 | yes | clock-fault:norway-minutes-apart |
+| sw19_259b | sw19_259a | 117 | 111 | 0.948718 | 0.659172 | 0.300000 | 1.000000 | 1.000000 | 34 | 0.674208 | 0.435897 | 0.863248 | 0 | 1/35 = 0.028571 | yes | yes | 0.849537 | yes | clock-fault:norway-minutes-apart |
 
 
 ## Positions below 0, main reading
@@ -271,13 +271,13 @@ The clock readings move the caller's buzz starts by -300 s and by +300 s, then a
 
 The plan states the clock faults and the sonar fault as follows. `norway-attachment`: the recording starts 7,200 s earlier on `sw05_199a`, `sw05_199b` and `sw05_199c`, 282 s earlier on `sw17_182a`, and 5 s later on `sw17_186b`. The ±300 s move covers the 282 s. The 7,200 s is common to all three tags of 2005, so it is not applied as a further shift of one tag against another. `norway-minutes-apart`: in the pairs that row names, the minutes begin 3 to 43 s apart. That gap sits inside the ±300 s reading and does not get a shift of its own. `norway-baseline-sonar`: Baseline can still hold sonar. The row counts 715 of the 18,951 minutes with that name, 697 of them on the three whales of 18 July 2005. The mark `exposure-before-cut` names that row. The cut does not remove those minutes.
 
-None of these seven encounter means crosses 0.5 between the main reading and a side reading. The pair table below is the position of each ordered pair in the four readings. A change of side is counted only when both readings give a defined position.
+None of these seven encounter means crosses 0.5 between the main reading and one of the plan's three side readings. Read with one clock error inside each pair, `sw19_244a` does: see [Corrected after a review](#corrected-after-a-review). The pair table below is the position of each ordered pair in the four readings. A change of side is counted only when both readings give a defined position.
 
 - `sw05_199c`. Means -0.007150, 0.064729, -0.108253, -0.007150. The sonar mean equals the main mean. The three 2005 prefixes print `cut=False`, and the shared seconds equal the full overlap, so this reading is the whole shared time. It does not clear sonar out of Baseline.
 - `sw17_182a`. Means -0.042372, 0.102401, -0.129237, 0.136300. The undefined direction stays undefined. The mean is the other direction. The prefix is 27363.800 s and the cut binds.
 - `sw17_186b`. Means -0.075767, -0.124099, -0.034987, -0.398046. The sonar mean is the furthest of the four below 0.5. The prefix is 16134.600 s and the cut binds.
 - `sw19_241a`. Means 0.567601, 0.538631, 0.559265, 0.754143. It stays over 0.5. The prefix is 25127.260 s and the cut binds.
-- `sw19_244a`. Means 0.272544, 0.397463, 0.232807, -0.026508. It stays under 0.5. The clock -300 s mean, 0.397463, is the closest of its four means to 0.5. The prefix is 12762.500 s and the cut binds.
+- `sw19_244a`. Means 0.272544, 0.397463, 0.232807, -0.026508. It stays under 0.5 in these four readings. With `sw19_244a` early by 300 s against `sw19_245a` it is 0.577006. The clock -300 s mean, 0.397463, is the closest of its four means to 0.5. The prefix is 12762.500 s and the cut binds.
 - `sw19_254a`. Means -0.347530, -0.310574, -0.280889, -0.182383. It stays under 0.5. The sonar reading names no-such-part for `sw19_254a` with `sw19_255b`, with `sw19_255c`, and with `sw19_255d`. The sonar mean uses the pairs among `sw19_255b`, `sw19_255c` and `sw19_255d`.
 - `sw19_259b`. Means 0.839818, 0.857156, 0.669006, 0.839818. It stays over 0.5. The clock +300 s mean is lower, 0.669006, and still over 0.5. The sonar mean equals the main mean. The prefix prints `cut=False` and the shared seconds are 13393.150, the full overlap.
 
@@ -404,7 +404,7 @@ On the main reading the two shares above the maximum are `sw19_245a -> sw19_244a
 
 The shift count of every ordered pair in the main reading is the Shifts column and the At or above column of its table above. `sw19_253a -> sw19_253b` and `sw19_253b -> sw19_253a` have 0 shifts, so they are not in the under-5% count.
 
-`sw19_259a -> sw19_259b` and `sw19_259b -> sw19_259a` each have 17 shifts and 0 at or above. 0 of 17 is the smallest count that comparison can give. The plan's cut, 0/17 < 0.05, counts both directions. The rank is 1/18 = 0.055556. That is not under 5%. The shared time is 13393.150 s, and the census row prints 4 hunts of each tag. On `sw19_241a -> sw19_241b` the count is 1 of 120, rank 2/121 = 0.016529. On `sw19_241b -> sw19_241a` the count is 0 of 120, rank 1/121 = 0.008264. Both the plan's cut and the rank are under 5% for those two directions.
+`sw19_259a -> sw19_259b` and `sw19_259b -> sw19_259a` each have 34 shifts and 0 at or above. The plan's cut, 0/34 < 0.05, counts both directions. The rank is 1/35 = 0.028571, under 5%. The shared time is 13393.150 s, and the census row prints 4 hunts of each tag; shifts 600 s apart on such a record are not separate trials, so neither figure is a p-value of anything. On `sw19_241a -> sw19_241b` the count is 2 of 240, rank 3/241 = 0.012448. On `sw19_241b -> sw19_241a` the count is 1 of 240, rank 2/241 = 0.008299. Both the plan's cut and the rank are under 5% for those four directions.
 
 The main-reading list of pairs under the plan's 5% cut is those four directions. The clock -300 s list adds `sw17_182b -> sw17_182a`. The clock +300 s list has the two directions of `sw19_241`, `sw19_245a -> sw19_244a`, and `sw19_259b -> sw19_259a`. It does not include `sw19_259a -> sw19_259b`. The list before the first exposure has `sw19_241b -> sw19_241a` and both directions of `sw19_259`.
 
@@ -495,26 +495,37 @@ The plan's "Already examined" section lists the pages. The numbers those pages p
 - `tools/known-faults.csv`, rows `norway-attachment`, `norway-baseline-sonar` and `norway-minutes-apart`. The side-readings section states what this figure does with them.
 - [T-5655](https://github.com/DenisSergeevitch/whales2human/pull/5655), pull request #5655, not on `main`. The cells are in the section above.
 
+## Corrected after a review
+
+Two things on this page changed after a review of the pull request. Neither changes a mean, the median or the reading of the rule.
+
+**The shifts.** The plan says a shift is every multiple of 600 s, forward and backward, at least 1,800 s from zero. The first program walked forward only. When the shared time is not a multiple of 600 s, a step backward lands between the steps forward, so the first run made about half of the plan's shifts. The program was corrected, a test on a circle of 7,000 s was added, and the measure was run again. The first output is kept as [`pairs.first.txt`](pairs.first.txt). The two files differ in 106 lines, and in those lines only in the shift fields. The lists of directions with fewer than 5% of shifts at or above the real share are the same in all four readings. On the main reading `sw19_259a -> sw19_259b` and `sw19_259b -> sw19_259a` went from 0 of 17 to 0 of 34, `sw19_241a -> sw19_241b` from 1 of 120 to 2 of 240, and `sw19_241b -> sw19_241a` from 0 of 120 to 1 of 240. The first version of this page said of `sw19_259a` / `sw19_259b` that 0 of 17 is 1 of 18 as a rank and not under 5%. That sentence came from the first output and is withdrawn: under the plan's rule the rank is 1 of 35.
+
+**The clock.** The plan's clock readings move the caller's buzzes by -300 s, or by +300 s, in both directions of a pair. For `a -> b` that makes tag `a` early against `b`, and for `b -> a` it makes `b` early against `a`. The encounter mean of such a reading therefore mixes two opposite errors, and no single error of one clock against the other gives it. The rule was the supervisor's brief, the program follows it, and the two readings stay on this page as planned. [`clock.py`](clock.py) adds the reading the plan should have asked for, from the positions already printed: the tag the census names first is early by 300 s against the other (`a -> b` at -300 s with `b -> a` at +300 s), or late by 300 s. It was found after the results were seen. [Output](clock.txt).
+
+With the first tag early, three of the seven encounters are over 0.5: `sw19_241a` 0.585429, `sw19_244a` 0.577006 and `sw19_259b` 0.832761. The median is 0.135506, and the leave-one-out medians run from 0.003134 to 0.356256. With the first tag late, two of the seven are over 0.5, `sw19_241a` 0.512467 and `sw19_259b` 0.693400, and `sw19_244a` is 0.053264. The median is 0.102401, and the leave-one-out medians run from 0.077833 to 0.109875. The rule reads "Nearer the clock world" both ways. So the statement that `sw19_244a` stays under 0.5 holds for the four readings of the plan and not for one of these two. Each pair is read alone here. In an encounter of three or four tags the pairwise errors are not one set of clocks.
+
 ## Counted once more
 
 `recount.py` was written by the supervisor of the measure. It imports neither `pairs.py` nor the bench. It reads the audit table and counts, for each ordered pair of overlapping tags, the kept buzz starts and how many fall inside a hunt of the other tag. It then reads `pairs.txt` and says whether the program printed the same two counts. It does not place strangers, so the two made-up worlds and the positions are not recounted: the W0 and W1 shares rest on the bench's own placement, called by one program.
 
-`recount.txt` ends with `ordered pairs 30: same 29, near 1, differs 0`. The near line is `sw19_244a -> sw19_245a`, shared 28004 s, kept 208, raw inside 162, program 163 of 208. The pair table on this page prints 163, the program's count. The recount's own note says the program tests a buzz on a grid of whole seconds and the recount tests the raw time against the raw ends of a hunt, so a buzz within a second of an edge can fall on different sides.
+After the review the recount also makes the plan's shift comparison on whole seconds, with its own set of shifts. `recount.txt` ends with `ordered pairs 30: same 29, near 1, differs 0` and `shift comparison: same 30, differs 0`. The near line is `sw19_244a -> sw19_245a`, shared 28004 s, kept 208, raw inside 162, program 163 of 208. The pair table on this page prints 163, the program's count. The recount's own note says the program tests a buzz on a grid of whole seconds and the recount tests the raw time against the raw ends of a hunt, so a buzz within a second of an edge can fall on different sides.
 
 ## How to repeat it
 
-From the repository root. No manual step. The four commands do not run the measure. `table.py` reads `pairs.txt` and writes `tables.md`. A second run writes the same bytes. The tests use made-up lines. They do not read the extract.
+From the repository root. No manual step. The five commands do not run the measure. `table.py` reads `pairs.txt` and writes `tables.md`. A second run writes the same bytes. The tests use made-up lines. They do not read the extract.
 
 ```sh
 python3 -I experiments/tag-pair-worlds/test_pairs.py
 python3 -I experiments/tag-pair-worlds/test_table.py
 python3 -I experiments/tag-pair-worlds/table.py
 python3 -I -B experiments/tag-pair-worlds/recount.py | diff experiments/tag-pair-worlds/recount.txt -
+python3 -I -B experiments/tag-pair-worlds/clock.py | diff experiments/tag-pair-worlds/clock.txt -
 ```
 
 On the machine that wrote this page, wall time was 0.07 s, 0.03 s, 0.02 s and 0.05 s. `test_pairs.py` reported 18 tests. `test_table.py` reported 22 tests. The recount diff was empty. Another machine will differ.
 
-The file `pairs.txt` was written by the supervisor, at commit `a0cb98e54f`, with:
+The file `pairs.txt` was first written by the supervisor at commit `a0cb98e54f`; that output is `pairs.first.txt`. After the shift set was corrected it was written again, with:
 
 ```sh
 python3 -I experiments/tag-pair-worlds/pairs.py measure
@@ -532,4 +543,4 @@ The supervisor ran `pairs.py measure` and wrote `recount.py` and `recount.txt`. 
 
 T-5605 left open a world between the clock and hunts locked by number. This page does not choose a number for that world. A later page can.
 
-A later use of these encounters on this figure has to keep the printed means. `sw19_241a` is over 0.5 in all four readings. `sw19_259b` is over 0.5 in all four readings. On `sw19_259a` / `sw19_259b`, 17 shifts in 13393.150 s of shared time, a count of 0 at or above is 1 of 18 as a rank, and that rank is not under 5%.
+A later use of these encounters on this figure has to keep the printed means. `sw19_241a` is over 0.5 in all four readings. `sw19_259b` is over 0.5 in all four readings. With one clock error of 300 s inside each pair, `sw19_244a` is over 0.5 one way (0.577006) and under the other (0.053264). On `sw19_259a` / `sw19_259b` the shared time is 13393.150 s with 4 hunts of each tag; its 0 of 34 shifts is 1 of 35 as a rank, on shifts that are not separate trials.
