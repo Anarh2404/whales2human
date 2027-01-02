@@ -98,4 +98,16 @@ def audit(pairs):
         out[field] = sum(g[field] for g in groups.values())
     for equal, label in ((False, 'per_case'), (True, 'per_group')):
         out[label] = summarize(groups, equal)
+        row = out[label]
+        row['omit'] = omissions(groups, row['gain'], equal)
     return out
+
+
+def omissions(groups, mean, equal):
+    size = len(groups) if equal else sum(g['cases'] for g in groups.values())
+    deleted = {}
+    for key, g in groups.items():
+        weight = 1 if equal else g['cases']
+        remaining = (mean * size - g['gain'] * weight) / (size - weight)
+        deleted[key] = dict(gain=remaining, shift=remaining - mean)
+    return deleted
