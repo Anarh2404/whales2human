@@ -81,3 +81,21 @@ def by_group(pairs):
             score[field] /= n
         result[label] = dict(cases=n, **score)
     return result
+
+
+def summarize(groups, equal):
+    """Compute pooled and equally weighted target means from the same groups."""
+    weights = {key: 1 if equal else g['cases'] for key, g in groups.items()}
+    size = sum(weights.values())
+    return {field: sum(weights[key]*g[field] for key, g in groups.items()) / size
+            for field in ('reference', 'candidate', 'gain')}
+
+
+def audit(pairs):
+    groups = by_group(pairs)
+    out = dict(groups=groups)
+    for field in ('cases', 'better', 'worse', 'tied'):
+        out[field] = sum(g[field] for g in groups.values())
+    for equal, label in ((False, 'per_case'), (True, 'per_group')):
+        out[label] = summarize(groups, equal)
+    return out
