@@ -6,6 +6,8 @@
 
 [T-5660 · Four receivers and a delayed emitter](../theories/failed/path-pairs.md) · [#5660](https://github.com/DenisSergeevitch/whales2human/pull/5660) · [Plan](path-pairs/plan.md) · [Replay](../theories/failed/path-pairs.md#replay).
 
+[T-4607 - Atlantic echo geometry and 1-to-1 assignment audit](atlantic-echo-assign/results.md) - [#5664](https://github.com/DenisSergeevitch/whales2human/pull/5664) - [Frozen plan](atlantic-echo-assign/plan.md), [summary](atlantic-echo-assign/summary.txt). Reproduces `#5251` (333/736 vs 236/736) and evaluates `#5447` per-echo geometry with within-window 1-to-1 maximum bipartite matching (413/736 vs 284/736, +17.527 pp, MATCH_GAIN_SURVIVES; backing unchanged at -4.024 pp lower bound, JOINT_VERDICT INCONCLUSIVE). Run `python3 -I experiments/atlantic-echo-assign/analyze.py --no-write` and `python3 -I experiments/atlantic-echo-assign/recount.py` (Python 3.11+ standard library, reads pinned Git blobs or optional `$WHALES_DATA_DIR`).
+
 [T-5630 · Florida Keys file boundaries](../theories/failed/fk-file-phase.md) · [#5630](https://github.com/DenisSergeevitch/whales2human/pull/5630) · The difference between stations hides two joins with over six hours unexplained. [Plan](fk-file-phase/plan.md) · [Replay](fk-file-phase/check.py)
 
 [T-4060 · Station 16 in winter](winter-pace/README.md) · [#5633](https://github.com/DenisSergeevitch/whales2human/pull/5633) · [Plan](winter-pace/plan.md) · Run `python3 winter.py score` in `experiments/winter-pace` with numpy. Expect `NOT THERE AT THE SIZE OF SUMMER`.
@@ -27,6 +29,8 @@
 [T-4060 · Clock of station 16](quake-clock/README.md) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) · [Plan](quake-clock/plan.md) · Run `python3 -I experiments/quake-clock/clock.py LEVELS score` with numpy and twelve files of sound levels. Expect `-> UTC` six times.
 
 [T-5543 follow-up · One type per coda](coherent-dialogues/README.md) · [Plan](coherent-dialogues/plan.md) · [Exact and simulated counts](coherent-dialogues/result.txt). Expect 955 matches against 953.46 at fixed within-role transitions. [Direction check](coherent-dialogues/direction.md#replay): 97 ties and three own repeats in 100 comparisons. Same Dominica recordings.
+
+[T-5666 · Receiver rotation and elevation](../theories/current/ear-window.md) · [#5666](https://github.com/DenisSergeevitch/whales2human/pull/5666) · [Plan](ear-window/plan.md) · [Replay](../theories/current/ear-window.md#replay).
 
 [T-4240 · Learned count weights](../theories/failed/count-blend.md#replay) · [#5574](https://github.com/DenisSergeevitch/whales2human/pull/5574) · [Plan](count-blend/plan.md) · [Output](count-blend/result.txt) · [Second calculation](count-blend/check.txt). Expect −0.00410 bits per return.
 
