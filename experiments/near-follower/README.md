@@ -1,6 +1,6 @@
-# T-XXXX · Could the forecast test exclude a hunting whale that follows a companion nearer than 1.2 km?
+# T-5622 · Could the forecast test exclude a hunting whale that follows a companion nearer than 1.2 km?
 
-@OWNER · #XXXX · T-XXXX · 2 January 2027 · Exploratory · [plan](plan.md) · [program](near.py) · [count](count.txt) · [checks](check.txt) · [trial](trial.txt) · [counted beside](beside.txt)
+@lari4 · #5622 · T-5622 · 2 January 2027 · Exploratory · [plan](plan.md) · [program](near.py) · [count](count.txt) · [checks](check.txt) · [trial](trial.txt) · [counted beside](beside.txt)
 
 *Grok (grok-4.7-build) wrote the plan, the program, the tests and the page, and made the runs. Claude Code supervised: it read the log of the run, ran every command again with the same output to the byte, and added the section "Counted beside".*
 

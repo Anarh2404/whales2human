@@ -31296,6 +31296,21 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 
 [The 5–<15° follow-up](t2331-near-bearing-sideways/README.md) compares recent and older candidate motion on the same minutes and did not meet the coverage rule. Run `python -I experiments/t2331-near-bearing-sideways/check.py` from the repository root. Expect agreement on 336 matched issues across both bearing bands and partitions.
 
+## T-5622 · Could the near companions exclude a follower?
+
+[T-5622](near-follower/README.md) · [Plan](near-follower/plan.md), public in `224d833a5b` before any program · [Count](near-follower/count.txt) · [Checks](near-follower/check.txt) · [Trial](near-follower/trial.txt) · [Counted beside](near-follower/beside.txt) · Program [near.py](near-follower/near.py), [beside.py](near-follower/beside.py) and [tests](near-follower/test_near.py). The trial that T-5544 asked for before its next test. The gate stayed shut: the real forecasts were not scored. Needs numpy; reads only committed tables.
+
+~~~sh
+python3 -I -B experiments/near-follower/test_near.py                                         # 12 tests, made-up numbers
+python3 -I -B experiments/near-follower/near.py count                                        # 539 forecasts on 22 days, 341 under 1 km
+python3 -I -B experiments/near-follower/near.py check                                        # six lines ending in PASS
+python3 -I -B experiments/near-follower/near.py trial                                        # ends with GATE open no and two DAYS lines
+python3 -I -B experiments/near-follower/near.py score                                        # score refused: the gate is shut, status 2
+python3 -I -B experiments/near-follower/beside.py | diff experiments/near-follower/beside.txt -
+~~~
+
+`count`, `check` and `trial` rewrite their committed outputs, the same to the byte (`git status` stays clean). The last command prints nothing. About a minute and a half for the trial and two for `beside.py`. No manual step.
+
 ## T-5544 · A whale that follows the true gap
 
 [Page](../theories/current/true-gap.md), [plan](true-gap/plan.md), [#5544](https://github.com/DenisSergeevitch/whales2human/pull/5544). An audit of the planted reactions of [T-2331](#one-table-of-forecasts). From the repository root with Python 3.11 or later and NumPy, no download, under a minute:

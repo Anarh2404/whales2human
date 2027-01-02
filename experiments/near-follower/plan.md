@@ -1,6 +1,6 @@
 # Plan: could the forecast test exclude a hunting whale that follows a companion nearer than 1.2 km?
 
-Written on 2 January 2027, before the count program, the trial and any score of the near subset. Owner @OWNER. Track T-XXXX. An audit of one proposed next test of [T-2331](../../discoveries/neighbour-forecast.md) by @abarsegov and of [T-5544](../../theories/current/true-gap.md) by @rashevskiivv. **Exploratory.** The near subset has never been scored, but its recordings were scored pooled in T-2331, and the subset was proposed after T-5544 saw where the error of the bearing is small. This is a planned reading of a subset of recordings used before. It is not new whales, and it can pass no check of the progress bar.
+Written on 2 January 2027, before the count program, the trial and any score of the near subset. Owner @lari4. Track T-5622. An audit of one proposed next test of [T-2331](../../discoveries/neighbour-forecast.md) by @abarsegov and of [T-5544](../../theories/current/true-gap.md) by @rashevskiivv. **Exploratory.** The near subset has never been scored, but its recordings were scored pooled in T-2331, and the subset was proposed after T-5544 saw where the error of the bearing is small. This is a planned reading of a subset of recordings used before. It is not new whales, and it can pass no check of the progress bar.
 
 The behaviour is the **sideways speed** only. The question is whether the test of T-2331, asked only of this subset and with the error of T-5544 put in, can exclude a whale that closes a fifth of the true gap, and whether it would wrongly exclude one that is there.
 
@@ -193,3 +193,11 @@ python3 -I -B experiments/near-follower/test_near.py
 `count` writes `experiments/near-follower/count.txt`. `check` writes `check.txt`. `trial` writes `trial.txt`. `score` writes `score.txt` only when the gate is open. Tests use made-up numbers and do not read the gzip tables.
 
 Sources: SADEON, the ADEON bottom-lander archive, University of New Hampshire, JASCO Applied Sciences and NOAA, as used by T-2331 and T-5544. Click lists and minute tables by @lemonleks. Forecasts by @abarsegov. This study reads only the committed forecast tables and the programs next to them.
+
+## Dated note, 2 January 2027, after the trial
+
+By the supervisor of the run. When the pull request had its number, the placeholders for the owner, the pull request and the track in this file were replaced by @lari4, #5622 and T-5622. Nothing else above this note was changed after the first commit, `224d833a5b`.
+
+Before the program was committed, one cell of the trial (22 days, 1.2 km, error 0.68, nobody follows) was run once with seed 1 to time it, and it printed its count for a fifth. The gate was already committed and no line of the program changed after it. The committed trial uses the seed of this plan.
+
+`beside.py` and `beside.txt` were added after the trial: the count made again by separate code, the machinery on the whole test layout beside the published numbers, and the trial with the planted gain fixed at its expected value. None of it moves the gate.
