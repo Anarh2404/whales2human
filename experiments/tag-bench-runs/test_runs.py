@@ -130,6 +130,25 @@ def main():
     check("format emits the click reading", f"Zb-read score=click size=7 1/2 " in text, True)
     check("format uses the reading of that count", f"ref=5.0000% {word}" in text, True)
     print("ok added")
+
+    # Mr as a whole: every run is matched to the third of its own first cue.
+    # One hunt from 1000 to 6999: thirds start at 1000, 3000 and 5000.
+    class FakeTag:
+        length = 10000
+        segments = [(1000, 6999)]
+        seg_of = np.full(10000, -1, dtype=np.int16)
+
+    FakeTag.seg_of[1000:7000] = 0
+    arr = np.full(10000, 10000.0)
+    arr[1000:3100] = 1.0  # the first third, and the 100 s a second cue may reach past it
+    arr[5000:7000] = 100.0  # the last third
+    sets, kept = runs.mr_encounter(arr, [5500, 1300, 1200], FakeTag, np.random.default_rng(1), 300)
+    check("Mr keeps every cue", kept.tolist(), [1200, 1300, 5500])
+    check("Mr puts each run in its own third", sorted(set(sets.tolist())), [34.0])
+    lone, kept_lone = runs.mr_encounter(arr, [5500], FakeTag, np.random.default_rng(1), 300)
+    check("Mr of one cue stays in that cue's third", sorted(set(lone.tolist())), [100.0])
+    none, kept_none = runs.mr_encounter(arr, [], FakeTag, np.random.default_rng(1), 5)
+    check("Mr of no cue", (bool(np.all(np.isnan(none))), kept_none.size), (True, 0))
     return 0
 
 

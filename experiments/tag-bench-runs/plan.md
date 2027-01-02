@@ -363,3 +363,16 @@ By the supervisor. The session of the second run ended while the full command wa
 `recount.py` and `recount.txt` were added after the output was read: a second program for the readings against zero on the thinned lists at 29 encounters.
 
 When the pull request had its number, the placeholders in the page were replaced by @lari4, #5632 and T-5632. Nothing above this note was changed after `94cc2015d0`.
+
+### Dated note, 2 January 2027, after a review of the pull request
+
+By the supervisor. Nothing in the method changed and no cell was scored again for a new number. What a review by four agents found and what was done:
+
+- The line `CHECK reproduce` printed the number of compared lines twice, so a failed comparison would still have read 104/104. It now prints the lines that matched over the lines compared. The committed `checks.txt` is the same to the byte, because all 104 matched.
+- This plan says the program does not copy the bodies of the bench. That is not so for two helpers: `build_rows` repeats `build_study` of the bench with the thinning added, and `_means_of` repeats `alt_means_of`. The docstring of `runs.py` now says so. The unthinned cells of check 1 go through the bench's own `build_study`.
+- `test_runs.py` had no test of `mr_encounter` as a whole. One was added: two runs in different thirds of a made-up hunt must each be moved inside the third of their own first cue. A version that takes the third of another cue fails it.
+- `table.py` compares the cue-list headers of `output.txt` with fixed strings. For the lists thinned at 120 s this plan gave only the cues kept; the other three figures of those rows were read from the output. The comment in `table.py` now says which is which.
+- The page was corrected where its summary said more than its tables: which comparisons held before thinning, the study size of the largest counts, the cells at 7 encounters by the clock, and the remark about sixteen intervals, which are eight cells counted two ways.
+
+The header of this plan keeps its placeholders and its sentence that nobody has recounted the cells. The page carries the owner, the numbers and what was recounted.
+

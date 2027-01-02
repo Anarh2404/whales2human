@@ -67,7 +67,10 @@ PREDICT = [
     ("Zb", "120", ("stays", "stays", "stays", "stays")),
 ]
 
-# Cue-list headers the plan said the program would print. Strings, as printed.
+# Cue-list headers, as printed. The plan gave every figure of the lists as they are and thinned at 240,
+# and the cues kept at 120. The other three figures of the 120 rows (runs at 240, crossings, cues Mr
+# keeps) were read from output.txt after the run: for them this is a guard against a changed file,
+# not a prediction.
 EXPECT_CELL = {
     ("W0", "7", "none"): ("1226.0", "196.9", "30.4", "1223.4"),
     ("W0", "29", "none"): ("5091.1", "812.9", "126.1", "5079.1"),

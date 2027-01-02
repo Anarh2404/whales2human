@@ -1,7 +1,9 @@
 """Thin cue runs on the tag onset bench, and score the nearer side.
 
 The rules are in experiments/tag-bench-runs/plan.md. This file imports the bench
-and the nearer-side count. It does not copy their bodies.
+and the nearer-side count. Two helpers repeat the bench with the thinning added:
+`build_rows` follows `build_study` and `_means_of` follows `alt_means_of`. Check 1
+scores the unthinned cells through the bench's own `build_study`.
 
     python3 -I experiments/tag-bench-runs/test_runs.py
     python3 -I experiments/tag-bench-runs/runs.py --checks
@@ -616,6 +618,7 @@ def check_published(results):
     lines = []
     ok = True
     n = 0
+    matched = 0
     for result in results:
         cell = result.cell
         if cell["gap"] is not None or cell["how"]:
@@ -634,13 +637,14 @@ def check_published(results):
                 match = got_plan == plan[key] and got_rank == rank[key]
                 ok = ok and match
                 n += 1
+                matched += int(match)
                 word = "PASS" if match else "FAIL"
                 lines.append(
                     f"CHECK reproduce world={cell['world']} size={cell['size']} score={score} {comp} "
                     f"plan05 {got_plan[0]}/{plan[key][0]} plan10 {got_plan[1]}/{plan[key][1]} "
                     f"rank05 {got_rank[0]}/{rank[key][0]} rank10 {got_rank[1]}/{rank[key][1]} {word}"
                 )
-    lines.insert(0, f"CHECK reproduce {n}/{n} {'PASS' if ok else 'FAIL'}")
+    lines.insert(0, f"CHECK reproduce {matched}/{n} {'PASS' if ok else 'FAIL'}")
     return ok, lines
 
 
