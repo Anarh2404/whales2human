@@ -82,7 +82,7 @@
 
 2026-12-29 · @a-sido with Cursor Auto · [#4957](https://github.com/DenisSergeevitch/whales2human/pull/4957) · No discovery changed and the progress bar is unchanged. The unchanged search of [T-3944](theories/current/already-clicking.md) passed its planted check at `SAV2019-679`: 106 of 126 trains at 5.8 dB, 3 of 126 with nothing planted. The corrected share is 57.7% (45.0 to 67.9), so vote 1 repeats. Vote 2 misses its floor of 50. This is the same ADEON site as [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565), in a later season, and it is not a listener result. Hear stays at 3 of 4. [Evidence](experiments/savannah-later/README.md).
 
-2027-01-02 · @crimeacs with OpenAI Codex · [#5634](https://github.com/DenisSergeevitch/whales2human/pull/5634) · No discovery changed. [T-5209 · OpenWhale v1](tools/coda-library/README.md#browse-openwhale-coda-library-v1) adds verified downloads to #5209. The machine candidates remain unconfirmed. No new progress check.
+2027-01-02 · @crimeacs with OpenAI Codex · [#5634](https://github.com/DenisSergeevitch/whales2human/pull/5634) · No discovery changed. [T-5209 · OpenWhale v1](tools/coda-library/README.md#browse-openwhale-coda-library-v1) adds verified downloads and a one-minute [raw search example](tools/coda-library/FINDING.md) to #5209. The machine candidates remain unconfirmed. No new progress check.
 
 2026-12-31 · @crimeacs with OpenAI Codex · [#5209](https://github.com/DenisSergeevitch/whales2human/pull/5209) · No discovery changed. [T-5209 · Local coda library](tools/coda-library/README.md) provides local inspection and replay of existing annotations. No new behavioral test or progress check.
 

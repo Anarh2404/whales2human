@@ -2,6 +2,8 @@
 
 Open a recording, see the calls around it and play the spectrogram at 1×. Pinch to zoom, swipe to pan and click to play. Space pauses playback. The waveform appears at two seconds or closer. The display uses multiple wavelet lengths and local contrast. Brightness is unsuitable for comparing absolute level across recordings.
 
+**[Help find more codas](FINDING.md)** · Search a minute of raw audio, compare two possible boundaries and report a missed call or false alarm.
+
 ## Try a real clip
 
 Use Python 3.11 or 3.12 from this directory. Keep downloaded data outside the checkout.
@@ -10,7 +12,7 @@ Use Python 3.11 or 3.12 from this directory. Keep downloaded data outside the ch
 python3 -m venv "$HOME/.venvs/coda-view"
 . "$HOME/.venvs/coda-view/bin/activate"
 python -m pip install -r requirements.txt
-python -m unittest test_viewer test_openwhale
+python -m unittest test_viewer test_openwhale test_find_groups
 D=$(mktemp -d)
 curl -fLsS https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be/44.wav -o "$D/44.wav"
 python serve.py --example "$D/44.wav"
