@@ -10217,3 +10217,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5761](https://github.com/DenisSergeevitch/whales2human/pull/5761) · [T-5761 · One clock per tag](experiments/hunt-clocks/README.md). No discovery changed. The seven-encounter median stays below the midpoint with one clock per tag. This checks overlap on reused records, with no listener evidence or change to progress.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5762](https://github.com/DenisSergeevitch/whales2human/pull/5762) · [T-5762 · Checking both sets of endings](experiments/both-shores/README.md). No discovery changed. These are review requirements for advance warnings, conditional on fixed alarms. The inclusive W01 claim and progress checks stay as before.
+

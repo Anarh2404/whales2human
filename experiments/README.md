@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5762 · Checking both sets of endings](../experiments/both-shores/README.md) · [#5762](https://github.com/DenisSergeevitch/whales2human/pull/5762) · [Plan](both-shores/plan.md) · [Schedules](both-shores/results.txt). Run `python3 -I experiments/both-shores/check.py` for 30 independent checks of minima and failure cases.
+
 [T-5761 · One clock per tag](../experiments/hunt-clocks/README.md) · [#5761](https://github.com/DenisSergeevitch/whales2human/pull/5761) · [Plan](hunt-clocks/plan.md) · Run `python3 -I experiments/hunt-clocks/audit.py` with NumPy. The median on 27 directions ranges from −.1582 to +.1486.
 
 [T-5760 · Which type orders fit the duration?](../theories/current/type-at-duration.md) · [#5760](https://github.com/DenisSergeevitch/whales2human/pull/5760) · [Plan](type-at-duration/plan.md) · [Two checks and replay](type-at-duration/README.md). At fixed durations 65 of 107 pairs can change, 19 when reusing each profile once.
