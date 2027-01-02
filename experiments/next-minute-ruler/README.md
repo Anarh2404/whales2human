@@ -42,7 +42,7 @@ The planned count drew the recorder-days of the cases by lot, and apart from the
 | Loudness | 7.8%, 5.9% | 8.0%, 5.8% | 8.0%, 5.8% | stands |
 | Number of clicks | 7.7%, 2.7% | 7.7%, 2.7% | 7.4%, 2.7% | stands |
 
-- **All five words stay, and with them the verdict.** [Every look](shared.txt) keeps its word too but one: for the loudness with BLE2019-705 alone as the table "cannot tell" becomes "stands" (9.9 and 9.1%).
+- **All five words stay, and with them the verdict.** We also repeated seven of the planned looks for each test ([output](shared.txt)). Of these 35 words one changes: for the loudness with BLE2019-705 alone as the table "cannot tell" becomes "stands" (9.9 and 9.1%).
 - **Why the limits move.** [Step by step](steps.txt), over eight seeds: the lot alone moves a limit by up to 0.3 points. One block for both recorders lowers the bearing by 0.5 and leaves the height. The same weight for cases and ruler then raises the first limit of the bearing by 0.7 and that of the height by 0.3. For the bearing, days that give a steep slope also give a low real part (correlation -0.32 over the draws). For the height this is weak (-0.13) and the rise hardly more than the lot. If the number of ruler days may vary from draw to draw, the height gains another 0.3.
 - **Three nights were still cut in two.** The one recorder begins a half-hour at 23:59:56, the other the same one at 00:06:18, so one encounter had two dates. With these put together, and the two AEON recorders of 2023 as one place, the words are the same: bearing 9.2 and 7.0%, height 12.7 and 15.0%.
 - The second program draws in the same way with its own code ([output](check-shared.txt), 2,000 draws): the same five words, bearing 8.6 and 7.0%, height 12.7 and 16.0%.
