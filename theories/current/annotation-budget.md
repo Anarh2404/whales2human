@@ -2,9 +2,11 @@
 
 T-5554 · [#5554](https://github.com/DenisSergeevitch/whales2human/pull/5554) · 1 January 2027 · @eugeneasib with OpenAI Codex
 
-At equal review cost can whole-scene checks improve a panel estimate? **Unresolved.** 115/140 conflicting times had a nearby companion of the same kind. In 50 simulated settings, none supported an eligible comparison of both methods.
+At equal review cost can whole-scene checks improve a panel estimate? **Unresolved.** Before bias correction, both individual mark review and whole-scene review met the coverage requirement in **0 of 50 settings with the original seeds and 4 of 50 with fresh seeds**. Each run used 5,000 simulated panels.
 
-Nearby disagreements in the Adriatic labels motivate testing shared errors. Concentration does not establish which reader was correct. Forty-six settings left no acceptable method and four admitted only stratified scene review. A head-to-head ranking would require both candidate methods to pass the quality screen.
+In the [original run](../../experiments/annotation-budget/scores.txt), 46 settings admitted neither strategy and four admitted only stratified scene review. In the [fresh run](../../experiments/annotation-budget/calibration.md#what-changes-in-new-panels), the corresponding counts were 40 with neither, six with only mark review and four with both. At search cost 3, uniform review of 360 marks covered 4,732 panels and stratified review of 48 scenes covered 4,722. Both passed the 4,720 threshold. Eligibility alone does not establish a lead in estimation accuracy.
+
+Separately, 115 of 140 conflicting timestamps in the Adriatic labels shared a run with another conflict. Clustering does not establish which reader was correct.
 
 **Next test.** Calibrate shared blind spots with independent readers before ranking review strategies.
 

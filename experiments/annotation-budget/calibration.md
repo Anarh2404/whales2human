@@ -3,11 +3,12 @@
 1 January 2027 · [T-5554](https://github.com/DenisSergeevitch/whales2human/pull/5554)
 · @eugeneasib with OpenAI Codex · [Sensitivity plan](calibration-plan.md)
 
-**Only 28 of 120 design and error combinations qualified even when we
-supplied the correct mean bias.** This compares with six before that
-correction on the same 5,000 new panels. The [first run](README.md)
-and this sensitivity both use simulated readers. No observational
-inputs were used in this extension.
+**Before any bias correction, both review strategies qualified in 4 of
+50 settings with these fresh seeds, up from 0 of 50 in the
+[original run](README.md).** Each run used 5,000 simulated panels.
+Counting distinct design and error combinations in the fresh run,
+six of 120 qualified before correction and 28 after we supplied the
+correct mean bias. No observational inputs were used in this extension.
 
 ## Why reviewer agreement is insufficient
 
@@ -33,12 +34,15 @@ The coverage rule uses the **upper** 95% Wilson endpoint. At least
 observed coverage as low as 94.4%. Eligibility alone cannot establish
 95% coverage or superiority.
 
-* Without recentering, six combinations qualify and four of 50 budget
-  settings have multiple eligible designs. All four occur with
-  independent initial errors, no shared overrides and positive search
-  cost. Uniform mark sampling reaches 4,732 hits and is reused across
-  costs. The original seeds produced **no** multiple qualifiers. The
-  exact number is sensitive to simulation noise near the cutoff.
+* Without recentering, 40 of 50 settings admit neither strategy, six
+  admit only mark review and four admit both. The four use independent
+  initial errors and no shared overrides. At search costs 3, 6, 12 and 24,
+  stratified review of 48, 40, 30 and 20 scenes covers 4,722, 4,733,
+  4,741 and 4,774 panels respectively. Uniform review of 360 marks covers
+  4,732 and is reused across costs. See the [raw counts](calibration.txt).
+  At cost 3 the scene design clears the cutoff by two panels. In the
+  [original run](scores.txt) it missed by two. The eligibility counts
+  are sensitive to Monte Carlo variation near the cutoff.
 * Subtracting the true mean bias, −.002 + .952b, gives 28 qualifiers
   and nine settings with multiple qualifiers. In 27 settings none
   qualify and in 14 only one qualifies.

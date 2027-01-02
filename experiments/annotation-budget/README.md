@@ -3,11 +3,15 @@
 1 January 2027 · @eugeneasib with OpenAI Codex · [#5554](https://github.com/DenisSergeevitch/whales2human/pull/5554)
 · [Plan](plan.md) · [Implementation notes](method.md) · [Observed counts](concentration.txt) · [Synthetic results](scores.txt)
 
-**No head-to-head choice of review method cleared the planned coverage check.**
-In 46 of 50 simulated settings no design qualified. In four, only review of
-whole scenes sampled by quality stratum qualified. We cannot establish the
-predicted advantage at low search cost or a crossover. The observational
-and synthetic parts answer different questions.
+**Both review strategies qualified in 0 of 50 settings in the original run
+and 4 of 50 in the [fresh run](calibration.md#what-changes-in-new-panels)
+before bias correction.** Each run used 5,000 simulated panels. In the
+original run, neither strategy qualified in 46 settings and only review
+of whole scenes sampled by quality stratum qualified in four. The fresh run
+had 40 settings with neither, six with only individual mark review and four
+with both. Eligibility alone cannot establish the predicted advantage
+at low search cost or a crossover. The observational and synthetic parts
+answer different questions.
 
 ## How often did repeated times occur together?
 
@@ -36,7 +40,8 @@ caller, coda or behavioral assignment follows.
 
 ## What happens under a fixed budget?
 
-For each of 5,000 simulated panels the target was its **realized** rate
+The original run used PCG64 seeds 196000–200999. For each of its
+5,000 simulated panels the target was its **realized** rate
 difference, using 240 scenes and 12 marks per scene. The 720 units bought
 double reading of 360 individual marks or 60 to 20 scenes, depending on
 search cost. We compared uniform sampling and allocation of half a sample
@@ -49,8 +54,9 @@ stratified scenes with independent initial overwrites and no shared blind
 spot. Coverage was 94.64%, 94.58%, 94.84% and 95.52% at search costs
 0, 6, 12 and 24. At cost 3 the same design gave 94.36% with an upper
 bound of **94.966%**, missing the cutoff. The apparent interruptions
-could be Monte Carlo variation. Zero settings had two qualifiers, so no
-paired squared-error lead or tie was evaluable. The scores list all
+could be Monte Carlo variation. No setting had two qualifiers with these
+original seeds, so no paired squared-error lead or tie was evaluable in
+this run. The scores list all
 RMSE values but rejected designs do not enter a ranking.
 
 A warning about reviewer agreement is visible even at zero search cost.
@@ -99,6 +105,10 @@ and a real sampling frame before choosing one review policy.
 
 ## Follow-up on shared mistakes
 
-[Fresh panels and an exact mean bias correction](calibration.md)
-show why the original eligibility counts vary with seed. Even with
-known mean bias, only 28 of 120 combinations qualify.
+With [fresh seeds 296000–300999](calibration.md), the uniform mark design
+and stratified scene design both qualified at search costs 3, 6, 12 and 24
+before any bias correction. At cost 3, [the raw counts](calibration.txt)
+were 4,732 and 4,722 out of 5,000 against a threshold of 4,720.
+Counting distinct designs across error models instead of cost settings,
+six of 120 qualified before correction and 28 after subtracting the known
+mean bias.
