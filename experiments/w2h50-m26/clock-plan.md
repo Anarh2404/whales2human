@@ -75,3 +75,26 @@ minus other) across rows. M averages the six date differences equally.
 Use exact fractions, display four decimal places, keep rows local.
 Check the critical clocks with an independent reconstruction from the
 source tables. A disagreement blocks the result pending explanation.
+
+## Follow-up after the descriptive result
+
+The descriptive check above is complete. Both ping examples reversed D,
+while M stayed negative. Before reporting this as sensitivity, check
+whether the change comes from the eligible roster alone and whether the
+original forecast verdict would be different. This separate diagnostic
+was prompted by the result. It does not extend the exhaustive bounds to
+model scores.
+
+For each of those two assignments only, compare B and native issue time
+to nominal within date and direction. Report lost and gained rows, cue
+changes both ways, and common-row D and M under both readings. Check
+that common outcomes do not change. At the −6000 to −6001 ms 255b−c
+boundary verify the same transition in counts. Keep all other dates at
+zero for that boundary check. For the ping assignments and nominal only,
+use T-5371 score.py cases at the signed shifts, including the original
+native A time-of-day feature, fold_score with [None, 'cue'] and losses,
+all eligible rows, whole-date folds and no tuning. Report both mean
+losses, number of dates with lower loss, any failed folds, and check if
+history minus augmented loss stays negative. Require the nominal six
+date losses to agree at the published precision. No new test of a
+recipient effect. Prior outcomes and clock sensitivity are known.
