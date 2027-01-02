@@ -1,11 +1,13 @@
 """Run our studies with other random numbers.
 
   python3 run.py INPUTS WORK SEEDS [STUDY ...]
+  python3 run.py INPUTS WORK more STUDY ...     stage 3: the published seeds, with the draws raised as in more.csv
 
 INPUTS holds S01/ S02/ S03/ S19A/ S782M/ and IDcallR_SpermWhaleCodas.csv, WORK is a folder outside the checkout, SEEDS is
 a list like 0,1,2. Every run goes through ../seed-audit/seeded.py (K = 0 keeps the published seeds). WORK/<study>/<K>.txt
 gets the printed text, <K>.json the result file, <K>.meta the state. A run with state ok is not repeated.
 AUDIT_LIMIT is the time for one run in s (600), AUDIT_JOBS the number at a time (2). Start it from anywhere in the checkout."""
+import csv
 import json
 import os
 import shutil
@@ -78,16 +80,32 @@ BESIDE = {"marking-error-4click": "results.json", "opening-gap-all-starts": "res
           "ipi-anatomical-invariance:repaired": "repaired.json"}
 
 
-def copy(work):
+def copy(work, name="repo"):
     """The tracked programs and tables of the checkout, so that no published result file is written over."""
-    repo = work / "repo"
+    repo = work / name
     if not repo.exists():
-        names = subprocess.run(["git", "ls-files", "-z", "tools", "experiments/*.py", "experiments/*.csv",
+        names = subprocess.run(["git", "ls-files", "-z", "tools", "experiments/*.py", "experiments/*.csv", "experiments/*.tsv", "experiments/*.txt",
                                 *[f"experiments/{s.split(':')[0]}" for s in STUDIES], "experiments/seed-audit"],
                                cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\0")
         for name in filter(None, names):
             (repo / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / name, repo / name)
+    return repo
+
+
+def raised(work, study):
+    """A copy in which the counts of draws of more.csv stand. The checkout keeps its programs as they are."""
+    repo = copy(work, "repo-more-" + study.replace(":", "-"))
+    edits = [r for r in csv.DictReader((HERE / "more.csv").open()) if r["study"] == study]
+    if not edits:
+        sys.exit(f"more.csv has no line for {study}")
+    for r in edits:
+        file = repo / "experiments" / study.split(":")[0] / r["file"]
+        text = file.read_text()
+        if r["new"] not in text:
+            if r["old"] not in text:
+                sys.exit(f"{file.name} of {study} has no {r['old']!r}")
+            file.write_text(text.replace(r["old"], r["new"]))
     return repo
 
 
@@ -106,9 +124,15 @@ def one(repo, data, work, study, k):
     log.write_text("")
     env = {**os.environ, "MENDED_LOG": str(log), "AUDIT_SERIAL": "1", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
            "VECLIB_MAXIMUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1", "WHALES2HUMAN_INPUTS": str(data)}
+    seeded_py = [sys.executable, str(repo / "experiments/seed-audit/seeded.py"), "0" if k == "more" else str(k)]
     start = time.time()
     try:
-        r = subprocess.run([sys.executable, str(repo / "experiments/seed-audit/seeded.py"), str(k), str(folder / program), *args],
+        if study == "partner-click-count-convergence":  # its plan builds the null worlds first: 20 of each kind
+            for world in ("turned", "family"):
+                subprocess.run([*seeded_py, str(repo / "tools/no_answer.py"), f"{result}.nulls", *[a.replace("{D}", str(data)) for a in (S19A, DIA, S01)],
+                                "--world", world, "--first", "1", "--tables", "20"], cwd=repo, env=env, check=True, capture_output=True,
+                               timeout=float(os.environ.get("AUDIT_LIMIT", 600)))
+        r = subprocess.run([*seeded_py, str(folder / program), *args],
                            cwd=repo, env=env, capture_output=True, text=True, timeout=float(os.environ.get("AUDIT_LIMIT", 600)),
                            start_new_session=False)
         state, text, err = "ok" if r.returncode == 0 else f"exit {r.returncode}", r.stdout, r.stderr
@@ -127,11 +151,13 @@ def main():
     if len(sys.argv) < 4:
         sys.exit(__doc__)
     data, work = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
-    seeds = [int(k) for k in sys.argv[3].split(",")]
+    more = sys.argv[3] == "more"
+    seeds = ["more"] if more else [int(k) for k in sys.argv[3].split(",")]
     work.mkdir(parents=True, exist_ok=True)
-    repo = copy(work)
+    repo = None if more else copy(work)
     with ThreadPoolExecutor(int(os.environ.get("AUDIT_JOBS", 2))) as ex:
-        jobs = [ex.submit(lambda s: [one(repo, data, work, s, k) for k in seeds], s) for s in sys.argv[4:] or STUDIES]
+        jobs = [ex.submit(lambda s: [one(raised(work, s) if more else repo, data, work, s, k) for k in seeds], s)
+                for s in sys.argv[4:] or (() if more else STUDIES)]
         for j in jobs:
             j.result()
 

@@ -98,3 +98,38 @@ within-coda-ipi-drift,number,test2c_overlap_precision.primary_overlap_vs_non_ove
 within-coda-ipi-drift,number,test1_drift.focal_1_primary.p_perm_date,date p of test 1,0.026,<,0.01,p,999,,no
 within-type-tempo-bimodality,word,verdict,verdict,UNIMODAL_RUBATO,,,,,,
 within-type-tempo-bimodality,number,overall.n_bimodal_single_date,single-date groups called two-peaked (of 179),17,<,17.9,count,179,,yes
+bout-menzerath-compression,word,verdict,verdict,HETEROGENEOUS_OR_NULL,,,,,,
+bout-menzerath-compression,number,S19A_primary_duration.perm_p_pooled,p of the Dominica slope,0.02624,<,0.05,p,4000,,no
+opening-tempo-closing,word,re:VERDICT: (\w+),verdict,RETIRE,,,,,,
+opening-tempo-closing,number,re:SH +\d+ +\d+ +\d+ +\S+ +\S+ +\S+ +\S+ +\S+ +\S+ +([-+\d.]+),"shuffle limit of the gain, clan SH",+0.01837,<,0.03368,other,499,,no
+paired-starts-copies,word,re:gives the published output: (\w+),reproduces,yes,,,,,,
+partner-bout-termination,word,verdict,verdict,NULL_OR_NO_ANSWER_ARTIFACT,,,,,,
+partner-bout-termination,number,null_calibration.turned.false_alarms.type_match,"false alarms of type, turned worlds",1,<=,2,count,20,,no
+partner-bout-termination,number,null_calibration.turned.false_alarms.ln_dur_partner,"false alarms of duration, turned worlds",0,<=,2,count,20,,no
+partner-bout-termination,number,null_calibration.family.false_alarms.type_match,"false alarms of type, family worlds",0,<=,2,count,20,,no
+partner-click-count-convergence,word,verdict,verdict,NULL_OR_NO_ANSWER_ARTIFACT,,,,,,
+partner-click-count-convergence,number,calibration.families.turned.fa_primary_gate,"false alarms, turned worlds",2,<=,2,count,20,,no
+partner-click-count-convergence,number,calibration.families.family.fa_primary_gate,"false alarms, family worlds",0,<=,2,count,20,,no
+post-overlap-perturbation,word,decision.verdict,verdict,NULL_OR_NO_ANSWER_ARTIFACT,,,,,,
+post-overlap-perturbation,number,decision.per_estimand.P1_Delta_tempo.turned_abs_ge_real,turned worlds at or above the real P1,1,<=,1,count,20,,no
+post-overlap-perturbation,number,decision.per_estimand.P1_Delta_tempo.family_abs_ge_real,family worlds at or above the real P1,1,<=,1,count,20,,no
+post-overlap-perturbation,number,null_calibration.turned.summary.P2_Delta_abs_tempo.false_alarms,"false alarms of P2, turned worlds",1,<=,2,count,20,,no
+pre-post-pause-asymmetry,word,verdict.verdict,verdict,SYMMETRIC_OR_NULL,,,,,,
+pre-post-pause-asymmetry,number,analyses.S19A_PRIMARY.bootstrap_95ci.delta_asym.1,upper end of the difference,0.01965,<,0,ci,2000,0.187,no
+tempo-memory-decay,word,verdict,verdict,HETEROGENEOUS_OR_NULL,,,,,,
+tempo-memory-decay,number,specs.S782M_primary.ci95.lag_1.0,"lower end of lag 1, Mediterranean",-0.1908,>,0,ci,2000,0.497,no
+match-response-latency,word,verdict,verdict,NULL_OR_NO_ANSWER_ARTIFACT,,,,,,
+match-response-latency,number,null_calibration.family.false_alarms,"false alarms, family worlds",2,<=,2,count,20,,no
+match-response-latency,number,null_calibration.family.real_more_negative_than,family worlds below the real value,18,>=,19,count,20,,no
+match-response-latency,number,null_calibration.turned.real_more_negative_than,turned worlds below the real value,20,>=,18,count,20,,no
+tempo-agreement-windows,word,verdict,verdict,BROAD_15S_LOCAL,,,,,,
+tempo-agreement-windows,number,S19A.contrasts.W_5_15.ci95.0,"lower end, 5 to 15 s, S19A",0.0027,>,0,ci,1000,0.064,yes
+tempo-agreement-windows,number,S19A.contrasts.W_0_5.ci95.0,"lower end, 0 to 5 s, S19A",0.01314,>,0,ci,1000,0.069,yes
+tempo-agreement-windows,number,S01.contrasts.W_5_15.ci95.0,"lower end, 5 to 15 s, S01",0.01523,>,0,ci,1000,0.057,yes
+tempo-agreement-scale,number,"re:S01:kind_centered.*\n +step_moment=[-+\d.]+ \[([-+\d.]+),","lower end of the step within 5 s, S01",+0.01579,>,0,ci,999,0.067,yes
+tempo-agreement-scale,number,re:S01:kind_centered.*\n +step_moment=.*?p_perm=([\d.]+),"p of the step within 5 s, S01",0.001,<,0.05,p,999,,yes
+tempo-class,word,re:listed_type: ([A-Z0-9_]+),"verdict, listed types",BROAD_15S_LOCAL,,,,,,
+tempo-class,word,re:listed_5R_as_one: ([A-Z0-9_]+),"verdict, listed types with 5R as one",INCONCLUSIVE,,,,,,
+tempo-class,number,"re:listed_type: [A-Z]\w+\n(?:  .*\n)*?  S19A +W_0_5 +\+?[-+\d.]+ \[([-+\d.]+),","lower end, listed types, 0 to 5 s, S19A",+0.00754,>,0,ci,1000,0.0341,yes
+tempo-class,number,"re:listed_type: [A-Z]\w+\n(?:  .*\n)*?  S19A +W_5_15 +\+?[-+\d.]+ \[([-+\d.]+),","lower end, listed types, 5 to 15 s, S19A",+0.00837,>,0,ci,1000,0.03,yes
+tempo-class,number,"re:listed_type: [A-Z]\w+\n(?:  .*\n)*?  S01 +W_5_15 +\+?[-+\d.]+ \[([-+\d.]+),","lower end, listed types, 5 to 15 s, S01",+0.00911,>,0,ci,1000,0.0322,yes

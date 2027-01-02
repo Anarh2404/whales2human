@@ -74,6 +74,8 @@ A word that survives new seeds is not thereby right. Nothing here checks data, p
 
 ## Note of 2 January 2027, the twelve studies that lacked the dialogues table
 
+Their deciding numbers were committed after their published runs and before any other seed set of theirs. `tempo-agreement-scale` prints no verdict word, so only its numbers are compared. `paired-starts-copies` rules by an exact Fisher test and has `no draw in the rule`.
+
 * **What changed.** `S01/sperm-whale-dialogues.csv` (SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`) came to this machine after the results of stages 1 and 2 for the other studies, and part of stage 3, had been seen.
 * **Which studies are added.** The twelve that the note above calls `not run` for a missing input. They are chosen only by whether the input is there. No other input was missing.
 * **Rules.** The same as for all others: the published seeds first, the deciding numbers committed before any other seed, the same seed sets, windows and time limit. One run at a time while another stage is going.
