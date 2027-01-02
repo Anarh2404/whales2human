@@ -14,6 +14,14 @@ A_REGULARITY table=candidates cv_pop_lt05=701 cv_pop_lt05_share=0.241225 cv_samp
 A_UNEVEN_SCREEN table=candidates c_min45=2797 c_ratio26=2575 c_med60_220=2626 c_cv065=2060 c_step2_6ms=2274 uneven_timing=1536 find_groups_full=1118 find_groups_full_share=0.384721
 A_FAULTS table=expert s07_mismatch_clips=0 s07_flat_tops=0 any=0
 A_FAULTS table=candidates islands_dropouts=23 islands_one_value=0 lander_dead_stretch=12 gulf_s9=0 any=35
+A_WIL2020_CROSSCHECK span_recs=645 span_gt_neg40db=234 flagged_files=5 matched_in_table=2 confirmed_gt_neg40db=0 matched_noise_db=20210704T002101Z:-77.4,20210704T032103Z:-83.4
+A_UNEVEN_INT10K table=candidates c_min450=2798 c_step2_60=2276 find_groups_full=1119 diff_count=1 diff_ids=coda-81b0eb0449
+A_MULTIDATE_RECORDINGS scope=cand_clean elig_multi_recs=19 elig_multi_rows=391 elig_total=1613 all_multi_recs=21 all_multi_rows=418 all_total=1728
+A_TRUST trust=weak rows=1620 dates=319 cv_pop_lt05=197 find_groups_full=592
+A_TRUST trust=likely rows=1286 dates=35 cv_pop_lt05=504 find_groups_full=526
+A_LEVEL level=B rows=1065 likely=1065 dates=29 cv_pop_lt05=442 find_groups_full=437
+A_LEVEL level=C rows=678 likely=188 dates=37 cv_pop_lt05=117 find_groups_full=362
+A_LEVEL level=D rows=1163 likely=33 dates=310 cv_pop_lt05=142 find_groups_full=319
 A_TRUST_LEVEL trust=likely level=B rows=1065 cv_pop_lt05=442 find_groups_full=437
 A_TRUST_LEVEL trust=likely level=C rows=188 cv_pop_lt05=61 find_groups_full=81
 A_TRUST_LEVEL trust=likely level=D rows=33 cv_pop_lt05=1 find_groups_full=8
@@ -25,6 +33,23 @@ A_SOURCE source=ADEON rows=139 likely=0 dates=43 cv_pop_lt05=16
 A_SOURCE source=SANCTSOUND rows=94 likely=0 dates=15 cv_pop_lt05=5
 A_SOURCE source=SWFSC rows=49 likely=0 dates=2 cv_pop_lt05=2
 A_SOURCE source=AEON rows=13 likely=0 dates=4 cv_pop_lt05=4
+A_METHOD rows=1989 likely=675 dates=309 cv_pop_lt05=449 find_groups_full=763 method="peaks in 1.8-4.8 kHz"
+A_METHOD rows=312 likely=149 dates=3 cv_pop_lt05=5 find_groups_full=190 method="peaks in 2-10 kHz"
+A_METHOD rows=263 likely=263 dates=19 cv_pop_lt05=148 find_groups_full=101 method="PIPAN high-band peaks, local waveform checked"
+A_METHOD rows=171 likely=171 dates=3 cv_pop_lt05=91 find_groups_full=42 method="PIPAN spectral template ranked peaks, local waveform checked"
+A_METHOD rows=143 likely=0 dates=17 cv_pop_lt05=7 find_groups_full=1 method="detector"
+A_METHOD rows=14 likely=14 dates=1 cv_pop_lt05=1 find_groups_full=7 method="CodaSeg clicks"
+A_METHOD rows=14 likely=14 dates=1 cv_pop_lt05=0 find_groups_full=14 method="PIPAN broadband contrast peaks, local waveform checked"
+A_TOP_PLACE rank=1 place="Pearl and Hermes Reef" rows=1122 likely=791 dates=60 cv_pop_lt05=371
+A_TOP_PLACE rank=2 place="Saipan" rows=845 likely=332 dates=106 cv_pop_lt05=268
+A_TOP_PLACE rank=3 place="Gulf of Mexico" rows=326 likely=163 dates=3 cv_pop_lt05=6
+A_TOP_PLACE rank=4 place="Ladd Seamount, Hawaii" rows=105 likely=0 dates=13 cv_pop_lt05=5
+A_TOP_PLACE rank=5 place="Wake" rows=96 likely=0 dates=33 cv_pop_lt05=4
+A_TOP_PLACE rank=6 place="US East Coast (Hatteras)" rows=92 likely=0 dates=31 cv_pop_lt05=10
+A_TOP_PLACE rank=7 place="Papahanaumokuakea (SanctSound PM05)" rows=67 likely=0 dates=4 cv_pop_lt05=2
+A_TOP_PLACE rank=8 place="US West Coast" rows=49 likely=0 dates=2 cv_pop_lt05=2
+A_TOP_PLACE rank=9 place="US East Coast (Jacksonville)" rows=35 likely=0 dates=8 cv_pop_lt05=5
+A_TOP_PLACE rank=10 place="Cross Seamount, Hawaii" rows=28 likely=0 dates=5 cv_pop_lt05=1
 A_LIKELY_PLACE place="Pearl and Hermes Reef" rows=791 share_of_likely=0.615086
 A_LIKELY_PLACE place="Saipan" rows=332 share_of_likely=0.258165
 A_LIKELY_PLACE place="Gulf of Mexico" rows=163 share_of_likely=0.126750
@@ -39,6 +64,16 @@ A_TOP_RECORDING rank=7 recording="PHR_A_04_110618_183345" rows=93 likely=83 cv_p
 A_TOP_RECORDING rank=8 recording="Saipan_A_08_180316_023615_df20" rows=59 likely=47 cv_pop_lt05=39
 A_TOP_RECORDING rank=9 recording="Saipan_A_06_150905_190930" rows=56 likely=40 cv_pop_lt05=42
 A_TOP_RECORDING rank=10 recording="PHR_A_04_110705_030845" rows=42 likely=36 cv_pop_lt05=13
+A_TOP_DATE rank=1 date=2011-06-18 rows=614 likely=501 recordings=3 cv_pop_lt05=199
+A_TOP_DATE rank=2 date=2018-02-26 rows=223 likely=116 recordings=1 cv_pop_lt05=17
+A_TOP_DATE rank=3 date=2019-08-10 rows=174 likely=115 recordings=4 cv_pop_lt05=6
+A_TOP_DATE rank=4 date=2019-05-15 rows=151 likely=48 recordings=5 cv_pop_lt05=0
+A_TOP_DATE rank=5 date=2011-07-06 rows=125 likely=80 recordings=2 cv_pop_lt05=6
+A_TOP_DATE rank=6 date=2011-06-19 rows=91 likely=81 recordings=1 cv_pop_lt05=63
+A_TOP_DATE rank=7 date=2017-03-20 rows=71 likely=0 recordings=5 cv_pop_lt05=29
+A_TOP_DATE rank=8 date=2018-03-17 rows=59 likely=47 recordings=1 cv_pop_lt05=39
+A_TOP_DATE rank=9 date=2015-09-06 rows=56 likely=40 recordings=1 cv_pop_lt05=42
+A_TOP_DATE rank=10 date=2018-11-30 rows=47 likely=0 recordings=3 cv_pop_lt05=2
 A_TOP_DETECTOR rank=1 rows=555 likely=0 cv_pop_lt05=70 find_groups_full=188 detector_version="wider call shape, read by pieces, coda-ocean/calls/sweep"
 A_TOP_DETECTOR rank=2 rows=536 likely=409 cv_pop_lt05=227 find_groups_full=209 detector_version="lone groups on 10 kHz sound (pacific-history)"
 A_TOP_DETECTOR rank=3 rows=490 likely=266 cv_pop_lt05=89 find_groups_full=262 detector_version="coda-like groups on 10 kHz sound (coda-ocean/calls/pacific_more.py)"
@@ -58,6 +93,7 @@ B_T5076 subset=cand_dedup n_elig=2240 dates_elig=313 dates_contrib=110 codas_cel
 B_T5076 subset=cand_dedup_no_cv5 n_elig=1988 dates_elig=284 dates_contrib=97 codas_cells=1646 r=+0.446248 ci95=[+0.302051,+0.603261] beta=+0.280683 p_perm=0.0005 r2_lodo=+0.266778 r2_within=+0.145529 scored_lodo=1988 r_uncond=+0.225233 uci95=[+0.132976,+0.322704] r2_uncond=+0.081145 r_x_lnm=-0.086145
 B_T5076 subset=cand_dedup_no_top2phr n_elig=1886 dates_elig=313 dates_contrib=109 codas_cells=1515 r=+0.539135 ci95=[+0.383330,+0.640093] beta=+0.396909 p_perm=0.0005 r2_lodo=+0.335917 r2_within=+0.279307 scored_lodo=1886 r_uncond=+0.257037 uci95=[+0.151221,+0.342730] r2_uncond=+0.122337 r_x_lnm=-0.178320
 B_T5076 subset=cand_clean n_elig=1613 dates_elig=278 dates_contrib=93 codas_cells=1281 r=+0.515569 ci95=[+0.338813,+0.623869] beta=+0.377077 p_perm=0.0005 r2_lodo=+0.302902 r2_within=+0.250935 scored_lodo=1613 r_uncond=+0.246314 uci95=[+0.127800,+0.341588] r2_uncond=+0.117457 r_x_lnm=-0.171914
+B_T5076 subset=cand_clean_keep_wil2020 n_elig=1621 dates_elig=281 dates_contrib=94 codas_cells=1283 r=+0.515465 ci95=[+0.343527,+0.623729] beta=+0.376950 p_perm=0.0005 r2_lodo=+0.302723 r2_within=+0.250821 scored_lodo=1621 r_uncond=+0.244606 uci95=[+0.124259,+0.340192] r2_uncond=+0.116352 r_x_lnm=-0.172239
 B_T5076 subset=cand_drop_all_ovl_clean n_elig=1596 dates_elig=278 dates_contrib=93 codas_cells=1266 r=+0.506473 ci95=[+0.324666,+0.607723] beta=+0.376292 p_perm=0.0005 r2_lodo=+0.297458 r2_within=+0.241390 scored_lodo=1596 r_uncond=+0.222770 uci95=[+0.073998,+0.331056] r2_uncond=+0.106027 r_x_lnm=-0.191770
 B_T5076 subset=trust_likely_raw n_elig=761 dates_elig=22 dates_contrib=16 codas_cells=740 r=+0.445791 ci95=[+0.354438,+0.738078] beta=+0.270311 p_perm=0.0005 r2_lodo=+0.249841 r2_within=+0.041092 scored_lodo=761 r_uncond=+0.297964 uci95=[+0.231519,+0.418500] r2_uncond=-0.025795 r_x_lnm=+0.087087
 B_T5076 subset=trust_likely_dedup n_elig=760 dates_elig=22 dates_contrib=16 codas_cells=739 r=+0.445988 ci95=[+0.354623,+0.738078] beta=+0.270392 p_perm=0.0005 r2_lodo=+0.251225 r2_within=+0.041011 scored_lodo=760 r_uncond=+0.298384 uci95=[+0.231519,+0.419340] r2_uncond=-0.025804 r_x_lnm=+0.087145
@@ -99,6 +135,7 @@ B_T5076_DETECTOR subset=clean n_elig=76 dates_elig=28 dates_contrib=12 codas_cel
 B_T5076_DETECTOR subset=clean n_elig=36 dates_elig=1 dates_contrib=1 codas_cells=36 r=+0.217535 ci95=[NA,NA] beta=+0.123757 p_perm=0.2300 r2_lodo=NA r2_within=NA scored_lodo=0 r_uncond=+0.105409 uci95=[NA,NA] r2_uncond=NA r_x_lnm=+0.037619 detector_version="reef_ends v1"
 B_T5076_DETECTOR subset=clean n_elig=72 dates_elig=36 dates_contrib=8 codas_cells=23 r=+0.832478 ci95=[+0.499808,+0.915760] beta=+0.651170 p_perm=0.0030 r2_lodo=+0.058473 r2_within=+0.521666 scored_lodo=72 r_uncond=+0.728985 uci95=[+0.482633,+0.868227] r2_uncond=-0.039293 r_x_lnm=+0.350252 detector_version="open call shape, read by pieces, coda-ocean/calls/sweep"
 B_T5076_DETECTOR subset=clean n_elig=31 dates_elig=7 dates_contrib=4 codas_cells=22 r=-0.101730 ci95=[-0.604494,+0.140171] beta=-0.074118 p_perm=0.7605 r2_lodo=-0.316494 r2_within=-0.652422 scored_lodo=31 r_uncond=+0.079930 uci95=[-0.137585,+0.401494] r2_uncond=-0.001852 r_x_lnm=-0.169506 detector_version="CodaSeg-v1.4-two-strengths"
+B_T5076_DIAG subset=pacific_history_top2phr_dedup n_elig=208 dates_elig=1 dates_contrib=1 codas_cells=207 r=-0.067724 ci95=[NA,NA] beta=-0.017544 p_perm=0.3500 r2_lodo=NA r2_within=NA scored_lodo=0 r_uncond=+0.530477 uci95=[NA,NA] r2_uncond=NA r_x_lnm=+0.606812
 
 [MODULE_C_W01_TRANSFER]
 C_W01_ATTRITION subset=expert_raw total=85 fail_lt9=82 fail_min15=0 fail_first2_230=0 fail_pace_lt30=0 fail_pace_gt60=0 elig=3
@@ -113,6 +150,8 @@ C_W01_ATTRITION subset=cand_dedup_no_top2phr total=2252 fail_lt9=1997 fail_min15
 C_W01 subset=cand_dedup_no_top2phr total=2252 elig=21 no_fc=8 issued=13 hits=12 hit_rate=0.9231 hit_ci95=[0.7500,1.0000] iss_dates=11 rem=7,1,4,1 unmiss_le11=10 ge12_iss=3 ge12_hits=2 trig12_iss=0 trig12_hits=0 matched=1 m_dates=1 m_hits=1 m_exp=1.00 m_diff=+0.0000 m_diff_ci95=[NA,NA] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00 ge12_m_diff=+0.0000
 C_W01_ATTRITION subset=cand_clean total=1728 fail_lt9=1497 fail_min15=0 fail_first2_230=21 fail_pace_lt30=0 fail_pace_gt60=189 elig=21
 C_W01 subset=cand_clean total=1728 elig=21 no_fc=8 issued=13 hits=12 hit_rate=0.9231 hit_ci95=[0.7500,1.0000] iss_dates=11 rem=7,1,4,1 unmiss_le11=10 ge12_iss=3 ge12_hits=2 trig12_iss=0 trig12_hits=0 matched=1 m_dates=1 m_hits=1 m_exp=1.00 m_diff=+0.0000 m_diff_ci95=[NA,NA] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00 ge12_m_diff=+0.0000
+C_W01_ATTRITION subset=cand_clean_keep_wil2020 total=1737 fail_lt9=1505 fail_min15=0 fail_first2_230=21 fail_pace_lt30=0 fail_pace_gt60=190 elig=21
+C_W01 subset=cand_clean_keep_wil2020 total=1737 elig=21 no_fc=8 issued=13 hits=12 hit_rate=0.9231 hit_ci95=[0.7500,1.0000] iss_dates=11 rem=7,1,4,1 unmiss_le11=10 ge12_iss=3 ge12_hits=2 trig12_iss=0 trig12_hits=0 matched=1 m_dates=1 m_hits=1 m_exp=1.00 m_diff=+0.0000 m_diff_ci95=[NA,NA] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00 ge12_m_diff=+0.0000
 C_W01_ATTRITION subset=trust_likely_dedup total=1285 fail_lt9=1108 fail_min15=0 fail_first2_230=1 fail_pace_lt30=0 fail_pace_gt60=174 elig=2
 C_W01 subset=trust_likely_dedup total=1285 elig=2 no_fc=1 issued=1 hits=1 hit_rate=1.0000 hit_ci95=[NA,NA] iss_dates=1 rem=0,0,1,0 unmiss_le11=0 ge12_iss=1 ge12_hits=1 trig12_iss=0 trig12_hits=0 matched=1 m_dates=1 m_hits=1 m_exp=1.00 m_diff=+0.0000 m_diff_ci95=[NA,NA] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00 ge12_m_diff=+0.0000
 C_W01_ATTRITION subset=trust_weak_dedup total=1579 fail_lt9=1361 fail_min15=0 fail_first2_230=20 fail_pace_lt30=0 fail_pace_gt60=179 elig=19
@@ -120,6 +159,7 @@ C_W01 subset=trust_weak_dedup total=1579 elig=19 no_fc=7 issued=12 hits=11 hit_r
 C_W01_REL2X_DIAG subset=cand_raw elig=398 issued=55 iss_dates=30 hits=52 hit_rate=0.9455 unmiss_le11=49 matched=14 m_dates=9 m_hits=14 m_exp=14.00 m_diff=+0.0000 m_diff_ci95=[+0.0000,+0.0000] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00
 C_W01_REL2X_DIAG subset=cand_dedup elig=395 issued=54 iss_dates=30 hits=52 hit_rate=0.9630 unmiss_le11=49 matched=14 m_dates=9 m_hits=14 m_exp=14.00 m_diff=+0.0000 m_diff_ci95=[+0.0000,+0.0000] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00
 C_W01_REL2X_DIAG subset=cand_clean elig=231 issued=52 iss_dates=28 hits=50 hit_rate=0.9615 unmiss_le11=47 matched=12 m_dates=7 m_hits=12 m_exp=12.00 m_diff=+0.0000 m_diff_ci95=[+0.0000,+0.0000] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00
+C_W01_REL2X_DIAG subset=cand_clean_keep_wil2020 elig=232 issued=52 iss_dates=28 hits=50 hit_rate=0.9615 unmiss_le11=47 matched=12 m_dates=7 m_hits=12 m_exp=12.00 m_diff=+0.0000 m_diff_ci95=[+0.0000,+0.0000] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00
 C_W01_REL2X_DIAG subset=trust_likely_dedup elig=177 issued=6 iss_dates=4 hits=6 hit_rate=1.0000 unmiss_le11=5 matched=4 m_dates=4 m_hits=4 m_exp=4.00 m_diff=+0.0000 m_diff_ci95=[+0.0000,+0.0000] ge12_m=0 ge12_m_hits=0 ge12_m_exp=0.00
 C_W01_REL2X_DIAG subset=trust_weak_dedup elig=218 issued=48 iss_dates=27 hits=46 hit_rate=0.9583 unmiss_le11=44 matched=10 m_dates=6 m_hits=10 m_exp=10.00 m_diff=+0.0000 m_diff_ci95=[+0.0000,+0.0000] ge12_m=1 ge12_m_hits=1 ge12_m_exp=1.00
 

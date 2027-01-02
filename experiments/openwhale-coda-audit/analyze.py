@@ -18,6 +18,7 @@ import bisect
 import collections
 import csv
 import datetime
+import gzip
 import hashlib
 import itertools
 import math
@@ -32,6 +33,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 EXP_DIR = pathlib.Path(__file__).resolve().parent
 SUMMARY_PATH = EXP_DIR / "summary.txt"
 KNOWN_FAULTS_PATH = ROOT / "tools" / "known-faults.csv"
+WIL2020_REC_PATH = ROOT / "experiments" / "whale-minutes" / "recordings" / "WIL2020-371.csv.gz"
 
 OPENWHALE_REV = "c1c4d3a796f801c2a478df1eff87da6c0a18c134"
 OPENWHALE_BASE = f"https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/{OPENWHALE_REV}/extra/coda-library-v1"
@@ -1167,6 +1169,17 @@ def build_summary_text(data_dir: pathlib.Path, allow_fetch: bool) -> str:
         and r["recording"] not in TOP2_PHR_RECORDINGS
         and not r["faults"]["known_fault_any"]
     ]
+    cand_clean_keep_wil2020 = [
+        r
+        for r in cand_dedup
+        if r["cv_pop"] >= 0.05
+        and r["recording"] not in TOP2_PHR_RECORDINGS
+        and not (
+            r["faults"]["fault_islands_dropouts"]
+            or r["faults"]["fault_islands_one_value"]
+            or r["faults"]["fault_gulf_s9"]
+        )
+    ]
 
     lines: list[str] = [
         "# OpenWhale Coda Library v1 Audit (plan.md frozen before scoring)",
@@ -1242,6 +1255,96 @@ def build_summary_text(data_dir: pathlib.Path, allow_fetch: bool) -> str:
         f"any={cand_fault_any}"
     )
 
+    # Cross-check WIL2020-371 date-flagged files against experiments/whale-minutes/recordings/WIL2020-371.csv.gz
+    with gzip.open(WIL2020_REC_PATH, "rt", encoding="utf-8") as wfh:
+        wil_recs = list(csv.DictReader(wfh))
+    wil_span = [w for w in wil_recs if "20210109" <= w["recording"][:8] <= "20210721"]
+    wil_gt40 = sum(1 for w in wil_span if float(w["noise"]) > -40.0)
+    wil_map = {w["recording"]: w for w in wil_recs}
+    wil_flagged_files = sorted({r["recording"] for r in cand_rows if r["faults"]["fault_lander_dead_stretch"]})
+    wil_matched_entries = []
+    for rec in wil_flagged_files:
+        parts = rec.split("_")
+        key = f"20{parts[1]}T{parts[2]}Z"
+        if key in wil_map:
+            wil_matched_entries.append((key, float(wil_map[key]["noise"])))
+    wil_confirmed_gt40 = sum(1 for _k, db in wil_matched_entries if db > -40.0)
+    wil_matched_str = ",".join(f"{k}:{db:.1f}" for k, db in wil_matched_entries) if wil_matched_entries else "none"
+    lines.append(
+        f"A_WIL2020_CROSSCHECK span_recs={len(wil_span)} span_gt_neg40db={wil_gt40} "
+        f"flagged_files={len(wil_flagged_files)} matched_in_table={len(wil_matched_entries)} "
+        f"confirmed_gt_neg40db={wil_confirmed_gt40} matched_noise_db={wil_matched_str}"
+    )
+
+    # 10 kHz integer-sample grid check matching tools/coda-library/find_groups.py
+    i_min450 = i_st2_60 = i_fg = 0
+    int_diff_ids = []
+    for r in cand_rows:
+        samp = [round(t * 10000) for t in r["times"]]
+        ig = [samp[j + 1] - samp[j] for j in range(len(samp) - 1)]
+        mn_i, mx_i = min(ig), max(ig)
+        med_i = median_val([float(x) for x in ig])
+        mu_i = sum(ig) / len(ig)
+        sd_i = math.sqrt(sum((x - mu_i) ** 2 for x in ig) / len(ig))
+        st2_i = max(abs(ig[j + 2] - ig[j]) for j in range(len(ig) - 2)) if len(ig) >= 3 else 0
+        if mn_i >= 450:
+            i_min450 += 1
+        if len(ig) >= 3 and st2_i >= 60:
+            i_st2_60 += 1
+        unv_i = (
+            mn_i >= 450
+            and mx_i < 2.6 * mn_i
+            and 600 <= med_i <= 2200
+            and sd_i >= 0.065 * mu_i
+            and len(ig) >= 3
+            and st2_i >= 60
+        )
+        fg_i = (5 <= r["clicks"] <= 12) and (mx_i <= 2550) and unv_i
+        if fg_i:
+            i_fg += 1
+        if fg_i != r["uneven"]["find_groups_full"]:
+            int_diff_ids.append(r["id"])
+    lines.append(
+        f"A_UNEVEN_INT10K table=candidates c_min450={i_min450} c_step2_60={i_st2_60} "
+        f"find_groups_full={i_fg} diff_count={len(int_diff_ids)} diff_ids={','.join(int_diff_ids) or 'none'}"
+    )
+
+    # Multi-date recordings inside cand_clean
+    clean_elig_rec_dates = collections.defaultdict(set)
+    clean_elig_rows = [r for r in cand_clean if 4 <= r["clicks"] <= 10 and r["min_gap"] >= 0.015]
+    for r in clean_elig_rows:
+        clean_elig_rec_dates[r["recording"]].add(r["date"])
+    multi_elig_recs = {rec for rec, ds in clean_elig_rec_dates.items() if len(ds) >= 2}
+    multi_elig_n = sum(1 for r in clean_elig_rows if r["recording"] in multi_elig_recs)
+    clean_all_rec_dates = collections.defaultdict(set)
+    for r in cand_clean:
+        clean_all_rec_dates[r["recording"]].add(r["date"])
+    multi_all_recs = {rec for rec, ds in clean_all_rec_dates.items() if len(ds) >= 2}
+    multi_all_n = sum(1 for r in cand_clean if r["recording"] in multi_all_recs)
+    lines.append(
+        f"A_MULTIDATE_RECORDINGS scope=cand_clean elig_multi_recs={len(multi_elig_recs)} "
+        f"elig_multi_rows={multi_elig_n} elig_total={len(clean_elig_rows)} "
+        f"all_multi_recs={len(multi_all_recs)} all_multi_rows={multi_all_n} all_total={len(cand_clean)}"
+    )
+
+    # Standalone trust and level totals (required by plan.md)
+    for tr, cnt in sorted(collections.Counter(r["trust"] for r in cand_rows).items(), key=lambda x: (-x[1], x[0])):
+        sub = [r for r in cand_rows if r["trust"] == tr]
+        lines.append(
+            f"A_TRUST trust={tr} rows={cnt} dates={len({r['date'] for r in sub})} "
+            f"cv_pop_lt05={sum(1 for r in sub if r['cv_pop'] < 0.05)} "
+            f"find_groups_full={sum(1 for r in sub if r['uneven']['find_groups_full'])}"
+        )
+
+    for lv, cnt in sorted(collections.Counter(r["level"] for r in cand_rows).items()):
+        sub = [r for r in cand_rows if r["level"] == lv]
+        lines.append(
+            f"A_LEVEL level={lv} rows={cnt} likely={sum(1 for r in sub if r['trust'] == 'likely')} "
+            f"dates={len({r['date'] for r in sub})} "
+            f"cv_pop_lt05={sum(1 for r in sub if r['cv_pop'] < 0.05)} "
+            f"find_groups_full={sum(1 for r in sub if r['uneven']['find_groups_full'])}"
+        )
+
     # Trust x level, sources, methods, concentration
     for (tr, lv), cnt in sorted(collections.Counter((r["trust"], r["level"]) for r in cand_rows).items()):
         cv5 = sum(1 for r in cand_rows if r["trust"] == tr and r["level"] == lv and r["cv_pop"] < 0.05)
@@ -1253,6 +1356,27 @@ def build_summary_text(data_dir: pathlib.Path, allow_fetch: bool) -> str:
         cv5 = sum(1 for r in cand_rows if r["source_code"] == src and r["cv_pop"] < 0.05)
         dts = len({r["date"] for r in cand_rows if r["source_code"] == src})
         lines.append(f"A_SOURCE source={src} rows={cnt} likely={lk} dates={dts} cv_pop_lt05={cv5}")
+
+    for meth, cnt in sorted(collections.Counter(r["method"] for r in cand_rows).items(), key=lambda x: (-x[1], x[0])):
+        sub = [r for r in cand_rows if r["method"] == meth]
+        lines.append(
+            f'A_METHOD rows={cnt} likely={sum(1 for r in sub if r["trust"] == "likely")} '
+            f'dates={len({r["date"] for r in sub})} '
+            f'cv_pop_lt05={sum(1 for r in sub if r["cv_pop"] < 0.05)} '
+            f'find_groups_full={sum(1 for r in sub if r["uneven"]["find_groups_full"])} '
+            f'method="{meth}"'
+        )
+
+    for rank, (pl, cnt) in enumerate(
+        sorted(collections.Counter(r["place"] for r in cand_rows).items(), key=lambda x: (-x[1], x[0]))[:10], 1
+    ):
+        sub = [r for r in cand_rows if r["place"] == pl]
+        lines.append(
+            f'A_TOP_PLACE rank={rank} place="{pl}" rows={cnt} '
+            f'likely={sum(1 for r in sub if r["trust"] == "likely")} '
+            f'dates={len({r["date"] for r in sub})} '
+            f'cv_pop_lt05={sum(1 for r in sub if r["cv_pop"] < 0.05)}'
+        )
 
     # Trust=likely concentration by place and top-2 PHR files
     likely_rows = [r for r in cand_rows if r["trust"] == "likely"]
@@ -1279,6 +1403,17 @@ def build_summary_text(data_dir: pathlib.Path, allow_fetch: bool) -> str:
         cv5 = sum(1 for r in cand_rows if r["recording"] == rec and r["cv_pop"] < 0.05)
         lines.append(f'A_TOP_RECORDING rank={rank} recording="{rec}" rows={cnt} likely={lk} cv_pop_lt05={cv5}')
 
+    for rank, (dt, cnt) in enumerate(
+        sorted(top_date_counts.items(), key=lambda x: (-x[1], x[0]))[:10], 1
+    ):
+        sub = [r for r in cand_rows if r["date"] == dt]
+        lines.append(
+            f"A_TOP_DATE rank={rank} date={dt} rows={cnt} "
+            f"likely={sum(1 for r in sub if r['trust'] == 'likely')} "
+            f"recordings={len({r['recording'] for r in sub})} "
+            f"cv_pop_lt05={sum(1 for r in sub if r['cv_pop'] < 0.05)}"
+        )
+
     for rank, (dv, cnt) in enumerate(
         sorted(collections.Counter(r["detector_version"] for r in cand_rows).items(), key=lambda x: (-x[1], x[0]))[:10], 1
     ):
@@ -1301,6 +1436,7 @@ def build_summary_text(data_dir: pathlib.Path, allow_fetch: bool) -> str:
         ("cand_dedup_no_cv5", cand_dedup_no_cv5),
         ("cand_dedup_no_top2phr", cand_dedup_no_top2phr),
         ("cand_clean", cand_clean),
+        ("cand_clean_keep_wil2020", cand_clean_keep_wil2020),
         ("cand_drop_all_ovl_clean", cand_drop_all_ovl_clean),
         ("trust_likely_raw", [r for r in cand_rows if r["trust"] == "likely"]),
         ("trust_likely_dedup", [r for r in cand_dedup if r["trust"] == "likely"]),
@@ -1350,6 +1486,15 @@ def build_summary_text(data_dir: pathlib.Path, allow_fetch: bool) -> str:
         for dv, res in scored_dvs:
             lines.append(fmt_t5076_line("B_T5076_DETECTOR", scope_name, res, extra=f'detector_version="{dv}"'))
 
+    # Targeted diagnostic: pacific-history inside TOP2_PHR_RECORDINGS (dedup)
+    ph_top2_rows = [
+        r
+        for r in cand_dedup
+        if r["detector_version"] == "lone groups on 10 kHz sound (pacific-history)"
+        and r["recording"] in TOP2_PHR_RECORDINGS
+    ]
+    lines.append(fmt_t5076_line("B_T5076_DIAG", "pacific_history_top2phr_dedup", score_t5076(to_items(ph_top2_rows))))
+
     # Module C: W01
     lines.append("")
     lines.append("[MODULE_C_W01_TRANSFER]")
@@ -1361,6 +1506,7 @@ def build_summary_text(data_dir: pathlib.Path, allow_fetch: bool) -> str:
         ("cand_dedup_no_cv5", cand_dedup_no_cv5),
         ("cand_dedup_no_top2phr", cand_dedup_no_top2phr),
         ("cand_clean", cand_clean),
+        ("cand_clean_keep_wil2020", cand_clean_keep_wil2020),
         ("trust_likely_dedup", [r for r in cand_dedup if r["trust"] == "likely"]),
         ("trust_weak_dedup", [r for r in cand_dedup if r["trust"] == "weak"]),
     ]
@@ -1393,6 +1539,7 @@ def build_summary_text(data_dir: pathlib.Path, allow_fetch: bool) -> str:
         ("cand_raw", cand_rows),
         ("cand_dedup", cand_dedup),
         ("cand_clean", cand_clean),
+        ("cand_clean_keep_wil2020", cand_clean_keep_wil2020),
         ("trust_likely_dedup", [r for r in cand_dedup if r["trust"] == "likely"]),
         ("trust_weak_dedup", [r for r in cand_dedup if r["trust"] == "weak"]),
     ):

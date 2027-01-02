@@ -20,6 +20,7 @@ import bisect
 import collections
 import csv
 import datetime
+import gzip
 import hashlib
 import math
 import operator
@@ -33,6 +34,7 @@ from urllib.request import urlopen
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 SUMMARY_FILE = pathlib.Path(__file__).resolve().parent / "summary.txt"
 KF_FILE = REPO_ROOT / "tools" / "known-faults.csv"
+WIL_REC_FILE = REPO_ROOT / "experiments" / "whale-minutes" / "recordings" / "WIL2020-371.csv.gz"
 
 REV = "c1c4d3a796f801c2a478df1eff87da6c0a18c134"
 HF_URL = f"https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/{REV}/extra/coda-library-v1"
@@ -894,6 +896,13 @@ def build_expected_lines(cache_dir: pathlib.Path, allow_fetch: bool) -> list[str
     c_nocv5 = [r for r in cdedup if r["cvp"] >= 0.05]
     c_nophr = [r for r in cdedup if r["rec"] not in TOP2_PHR]
     cclean = [r for r in cdedup if r["cvp"] >= 0.05 and r["rec"] not in TOP2_PHR and not r["fault"]["any"]]
+    cclean_keep_wil = [
+        r
+        for r in cdedup
+        if r["cvp"] >= 0.05
+        and r["rec"] not in TOP2_PHR
+        and not (r["fault"]["drop"] or r["fault"]["onev"] or r["fault"]["s9"])
+    ]
     cdrop_clean = [r for r in cdrop if r["cvp"] >= 0.05 and r["rec"] not in TOP2_PHR and not r["fault"]["any"]]
 
     out: list[str] = [
@@ -947,6 +956,99 @@ def build_expected_lines(cache_dir: pathlib.Path, allow_fetch: bool) -> list[str
         f"gulf_s9={sum(r['fault']['s9'] for r in crows)} any={cf_any}"
     )
 
+    with gzip.open(WIL_REC_FILE, "rt", encoding="utf-8") as wfh:
+        wrdr = csv.reader(wfh)
+        whdr = next(wrdr)
+        wi_rec = whdr.index("recording")
+        wi_noi = whdr.index("noise")
+        w_map = {}
+        w_span = 0
+        w_gt40 = 0
+        for wv in wrdr:
+            rk = wv[wi_rec]
+            nv = float(wv[wi_noi])
+            w_map[rk] = nv
+            if "20210109" <= rk[:8] <= "20210721":
+                w_span += 1
+                if nv > -40.0:
+                    w_gt40 += 1
+    w_files = sorted({r["rec"] for r in crows if r["fault"]["dead"]})
+    w_hits = []
+    for rec in w_files:
+        p = rec.split("_")
+        k = f"20{p[1]}T{p[2]}Z"
+        if k in w_map:
+            w_hits.append((k, w_map[k]))
+    out.append(
+        f"A_WIL2020_CROSSCHECK span_recs={w_span} span_gt_neg40db={w_gt40} "
+        f"flagged_files={len(w_files)} matched_in_table={len(w_hits)} "
+        f"confirmed_gt_neg40db={sum(1 for _, db in w_hits if db > -40.0)} "
+        f"matched_noise_db={','.join(f'{k}:{db:.1f}' for k, db in w_hits) if w_hits else 'none'}"
+    )
+
+    i_m450 = i_s60 = i_fg = 0
+    diff_ids = []
+    for r in crows:
+        smp = [round(t * 10000) for t in r["times"]]
+        ig = [smp[k + 1] - smp[k] for k in range(len(smp) - 1)]
+        mn_i, mx_i = min(ig), max(ig)
+        med_i = statistics.median(ig)
+        avg_i = math.fsum(ig) / len(ig)
+        sd_i = math.sqrt(math.fsum((x - avg_i) ** 2 for x in ig) / len(ig))
+        st2_i = max(abs(ig[k + 2] - ig[k]) for k in range(len(ig) - 2)) if len(ig) >= 3 else 0
+        if mn_i >= 450:
+            i_m450 += 1
+        if len(ig) >= 3 and st2_i >= 60:
+            i_s60 += 1
+        fg_i = (
+            5 <= r["n"] <= 12
+            and mx_i <= 2550
+            and mn_i >= 450
+            and mx_i < 2.6 * mn_i
+            and 600 <= med_i <= 2200
+            and sd_i >= 0.065 * avg_i
+            and len(ig) >= 3
+            and st2_i >= 60
+        )
+        if fg_i:
+            i_fg += 1
+        if fg_i != r["fg_full"]:
+            diff_ids.append(r["id"])
+    out.append(
+        f"A_UNEVEN_INT10K table=candidates c_min450={i_m450} c_step2_60={i_s60} "
+        f"find_groups_full={i_fg} diff_count={len(diff_ids)} diff_ids={','.join(diff_ids) or 'none'}"
+    )
+
+    ce_rows = [r for r in cclean if 4 <= r["n"] <= 10 and r["mn"] >= 0.015]
+    ce_rd = collections.defaultdict(set)
+    for r in ce_rows:
+        ce_rd[r["rec"]].add(r["date"])
+    me_recs = {k for k, v in ce_rd.items() if len(v) >= 2}
+    ca_rd = collections.defaultdict(set)
+    for r in cclean:
+        ca_rd[r["rec"]].add(r["date"])
+    ma_recs = {k for k, v in ca_rd.items() if len(v) >= 2}
+    out.append(
+        f"A_MULTIDATE_RECORDINGS scope=cand_clean elig_multi_recs={len(me_recs)} "
+        f"elig_multi_rows={sum(r['rec'] in me_recs for r in ce_rows)} elig_total={len(ce_rows)} "
+        f"all_multi_recs={len(ma_recs)} all_multi_rows={sum(r['rec'] in ma_recs for r in cclean)} all_total={len(cclean)}"
+    )
+
+    for tr, cnt in sorted(collections.Counter(r["trust"] for r in crows).items(), key=lambda x: (-x[1], x[0])):
+        sub = [r for r in crows if r["trust"] == tr]
+        out.append(
+            f"A_TRUST trust={tr} rows={cnt} dates={len({r['date'] for r in sub})} "
+            f"cv_pop_lt05={sum(r['cvp'] < 0.05 for r in sub)} find_groups_full={sum(r['fg_full'] for r in sub)}"
+        )
+
+    for lv, cnt in sorted(collections.Counter(r["level"] for r in crows).items()):
+        sub = [r for r in crows if r["level"] == lv]
+        out.append(
+            f"A_LEVEL level={lv} rows={cnt} likely={sum(r['trust'] == 'likely' for r in sub)} "
+            f"dates={len({r['date'] for r in sub})} cv_pop_lt05={sum(r['cvp'] < 0.05 for r in sub)} "
+            f"find_groups_full={sum(r['fg_full'] for r in sub)}"
+        )
+
     for (tr, lv), cnt in sorted(collections.Counter((r["trust"], r["level"]) for r in crows).items()):
         out.append(
             f"A_TRUST_LEVEL trust={tr} level={lv} rows={cnt} "
@@ -959,6 +1061,24 @@ def build_expected_lines(cache_dir: pathlib.Path, allow_fetch: bool) -> list[str
         out.append(
             f"A_SOURCE source={src} rows={cnt} likely={sum(r['trust']=='likely' for r in sub)} "
             f"dates={len({r['date'] for r in sub})} cv_pop_lt05={sum(r['cvp']<0.05 for r in sub)}"
+        )
+
+    for meth, cnt in sorted(collections.Counter(r["method"] for r in crows).items(), key=lambda x: (-x[1], x[0])):
+        sub = [r for r in crows if r["method"] == meth]
+        out.append(
+            f'A_METHOD rows={cnt} likely={sum(r["trust"]=="likely" for r in sub)} '
+            f'dates={len({r["date"] for r in sub})} cv_pop_lt05={sum(r["cvp"]<0.05 for r in sub)} '
+            f'find_groups_full={sum(r["fg_full"] for r in sub)} method="{meth}"'
+        )
+
+    for rk, (pl, cnt) in enumerate(
+        sorted(collections.Counter(r["place"] for r in crows).items(), key=lambda x: (-x[1], x[0]))[:10], 1
+    ):
+        sub = [r for r in crows if r["place"] == pl]
+        out.append(
+            f'A_TOP_PLACE rank={rk} place="{pl}" rows={cnt} '
+            f'likely={sum(r["trust"]=="likely" for r in sub)} dates={len({r["date"] for r in sub})} '
+            f'cv_pop_lt05={sum(r["cvp"]<0.05 for r in sub)}'
         )
 
     lk_rows = [r for r in crows if r["trust"] == "likely"]
@@ -987,6 +1107,13 @@ def build_expected_lines(cache_dir: pathlib.Path, allow_fetch: bool) -> list[str
             f'likely={sum(r["trust"]=="likely" for r in sub)} cv_pop_lt05={sum(r["cvp"]<0.05 for r in sub)}'
         )
 
+    for rk, (dt, cnt) in enumerate(sorted(dcnt.items(), key=lambda x: (-x[1], x[0]))[:10], 1):
+        sub = [r for r in crows if r["date"] == dt]
+        out.append(
+            f"A_TOP_DATE rank={rk} date={dt} rows={cnt} likely={sum(r['trust']=='likely' for r in sub)} "
+            f"recordings={len({r['rec'] for r in sub})} cv_pop_lt05={sum(r['cvp']<0.05 for r in sub)}"
+        )
+
     for rk, (dv, cnt) in enumerate(
         sorted(collections.Counter(r["dv"] for r in crows).items(), key=lambda x: (-x[1], x[0]))[:10], 1
     ):
@@ -1009,6 +1136,7 @@ def build_expected_lines(cache_dir: pathlib.Path, allow_fetch: bool) -> list[str
         ("cand_dedup_no_cv5", c_nocv5),
         ("cand_dedup_no_top2phr", c_nophr),
         ("cand_clean", cclean),
+        ("cand_clean_keep_wil2020", cclean_keep_wil),
         ("cand_drop_all_ovl_clean", cdrop_clean),
         ("trust_likely_raw", [r for r in crows if r["trust"] == "likely"]),
         ("trust_likely_dedup", [r for r in cdedup if r["trust"] == "likely"]),
@@ -1057,6 +1185,9 @@ def build_expected_lines(cache_dir: pathlib.Path, allow_fetch: bool) -> list[str
         for dv, res in kept:
             out.append(t5076_line("B_T5076_DETECTOR", scope, res, extra=f'detector_version="{dv}"'))
 
+    ph_top2 = [r for r in cdedup if r["dv"] == "lone groups on 10 kHz sound (pacific-history)" and r["rec"] in TOP2_PHR]
+    out.append(t5076_line("B_T5076_DIAG", "pacific_history_top2phr_dedup", independent_t5076(pack(ph_top2))))
+
     # Module C
     c_specs = (
         ("expert_raw", erows),
@@ -1065,6 +1196,7 @@ def build_expected_lines(cache_dir: pathlib.Path, allow_fetch: bool) -> list[str
         ("cand_dedup_no_cv5", c_nocv5),
         ("cand_dedup_no_top2phr", c_nophr),
         ("cand_clean", cclean),
+        ("cand_clean_keep_wil2020", cclean_keep_wil),
         ("trust_likely_dedup", [r for r in cdedup if r["trust"] == "likely"]),
         ("trust_weak_dedup", [r for r in cdedup if r["trust"] == "weak"]),
     )
@@ -1095,6 +1227,7 @@ def build_expected_lines(cache_dir: pathlib.Path, allow_fetch: bool) -> list[str
         ("cand_raw", crows),
         ("cand_dedup", cdedup),
         ("cand_clean", cclean),
+        ("cand_clean_keep_wil2020", cclean_keep_wil),
         ("trust_likely_dedup", [r for r in cdedup if r["trust"] == "likely"]),
         ("trust_weak_dedup", [r for r in cdedup if r["trust"] == "weak"]),
     ):
