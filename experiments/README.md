@@ -6,9 +6,15 @@
 
 [T-2331 · Size of the next vertical move](../theories/failed/vertical-distance.md#replay) · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · [Plan](vertical-distance/plan.md) · [Date scores](vertical-distance/scores.txt) · Run `python3 -I experiments/vertical-distance/score.py` and `python3 -I experiments/vertical-distance/check.py` with NumPy. The latest step lost to memory on 1,096 comparisons pooled.
 
+[T02 · Relative tightening](relative-close/README.md) · [#5603](https://github.com/DenisSergeevitch/whales2human/pull/5603) · [Plan](relative-close/plan.md) · [Retired forecast](../theories/failed/relative-close.md). On 804 held-block forecasts, a 10% adjustment for the change in the fourth-to-third gap ratio raised mean squared displacement error from 0.1909 to 0.3758 m².
+
+[T-5597 · OC01 background](../theories/failed/oc01-bands.md) · [#5597](https://github.com/DenisSergeevitch/whales2human/pull/5597) · A low frequency correction raised median error from 4.409 to 5.735 dB.
+
+[T-5480 · Smaller rise corrections](rise-blend/README.md) · [#5606](https://github.com/DenisSergeevitch/whales2human/pull/5606) · Every positive weight on the recent-coda forecast raised error on all six dates pooled.
+
 [T-5531 · Final click brightness](final-brightness/README.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · Adding brightness raised caller switch log loss on both May dates and both channels in March.
 
-[T-5521 · PM01 and PM02 starts](../theories/failed/pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours.
+[T-5521 · PM01 and PM02 starts](../theories/failed/pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours. Both double starts leave short gaps at nominal rate ([#5596](https://github.com/DenisSergeevitch/whales2human/pull/5596)).
 
 [T-5522 · Channel Islands clocks](../theories/failed/channel-clocks.md) · [#5522](https://github.com/DenisSergeevitch/whales2human/pull/5522) · Every day fits separately. Three CI01 starts require 4.43 ms beyond one second.
 
@@ -9635,6 +9641,8 @@ stereo frames. The spectral check recovers the control in clip 1260.
 ## Calibrate a rare-event decision rule
 
 [F05 check and limits](listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass.
+
+[F05 · Prior activity and simulated tempo effects](f05-state/README.md) · [#5602](https://github.com/DenisSergeevitch/whales2human/pull/5602). With exact activity, 115/400 direct and 10/400 shared scenarios passed at +.30.
 
 ```sh
 python3 -I experiments/listener_sensitivity.py
@@ -49946,6 +49954,8 @@ Expect 12 and 0 losses at ratio 16, no interior or context losses, and equal-fil
 
 ## W01 final-mark omission replay
 
+[Which Pacific endings to check first](w01-audit-budget/README.md) · [#5604](https://github.com/DenisSergeevitch/whales2human/pull/5604). A schedule of 28 definitive checks could tolerate losing one year of review. Allowing one more unresolved ending requires 32.
+
 [Frozen plan](w01-tail-omission-plan.md) ·
 [Aggregate bounds and review replay](../theories/current/w01-tail-omission.md).
 
@@ -60955,6 +60965,21 @@ Every other run that the page cites is in one script, written on 28 December aft
 python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra.txt -     # 10 minutes on eighteen cores
 ~~~
 
+## Tag onset bench
+
+[T-5605](../tools/tag-onset-bench.md) · [Plan](tag-onset-bench/plan.md), public in `fdefbdeda7` before any program of this task · [Output](tag-onset-bench/output.txt) · [Bands counted by the nearer side](tag-onset-bench/rank.txt) · [Second program](tag-onset-bench/recount.py) and [its output](tag-onset-bench/recount.txt) · @lari4 · [#5605](https://github.com/DenisSergeevitch/whales2human/pull/5605). Numpy builds the score arrays and the chance sets, so the system Python is not enough. The counts, the hashes, the sign test and the Wilson limits are the standard library. It reads the extract of [S2648R](dc-blackfish-audit/extract/README.md), checks the SHA-256 of the two files it opens, and stops on a mismatch. From the repository root:
+
+~~~sh
+python3 -I tools/test_tag_onset_bench.py                                                   # 42 tests, made-up numbers
+python3 -I tools/tag_onset_bench.py --checks                                               # the three stopping checks
+python3 -I tools/tag_onset_bench.py | diff experiments/tag-onset-bench/output.txt -        # the table, under 5 minutes on 18 cores
+python3 -I experiments/tag-onset-bench/test_rank.py                                        # 6 tests of the second count
+python3 -I experiments/tag-onset-bench/rank.py | diff experiments/tag-onset-bench/rank.txt -
+python3 -I experiments/tag-onset-bench/recount.py | diff experiments/tag-onset-bench/recount.txt -
+~~~
+
+No output of `diff` means that every cell came out again. Seeds are fixed and stdout does not depend on the number of processes: the committed output was written on 8 threads and a run on 18 processes gave the same lines. `--quick` does not decide a stopping check. Grok wrote the plan, the program and the page from a brief. Claude Code supervised, added `rank.py` and `recount.py` after the run, and corrected three sentences of the page. `recount.py` was written from the plan alone and recounts the census and the readings against zero for studies of all 29 encounters. No band is recounted and no person recounted.
+
 ## Onset bench with a shared state
 
 [T-4582](../tools/onset-state.md) · [Plan](onset-shared-state/plan.md), public in `149f433331` before any run, with twelve notes in `8226a93e1f` before the first. Standard library only, tested with Python 3.13. It reads the same tables as the [Onset bench](#onset-bench), checks their SHA-256 and stops on any other file. The worlds are in `tools/onset_bench.py`. From the repository root:
@@ -65339,6 +65364,8 @@ Expect `steps of all pairs that report together: 3469, of them within 20 km: 911
 ## Position in a sparring video
 
 [T02 Energy and image motion](level-motion/README.md) reuses the three files below for a two-axis displacement test.
+
+[T02 · Disjoint motion windows](../theories/failed/motion-windows.md#replay) · [#5594](https://github.com/DenisSergeevitch/whales2human/pull/5594) · [Plan](motion-windows/plan.md) · [Analysis](motion-windows/score_windows.py) · [Independent check](motion-windows/check.py). With the same three files, expect 99 wins and 195 losses across 294 triples in scene 3.
 
 [T02 · #2548](../theories/failed/sparring-view.md) · [Rules](sparring-view-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring) · [Checked files](sparring-view.sha256). Tested with Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external data directory and run
 
@@ -75318,3 +75345,27 @@ python3 -I experiments/mediterranean-repeats-pooled/check.py test
 
 Expect `PASS: 33 rows of the plan, copies of invented rows, the trigger, 72 commands of 23 folders` and `PASS: rows left out, the answered hash, 23 main programs`. The run on the five source files takes about three hours and is described [there](mediterranean-repeats-pooled/README.md#repeat-it).
 
+## Two trains at once
+
+[Page](../theories/current/two-at-once.md) · [Plan](two-at-once/plan.md) · [Recordings with MD5](two-at-once/recordings.csv.gz)
+
+Python 3.13 with numpy, scipy, numba and soundfile. The first command streams 144 GB from NOAA's public bucket and keeps only click times (250 MB in `$SCAN`), about an hour and a half on 4 cores. The rest needs no sound.
+
+```sh
+cd experiments/two-at-once; export SCAN=/some/empty/folder
+python3 scan.py read 8     # recordings at once
+for g in counts copies shuffled company power; do python3 gates.py $g; done   # company takes 12 minutes and comes before power and score
+python3 score.py score
+python3 score.py after
+python3 score.py more     # added after the score
+python3 tables.py write   # the committed tables
+```
+
+**Without the scan**, from the committed tables, with numpy alone, in seconds: every train, overlap and made-up pair behind R, RS and T1, and the sum taken off under both means. The second command fetches 24 recordings (about 200 MB), compares SHA-256 and reads them again.
+
+```sh
+python3 tables.py check
+python3 tables.py sample
+```
+
+Expected: [gates](two-at-once/gates.txt), [score](two-at-once/score.txt), [after](two-at-once/after.txt), [more](two-at-once/more.txt), [tables](two-at-once/tables.txt), [sample](two-at-once/sample.txt).

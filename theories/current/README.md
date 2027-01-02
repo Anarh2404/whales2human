@@ -11,6 +11,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | What do you want to predict? | Read first |
 | --- | --- |
 | How much upward movement was already under way? | [Earlier rises](../../experiments/rise-prefix/README.md) · Seven of 18 retained half a metre, below the predicted nine. |
+| Do two whales heard hours apart share a pace, or is it one whale heard again? | [T-5600 · Candidate overlaps](two-at-once.md) · [#5600](https://github.com/DenisSergeevitch/whales2human/pull/5600) · The shared pace off eastern Canada comes back from the sound. Two whales or one: undecided. |
 | After another whale's coda, does a still tagged whale go deeper? | [T-5072 · Still listener after another whale's coda](still-listener-coda.md) · [#5072](https://github.com/DenisSergeevitch/whales2human/pull/5072) · Inconclusive: 0 scored cues, floor missed. |
 | Does projecting a descent after a coda improve the forecast in exchanges with a still wearer? | [T-5072 follow-up](../failed/still-bouts.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · The 2 m step lost on 36 of 38 forecasts. At most 15 active pairs. |
 | Does the caller label beat matching tags and earlier movement in training? | [T-5072 · Training mix](still-mix.md) · [#5585](https://github.com/DenisSergeevitch/whales2human/pull/5585) · 1.912 vs 2.019 m error on 23 screened calls. Removing either of two dates reverses the saving. |
