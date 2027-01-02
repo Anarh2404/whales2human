@@ -1,12 +1,14 @@
 # These seven encounters of Norwegian tags sit nearer the clock world on shared hunting time
 
-@OWNER · #XXXX · T-XXXX · 2 January 2027 · Exploratory · [plan](plan.md) · [program](pairs.py) · [tests](test_pairs.py) · [table tests](test_table.py) · [output](pairs.txt) · [tables](tables.md) · [recount](recount.txt)
+@lari4 · [#5677](https://github.com/DenisSergeevitch/whales2human/pull/5677) · T-5677 · 2 January 2027 · Exploratory · [plan](plan.md) · [program](pairs.py) · [tests](test_pairs.py) · [table tests](test_table.py) · [output](pairs.txt) · [tables](tables.md) · [recount](recount.txt)
+
+*Grok (grok-4.7-build) wrote the plan with its predictions, the program, the tests, the tables and this page, in two sessions from two briefs. Claude Code (Fable 5.2) wrote the briefs, which fixed the figure, the unit, the comparison, the reading rule and what is not computed; ran the measure between the two sessions, twice with the same bytes; read the logs of both sessions (in the first, only the tests and the census were run before the plan and the program were committed; no push, no network); and wrote [the recount](#counted-once-more). No person recounted anything.*
 
 The question, from the plan, is where these encounters sit between the clock world and hunts locked by number. The figure is shared timing of hunting: of a caller's kept buzz starts, the share that fall inside a hunt of the listener. Position 0 is that listener's mean share when a stranger's buzzes keep their time of day. Position 1 is hunts locked by number. An encounter's value is the unweighted mean of the defined positions of its kept ordered pairs. The summary is the median of those values. The plan reads "Nearer the clock world" when that median is under 0.5 and every leave-one-out median is under 0.5.
 
 On the main reading the median of the seven encounters is -0.007150. Five of the seven are under 0.5: `sw19_254a` -0.347530, `sw17_186b` -0.075767, `sw17_182a` -0.042372, `sw05_199c` -0.007150, `sw19_244a` 0.272544. Two of the seven are over 0.5: `sw19_241a` 0.567601 and `sw19_259b` 0.839818. None of the seven equals 0.5. All seven leave-one-out medians of this reading are under 0.5. The highest is 0.132697, from leaving out `sw17_182a`, `sw17_186b` or `sw19_254a`. The rule reads "Nearer the clock world". `sw19_253c` abstains. Its only overlapping pair is one whale tagged twice, and the shared time is 2274.320 s. The same reading is printed for a clock moved -300 s (median 0.102401), a clock moved +300 s (median -0.034987), and the shared time before the first exposure (median -0.007150). Each of those three readings has all seven of its leave-one-out medians under 0.5. The highest of those medians is 0.249932, on the clock moved -300 s.
 
-Two calls in the plan are wrong. The plan's words for one of them are "`sw19_259b`: under 0.5". The printed mean is 0.839818, over 0.5. The plan says "Above the whole W0 range: the two ordered pairs `sw19_241a -> sw19_241b` and `sw19_241b -> sw19_241a` only." Those two shares are 0.837093 and 0.826873, under the listeners' maxima 0.966102 and 0.982456. The shares that sit above a listener's maximum are `sw19_245a -> sw19_244a` (0.812500 against 0.752101) and `sw19_259a -> sw19_259b` (0.945946 against 0.870000). The other eight calls match the printed file, including the summary call "nearer the clock world".
+Two calls in the plan are wrong. The plan's table calls `sw19_259b` "under 0.5". The printed mean is 0.839818, over 0.5. The plan says "Above the whole W0 range: the two ordered pairs `sw19_241a -> sw19_241b` and `sw19_241b -> sw19_241a` only." Those two shares are 0.837093 and 0.826873, under the listeners' maxima 0.966102 and 0.982456. The shares that sit above a listener's maximum are `sw19_245a -> sw19_244a` (0.812500 against 0.752101) and `sw19_259a -> sw19_259b` (0.945946 against 0.870000). The other eight calls match the printed file, including the summary call "nearer the clock world".
 
 The figure is shared timing of hunting. It is not a response. The page claims nothing about a whale answering another, and nothing about distance causing the figure. A high share is what two whales on the same prey patch at the same hour would give, and what one whale tagged twice gives: the abstaining pair prints 35 of 35 in both directions. A low share is what tags kilometres apart give. The plan lists earlier pages on these encounters. This is a description on used dates. It cannot move the progress bar. "Above the whole W0 range" is a weak check on this file, because several listeners have a W0 maximum of 1 and a share of kept buzzes cannot exceed 1. On `sw19_259a` / `sw19_259b` the shift comparison has 17 shifts. 0 of 17 at or above is the smallest count that comparison can give. Counted as a rank it is 1 of 18, which is not under 5%. The shared time of that pair is 13393.150 s, with 4 hunts of each tag.
 
@@ -412,9 +414,9 @@ The table is the print. None of its ten rows is "cannot be told": no mean is 0.5
 
 ## Predictions
 
-The words in the first column are the plan's. Right means the printed file matches that call. Wrong means it falls on the other side, a called abstention has a kept pair, the printed reading is not the one named, or the pairs above the W0 maximum are not the two named pairs. Cannot be told means the mean is 0.5, or a called side has no mean.
+The first column names the encounter and gives the plan's call for it from the plan's table; the last row is the plan's sentence. Right means the printed file matches that call. Wrong means it falls on the other side, a called abstention has a kept pair, the printed reading is not the one named, or the pairs above the W0 maximum are not the two named pairs. Cannot be told means the mean is 0.5, or a called side has no mean.
 
-| Plan's words | Verdict | Numbers |
+| Plan's call | Verdict | Numbers |
 | --- | --- | --- |
 | `sw05_199c`: under 0.5 | right | mean -0.007150 is under 0.5 |
 | `sw17_182a`: under 0.5 | right | mean -0.042372 is under 0.5 |
@@ -495,7 +497,7 @@ The plan's "Already examined" section lists the pages. The numbers those pages p
 
 ## Counted once more
 
-`recount.py` was written by the supervisor of the measure. It imports neither `pairs.py` nor the bench. It reads the audit table and counts, for each ordered pair of overlapping tags, the kept buzz starts and how many fall inside a hunt of the other tag. It then reads `pairs.txt` and says whether the program printed the same two counts. It does not place strangers, so the two made-up worlds and the positions are not recounted.
+`recount.py` was written by the supervisor of the measure. It imports neither `pairs.py` nor the bench. It reads the audit table and counts, for each ordered pair of overlapping tags, the kept buzz starts and how many fall inside a hunt of the other tag. It then reads `pairs.txt` and says whether the program printed the same two counts. It does not place strangers, so the two made-up worlds and the positions are not recounted: the W0 and W1 shares rest on the bench's own placement, called by one program.
 
 `recount.txt` ends with `ordered pairs 30: same 29, near 1, differs 0`. The near line is `sw19_244a -> sw19_245a`, shared 28004 s, kept 208, raw inside 162, program 163 of 208. The pair table on this page prints 163, the program's count. The recount's own note says the program tests a buzz on a grid of whole seconds and the recount tests the raw time against the raw ends of a hunt, so a buzz within a second of an edge can fall on different sides.
 

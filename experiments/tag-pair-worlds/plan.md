@@ -183,3 +183,5 @@ Written into the program before the census, and recorded here after it because t
 ## Note, 2 January 2027, after the measure
 
 The supervisor ran `pairs.py measure` at commit `a0cb98e54f`, twice. Both runs exited 0 and wrote the same bytes of `pairs.txt`. The supervisor also wrote `recount.py` and `recount.txt`, a second count of the kept buzz starts and of those inside a hunt. `table.py`, its tests, `tables.md` and the result page were written afterwards from that output. Nothing about the real pairs was computed again.
+
+Note of 2 January 2027, by the supervisor. When the pull request had its number, the placeholders in the page were replaced by @lari4, #5677 and T-5677; the header of this plan keeps its placeholders. On the page and in `table.py` the column of the prediction table is headed "Plan's call": it names the encounter and gives the call of this plan's table, which are not this plan's words in that form.

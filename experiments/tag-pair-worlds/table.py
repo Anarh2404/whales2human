@@ -1150,13 +1150,14 @@ def _prediction_section(doc: Document) -> str:
     return "\n".join([
         "## Predictions",
         "",
-        "The words in the first column are the plan's. Right means the printed "
+        "The first column names the encounter and gives the plan's call for it "
+        "from the plan's table; the last row is the plan's sentence. Right means the printed "
         "file matches that call. Wrong means it falls on the other side, a "
         "called abstention has a kept pair, the printed reading is not the one "
         "named, or the pairs above the W0 maximum are not the two named pairs. "
         "Cannot be told means the mean is 0.5, or a called side has no mean.",
         "",
-        md_table(["Plan's words", "Verdict", "Numbers"], rows),
+        md_table(["Plan's call", "Verdict", "Numbers"], rows),
         "",
     ])
 
