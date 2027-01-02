@@ -35,7 +35,7 @@ The mask covered every eligible center in 36 of the 37 June missing sides whose 
 - With the local clocks instead of the earlier fixed offsets, the main 10 ms shares were unchanged. Omitting one June minute at a time gave **47.83% to 58.14%** for rank alone at the 6 kHz lower edge.
 - The same June comparison gave **44.35% of loss weight across 62 links** at 5 ms and **86.49% across 37 links** at 20 ms. The radius changes both the set of missing picks and the candidates searched. The larger radius cannot rescue the fixed prediction.
 - Reverse the filters to diagnose the **12 new links** in that June comparison. Rank alone accounted for 33.33%, neighbor alone for 58.33% and both for 8.33%. Gains did not vote on the prediction.
-- On the nine earlier pairs, which share deployments and dates, rank alone accounted for 76.98% and 73.39% in May but only 46.30% and 38.71% in June at lower edges of 3 and 6 kHz respectively.
+- On the nine earlier pairs, which share deployments and dates, rank alone accounted for 76.98% and 73.39% in May but only 46.30% and 46.77% in June at lower edges of 3 and 6 kHz respectively.
 
 These are properties of the same selection algorithm on familiar recordings. A low score relative to one list does not imply a decrease in absolute acoustic energy. The archive has no independent click-by-click truth. Shared noise, echoes, hardware and hearing the same sound on both devices remain possible. Nothing here identifies a whale or a response.
 
