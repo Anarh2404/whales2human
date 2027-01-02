@@ -1,4 +1,4 @@
-"""Post hoc T-1956 checks using the frozen, corrected run construction."""
+"""Post hoc T-1956 checks for tag overlap, transitions and Bout boundaries."""
 
 import argparse
 import csv
@@ -55,7 +55,8 @@ def path_comparison(runs, selected):
         rng = Random(1956)
         empirical = Counter()
         simulated = {scope: [0] * PATH_DRAWS for scope in ("full", "one_tag")}
-        for (tag, day, _, _), run in runs:
+        for key, run in runs:
+            tag, day = key[:2]
             labels = [row[position] for row in run]
             if len(labels) < 3:
                 continue
@@ -91,7 +92,8 @@ def path_comparison(runs, selected):
 
 def largest_tag(runs):
     n_rows = defaultdict(Counter)
-    for (tag, day, _, _), run in runs:
+    for key, run in runs:
+        tag, day = key[:2]
         n_rows[day][tag] += len(run)
     return {day: min(counts, key=lambda tag: (-counts[tag], tag)) for day, counts in n_rows.items()}
 
@@ -103,17 +105,42 @@ def one_tag_comparison(runs, selected):
         observed, _, _ = FROZEN["summarize"](sub)
         n, k = observed[2, "unanimous"]
         print("SELECTED_TAG", day, tag, "rows", sum(map(lambda item: len(item[1]), sub)), "unanimous", n, "returns", k)
-    rng = Random(FROZEN["SEED"])
-    samples = []
-    for _ in range(FROZEN["N"]):
-        table, _ = FROZEN["permute"](retained, rng)
-        n, k = table[2, "unanimous"]
-        samples.append(k / n if n else 0)
+    samples = joint_shuffle(retained, [(2, "unanimous")])[2, "unanimous"]
     obs, _, _ = FROZEN["summarize"](retained)
     n, k = obs[2, "unanimous"]
     print("ONE_TAG_JOINT_SHUFFLE", "windows", n, "returns", k, "rate", f"{k/n:.8f}",
           "null_mean", f"{fmean(samples):.8f}", "central95", f"{FROZEN['quant'](samples, .025):.8f}",
           f"{FROZEN['quant'](samples, .975):.8f}")
+
+
+def joint_shuffle(runs, strata):
+    rng = Random(FROZEN["SEED"])
+    samples = {key: [] for key in strata}
+    for _ in range(FROZEN["N"]):
+        table, _ = FROZEN["permute"](runs, rng)
+        for key, rates in samples.items():
+            n, k = table[key]
+            rates.append(k / n if n else 0)
+    return samples
+
+
+def bout_comparisons(runs, selected):
+    retained = [(key, run) for key, run in runs if selected[key[1]] == key[0]]
+    strata = [(2, "unanimous"), (2, "discordant"), (3, "discordant")]
+    for scope, streams in (("full", runs), ("one_tag", retained)):
+        obs, _, _ = FROZEN["summarize"](streams)
+        print("BOUT_COVERAGE", scope, "rows", sum(len(run) for _, run in streams),
+              "runs", len(streams), "windows", sum(max(0, len(run) - 2) for _, run in streams))
+        for (position, stratum), samples in joint_shuffle(streams, strata).items():
+            n, k = obs[position, stratum]
+            rate = k / n
+            p = (1 + sum(x >= rate for x in samples)) / (1 + len(samples))
+            print("BOUT_JOINT_SHUFFLE", scope, "A" if position == 2 else "B", stratum,
+                  "windows", n, "returns", k, "rate", f"{rate:.8f}",
+                  "null_mean", f"{fmean(samples):.8f}",
+                  "central95", f"{FROZEN['quant'](samples, .025):.8f}",
+                  f"{FROZEN['quant'](samples, .975):.8f}", "p_upper", f"{p:.5f}")
+    path_comparison(runs, selected)
 
 
 def cross_tag_matches(path):
@@ -161,13 +188,19 @@ def print_recordings(runs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("s19a_csv", type=Path)
-    parser.add_argument("--recordings", action="store_true", help="Print per-recording counts only")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--recordings", action="store_true", help="Print per-recording counts only")
+    modes.add_argument("--bouts", action="store_true", help="Run both controls within Bout")
     args = parser.parse_args()
     runs, _, _ = FROZEN["read"](args.s19a_csv)
     if args.recordings:
         print_recordings(runs)
         return
     selected = largest_tag(runs)
+    if args.bouts:
+        bout_runs, _, _ = FROZEN["read"](args.s19a_csv, by_bout=True)
+        bout_comparisons(bout_runs, selected)
+        return
     cross_tag_matches(args.s19a_csv)
     path_comparison(runs, selected)
     one_tag_comparison(runs, selected)

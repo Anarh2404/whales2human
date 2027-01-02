@@ -2,11 +2,11 @@
 
 **T-1956 · Inconclusive · @SeiOkami with OpenAI Codex** · [#1956](https://github.com/DenisSergeevitch/whales2human/pull/1956) · [Plan](plan.md) · [Review](https://github.com/DenisSergeevitch/whales2human/pull/1956#pullrequestreview-6488401442)
 
-The frozen joint-label shuffle expected a 10.87% return rate in unanimous windows versus the observed 80/2,654 (3.01%). Shuffling removed ordinary immediate repetitions along with longer sequence structure. The deficit therefore cannot answer whether returns are unusual after keeping transitions. The post hoc transition-preserving comparison put 154 observed returns near 145.46 expected for the primary labels and 158 near 150.41 for the tree labels, across all 3,117 windows. These comparisons leave the return question inconclusive.
+The frozen REC-level joint-label shuffle expected a 10.87% return rate in unanimous windows versus the observed 80/2,654 (3.01%). Shuffling removed ordinary immediate repetitions along with longer sequence structure. The post hoc transition-preserving comparison put 154 observed returns near 145.46 expected for the primary labels and 158 near 150.41 for the tree labels, across all 3,117 windows. With role numbers scoped to Bouts, the shuffle deficit persists and observed counts for both labelers fall inside the transition-preserving ranges. The return question remains inconclusive.
 
 ## Frozen comparison
 
-A return is a three-consecutive-call sequence ABA within a valid run of one `(Tag, Date, REC, Whale)` stream. The `Whale` label denotes a local role. A uses `guy_coda_type` and B uses `decision_tree_coda_type`. A window is unanimous when the two input labels agree on all three calls. Its ABA results therefore agree by definition. In discordant windows the labelers differed on 28/463 ABA outcomes. A joint shuffle permutes label pairs within each run, recomputes unanimity, and preserves the frequencies of both labels and their pairings. It destroys the order of repetitions and switches.
+A return is a three-consecutive-call sequence ABA within a valid run of one `(Tag, Date, REC, Whale)` stream. The frozen result describes the pooled REC-level label sequence constructed using the numeric `Whale` field. A local role can change meaning across Bouts, as the [Bout check](#what-changes-within-bouts) shows. A uses `guy_coda_type` and B uses `decision_tree_coda_type`. A window is unanimous when the two input labels agree on all three calls. Its ABA results therefore agree by definition. In discordant windows the labelers differed on 28/463 ABA outcomes. A joint shuffle permutes label pairs within each run, recomputes unanimity, and preserves the frequencies of both labels and their pairings. It destroys the order of repetitions and switches.
 
 | Stratum | Observed returns | Observed rate | Mean shuffle rate | Central 95% shuffle range | Upper-tail p |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -38,6 +38,32 @@ The [review](https://github.com/DenisSergeevitch/whales2human/pull/1956#pullrequ
 The [follow-up review](https://github.com/DenisSergeevitch/whales2human/pull/1956#pullrequestreview-6488977901) flagged three more dates. We reproduced 60 candidate pairs on 2015-04-01 (sw091a/b), 9 on 2016-05-12 (sw133a/b), and 9 on 2015-03-19 (sw078a/c). After the same click-count and 2 ms interval screen, we centred the ±0.3 s onset window at the modal offset rounded to 0.1 s. The offsets (first tag minus second) were 2,000.2 s, 109.2 s and 2,466.8 s, respectively. The matches were one-to-one. The existing sensitivity below already selects one tag on each of the 14 dates.
 
 A sensitivity keeps the tag with the most eligible rows each date, breaking ties by ascending tag ID. All retained recordings and runs within that tag still qualify. For the original label-pair shuffle, this gives **64/2,200 unanimous returns (2.91%) versus 11.52% expected** (central 95% range 10.24–12.86%). The review reported 11.51%. Restricting to one tag keeps the frequency-shuffle deficit. In the transition-preserving analysis both one-tag counts remain inside their descriptive intervals. The retention rule can remove genuinely distinct calls as well as repeated views.
+
+## What changes within Bouts
+
+The January 1 review pointed to [@NikitaZhidkov’s source audit](https://github.com/DenisSergeevitch/whales2human/pull/2595) and its `coda-numbers-restart` entry. In `sw061b00`, non-wearer role numbers restart at each `Bout`. For example, CSV lines 625, 626 and 630 (counting the header as line 1) form a unanimous ABA under REC role 2 and span Bouts 29, 29 and 30. The independent recount found **162 cross-Bout windows**, all on 2015-03-02, including **122 under non-wearer role numbers**. The unanimous count for that date falls from 36/969 to 26/832 with the Bout boundary. The REC-level score pools these windows using the numeric role field. A within-role reading uses role numbers within the same Bout, where they are local annotations with caller identity unverified.
+
+This post hoc sensitivity appends the trimmed, nonblank `Bout` field to `(Tag, Date, REC, Whale)` for every role, including the tag wearer. The date, time, duration, label and run-break rules come from the frozen calculation. Every eligible row has a Bout. In this table, independently filtering the original window triples to a single Bout retains exactly the same triples as grouping by Bout before forming windows. Reuse the original largest-tag selection for each date. The joint shuffle now permutes pairs only within the resulting runs and uses the same 9,999 draws and seed `20261223`. The separate-label path control uses the same 1,999 draws and seed `1956`, preserving endpoints and directed transitions within each resulting run.
+
+The Bout grouping gives 2,955 windows from 3,933 rows in 516 runs. The one-tag version gives 2,451 windows from 3,185 rows in 386 runs. The unanimous return rates are **70/2,517 (2.78%) versus 9.65% expected** and **54/2,063 (2.62%) versus 10.06% expected**, respectively.
+
+| Tags and label stratum | Observed returns / windows | Observed rate | Mean joint shuffle rate | Central 95% shuffle range | Upper-tail p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All tags, unanimous | 70/2,517 | 2.78% | 9.65% | 8.55–10.76% | 1.00000 |
+| All tags, discordant A | 73/438 | 16.67% | 21.66% | 18.88–24.51% | 0.99990 |
+| All tags, discordant B | 76/438 | 17.35% | 21.78% | 18.99–24.61% | 0.99950 |
+| Largest tag each date, unanimous | 54/2,063 | 2.62% | 10.06% | 8.81–11.34% | 1.00000 |
+| Largest tag each date, discordant A | 70/388 | 18.04% | 21.57% | 18.62–24.50% | 0.99190 |
+| Largest tag each date, discordant B | 72/388 | 18.56% | 21.69% | 18.78–24.71% | 0.98200 |
+
+| Labels and retained tags | Observed returns / windows | Expected returns | Central 95% path range | Upper-tail p | Runs with varying counts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A, all tags | 143/2,955 | 144.33 | 138–151 | 0.7045 | 38/413 |
+| B, all tags | 146/2,955 | 148.42 | 142–155 | 0.8080 | 38/413 |
+| A, largest tag each date | 124/2,451 | 125.81 | 120–132 | 0.7800 | 33/316 |
+| B, largest tag each date | 126/2,451 | 128.90 | 123–135 | 0.8660 | 33/316 |
+
+The unanimous deficit under the joint shuffle persists in both tag selections. With transitions fixed, all four observed counts are slightly below their simulated means and inside their descriptive intervals. The sensitivity reuses the same dates and leaves the return question inconclusive.
 
 ## Date and recording coverage
 
@@ -73,6 +99,8 @@ python -I -X utf8 experiments/return_type_labels/analyze.py "$S19A_CSV"
 python -I -X utf8 experiments/return_type_labels/check.py "$S19A_CSV"
 python -I -X utf8 experiments/return_type_labels/review.py "$S19A_CSV"
 python -I -X utf8 experiments/return_type_labels/review.py "$S19A_CSV" --recordings
+python -I -X utf8 experiments/return_type_labels/review.py "$S19A_CSV" --bouts
+python -I -X utf8 experiments/return_type_labels/check.py "$S19A_CSV" --bouts
 ```
 
-Expect the frozen outputs above and `EQUAL_DATE A unanimous dates 14 observed 0.03497887 null 0.09630265 excess -0.06132378`. The independent checker rereads the CSV by column position and directly enumerates windows and 9,999 permutations. The post hoc script prints five cross-tag candidate counts, four path summaries, the selected tag on each date, and `ONE_TAG_JOINT_SHUFFLE windows 2200 returns 64 ... null_mean 0.11521986`. Its path sampler was also checked on synthetic sequences against exhaustive valid paths. Further testing needs independently labelled encounters, verified duplicate handling and a transition-preserving comparison specified before scoring.
+Expect the frozen outputs above and `EQUAL_DATE A unanimous dates 14 observed 0.03497887 null 0.09630265 excess -0.06132378`. The independent checker rereads the CSV by column position and directly enumerates windows and 9,999 permutations. The post hoc script prints five cross-tag candidate counts, four path summaries, the selected tag on each date, and `ONE_TAG_JOINT_SHUFFLE windows 2200 returns 64 ... null_mean 0.11521986`. Its path sampler was also checked on synthetic sequences against exhaustive valid paths. In Bout mode, the review script prints the two Bout-restricted controls and the independent checker prints the cross-Bout example, excluded counts and within-Bout observed totals. Further testing needs independently labelled encounters, verified duplicate handling and a transition-preserving comparison specified before scoring.

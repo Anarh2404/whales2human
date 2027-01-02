@@ -8,7 +8,7 @@ def fnum(x):
     try:return float(x)
     except (ValueError,TypeError):return None
 
-def read(path):
+def read(path, *, by_bout=False):
     raw=Path(path).read_bytes(); h=hashlib.sha256(raw).hexdigest()
     if h!='17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856':raise SystemExit('input hash mismatch')
     groups=defaultdict(list); bad=defaultdict(int)
@@ -16,6 +16,7 @@ def read(path):
         for line,r in enumerate(csv.DictReader(f),2):
             parts=[(r.get(k) or '').strip() for k in KEYS]
             parts[1]=parts[1].replace('מרץ','03').replace('מאי','05')
+            if by_bout:parts.append((r.get('Bout') or '').strip())
             key=tuple(parts); t=fnum((r.get('TsTo') or '').strip()); d=fnum((r.get('Duration') or '').strip())
             if not all(key) or t is None or d is None or d<=0:bad['invalid_key_time_duration']+=1;continue
             groups[key].append((t,d,(r.get(A) or '').strip(),(r.get(B) or '').strip(),line))
