@@ -4,6 +4,8 @@ Usage: python3 -I neighbours.py <path to rsos211737_si_002.xlsx>
 For each place and date with 20 rows or more: Spearman correlation between the click
 count of a row and of the next row, minus its mean over 1,000 shuffles of that day.
 Then the mean over days. Given for three sets of years of sheet FULL, in sheet order.
+A second score uses only neighbours inside one recording (10 pairs or more) and
+shuffles inside each recording.
 Standard library only. Seed 20270102.
 """
 import sys, random, collections, importlib.util, pathlib
@@ -87,6 +89,8 @@ def main():
     mod = importlib.util.module_from_spec(spec)
     src = pathlib.Path(__file__).with_name("check.py").read_text().rsplit("\nmain()", 1)[0]
     exec(compile(src, "check.py", "exec"), mod.__dict__)
+    import hashlib
+    assert hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() == mod.SHA, "SHA-256 differs"
     rows = mod.read_sheet(sys.argv[1], "FULL")
     rng = random.Random(20270102)
     sets = [("2005 to 2010, known to be sorted by click count (T-1459)", lambda y: 2005 <= y <= 2010),
