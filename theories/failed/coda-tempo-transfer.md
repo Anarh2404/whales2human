@@ -38,6 +38,20 @@ For each click count take the smallest and largest spacing with a measured targe
 
 The next useful test needs independently localized series in new encounters. Select them from pre-call history alone. Compare codas of equal duration and count with different internal rhythms, keeping the time of the follow-up window fixed. Measure whether the same series was already changing and retain losses of tracking separately.
 
+## Can we hold duration fixed here?
+
+Exploratory follow-up after the primary score. For each of the 91 and 198 eligible calls, recover the original click times from [six more tables](../../experiments/coda-tempo-transfer/extra.sha256). For Blake use times in T-3099 and T-3213 matching recorder, recording, source, first and last rounded to milliseconds and count. For BLE2017-501 and BLE2018-508 use T-3090 forward gaps starting at the same second. For Gulf use the mended T-2871 gaps keyed by deployment, file and onset to 0.1 ms. Check the reconstructed count and span against each call within 1 ms at Blake and 0.1 ms in the Gulf. All 289 matched. This calculation uses presence of a series before onset and no change scores.
+
+Compare every pair of equal click count using durations from the same printed endpoints as the forecast, with tolerances 0, 5 and 20 ms inclusive. Count a contrast if at least one corresponding internal click differs in position by at least 0.10 of the full span, after scaling each reconstructed sequence from 0 to 1. This is a chosen contrast, with no established perceptual threshold. Within the original date blocks the [available comparisons](../../experiments/coda-tempo-transfer/support.txt) were
+
+| Duration tolerance | Blake pairs | With contrast | Gulf pairs | With contrast | Gulf blocks with contrast |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 ms | 0 | 0 | 0 | 0 | 0 |
+| 5 ms | 3 | 0 | 4 | 3 | 3 |
+| 20 ms | 6 | 0 | 21 | 6 | 4 |
+
+The six Gulf contrasts involve 12 different calls. Pooling dates yields 187 contrasts among only 139 Gulf calls at 20 ms, allowing both repeated calls and different recording conditions. The last column of the transcript bounds disjoint pairs by half the distinct calls rounded down within each comparison pool. Even before checking follow-up there is no within-block contrast at Blake for these rules. No behavioral comparison was made on these pairs.
+
 ## Replay
 
 From the repository root with Python 3.12.3 and NumPy 2.3.5, run
@@ -47,8 +61,10 @@ d=experiments/coda-tempo-transfer
 sha256sum -c "$d/input.sha256"
 python3 -I -B "$d/transfer.py" | diff - "$d/results.txt"
 python3 -I -B "$d/check.py" | diff - "$d/check.txt"
+sha256sum -c "$d/extra.sha256"
+python3 -I -B "$d/support.py" | diff - "$d/support.txt"
 ```
 
-Expect five matching hashes and empty differences. The second program shares row construction, rebuilds nested weights and checks each main prediction and loss by augmented least squares to within 1e−10. It recovers the parent 69 and 168 measured calls under their original filters. This reuses printed measurements without reprocessing audio. No manual classification is added.
+Expect five matching primary hashes, six matching additional hashes and empty differences. The second program shares row construction, rebuilds nested weights and checks each main prediction and loss by augmented least squares to within 1e−10. It recovers the parent 69 and 168 measured calls under their original filters. This reuses printed measurements without reprocessing audio. No manual classification is added.
 
-Credit [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO via NOAA, detector by @abarsegov, click and coda tables by @lemonleks, [T-3198](coda-answer.md) by @sergey-nechaev and @lemonleks. [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings), BOEM, Cornell University and Woods Hole Oceanographic Institution via NOAA NCEI, calls and echo tables by @Tenischev, [T-4480](pace-after-a-call.md) by @sergey-nechaev. Source terms remain with each archive. Only analysis and derived summaries are added.
+Credit [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO via NOAA, detector by @abarsegov, click and coda tables by @lemonleks, [T-3198](coda-answer.md) by @sergey-nechaev and @lemonleks. [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings), BOEM, Cornell University and Woods Hole Oceanographic Institution via NOAA NCEI, calls and echo tables by @Tenischev, [T-4480](pace-after-a-call.md) by @sergey-nechaev. The follow-up uses #3090 by @sergey-nechaev, #3099 and #3213 by @lemonleks, including the T-1524 rule by @yesetsissenov, and the mended T-2871 lists by @Tenischev. Source terms remain with each archive. Only analysis and derived summaries are added.
