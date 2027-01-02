@@ -187,7 +187,7 @@ Two structural patterns stand out across detectors:
 
 ### Table 6: `T-5076` on Zero-Coupling Synthetic i.i.d. Sequences Before and After `find_groups.py` Filters
 
-| Scenario (true coda coupling = `0`, except `D0`) | Accept rate | `n_elig` | Primary `r` (95% CI) | `p_perm` | `R^2_LODO` | `r_uncond` | Ratio `r / r_clean` (`+0.5156`) |
+| Scenario (true coda coupling = `0`, except `D0`) | Accept rate | `n_elig` | Primary `r` (95% CI) | `p_perm` | `R^2_LODO` | `r_uncond` | Ratio `max(0, r) / r_clean` (`+0.5156`) |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: |
 | `D0_unfiltered` (positive calibration, true tempo) | `100.0%` | `4,000` | `+0.8469` `[+0.8371, +0.8558]` | `0.0005` | `+0.7164` | `+0.5577` | (calibration) |
 | `D0_uneven` (positive calibration + `uneven()`) | `91.3%` | `4,000` | `+0.8006` `[+0.7903, +0.8101]` | `0.0005` | `+0.6446` | `+0.4921` | (calibration) |
@@ -220,7 +220,7 @@ Two structural patterns stand out across detectors:
 
 1. **Exact reproduction boundaries noted during audit:**
    - **10 kHz integer-sample grid vs floating-point seconds (`find_groups.py`):** In [find_groups.py](../../tools/coda-library/find_groups.py) (lines 13–18, 36–54), `uneven()` operates on integer 10 kHz sample differences (`450`, `600`, `2200`, `60`). Evaluating `candidates.csv` on rounded 10 kHz integer sample counts gives `find_groups_full = 1,119` instead of `1,118` (`min >= 450`: `2,798` vs `2,797`; `step2 >= 60`: `2,276` vs `2,274`), solely because `coda-81b0eb0449` (`PHR_A_04_110617_141230`, outside `cand_clean`) has a minimum gap of exactly `450` samples (`0.04499999999825377 s` in IEEE-754 float).
-   - **LODO zero-training-variance convention:** Following [plan.md](plan.md) and [experiments/watkins-opening-gap-test/score.py](../watkins-opening-gap-test/score.py) (line 168), held-out dates with training `Sxx <= 1e-12` are skipped (producing `R^2_within = NA` for `src_SWFSC_clean`, where only 1 date holds `k >= 2` cells), whereas [experiments/first-gap-duration-predictability/score.py](../first-gap-duration-predictability/score.py) (lines 706, 806) substitutes slope `0.0`. All `cand_clean` and multi-date subsets agree under both conventions.
+   - **LODO zero-training-variance convention:** Following [plan.md](plan.md) and [experiments/watkins-opening-gap-test/score.py](../watkins-opening-gap-test/score.py) (line 168), held-out dates with training `Sxx <= 1e-12` are skipped (producing `R^2_within = NA` for `src_SWFSC_clean`, where only 1 date holds `k >= 2` cells), whereas [experiments/first-gap-duration-predictability/score.py](../first-gap-duration-predictability/score.py) (lines 706, 806) substitutes slope `0.0`. All `cand_clean` and subsets with at least two contributing dates agree under both conventions.
    - **Recordings spanning multiple UTC dates:** Inside `cand_clean`, **`391 / 1,613`** `T-5076`-eligible rows (`418 / 1,728` across all click counts) come from **`19` recordings** (`21` across all click counts) that cross midnight and span multiple calendar dates. Accordingly, date-level LODO and date-cluster bootstrap do not guarantee strict recording-level independence.
 2. **What this audit establishes:**
    - OpenWhale v1 `candidates.csv` cannot serve directly as an unconfounded benchmark for within-coda tempo coupling (`T-5076`) or rapid ending forecasts (`W01`).
