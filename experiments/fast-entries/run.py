@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / 'tools')]
 import s06
-from pressure import pressure
+from pressure import omit_incomplete, pressure
 from recount import recount
 
 ROSTER = {'sw'+s: f'G{i}' for i, tags in enumerate((
@@ -340,6 +340,7 @@ def main(retag, dialogues, sensors):
     show(rows, kinds, pieces, special)
     pressure(rows, set(special), data)
     timing(pieces, rows, raw, original)
+    omit_incomplete(rows, data, {52, 129})
 
 
 if __name__ == '__main__':

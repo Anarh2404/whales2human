@@ -190,6 +190,20 @@ def _sanity():
         assert isclose(dy, expected, abs_tol=1e-12) and abs(dz) < 1e-12
 
 
+def omit_incomplete(rows, sensors, incomplete):
+    # Rebuild the eligible pools without either incomplete row in a measured role.
+    pools = {'entry': [], 'control': []}
+    for r in sorted(rows, key=lambda x: (x.a.tag, x.a.t, x.a.line)):
+        if r.kind not in pools or r.a.role == '1':
+            continue
+        if any(c is not None and c.line in incomplete for c in (r.a, r.p, r.b)):
+            continue
+        value = _motion(r, sensors[r.a.tag], 0.)
+        if value is not None:
+            pools[r.kind].append(value)
+    _compare('without incomplete marks', pools['entry'], pools['control'])
+
+
 def pressure(rows, special, sensors):
     """Print flow and matched entry/control contrasts; shifts add seconds to lookups."""
     _sanity()
