@@ -90,3 +90,12 @@ mean. For fewer than six frames on either side of either channel return
 ambiguous with the original lag contrast. Opposite orientations within one
 channel identify a swap. Subtract the net swap in samples before rounding.
 Use #5577 unchanged for CSV, explicitly note that echoes require audio.
+
+Generation note before scoring · 1 January. Standard normal draws use
+float32. Add noise after mixing with no requantization. Positive clock
+edits insert digital zeros, negative edits delete samples starting at
+the cut. All tests run on floating-point data. On B, nominal cut is
+floor of the specified fraction of overlap added to the overlap start.
+The naive comparator suppresses a prior flag if either channel has a
+verified stable or switching echo. For A-only swaps the net sign is
+opposite the direction of the A swap.
