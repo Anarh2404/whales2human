@@ -9993,3 +9993,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5618](https://github.com/DenisSergeevitch/whales2human/pull/5618) · No discovery changed. [T-5618 · CI01 card change](theories/failed/ci01-card.md) checks archive coverage only. No progress check moved.
 
+2027-01-02 · @ignatnikitenko with OpenAI Codex · [#5619](https://github.com/DenisSergeevitch/whales2human/pull/5619) · No discovery changed. At six [CI01 joins](theories/failed/channel-clocks.md#can-a-smooth-join-hide-a-gap) the screen missed 1,124 of 1,188 artificial gaps. Continuity remains unresolved and no progress check moved.
+
