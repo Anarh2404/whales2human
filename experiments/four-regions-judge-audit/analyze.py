@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Audit of the T-5592 single-microphone judge (follow >= 0.15, twice <= 0.5)
-against four-microphone SADEON ground truth.
+against four-microphone SADEON and S-AEON ground truth.
 
 Implements every rule, checksum, formula, bootstrap seed, and verdict threshold
-locked in experiments/four-regions-judge-audit/plan.md using Python 3 stdlib only.
+locked in experiments/four-regions-judge-audit/plan.md using Python 3 stdlib only,
+plus post-cross-audit sensitivity checks (literal >= 26 ms cutoff, D > 0 vs D > 0.05
+deconvolution cutoffs, exact Manski Youden J bounds, >= 2 vs == 1 whale contrast,
+and T-5592 neighbor-bad / harmonic-comb breakdowns).
 
 Usage:
     python3 -I -B experiments/four-regions-judge-audit/analyze.py
@@ -203,23 +206,21 @@ def make_cluster_draws(n_clusters: int, b_runs: int, seed: int) -> list[list[tup
     return draws
 
 
-def apply_nobeat_flags(rows: list[dict[str, Any]], block_key_fn) -> None:
-    """Annotate each row with `in_beat_cluster` (0/1) using exact no_beat.py:drop()."""
+def apply_nobeat_flags(
+    rows: list[dict[str, Any]],
+    block_key_fn,
+    flag_col: str = "in_beat_cluster",
+    store_counts: bool = True,
+) -> None:
+    """Tabular simulation of no_beat.py:drop() on published CSV `twice` values."""
     blocks: dict[Any, list[dict[str, Any]]] = collections.defaultdict(list)
     for r in rows:
         blocks[block_key_fn(r)].append(r)
     for block in blocks.values():
         n = len(block)
-        if n < NOBEAT_FEW:
-            for r in block:
-                r["in_beat_cluster"] = 0
-            continue
         mids = [r["mid"] for r in block]
         bad_t = [1 if r["twice"] > NOBEAT_HALF else 0 for r in block]
         for i, r in enumerate(block):
-            if not bad_t[i]:
-                r["in_beat_cluster"] = 0
-                continue
             mi = mids[i]
             n_near = 0
             n_bad = 0
@@ -227,7 +228,13 @@ def apply_nobeat_flags(rows: list[dict[str, Any]], block_key_fn) -> None:
                 if abs(mids[j] - mi) <= NOBEAT_WIDE:
                     n_near += 1
                     n_bad += bad_t[j]
-            r["in_beat_cluster"] = 1 if (n_bad >= NOBEAT_FEW and 2 * n_bad >= n_near) else 0
+            if store_counts:
+                r["nb_near_60s"] = n_near
+                r["nb_bad_60s"] = n_bad
+            if n < NOBEAT_FEW or not bad_t[i]:
+                r[flag_col] = 0
+            else:
+                r[flag_col] = 1 if (n_bad >= NOBEAT_FEW and 2 * n_bad >= n_near) else 0
 
 
 def annotate_local_and_track_features(rows: list[dict[str, Any]], group_key_fn) -> None:
@@ -344,23 +351,9 @@ def confusion_from_counts(tp: int, fn: int, fp: int, tn: int) -> dict[str, float
     pi = n1 / n_ask if n_ask > 0 else math.nan
     p_obs = (tp + fp) / n_ask if n_ask > 0 else math.nan
     return {
-        "tp": tp,
-        "fn": fn,
-        "fp": fp,
-        "tn": tn,
-        "n1": n1,
-        "n0": n0,
-        "n_ask": n_ask,
-        "tpr": tpr,
-        "fnr": fnr,
-        "fpr": fpr,
-        "tnr": tnr,
-        "ppv": ppv,
-        "npv": npv,
-        "youden": youden,
-        "amp": amp,
-        "pi": pi,
-        "p_obs": p_obs,
+        "tp": tp, "fn": fn, "fp": fp, "tn": tn, "n1": n1, "n0": n0, "n_ask": n_ask,
+        "tpr": tpr, "fnr": fnr, "fpr": fpr, "tnr": tnr, "ppv": ppv, "npv": npv,
+        "youden": youden, "amp": amp, "pi": pi, "p_obs": p_obs,
     }
 
 
@@ -495,9 +488,8 @@ def binary_feature_stats(
     cluster_fn,
     draws: list[list[tuple[int, int]]],
 ) -> dict[str, Any]:
-    """Compare twice > 0.5 drop rate for feat == 1 vs feat == 0 with date-cluster CI."""
+    """Compare twice > 0.5 drop rate for feat == 1 vs feat == 0 with cluster CI."""
     c_idx = {c: i for i, c in enumerate(clusters)}
-    # per cluster: [d1, n1, d0, n0]
     per_c = [[0, 0, 0, 0] for _ in clusters]
     for r in rows:
         fval = feat_fn(r)
@@ -521,7 +513,9 @@ def binary_feature_stats(
     k1 = n1 - d1
     k0 = n0 - d0
     haldane = 0
-    if min(d1, k1, d0, k0) == 0:
+    if n1 == 0 or n0 == 0:
+        or_val = math.nan
+    elif min(d1, k1, d0, k0) == 0:
         haldane = 1
         or_val = ((d1 + 0.5) * (k0 + 0.5)) / ((k1 + 0.5) * (d0 + 0.5))
     else:
@@ -540,19 +534,9 @@ def binary_feature_stats(
     lo, hi, m_valid = ci95(diffs)
     pval = boot_pvalue(diffs)
     return {
-        "d1": d1,
-        "n1": n1,
-        "d0": d0,
-        "n0": n0,
-        "r1": r1,
-        "r0": r0,
-        "diff": diff,
-        "diff_lo": lo,
-        "diff_hi": hi,
-        "p_boot": pval,
-        "or": or_val,
-        "haldane": haldane,
-        "m_valid": m_valid,
+        "d1": d1, "n1": n1, "d0": d0, "n0": n0, "r1": r1, "r0": r0,
+        "diff": diff, "diff_lo": lo, "diff_hi": hi, "p_boot": pval,
+        "or": or_val, "haldane": haldane, "m_valid": m_valid,
     }
 
 
@@ -599,7 +583,6 @@ def continuous_feature_stats(
     diff_med = med_d - med_k
     delta = weighted_cliffs_delta([(v, 1) for v in dv], [(v, 1) for v in kv])
 
-    # Compress identical (value, cluster) pairs for fast bootstrap sweeps
     def compress(items: list[tuple[float, int]]) -> list[tuple[float, list[tuple[int, int]]]]:
         out: list[tuple[float, list[tuple[int, int]]]] = []
         i = 0
@@ -677,7 +660,7 @@ def run_audit() -> str:
         assert digest == exp_sha, f"{rel_path}: sha256 {digest} != {exp_sha}"
         add(f"REF_SHA256 | key={key} | path={rel_path} | bytes={nbytes} | sha256={digest}")
 
-    # Build enriched SADEON line records (1-to-1 join)
+    # Build enriched Atlantic 4-mic (SADEON + S-AEON) line records (1-to-1 join)
     atl_lines_map: dict[tuple[str, str, str, str, str, str], dict[str, str]] = {}
     for r in raw_tables["atlantic_lines"]:
         if r["finder"] in ("old", "new"):
@@ -707,7 +690,7 @@ def run_audit() -> str:
     sadeon_rows: list[dict[str, Any]] = []
     for r in raw_tables["known_lines"]:
         k6 = (r["recording"], r["finder"], r["mid"], r["ms"], r["way"], r["score"])
-        assert k6 in atl_lines_map, f"missing SADEON line join: {k6}"
+        assert k6 in atl_lines_map, f"missing Atlantic line join: {k6}"
         al = atl_lines_map[k6]
         ans = int(al["answer"])
         sid = int(al["side"])
@@ -715,7 +698,7 @@ def run_audit() -> str:
         four = int(r["four"])
         assert four == backed, f"four != backed on {k6}: {four} vs {backed}"
         rec_meta = atl_recs_map[r["recording"]]
-        assert rec_meta["error"] == "", f"unexpected SADEON error on {r['recording']}"
+        assert rec_meta["error"] == "", f"unexpected Atlantic recording error on {r['recording']}"
         depth_m = float(rec_meta["depth"])
         seconds = float(rec_meta["seconds"])
         clicks = int(rec_meta["clicks"])
@@ -724,7 +707,6 @@ def run_audit() -> str:
         way_val = float(r["way"])
         t_2way = 2.0 * depth_m / SOUND_SPEED_M_PER_MS
 
-        # Match atlantic-minutes
         cands_any = [m for m in atl_mins_by_rec.get(r["recording"], []) if abs(m["mid"] - mid_val) <= 20.0]
         min_whales_any = max((m["whales"] for m in cands_any), default=0)
         matched = []
@@ -735,7 +717,6 @@ def run_audit() -> str:
         matched.sort(key=lambda t: (t[0], t[1], t[2]))
         bm = matched[0][3] if matched else None
 
-        # Match atlantic-tails
         tl = atl_tails_map.get((r["recording"], r["finder"], r["mid"], r["ms"]))
         pairs_4 = int(al["pairs"])
         above_4 = int(al["above"])
@@ -782,15 +763,30 @@ def run_audit() -> str:
 
     assert len(sadeon_rows) == 5307
     apply_nobeat_flags(sadeon_rows, lambda r: (r["recording"], r["finder"]))
+    # Also compute literal ms >= 26.0 tabular no_beat simulation (sensitivity to plan.md:67 erratum)
+    sadeon_ge26_rows = [r for r in sadeon_rows if r["ms"] >= 26.0]
+    apply_nobeat_flags(sadeon_ge26_rows, lambda r: (r["recording"], r["finder"]), flag_col="in_beat_cluster_ge26", store_counts=False)
+    for r in sadeon_rows:
+        if r["ms"] < 26.0:
+            r["in_beat_cluster_ge26"] = 0
     annotate_local_and_track_features(sadeon_rows, lambda r: (r["recording"], r["finder"]))
 
     sadeon_dates = sorted({r["cal_date"] for r in sadeon_rows})
     sadeon_weeks = sorted({r["rec_week"] for r in sadeon_rows})
     sadeon_rdays = sorted({r["rec_day"] for r in sadeon_rows})
     assert len(sadeon_dates) == 152 and len(sadeon_weeks) == 129 and len(sadeon_rdays) == 160
+    sadeon_rec_total = sum(1 for r in atl_recs_map.values() if r["place"] in VOTE_PLACES)
+    aeon_rec_total = sum(1 for r in atl_recs_map.values() if r["place"] not in VOTE_PLACES)
+    sadeon_line_total = sum(1 for r in sadeon_rows if r["is_vote"] == 1)
+    aeon_line_total = sum(1 for r in sadeon_rows if r["is_vote"] == 0)
+    assert (sadeon_rec_total, aeon_rec_total, sadeon_line_total, aeon_line_total) == (145, 60, 4301, 1006)
     add(
-        f"SADEON_JOIN | rows={len(sadeon_rows)} | recordings={len(sadeon_rdays)} | "
+        f"SADEON_JOIN | rows={len(sadeon_rows)} | recordings_with_lines={len(sadeon_rdays)} | "
+        f"sadeon_recs={sadeon_rec_total} | sadeon_lines={sadeon_line_total} | "
+        f"s_aeon_recs={aeon_rec_total} | s_aeon_lines={aeon_line_total} | "
         f"cal_dates={len(sadeon_dates)} | rec_weeks={len(sadeon_weeks)} | "
+        f"ms_lt_26_old={sum(1 for r in sadeon_rows if r['finder']=='old' and r['ms']<26.0)} | "
+        f"ms_lt_26_new={sum(1 for r in sadeon_rows if r['finder']=='new' and r['ms']<26.0)} | "
         f"tail_matched={sum(1 for r in sadeon_rows if not math.isnan(r['tail_ms']))} | "
         f"whale_min_matched={sum(1 for r in sadeon_rows if not math.isnan(r['whale_range_m']))}"
     )
@@ -845,7 +841,7 @@ def run_audit() -> str:
             "cal_date": six_date_key(rec),
         })
 
-    # Apply Mend 5 no_beat.drop per (recording, piece, finder) BEFORE ship exclusion (per plan.md 3.1.5)
+    # Tabular simulation of Mend 5 no_beat.drop per (recording, piece, finder) before ship filter
     apply_nobeat_flags(six_all_rows, lambda r: (r["recording"], r["piece"], r["finder"]))
     six_clean_rows = [r for r in six_all_rows if not r["is_ship"]]
     annotate_local_and_track_features(six_clean_rows, lambda r: (r["recording"], r["finder"]))
@@ -855,10 +851,14 @@ def run_audit() -> str:
     assert len(six_all_weeks) == 96 and len(six_all_dates) == 117
     hm_total = len({(r["recording"], r["mid"]) for r in six_all_rows})
     hm_clean = len({(r["recording"], r["mid"]) for r in six_clean_rows})
+    eq_050_old = [r for r in six_clean_rows if r["finder"] == "old" and r["twice"] == 0.50]
+    eq_050_new = [r for r in six_clean_rows if r["finder"] == "new" and r["twice"] == 0.50]
+    eq_050_old_nb_gt = sum(1 for r in eq_050_old if r["nb_bad_60s"] >= 3 and 2 * (r["nb_bad_60s"] + 1) >= r["nb_near_60s"])
     add(
         f"T5592_JOIN | whale_recs={len(six_whales_meta)} | rec_weeks={len(six_all_weeks)} | "
         f"cal_dates={len(six_all_dates)} | lines_with_ships={len(six_all_rows)} | "
-        f"lines_clean={len(six_clean_rows)} | hm_total={hm_total} | hm_ship_out={hm_total - hm_clean}"
+        f"lines_clean={len(six_clean_rows)} | hm_total={hm_total} | hm_ship_out={hm_total - hm_clean} | "
+        f"clean_twice_eq_0.500=(old={len(eq_050_old)},new={len(eq_050_new)},old_borderline_cluster={eq_050_old_nb_gt})"
     )
 
     # Pre-generate all deterministic cluster bootstrap draw tables
@@ -916,10 +916,10 @@ def run_audit() -> str:
             )
 
     # =========================================================================
-    # SECTION 3: EXACT REPRODUCTION OF T-5592 (four-regions.md / count.txt)
+    # SECTION 3: EXACT REPRODUCTION OF T-5592 FIND COUNTS
     # =========================================================================
     add("")
-    add("# SECTION 3: BASELINE_T5592 (exact reproduction of experiments/six-regions/new/count.txt)")
+    add("# SECTION 3: BASELINE_T5592 (exact reproduction of T-5592 FIND counts; CIs recomputed with locked seeds)")
 
     def t5592_target_summary(
         subset_rows: list[dict[str, Any]],
@@ -931,7 +931,6 @@ def run_audit() -> str:
         new_arm_filter=lambda r: True,
     ) -> dict[str, Any]:
         c_idx = {c: i for i, c in enumerate(clusters)}
-        # per cluster: [o_conf, o_tot, n_conf, n_tot, o_hm, o_late, n_hm, n_late, o_fol, o_twrej, n_fol, n_twrej]
         per_c = [[0] * 12 for _ in clusters]
         hm_sets: dict[tuple[int, str], set[tuple[str, float]]] = collections.defaultdict(set)
         for r in subset_rows:
@@ -1008,7 +1007,6 @@ def run_audit() -> str:
             "b_m_old": b_mtot_o, "b_m_new": b_mtot_n,
         }
 
-    # Exact assertions against T-5592 published counts (count.txt)
     expected_t5592_ft = {
         "ALL": (1112, 1983, 2143, 3011, 995, 18, 1624, 24),
         "American Samoa": (282, 554, 579, 913, 279, 1, 521, 3),
@@ -1052,12 +1050,11 @@ def run_audit() -> str:
                     f"old_minus_new_pp={fmt_pct(res['d_rej'], signed=True)} ({fmt_pct(rj_lo, signed=True)} to {fmt_pct(rj_hi, signed=True)}) | "
                     f"p_boot={fmt(boot_pvalue(res['b_drej']), 5)}"
                 )
-        # Also compute calendar-date cluster target cache for ALL
-        target_date_cache[("ALL", rule)] = t5592_target_summary(
-            six_clean_rows, six_all_dates, lambda r: r["cal_date"], draws_six_all_date, rule
-        )
+            # Calendar-date target cache for ALL and each region (closes plan.md:143)
+            dts = six_all_dates if target_name == "ALL" else six_reg_dates[target_name]
+            ddr = draws_six_all_date if target_name == "ALL" else draws_six_reg_date[target_name]
+            target_date_cache[(target_name, rule)] = t5592_target_summary(sub_rows, dts, lambda r: r["cal_date"], ddr, rule)
 
-    # Diagnostic reproduction with ships kept in (ALL, follow_and_twice)
     res_ships = t5592_target_summary(
         six_all_rows, six_all_weeks, lambda r: r["rec_week"], draws_six_all_week, "follow_and_twice"
     )
@@ -1070,10 +1067,10 @@ def run_audit() -> str:
     )
 
     # =========================================================================
-    # SECTION 4: MODEL-FREE T-5592 SYMMETRIC-FILTER COUNTERFACTUAL (old_with_nobeat vs new)
+    # SECTION 4: TABULAR T-5592 SYMMETRIC-FILTER SIMULATION (old_with_nobeat vs new)
     # =========================================================================
     add("")
-    add("# SECTION 4: T5592_SYMMETRIC_NOBEAT (exact no_beat.drop applied symmetrically to old before ship filter)")
+    add("# SECTION 4: T5592_SYMMETRIC_NOBEAT (tabular simulation of no_beat.drop on published CSV twice values)")
     sym_all_ft = None
     for target_name in ("ALL", *REGIONS):
         sub_all = six_all_rows if target_name == "ALL" else [r for r in six_all_rows if r["region"] == target_name]
@@ -1107,15 +1104,15 @@ def run_audit() -> str:
                 f"new_conf={t[2]}/{t[3]} ({fmt_pct(sym['p_new'])}%) | "
                 f"diff_pp={fmt_pct(sym['dp'], signed=True)} ({fmt_pct(dp_lo, signed=True)} to {fmt_pct(dp_hi, signed=True)}) | "
                 f"gap_reduction_pct={fmt(shrink_pct, 1)} | p_boot={fmt(boot_pvalue(sym['b_dp']), 5)} | "
-                f"old_nb_hm={t[4]}-{t[5]} | new_hm={t[6]}-{t[7]} | "
+                f"old_nb_hm={t[4]}-{t[5]} (net={t[4]-t[5]}) | new_hm={t[6]}-{t[7]} (net={t[6]-t[7]}) | "
                 f"hm_gain_pct={fmt(sym['hm_gain'], 1, signed=True)} ({fmt(hm_lo, 1, signed=True)} to {fmt(hm_hi, 1, signed=True)})"
             )
 
     # =========================================================================
-    # SECTION 5: SADEON 4-MIC CONFUSION MATRICES (SEPARATE ARMS, RULES, TRUTHS)
+    # SECTION 5: SADEON + S-AEON 4-MIC CONFUSION MATRICES (INCLUDING >= 26 MS SENSITIVITY)
     # =========================================================================
     add("")
-    add("# SECTION 5: SADEON_CONFUSION (separate arms on SADEON 4-mic ground truth, 152 calendar-date clusters)")
+    add("# SECTION 5: SADEON_CONFUSION (separate arms on Atlantic 4-mic ground truth, 152 calendar-date clusters)")
     arm_rows: dict[str, list[dict[str, Any]]] = {
         "old": [r for r in sadeon_rows if r["finder"] == "old"],
         "new_3mends": [r for r in sadeon_rows if r["finder"] == "new"],
@@ -1158,7 +1155,30 @@ def run_audit() -> str:
                     f"Amp={fmt(pt['amp'], 2)}x | pi={fmt_pct(pt['pi'])}% | p_obs={fmt_pct(pt['p_obs'])}%"
                 )
 
-    # SADEON cluster-unit sensitivity (152 cal dates vs 129 recorder-weeks vs 160 recorder-days)
+    # Literal ms >= 26.0 sensitivity (checking plan.md:67 erratum vs remover.py EARLY=25.0)
+    new_ge26_3m = [r for r in sadeon_ge26_rows if r["finder"] == "new"]
+    new_ge26_nb = [r for r in new_ge26_3m if r["in_beat_cluster_ge26"] == 0]
+    assert len(new_ge26_3m) == 3414 and (len(new_ge26_3m) - len(new_ge26_nb)) == 460
+    for rule in ("follow_and_twice", "follow_only"):
+        pc_3m, tot_3m = cluster_confusion_table(new_ge26_3m, sadeon_dates, lambda r: r["cal_date"], "four", rule)
+        pc_nb, tot_nb = cluster_confusion_table(new_ge26_nb, sadeon_dates, lambda r: r["cal_date"], "four", rule)
+        pt_3m = confusion_from_counts(*tot_3m)
+        pt_nb = confusion_from_counts(*tot_nb)
+        b_3m = eval_confusion_draws(pc_3m, draws_sadeon_date)
+        b_nb = eval_confusion_draws(pc_nb, draws_sadeon_date)
+        b_dt = [x - y for x, y in zip(b_nb["tpr"], b_3m["tpr"])]
+        b_df = [x - y for x, y in zip(b_nb["fpr"], b_3m["fpr"])]
+        tl, th, _ = ci95(b_dt)
+        fl, fh, _ = ci95(b_df)
+        add(
+            f"SADEON_MS26_SENS | rule={rule} | new_ge26_lines={len(new_ge26_3m)} | "
+            f"dropped_ge26={len(new_ge26_3m) - len(new_ge26_nb)} | "
+            f"3m_TPR={fmt_pct(pt_3m['tpr'])}% | 3m_FPR={fmt_pct(pt_3m['fpr'])}% | "
+            f"nb_TPR={fmt_pct(pt_nb['tpr'])}% | nb_FPR={fmt_pct(pt_nb['fpr'])}% | "
+            f"dTPR={fmt_pct(pt_nb['tpr'] - pt_3m['tpr'], signed=True)}pp ({fmt_pct(tl, signed=True)} to {fmt_pct(th, signed=True)}; p={fmt(boot_pvalue(b_dt), 5)}) | "
+            f"dFPR={fmt_pct(pt_nb['fpr'] - pt_3m['fpr'], signed=True)}pp ({fmt_pct(fl, signed=True)} to {fmt_pct(fh, signed=True)}; p={fmt(boot_pvalue(b_df), 5)})"
+        )
+
     sadeon_week_conf: dict[tuple[str, str], tuple[dict[str, float], dict[str, list[float]]]] = {}
     for unit_name, clist, cfn, drs in (
         ("rec_weeks_129", sadeon_weeks, lambda r: r["rec_week"], draws_sadeon_week),
@@ -1225,10 +1245,10 @@ def run_audit() -> str:
                 )
 
     # =========================================================================
-    # SECTION 7: SADEON STRATA (DEPTH, VOTE/GOM) & UNASKABLE MANSKI BOUNDS
+    # SECTION 7: SADEON STRATA (DEPTH, VOTE/S-AEON) & UNASKABLE BOUNDS
     # =========================================================================
     add("")
-    add("# SECTION 7: SADEON_STRATA_AND_BOUNDS (within-SADEON transportability & four==-1 bounds)")
+    add("# SECTION 7: SADEON_STRATA_AND_BOUNDS (within-Atlantic transportability & four==-1 scenarios + exact Manski J bounds)")
     strata_defs = {
         "deep_ge460m": lambda r: r["is_deep"] == 1,
         "shallow_lt300m": lambda r: r["is_shallow"] == 1,
@@ -1256,7 +1276,6 @@ def run_audit() -> str:
                         f"Youden_J={fmt_pct(pt['youden'])}pp ({fmt_pct(j_lo)} to {fmt_pct(j_hi)}; m={m_j})"
                     )
 
-    # Deep minus Shallow SADEON differences
     for truth_name in ("four", "answer_strict"):
         for rule in ("follow_and_twice", "follow_only"):
             for arm_name in ("old", "new_3mends", "new_with_nobeat"):
@@ -1274,29 +1293,37 @@ def run_audit() -> str:
                     f"dFPR={fmt_pct(dfpr, signed=True)}pp ({fmt_pct(f_lo, signed=True)} to {fmt_pct(f_hi, signed=True)}; p={fmt(boot_pvalue(b_df), 5)})"
                 )
 
-    # Unaskable (four == -1) Manski extreme bounds
+    # Unaskable (four == -1): uniform all-pos/all-neg scenarios AND exact Manski worst/best bounds for Youden J
     for rule in ("follow_and_twice", "follow_only"):
         for arm_name in ("old", "new_3mends", "new_with_nobeat"):
             arows = arm_rows[arm_name]
             u_rows = [r for r in arows if r["four"] == -1]
-            u_yes = sum(1 for r in u_rows if judge_pass(r, rule))
+            u1 = sum(1 for r in u_rows if judge_pass(r, rule))
+            u0 = len(u_rows) - u1
             pt_cc, _ = conf_cache[(arm_name, rule, "four")]
-            # Extreme 1: all unaskable are Y=1
-            m1 = confusion_from_counts(pt_cc["tp"] + u_yes, pt_cc["fn"] + (len(u_rows) - u_yes), pt_cc["fp"], pt_cc["tn"])
-            # Extreme 0: all unaskable are Y=0
-            m0 = confusion_from_counts(pt_cc["tp"], pt_cc["fn"], pt_cc["fp"] + u_yes, pt_cc["tn"] + (len(u_rows) - u_yes))
+            # Uniform assignment sensitivity scenarios
+            m1 = confusion_from_counts(pt_cc["tp"] + u1, pt_cc["fn"] + u0, pt_cc["fp"], pt_cc["tn"])
+            m0 = confusion_from_counts(pt_cc["tp"], pt_cc["fn"], pt_cc["fp"] + u1, pt_cc["tn"] + u0)
+            # Exact Manski extremes for J = TPR - FPR (adversarial/favorable split of u1, u0)
+            j_manski_min = pt_cc["tp"] / (pt_cc["tp"] + pt_cc["fn"] + u0) - (pt_cc["fp"] + u1) / (pt_cc["fp"] + pt_cc["tn"] + u1)
+            j_manski_max = (pt_cc["tp"] + u1) / (pt_cc["tp"] + pt_cc["fn"] + u1) - pt_cc["fp"] / (pt_cc["fp"] + pt_cc["tn"] + u0)
             add(
-                f"SADEON_MANSKI_UNASK | rule={rule} | arm={arm_name} | unask_n={len(u_rows)} | "
-                f"unask_pass_pct={fmt_pct(u_yes / len(u_rows))}% | "
-                f"all_pos_TPR={fmt_pct(m1['tpr'])}% | all_pos_FPR={fmt_pct(m1['fpr'])}% | all_pos_J={fmt_pct(m1['youden'])}pp | "
-                f"all_neg_TPR={fmt_pct(m0['tpr'])}% | all_neg_FPR={fmt_pct(m0['fpr'])}% | all_neg_J={fmt_pct(m0['youden'])}pp"
+                f"SADEON_UNASK_SCENARIOS | rule={rule} | arm={arm_name} | unask_n={len(u_rows)} (u1={u1},u0={u0}) | "
+                f"unask_pass_pct={fmt_pct(u1 / len(u_rows))}% | "
+                f"scen_all_pos=(TPR={fmt_pct(m1['tpr'])}%,FPR={fmt_pct(m1['fpr'])}%,J={fmt_pct(m1['youden'])}pp) | "
+                f"scen_all_neg=(TPR={fmt_pct(m0['tpr'])}%,FPR={fmt_pct(m0['fpr'])}%,J={fmt_pct(m0['youden'])}pp) | "
+                f"manski_J_bounds=({fmt_pct(j_manski_min, signed=True)} to {fmt_pct(j_manski_max, signed=True)}pp)"
             )
 
     # =========================================================================
     # SECTION 8: ROGAN-GLADEN DECONVOLUTION & JOINT CLUSTER BOOTSTRAP
+    #   Strictly follows plan.md:102, 110-111, 151:
+    #     - clip & yield use D > 0.0
+    #     - raw quantiles & OOB/degenerate gate use D > 0.05
+    #   Plus explicit D > 0.05 clip sensitivity across all 50 cells.
     # =========================================================================
     add("")
-    add("# SECTION 8: DECONVOLUTION (Rogan-Gladen p_true = (p_obs - FPR) / (TPR - FPR), joint/target/cal CIs)")
+    add("# SECTION 8: DECONVOLUTION (Rogan-Gladen: D>0 for clip/yield, D>0.05 for raw quantiles/gate per plan.md)")
 
     def get_cal_pair(regime: str, rule: str):
         if regime == "cal_separate_3mends":
@@ -1338,7 +1365,8 @@ def run_audit() -> str:
         def sweep(mode: str):
             bo_raw, bn_raw, bd_raw = [], [], []
             bo_clip, bn_clip, bd_clip, b_yld = [], [], [], []
-            deg_o = deg_n = low_o = high_o = low_n = high_n = 0
+            bd_clip_005 = []
+            nonpos_o = nonpos_n = deg_o = deg_n = low_o = high_o = low_n = high_n = 0
             for b in range(B_MAIN):
                 to = pt_co["tpr"] if mode == "target" else b_co["tpr"][b]
                 fo = pt_co["fpr"] if mode == "target" else b_co["fpr"][b]
@@ -1351,45 +1379,64 @@ def run_audit() -> str:
 
                 do = to - fo
                 dn = tn - fn
-                ok_o = (not math.isnan(po)) and (not math.isnan(do)) and (do > 0.05)
-                ok_n = (not math.isnan(pn)) and (not math.isnan(dn)) and (dn > 0.05)
-                if not ok_o:
+                pos_o = (not math.isnan(po)) and (not math.isnan(do)) and (do > 0.0)
+                pos_n = (not math.isnan(pn)) and (not math.isnan(dn)) and (dn > 0.0)
+                ok05_o = pos_o and (do > 0.05)
+                ok05_n = pos_n and (dn > 0.05)
+
+                if not pos_o:
+                    nonpos_o += 1
+                    co = math.nan
+                else:
+                    co = min(1.0, max(0.0, (po - fo) / do))
+                if not pos_n:
+                    nonpos_n += 1
+                    cn = math.nan
+                else:
+                    cn = min(1.0, max(0.0, (pn - fn) / dn))
+
+                if not ok05_o:
                     deg_o += 1
-                    ro = co = math.nan
+                    ro = math.nan
                 else:
                     ro = (po - fo) / do
                     if ro < 0.0:
                         low_o += 1
                     elif ro > 1.0:
                         high_o += 1
-                    co = min(1.0, max(0.0, ro))
-                if not ok_n:
+                if not ok05_n:
                     deg_n += 1
-                    rn = cn = math.nan
+                    rn = math.nan
                 else:
                     rn = (pn - fn) / dn
                     if rn < 0.0:
                         low_n += 1
                     elif rn > 1.0:
                         high_n += 1
-                    cn = min(1.0, max(0.0, rn))
+
                 bo_raw.append(ro)
                 bn_raw.append(rn)
                 bo_clip.append(co)
                 bn_clip.append(cn)
-                if ok_o and ok_n:
-                    bd_raw.append(rn - ro)
+                if pos_o and pos_n:
                     bd_clip.append(cn - co)
                     no_t = bmo * co
                     nn_t = bmn * cn
                     b_yld.append(100.0 * (nn_t / no_t - 1.0) if no_t > 0.0 else math.nan)
                 else:
-                    bd_raw.append(math.nan)
                     bd_clip.append(math.nan)
                     b_yld.append(math.nan)
+                if ok05_o and ok05_n:
+                    bd_raw.append(rn - ro)
+                    bd_clip_005.append(cn - co)
+                else:
+                    bd_raw.append(math.nan)
+                    bd_clip_005.append(math.nan)
             return {
                 "o_raw": bo_raw, "n_raw": bn_raw, "d_raw": bd_raw,
-                "o_clip": bo_clip, "n_clip": bn_clip, "d_clip": bd_clip, "yld": b_yld,
+                "o_clip": bo_clip, "n_clip": bn_clip, "d_clip": bd_clip, "d_clip_005": bd_clip_005,
+                "yld": b_yld,
+                "nonpos_o": nonpos_o, "nonpos_n": nonpos_n,
                 "deg_o": deg_o, "deg_n": deg_n,
                 "low_o": low_o, "high_o": high_o, "low_n": low_n, "high_n": high_n,
             }
@@ -1427,15 +1474,17 @@ def run_audit() -> str:
         "cal_deep_strict_nobeat",
     )
     deconv_cache: dict[tuple[str, str, str], dict[str, Any]] = {}
+    d005_sens_lines: list[str] = []
     for regime in regimes:
         for rule in ("follow_and_twice", "follow_only"):
             cal_o, cal_n = get_cal_pair(regime, rule)
             for target_name in ("ALL", *REGIONS):
                 res = run_deconv_cell(cal_o, cal_n, target_cache[(target_name, rule)])
                 deconv_cache[(regime, rule, target_name)] = res
-                j_o_lo, j_o_hi, _ = ci95(res["joint"]["o_clip"])
-                j_n_lo, j_n_hi, _ = ci95(res["joint"]["n_clip"])
-                j_d_lo, j_d_hi, _ = ci95(res["joint"]["d_clip"])
+                j_o_lo, j_o_hi, m_co = ci95(res["joint"]["o_clip"])
+                j_n_lo, j_n_hi, m_cn = ci95(res["joint"]["n_clip"])
+                j_d_lo, j_d_hi, m_dc = ci95(res["joint"]["d_clip"])
+                j_d05_lo, j_d05_hi, m_dc05 = ci95(res["joint"]["d_clip_005"])
                 t_d_lo, t_d_hi, _ = ci95(res["target"]["d_clip"])
                 c_d_lo, c_d_hi, _ = ci95(res["cal"]["d_clip"])
                 r_d_lo, r_d_hi, m_r = ci95(res["joint"]["d_raw"])
@@ -1448,32 +1497,42 @@ def run_audit() -> str:
                     f"cal_new=({fmt_pct(res['pt_cn']['tpr'])},{fmt_pct(res['pt_cn']['fpr'])},J={fmt_pct(res['pt_cn']['youden'])}) | "
                     f"obs=({fmt_pct(res['po_obs'])},{fmt_pct(res['pn_obs'])}) | "
                     f"raw=({fmt_pct(res['raw_o'])},{fmt_pct(res['raw_n'])},d={fmt_pct(res['d_raw'], signed=True)}[{fmt_pct(r_d_lo, signed=True)}..{fmt_pct(r_d_hi, signed=True)};m={m_r}]) | "
-                    f"clip_old={fmt_pct(res['clip_o'])}% ({fmt_pct(j_o_lo)} to {fmt_pct(j_o_hi)}) | "
-                    f"clip_new={fmt_pct(res['clip_n'])}% ({fmt_pct(j_n_lo)} to {fmt_pct(j_n_hi)}) | "
-                    f"d_clip_joint={fmt_pct(res['d_clip'], signed=True)}pp ({fmt_pct(j_d_lo, signed=True)} to {fmt_pct(j_d_hi, signed=True)}; p={fmt(p_dc, 5)}) | "
+                    f"clip_old={fmt_pct(res['clip_o'])}% ({fmt_pct(j_o_lo)} to {fmt_pct(j_o_hi)};m={m_co}) | "
+                    f"clip_new={fmt_pct(res['clip_n'])}% ({fmt_pct(j_n_lo)} to {fmt_pct(j_n_hi)};m={m_cn}) | "
+                    f"d_clip_joint={fmt_pct(res['d_clip'], signed=True)}pp ({fmt_pct(j_d_lo, signed=True)} to {fmt_pct(j_d_hi, signed=True)};m={m_dc}; p={fmt(p_dc, 5)}) | "
                     f"d_clip_tgtCI=({fmt_pct(t_d_lo, signed=True)} to {fmt_pct(t_d_hi, signed=True)}) | "
                     f"d_clip_calCI=({fmt_pct(c_d_lo, signed=True)} to {fmt_pct(c_d_hi, signed=True)}) | "
                     f"status=({res['st_o']},{res['st_n']}) | gate={'PASS' if res['gate_pass'] else 'FAIL'} | "
-                    f"oob_pct_old=(deg={fmt(100*j_sw['deg_o']/B_MAIN,1)},lo={fmt(100*j_sw['low_o']/B_MAIN,1)},hi={fmt(100*j_sw['high_o']/B_MAIN,1)}) | "
-                    f"oob_pct_new=(deg={fmt(100*j_sw['deg_n']/B_MAIN,1)},lo={fmt(100*j_sw['low_n']/B_MAIN,1)},hi={fmt(100*j_sw['high_n']/B_MAIN,1)}) | "
+                    f"excl_nonpos=(old={j_sw['nonpos_o']},new={j_sw['nonpos_n']}) | "
+                    f"oob_pct_old=(deg05={fmt(100*j_sw['deg_o']/B_MAIN,1)},lo={fmt(100*j_sw['low_o']/B_MAIN,1)},hi={fmt(100*j_sw['high_o']/B_MAIN,1)}) | "
+                    f"oob_pct_new=(deg05={fmt(100*j_sw['deg_n']/B_MAIN,1)},lo={fmt(100*j_sw['low_n']/B_MAIN,1)},hi={fmt(100*j_sw['high_n']/B_MAIN,1)}) | "
                     f"Ntrue=({fmt(res['ntrue_o'],1)},{fmt(res['ntrue_n'],1)}) | "
                     f"yield_pct={fmt(res['yield_pct'], 1, signed=True)} ({fmt(y_lo, 1, signed=True)} to {fmt(y_hi, 1, signed=True)})"
                 )
+                d005_sens_lines.append(
+                    f"DECONV_D005_SENS | regime={regime} | rule={rule} | target={target_name} | "
+                    f"d_clip_Dgt0=({fmt_pct(j_d_lo, signed=True)} to {fmt_pct(j_d_hi, signed=True)};m={m_dc}) | "
+                    f"d_clip_Dgt005=({fmt_pct(j_d05_lo, signed=True)} to {fmt_pct(j_d05_hi, signed=True)};m={m_dc05})"
+                )
 
-    # Cluster-unit sensitivity on ALL deconvolution (cal=rec_weeks_129 and target=cal_dates_117)
+    for ln in d005_sens_lines:
+        add(ln)
+
+    # Cluster-unit sensitivity across ALL and all 4 regions (closes plan.md:143 per-region cal-date seeds)
     for regime, new_arm in (("cal_separate_3mends", "new_3mends"), ("cal_separate_nobeat", "new_with_nobeat")):
         for rule in ("follow_and_twice", "follow_only"):
-            for sens_label, cal_o, cal_n, tgt in (
-                ("tgt_cal_dates_117", conf_cache[("old", rule, "four")], conf_cache[(new_arm, rule, "four")], target_date_cache[("ALL", rule)]),
-                ("cal_rec_weeks_129", sadeon_week_conf[("old", rule)], sadeon_week_conf[(new_arm, rule)], target_cache[("ALL", rule)]),
-            ):
-                res = run_deconv_cell(cal_o, cal_n, tgt)
-                j_d_lo, j_d_hi, _ = ci95(res["joint"]["d_clip"])
-                add(
-                    f"DECONV_CLUSTER_SENS | sens={sens_label} | regime={regime} | rule={rule} | "
-                    f"d_clip_joint={fmt_pct(res['d_clip'], signed=True)}pp ({fmt_pct(j_d_lo, signed=True)} to {fmt_pct(j_d_hi, signed=True)}) | "
-                    f"oob_new_hi={fmt(100*res['joint']['high_n']/B_MAIN, 1)}% | gate={'PASS' if res['gate_pass'] else 'FAIL'}"
-                )
+            for target_name in ("ALL", *REGIONS):
+                for sens_label, cal_o, cal_n, tgt in (
+                    ("tgt_cal_dates", conf_cache[("old", rule, "four")], conf_cache[(new_arm, rule, "four")], target_date_cache[(target_name, rule)]),
+                    ("cal_rec_weeks_129", sadeon_week_conf[("old", rule)], sadeon_week_conf[(new_arm, rule)], target_cache[(target_name, rule)]),
+                ):
+                    res = run_deconv_cell(cal_o, cal_n, tgt)
+                    j_d_lo, j_d_hi, m_dc = ci95(res["joint"]["d_clip"])
+                    add(
+                        f"DECONV_CLUSTER_SENS | sens={sens_label} | regime={regime} | rule={rule} | target={target_name} | "
+                        f"d_clip_joint={fmt_pct(res['d_clip'], signed=True)}pp ({fmt_pct(j_d_lo, signed=True)} to {fmt_pct(j_d_hi, signed=True)};m={m_dc}) | "
+                        f"oob_new_hi={fmt(100*res['joint']['high_n']/B_MAIN, 1)}% | gate={'PASS' if res['gate_pass'] else 'FAIL'}"
+                    )
 
     # =========================================================================
     # SECTION 9: MECHANISM H1 — 4-MIC PROOF COMPOSITION (answer==1 vs side-only)
@@ -1506,7 +1565,6 @@ def run_audit() -> str:
                     f"n={len(g)} | twice_gt_0.5_n={n_drop} | twice_gt_0.5_pct={fmt_pct(rate)}% | "
                     f"in_beat_cluster_n={n_clus} | in_beat_cluster_pct={fmt_pct(clus_rate)}%"
                 )
-        # Formal H1 comparison on four==1 & follow>=0.15: side-only vs strict answer==1
         f1_fol = [r for r in arows if r["four"] == 1 and r["follow"] >= SURE]
         st = binary_feature_stats(f1_fol, lambda r: r["is_side_only"], sadeon_dates, lambda r: r["cal_date"], draws_sadeon_date)
         h1_stats[arm_name] = st
@@ -1518,16 +1576,18 @@ def run_audit() -> str:
         )
 
     # =========================================================================
-    # SECTION 10: MECHANISM SADEON FEATURE COMPARISONS (DROPPED vs RETAINED TRUE LINES)
+    # SECTION 10: MECHANISM SADEON FEATURE COMPARISONS (CONDITIONAL & UNCONDITIONAL)
     # =========================================================================
     add("")
-    add("# SECTION 10: MECHANISM_SADEON_FEATURES (twice > 0.5 vs twice <= 0.5 on SADEON true lines with follow >= 0.15)")
+    add("# SECTION 10: MECHANISM_SADEON_FEATURES (twice > 0.5 vs twice <= 0.5 on SADEON true lines)")
     bin_features = [
         ("is_shallow_lt300m", lambda r: r["is_shallow"]),
         ("has_2x_line", lambda r: r["has_2x_line"]),
         ("has_half_line", lambda r: r["has_half_line"]),
         ("multi_line_within_15s", lambda r: r["multi_line"]),
         ("multi_whale_min_ge2", lambda r: r["multi_whale_min"]),
+        ("multi_whale_ge2_vs_eq1", lambda r: None if r["min_whales_any"] == 0 else (1 if r["min_whales_any"] >= 2 else 0)),
+        ("min_whales_eq0", lambda r: 1 if r["min_whales_any"] == 0 else 0),
         ("in_beat_cluster", lambda r: r["in_beat_cluster"]),
         ("delay_lt_60ms", lambda r: 1 if r["ms"] < 60.0 else 0),
         ("delay_60_120ms", lambda r: 1 if 60.0 <= r["ms"] < 120.0 else 0),
@@ -1550,6 +1610,7 @@ def run_audit() -> str:
         ("abs_way", lambda r: r["abs_way"], 3),
         ("score", lambda r: r["score"], 2),
         ("follow", lambda r: r["follow"], 3),
+        ("twice", lambda r: r["twice"], 3),
         ("pairs", lambda r: float(r["pairs"]), 1),
         ("above", lambda r: float(r["above"]), 1),
         ("above_ratio", lambda r: r["above_ratio"], 3),
@@ -1586,6 +1647,44 @@ def run_audit() -> str:
                     f"cliffs_delta={fmt(st['delta'], 4, signed=True)} ({fmt(st['cd_lo'], 4, signed=True)} to {fmt(st['cd_hi'], 4, signed=True)}; p={fmt(st['p_boot_cd'], 5)})"
                 )
 
+    # Unconditional Y == 1 feature checks (not conditioned on follow >= 0.15; closes plan.md:161)
+    uncond_bin_feats = [
+        ("is_shallow_lt300m", lambda r: r["is_shallow"]),
+        ("has_2x_line", lambda r: r["has_2x_line"]),
+        ("multi_line_within_15s", lambda r: r["multi_line"]),
+        ("multi_whale_ge2_vs_eq1", lambda r: None if r["min_whales_any"] == 0 else (1 if r["min_whales_any"] >= 2 else 0)),
+        ("delay_ge_250ms", lambda r: 1 if r["ms"] >= 250.0 else 0),
+    ]
+    uncond_cont_feats = [
+        ("ms", lambda r: r["ms"], 2),
+        ("delay_to_2way", lambda r: r["delay_to_2way"], 3),
+        ("lines_within_15s", lambda r: float(r["lines_within_15s"]), 2),
+        ("click_rate_s", lambda r: r["click_rate_s"], 2),
+        ("abs_way", lambda r: r["abs_way"], 3),
+        ("follow", lambda r: r["follow"], 3),
+        ("above_ratio", lambda r: r["above_ratio"], 3),
+    ]
+    for truth_label, pred in (("four_1", lambda r: r["four"] == 1), ("answer_1_strict", lambda r: r["answer"] == 1)):
+        for arm_name in ("old", "new_3mends"):
+            sub = [r for r in arm_rows[arm_name] if pred(r)]
+            for fname, ffn in uncond_bin_feats:
+                st = binary_feature_stats(sub, ffn, sadeon_dates, lambda r: r["cal_date"], draws_sadeon_date)
+                add(
+                    f"MECH_UNCOND_BIN | truth={truth_label} | arm={arm_name} | feat={fname} | "
+                    f"f1_drop={st['d1']}/{st['n1']} ({fmt_pct(st['r1'])}%) | "
+                    f"f0_drop={st['d0']}/{st['n0']} ({fmt_pct(st['r0'])}%) | "
+                    f"diff_pp={fmt_pct(st['diff'], signed=True)} ({fmt_pct(st['diff_lo'], signed=True)} to {fmt_pct(st['diff_hi'], signed=True)}) | "
+                    f"OR={fmt(st['or'], 2)}"
+                )
+            for fname, ffn, digs in uncond_cont_feats:
+                st = continuous_feature_stats(sub, ffn, sadeon_dates, lambda r: r["cal_date"], draws_sadeon_cont)
+                add(
+                    f"MECH_UNCOND_CONT | truth={truth_label} | arm={arm_name} | feat={fname} | "
+                    f"n_drop={st['nd']} | n_keep={st['nk']} | "
+                    f"med_drop={fmt(st['med_d'], digs)} | med_keep={fmt(st['med_k'], digs)} | "
+                    f"cliffs_delta={fmt(st['delta'], 4, signed=True)} ({fmt(st['cd_lo'], 4, signed=True)} to {fmt(st['cd_hi'], 4, signed=True)})"
+                )
+
     # =========================================================================
     # SECTION 11: CROSS-OCEAN MECHANISM BRIDGE TO T-5592
     # =========================================================================
@@ -1611,22 +1710,34 @@ def run_audit() -> str:
         sub_t = six_clean_rows if target_name == "ALL" else [r for r in six_clean_rows if r["region"] == target_name]
         for fnd in ("old", "new"):
             fol_rows = [r for r in sub_t if r["finder"] == fnd and r["follow"] >= SURE]
-            nd = sum(1 for r in fol_rows if r["twice"] > BEAT)
-            nk = len(fol_rows) - nd
-            in_bc_d = sum(1 for r in fol_rows if r["twice"] > BEAT and r["in_beat_cluster"] == 1)
-            h2x_d = sum(1 for r in fol_rows if r["twice"] > BEAT and r["has_2x_line"] == 1)
-            h2x_k = sum(1 for r in fol_rows if r["twice"] <= BEAT and r["has_2x_line"] == 1)
-            ml_d = sum(1 for r in fol_rows if r["twice"] > BEAT and r["multi_line"] == 1)
-            ml_k = sum(1 for r in fol_rows if r["twice"] <= BEAT and r["multi_line"] == 1)
+            drp = [r for r in fol_rows if r["twice"] > BEAT]
+            kep = [r for r in fol_rows if r["twice"] <= BEAT]
+            nd, nk = len(drp), len(kep)
+            in_bc_d = sum(1 for r in drp if r["in_beat_cluster"] == 1)
+            h2x_d = sum(1 for r in drp if r["has_2x_line"] == 1)
+            h2x_k = sum(1 for r in kep if r["has_2x_line"] == 1)
+            harm_d = sum(1 for r in drp if r["has_2x_line"] == 1 or r["has_half_line"] == 1)
+            bc_harm_d = sum(1 for r in drp if r["in_beat_cluster"] == 1 and (r["has_2x_line"] == 1 or r["has_half_line"] == 1))
+            bc_harm_w0_d = sum(
+                1 for r in drp
+                if r["in_beat_cluster"] == 1 and (r["has_2x_line"] == 1 or r["has_half_line"] == 1) and r["way"] == 0.0
+            )
+            nb_ge2_d = sum(1 for r in drp if r["nb_bad_60s"] >= 2)
+            nb_ge3_d = sum(1 for r in drp if r["nb_bad_60s"] >= 3)
+            nb_eq1_d = sum(1 for r in drp if r["nb_bad_60s"] == 1)
+            ml_d = sum(1 for r in drp if r["multi_line"] == 1)
+            ml_k = sum(1 for r in kep if r["multi_line"] == 1)
             med_in30_all = quantile_type7(sorted(float(r["in_30s"]) for r in fol_rows), 0.5) if fol_rows else math.nan
-            med_ms_d = quantile_type7(sorted(r["ms"] for r in fol_rows if r["twice"] > BEAT), 0.5) if nd else math.nan
-            med_ms_k = quantile_type7(sorted(r["ms"] for r in fol_rows if r["twice"] <= BEAT), 0.5) if nk else math.nan
-            med_snd_d = quantile_type7(sorted(float(r["sounds"]) for r in fol_rows if r["twice"] > BEAT), 0.5) if nd else math.nan
-            med_snd_k = quantile_type7(sorted(float(r["sounds"]) for r in fol_rows if r["twice"] <= BEAT), 0.5) if nk else math.nan
+            med_ms_d = quantile_type7(sorted(r["ms"] for r in drp), 0.5) if nd else math.nan
+            med_ms_k = quantile_type7(sorted(r["ms"] for r in kep), 0.5) if nk else math.nan
+            med_snd_d = quantile_type7(sorted(float(r["sounds"]) for r in drp), 0.5) if nd else math.nan
+            med_snd_k = quantile_type7(sorted(float(r["sounds"]) for r in kep), 0.5) if nk else math.nan
             add(
                 f"BRIDGE_T5592_SUMMARY | target={target_name} | finder={fnd} | n_fol={len(fol_rows)} | "
                 f"n_drop={nd} ({fmt_pct(nd / len(fol_rows) if fol_rows else math.nan)}%) | "
                 f"drop_in_beat_cluster={in_bc_d}/{nd} ({fmt_pct(in_bc_d / nd if nd else math.nan)}%) | "
+                f"drop_nb_bad60s=(eq1:{nb_eq1_d},ge2:{nb_ge2_d},ge3:{nb_ge3_d}) | "
+                f"drop_harm=(any:{harm_d},bc_and_harm:{bc_harm_d},bc_harm_way0:{bc_harm_w0_d}) | "
                 f"drop_has2x={h2x_d}/{nd} ({fmt_pct(h2x_d / nd if nd else math.nan)}%) | "
                 f"keep_has2x={h2x_k}/{nk} ({fmt_pct(h2x_k / nk if nk else math.nan)}%) | "
                 f"drop_multi={ml_d}/{nd} ({fmt_pct(ml_d / nd if nd else math.nan)}%) | "
@@ -1634,7 +1745,8 @@ def run_audit() -> str:
                 f"med_in30s_all={fmt(med_in30_all, 1)} | med_ms=({fmt(med_ms_d, 1)} vs {fmt(med_ms_k, 1)}) | "
                 f"med_sounds=({fmt(med_snd_d, 1)} vs {fmt(med_snd_k, 1)})"
             )
-    # Detailed ALL-regions T-5592 bridge with Cliff's delta (week-clustered)
+
+    # Detailed ALL-regions T-5592 bridge with week-cluster CIs
     draws_six_all_cont = make_cluster_draws(len(six_all_weeks), B_CONT, SEED_SIX_ALL_WEEK)
     for fnd in ("old", "new"):
         fol_rows = [r for r in six_clean_rows if r["finder"] == fnd and r["follow"] >= SURE]
@@ -1654,6 +1766,25 @@ def run_audit() -> str:
                 f"cliffs_delta={fmt(st['delta'], 4, signed=True)} ({fmt(st['cd_lo'], 4, signed=True)} to {fmt(st['cd_hi'], 4, signed=True)})"
             )
 
+    # Per-region T-5592 observable feature bridge (closes plan.md:185)
+    for reg in REGIONS:
+        sub_r = [r for r in six_clean_rows if r["region"] == reg]
+        for fnd in ("old", "new"):
+            fol_rows = [r for r in sub_r if r["finder"] == fnd and r["follow"] >= SURE]
+            drp = [r for r in fol_rows if r["twice"] > BEAT]
+            kep = [r for r in fol_rows if r["twice"] <= BEAT]
+            for fname, ffn, digs in t5592_cont_feats:
+                dv = sorted(float(ffn(r)) for r in drp)
+                kv = sorted(float(ffn(r)) for r in kep)
+                md = quantile_type7(dv, 0.5) if dv else math.nan
+                mk = quantile_type7(kv, 0.5) if kv else math.nan
+                cd = weighted_cliffs_delta([(v, 1) for v in dv], [(v, 1) for v in kv]) if (dv and kv) else math.nan
+                add(
+                    f"BRIDGE_T5592_REG_CONT | region={reg} | finder={fnd} | feat={fname} | "
+                    f"n_drop={len(dv)} | n_keep={len(kv)} | med_drop={fmt(md, digs)} | "
+                    f"med_keep={fmt(mk, digs)} | cliffs_delta={fmt(cd, 4, signed=True)}"
+                )
+
     # =========================================================================
     # SECTION 12: LOCKED PRE-SCORING VERDICTS (plan.md Section 4)
     # =========================================================================
@@ -1663,7 +1794,6 @@ def run_audit() -> str:
     def ci_excludes_zero(lo: float, hi: float) -> bool:
         return (not math.isnan(lo)) and (not math.isnan(hi)) and (lo > 0.0 or hi < 0.0)
 
-    # Verdict A: Judge Symmetry and Circularity
     d_3m = diff_cache[("four", "follow_and_twice", "new_3mends", "old")]
     d_nb = diff_cache[("four", "follow_and_twice", "new_with_nobeat", "old")]
     d_m5 = diff_cache[("four", "follow_and_twice", "new_with_nobeat", "new_3mends")]
@@ -1703,7 +1833,6 @@ def run_audit() -> str:
         f"t5592_sym_gap_shrink_pct={fmt(100*sym_shrink_frac, 1)}"
     )
 
-    # Verdict B: Deconvolved True-Precision Advantage in T-5592
     for target_name in ("ALL", *REGIONS):
         res_ft = deconv_cache[("cal_separate_nobeat", "follow_and_twice", target_name)]
         res_f = deconv_cache[("cal_separate_nobeat", "follow_only", target_name)]
@@ -1723,7 +1852,6 @@ def run_audit() -> str:
             f"f_d_clip={fmt_pct(res_f['d_clip'], signed=True)}pp ({fmt_pct(j_f_lo, signed=True)} to {fmt_pct(j_f_hi, signed=True)})"
         )
 
-    # Verdict C: Physical Mechanisms H1-H4 (separately for old and new_3mends)
     for arm_name in ("old", "new_3mends"):
         h1 = h1_stats[arm_name]
         if h1["r0"] < 0.10:
@@ -1733,7 +1861,6 @@ def run_audit() -> str:
         else:
             v_h1 = "NOT_SUPPORTED"
 
-        # H2 on answer_1_strict (signed drop-rate diffs + |Cliff's delta| per plan.md Section 4.3)
         b_sh = mech_bin_cache[("answer_1_strict", arm_name, "is_shallow_lt300m")]
         b_2x = mech_bin_cache[("answer_1_strict", arm_name, "has_2x_line")]
         c_ms = mech_cont_cache[("answer_1_strict", arm_name, "ms")]
@@ -1752,7 +1879,6 @@ def run_audit() -> str:
         )
         v_h2 = "PRIMARY_DRIVER" if h2_prim else "SECONDARY_CONTRIBUTOR" if h2_sec else "NOT_SUPPORTED"
 
-        # H3 on answer_1_strict (signed drop-rate diffs + |Cliff's delta| per plan.md Section 4.3)
         b_ml = mech_bin_cache[("answer_1_strict", arm_name, "multi_line_within_15s")]
         b_mw = mech_bin_cache[("answer_1_strict", arm_name, "multi_whale_min_ge2")]
         c_cr = mech_cont_cache[("answer_1_strict", arm_name, "click_rate_s")]
@@ -1771,7 +1897,6 @@ def run_audit() -> str:
         )
         v_h3 = "PRIMARY_DRIVER" if h3_prim else "SECONDARY_CONTRIBUTOR" if h3_sec else "NOT_SUPPORTED"
 
-        # H4 on answer_1_strict
         h4_feats = [mech_cont_cache[("answer_1_strict", arm_name, f)] for f in ("score", "follow", "track_span_s", "abs_way")]
         h4_prim = any(abs(c["delta"]) >= 0.25 and ci_excludes_zero(c["cd_lo"], c["cd_hi"]) for c in h4_feats)
         h4_sec = any(abs(c["delta"]) >= 0.12 and ci_excludes_zero(c["cd_lo"], c["cd_hi"]) for c in h4_feats)
@@ -1789,7 +1914,7 @@ def run_audit() -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run T-5592 single-mic judge audit on SADEON ground truth.")
+    parser = argparse.ArgumentParser(description="Run T-5592 single-mic judge audit on Atlantic 4-mic ground truth.")
     parser.add_argument(
         "--no-write",
         action="store_true",

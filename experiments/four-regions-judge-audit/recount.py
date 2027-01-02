@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Independent clean-room verifier for experiments/four-regions-judge-audit/summary.txt.
 
-Shares zero imports and zero code with analyze.py. Re-reads every raw local
-CSV/CSV.GZ table from scratch, uses independent algorithms (union-find for track
+No cross-imports with analyze.py. Re-reads every raw local CSV/CSV.GZ table from
+scratch using independent data structures and algorithms (union-find for track
 components, bisect-based weighted Cliff's delta and cumulative-weight median,
-direct dictionary aggregators), and verifies 100% of all non-comment data lines
+direct dictionary accumulators), and verifies 100% of all non-comment data lines
 in summary.txt with 0 skipped lines and 0 discrepancies.
 
 Usage:
@@ -116,22 +116,21 @@ def iso_week(d8: str) -> str:
     return datetime.date(int(d8[:4]), int(d8[4:6]), int(d8[6:8])).strftime("%G-%V")
 
 
-def mark_nobeat(records: list[dict], key_fn) -> None:
+def mark_nobeat(records: list[dict], key_fn, col: str = "nb", keep_counts: bool = True) -> None:
     buckets: dict = {}
     for rec in records:
         buckets.setdefault(key_fn(rec), []).append(rec)
     for items in buckets.values():
-        if len(items) < 3:
-            for it in items:
-                it["nb"] = 0
-            continue
-        for i, it in enumerate(items):
-            if it["twice"] <= 0.50:
-                it["nb"] = 0
-                continue
+        for it in items:
             near = [o for o in items if abs(o["mid"] - it["mid"]) <= 60.0]
             bad = sum(1 for o in near if o["twice"] > 0.50)
-            it["nb"] = 1 if (bad >= 3 and bad * 2 >= len(near)) else 0
+            if keep_counts:
+                it["nb_near"] = len(near)
+                it["nb_bad"] = bad
+            if len(items) < 3 or it["twice"] <= 0.50:
+                it[col] = 0
+            else:
+                it[col] = 1 if (bad >= 3 and bad * 2 >= len(near)) else 0
 
 
 def mark_tracks_uf(records: list[dict], key_fn) -> None:
@@ -199,8 +198,7 @@ def wmed_bisect(vals: list[float], wts: list[int]) -> float:
     if tot == 0:
         return math.nan
     if tot & 1:
-        idx = bisect.bisect_right(pref, tot // 2)
-        return vals[idx]
+        return vals[bisect.bisect_right(pref, tot // 2)]
     i1 = bisect.bisect_right(pref, tot // 2 - 1)
     i2 = bisect.bisect_right(pref, tot // 2)
     return 0.5 * (vals[i1] + vals[i2])
@@ -323,7 +321,7 @@ def recompute_all_data_lines() -> list[str]:
         assert len(raw) == exp_sz and h == exp_h
         out.append(f"REF_SHA256 | key={key} | path={rel} | bytes={len(raw)} | sha256={h}")
 
-    # Build SADEON rows
+    # Build Atlantic 4-mic (SADEON + S-AEON) rows
     al_idx = {
         (r["recording"], r["finder"], r["mid"], r["ms"], r["way"], r["score"]): r
         for r in tables["atlantic_lines"] if r["finder"] in ("old", "new")
@@ -384,13 +382,27 @@ def recompute_all_data_lines() -> list[str]:
             "cdate": d8, "rday": f"{pl}_{d8}", "rweek": f"{pl}_{iso_week(d8)}",
         })
     mark_nobeat(sad, lambda x: (x["recording"], x["finder"]))
+    sad_ge26 = [x for x in sad if x["ms"] >= 26.0]
+    mark_nobeat(sad_ge26, lambda x: (x["recording"], x["finder"]), col="nb26", keep_counts=False)
+    for x in sad:
+        if x["ms"] < 26.0:
+            x["nb26"] = 0
     mark_tracks_uf(sad, lambda x: (x["recording"], x["finder"]))
+
     sad_dates = sorted({x["cdate"] for x in sad})
     sad_weeks = sorted({x["rweek"] for x in sad})
     sad_rdays = sorted({x["rday"] for x in sad})
+    sr_cnt = sum(1 for r in ar_idx.values() if r["place"] in VOTED)
+    ae_cnt = sum(1 for r in ar_idx.values() if r["place"] not in VOTED)
+    sl_cnt = sum(1 for x in sad if x["vote"] == 1)
+    al_cnt = sum(1 for x in sad if x["vote"] == 0)
     out.append(
-        f"SADEON_JOIN | rows={len(sad)} | recordings={len(sad_rdays)} | cal_dates={len(sad_dates)} | "
-        f"rec_weeks={len(sad_weeks)} | tail_matched={sum(1 for x in sad if not math.isnan(x['tail_ms']))} | "
+        f"SADEON_JOIN | rows={len(sad)} | recordings_with_lines={len(sad_rdays)} | "
+        f"sadeon_recs={sr_cnt} | sadeon_lines={sl_cnt} | s_aeon_recs={ae_cnt} | s_aeon_lines={al_cnt} | "
+        f"cal_dates={len(sad_dates)} | rec_weeks={len(sad_weeks)} | "
+        f"ms_lt_26_old={sum(x['finder']=='old' and x['ms']<26.0 for x in sad)} | "
+        f"ms_lt_26_new={sum(x['finder']=='new' and x['ms']<26.0 for x in sad)} | "
+        f"tail_matched={sum(1 for x in sad if not math.isnan(x['tail_ms']))} | "
         f"whale_min_matched={sum(1 for x in sad if not math.isnan(x['w_range']))}"
     )
 
@@ -431,9 +443,13 @@ def recompute_all_data_lines() -> list[str]:
     six_dates = sorted({nm.rsplit("_", 2)[1] for nm in wmeta})
     hm_a = len({(x["recording"], x["mid"]) for x in six_all})
     hm_c = len({(x["recording"], x["mid"]) for x in six_cln})
+    eq5_o = [x for x in six_cln if x["finder"] == "old" and x["twice"] == 0.50]
+    eq5_n = [x for x in six_cln if x["finder"] == "new" and x["twice"] == 0.50]
+    eq5_ob = sum(1 for x in eq5_o if x["nb_bad"] >= 3 and 2 * (x["nb_bad"] + 1) >= x["nb_near"])
     out.append(
         f"T5592_JOIN | whale_recs={len(wmeta)} | rec_weeks={len(six_weeks)} | cal_dates={len(six_dates)} | "
-        f"lines_with_ships={len(six_all)} | lines_clean={len(six_cln)} | hm_total={hm_a} | hm_ship_out={hm_a - hm_c}"
+        f"lines_with_ships={len(six_all)} | lines_clean={len(six_cln)} | hm_total={hm_a} | hm_ship_out={hm_a - hm_c} | "
+        f"clean_twice_eq_0.500=(old={len(eq5_o)},new={len(eq5_n)},old_borderline_cluster={eq5_ob})"
     )
 
     # Draws
@@ -443,12 +459,15 @@ def recompute_all_data_lines() -> list[str]:
     d_sc = gen_mults(len(sad_dates), 2000, 20270130)
     d_6w = gen_mults(len(six_weeks), 10000, 20270105)
     d_6d = gen_mults(len(six_dates), 10000, 20270106)
-    reg_w, reg_dw = {}, {}
+    reg_w, reg_d, reg_dw, reg_dd = {}, {}, {}, {}
     for i, reg in enumerate(REGION_ORDER):
         recs_r = [nm for nm, m in wmeta.items() if m["region"] == reg]
         wk = sorted({f"{nm.rsplit('_', 2)[0]}_{iso_week(nm.rsplit('_', 2)[1])}" for nm in recs_r})
+        dtk = sorted({nm.rsplit("_", 2)[1] for nm in recs_r})
         reg_w[reg] = wk
+        reg_d[reg] = dtk
         reg_dw[reg] = gen_mults(len(wk), 10000, 20270110 + i)
+        reg_dd[reg] = gen_mults(len(dtk), 10000, 20270120 + i)
 
     # 2. Baseline known.txt
     for fnd in ("old", "new"):
@@ -466,7 +485,7 @@ def recompute_all_data_lines() -> list[str]:
                 f"follow_twice_pct={sfmt(pft, 2)} | twice_drop_pp={sfmt(pf - pft, 2)}"
             )
 
-    # 3. Baseline T-5592 & 4. Symmetric no_beat
+    # 3 & 4. Baseline T-5592 & Tabular Symmetric no_beat
     def eval_six(rows: list[dict], clusters: list[str], cfn, draws, rule: str, keep_old=None) -> dict:
         cm = {c: i for i, c in enumerate(clusters)}
         agg = [[0] * 12 for _ in clusters]
@@ -557,7 +576,9 @@ def recompute_all_data_lines() -> list[str]:
                     f"old_minus_new_pp={pfmt(res['drej'], plus=True)} ({pfmt(rlo, plus=True)} to {pfmt(rhi, plus=True)}) | "
                     f"p_boot={sfmt(pval2(res['bdrej']), 5)}"
                 )
-        t_date[("ALL", rule)] = eval_six(six_cln, six_dates, lambda x: x["cdate"], d_6d, rule)
+            dtk = six_dates if tgt == "ALL" else reg_d[tgt]
+            ddr = d_6d if tgt == "ALL" else reg_dd[tgt]
+            t_date[(tgt, rule)] = eval_six(sub, dtk, lambda x: x["cdate"], ddr, rule)
 
     rs = eval_six(six_all, six_weeks, lambda x: x["rweek"], d_6w, "follow_and_twice")
     ts = rs["t"]
@@ -595,11 +616,11 @@ def recompute_all_data_lines() -> list[str]:
                 f"new_conf={t[2]}/{t[3]} ({pfmt(sym['pn'])}%) | "
                 f"diff_pp={pfmt(sym['dp'], plus=True)} ({pfmt(dlo, plus=True)} to {pfmt(dhi, plus=True)}) | "
                 f"gap_reduction_pct={sfmt(red, 1)} | p_boot={sfmt(pval2(sym['bdp']), 5)} | "
-                f"old_nb_hm={t[4]}-{t[5]} | new_hm={t[6]}-{t[7]} | "
+                f"old_nb_hm={t[4]}-{t[5]} (net={t[4]-t[5]}) | new_hm={t[6]}-{t[7]} (net={t[6]-t[7]}) | "
                 f"hm_gain_pct={sfmt(sym['hmg'], 1, True)} ({sfmt(hlo, 1, True)} to {sfmt(hhi, 1, True)})"
             )
 
-    # 5. SADEON confusion matrices
+    # 5. SADEON confusion matrices + >= 26 ms sensitivity
     arms = {
         "old": [x for x in sad if x["finder"] == "old"],
         "new_3mends": [x for x in sad if x["finder"] == "new"],
@@ -632,6 +653,24 @@ def recompute_all_data_lines() -> list[str]:
                     f"NPV={pfmt(pt['npv'])}% | Youden_J={pfmt(pt['j'])}pp ({pfmt(jl)} to {pfmt(jh)}) | "
                     f"Amp={sfmt(pt['amp'], 2)}x | pi={pfmt(pt['pi'])}% | p_obs={pfmt(pt['p_obs'])}%"
                 )
+
+    n26_3m = [x for x in sad_ge26 if x["finder"] == "new"]
+    n26_nb = [x for x in n26_3m if x["nb26"] == 0]
+    for rule in ("follow_and_twice", "follow_only"):
+        p3, b3 = build_conf(n26_3m, sad_dates, lambda x: x["cdate"], "four", rule, d_sd)
+        pn, bn = build_conf(n26_nb, sad_dates, lambda x: x["cdate"], "four", rule, d_sd)
+        bt = [x - y for x, y in zip(bn["tpr"], b3["tpr"])]
+        bf = [x - y for x, y in zip(bn["fpr"], b3["fpr"])]
+        tl, th, _ = ci_bounds(bt)
+        fl, fh, _ = ci_bounds(bf)
+        out.append(
+            f"SADEON_MS26_SENS | rule={rule} | new_ge26_lines={len(n26_3m)} | "
+            f"dropped_ge26={len(n26_3m) - len(n26_nb)} | "
+            f"3m_TPR={pfmt(p3['tpr'])}% | 3m_FPR={pfmt(p3['fpr'])}% | "
+            f"nb_TPR={pfmt(pn['tpr'])}% | nb_FPR={pfmt(pn['fpr'])}% | "
+            f"dTPR={pfmt(pn['tpr'] - p3['tpr'], plus=True)}pp ({pfmt(tl, plus=True)} to {pfmt(th, plus=True)}; p={sfmt(pval2(bt), 5)}) | "
+            f"dFPR={pfmt(pn['fpr'] - p3['fpr'], plus=True)}pp ({pfmt(fl, plus=True)} to {pfmt(fh, plus=True)}; p={sfmt(pval2(bf), 5)})"
+        )
 
     c_sw = {}
     for uname, cl, cfn, dr in (
@@ -681,7 +720,7 @@ def recompute_all_data_lines() -> list[str]:
                     f"dPPV={pfmt(dpv, plus=True)}pp ({pfmt(pl, plus=True)} to {pfmt(ph, plus=True)})"
                 )
 
-    # 7. Strata & Manski
+    # 7. Strata & Unaskable scenarios + Exact Manski J bounds
     s_cache = {}
     for sn, pred in (
         ("deep_ge460m", lambda x: x["deep"] == 1),
@@ -722,18 +761,22 @@ def recompute_all_data_lines() -> list[str]:
     for rule in ("follow_and_twice", "follow_only"):
         for nm in ("old", "new_3mends", "new_with_nobeat"):
             u = [x for x in arms[nm] if x["four"] == -1]
-            uy = sum(1 for x in u if ok_judge(x, rule))
+            u1 = sum(1 for x in u if ok_judge(x, rule))
+            u0 = len(u) - u1
             cc = c_main[(nm, rule, "four")][0]
-            m1 = conf_stats(cc["tp"] + uy, cc["fn"] + len(u) - uy, cc["fp"], cc["tn"])
-            m0 = conf_stats(cc["tp"], cc["fn"], cc["fp"] + uy, cc["tn"] + len(u) - uy)
+            m1 = conf_stats(cc["tp"] + u1, cc["fn"] + u0, cc["fp"], cc["tn"])
+            m0 = conf_stats(cc["tp"], cc["fn"], cc["fp"] + u1, cc["tn"] + u0)
+            jm_lo = cc["tp"] / (cc["tp"] + cc["fn"] + u0) - (cc["fp"] + u1) / (cc["fp"] + cc["tn"] + u1)
+            jm_hi = (cc["tp"] + u1) / (cc["tp"] + cc["fn"] + u1) - cc["fp"] / (cc["fp"] + cc["tn"] + u0)
             out.append(
-                f"SADEON_MANSKI_UNASK | rule={rule} | arm={nm} | unask_n={len(u)} | "
-                f"unask_pass_pct={pfmt(uy / len(u))}% | "
-                f"all_pos_TPR={pfmt(m1['tpr'])}% | all_pos_FPR={pfmt(m1['fpr'])}% | all_pos_J={pfmt(m1['j'])}pp | "
-                f"all_neg_TPR={pfmt(m0['tpr'])}% | all_neg_FPR={pfmt(m0['fpr'])}% | all_neg_J={pfmt(m0['j'])}pp"
+                f"SADEON_UNASK_SCENARIOS | rule={rule} | arm={nm} | unask_n={len(u)} (u1={u1},u0={u0}) | "
+                f"unask_pass_pct={pfmt(u1 / len(u))}% | "
+                f"scen_all_pos=(TPR={pfmt(m1['tpr'])}%,FPR={pfmt(m1['fpr'])}%,J={pfmt(m1['j'])}pp) | "
+                f"scen_all_neg=(TPR={pfmt(m0['tpr'])}%,FPR={pfmt(m0['fpr'])}%,J={pfmt(m0['j'])}pp) | "
+                f"manski_J_bounds=({pfmt(jm_lo, plus=True)} to {pfmt(jm_hi, plus=True)}pp)"
             )
 
-    # 8. Deconvolution
+    # 8. Deconvolution (strict plan.md: D>0 for clip/yield, D>0.05 for raw quantiles/gate)
     def deconv_one(co, cn, tgt):
         pto, bo = co
         ptn, bn = cn
@@ -746,8 +789,8 @@ def recompute_all_data_lines() -> list[str]:
         yld = 100.0 * (ntn / nto - 1.0) if nto > 0 else math.nan
 
         def run_mode(mode: str):
-            oc, nc, dc_l, dr_l, y_l = [], [], [], [], []
-            do_c = dn_c = lo_o = hi_o = lo_n = hi_n = 0
+            oc, nc, dc_l, dc05_l, dr_l, y_l = [], [], [], [], [], []
+            np_o = np_n = do_c = dn_c = lo_o = hi_o = lo_n = hi_n = 0
             for b in range(10000):
                 t1 = pto["tpr"] if mode == "t" else bo["tpr"][b]
                 f1 = pto["fpr"] if mode == "t" else bo["fpr"][b]
@@ -758,35 +801,49 @@ def recompute_all_data_lines() -> list[str]:
                 m1 = mo if mode == "c" else tgt["bmo"][b]
                 m2 = mn if mode == "c" else tgt["bmn"][b]
                 s1, s2 = t1 - f1, t2 - f2
-                ok1 = (not math.isnan(p1)) and (not math.isnan(s1)) and (s1 > 0.05)
-                ok2 = (not math.isnan(p2)) and (not math.isnan(s2)) and (s2 > 0.05)
-                if ok1:
+                p1_ok = (not math.isnan(p1)) and (not math.isnan(s1)) and (s1 > 0.0)
+                p2_ok = (not math.isnan(p2)) and (not math.isnan(s2)) and (s2 > 0.0)
+                o5_1 = p1_ok and (s1 > 0.05)
+                o5_2 = p2_ok and (s2 > 0.05)
+                if p1_ok:
+                    c1 = min(1.0, max(0.0, (p1 - f1) / s1))
+                else:
+                    np_o += 1
+                    c1 = math.nan
+                if p2_ok:
+                    c2 = min(1.0, max(0.0, (p2 - f2) / s2))
+                else:
+                    np_n += 1
+                    c2 = math.nan
+                if o5_1:
                     r1 = (p1 - f1) / s1
                     lo_o += int(r1 < 0.0)
                     hi_o += int(r1 > 1.0)
-                    c1 = min(1.0, max(0.0, r1))
                 else:
                     do_c += 1
-                    r1 = c1 = math.nan
-                if ok2:
+                    r1 = math.nan
+                if o5_2:
                     r2 = (p2 - f2) / s2
                     lo_n += int(r2 < 0.0)
                     hi_n += int(r2 > 1.0)
-                    c2 = min(1.0, max(0.0, r2))
                 else:
                     dn_c += 1
-                    r2 = c2 = math.nan
+                    r2 = math.nan
                 oc.append(c1)
                 nc.append(c2)
-                if ok1 and ok2:
-                    dr_l.append(r2 - r1)
+                if p1_ok and p2_ok:
                     dc_l.append(c2 - c1)
                     y_l.append(100.0 * ((m2 * c2) / (m1 * c1) - 1.0) if (m1 * c1) > 0 else math.nan)
                 else:
-                    dr_l.append(math.nan)
                     dc_l.append(math.nan)
                     y_l.append(math.nan)
-            return oc, nc, dc_l, dr_l, y_l, do_c, dn_c, lo_o, hi_o, lo_n, hi_n
+                if o5_1 and o5_2:
+                    dr_l.append(r2 - r1)
+                    dc05_l.append(c2 - c1)
+                else:
+                    dr_l.append(math.nan)
+                    dc05_l.append(math.nan)
+            return oc, nc, dc_l, dc05_l, dr_l, y_l, np_o, np_n, do_c, dn_c, lo_o, hi_o, lo_n, hi_n
 
         jm = run_mode("j")
         tm = run_mode("t")
@@ -794,8 +851,8 @@ def recompute_all_data_lines() -> list[str]:
         gate = (
             pto["j"] >= 0.15 and ptn["j"] >= 0.15
             and sto == "IDENTIFIABLE_INTERIOR" and stn == "IDENTIFIABLE_INTERIOR"
-            and (jm[5] + jm[7] + jm[8]) / 10000 <= 0.25
-            and (jm[6] + jm[9] + jm[10]) / 10000 <= 0.25
+            and (jm[8] + jm[10] + jm[11]) / 10000 <= 0.25
+            and (jm[9] + jm[12] + jm[13]) / 10000 <= 0.25
         )
         return pto, ptn, tgt["po"], tgt["pn"], ro, rn, dr, clpo, clpn, dc, sto, stn, gate, nto, ntn, yld, jm, tm, cm
 
@@ -811,6 +868,7 @@ def recompute_all_data_lines() -> list[str]:
         return s_cache[("deep_ge460m", "answer_strict", rule, "old")], s_cache[("deep_ge460m", "answer_strict", rule, "new_with_nobeat")]
 
     d_store = {}
+    d05_lines = []
     for reg in ("cal_separate_3mends", "cal_separate_nobeat", "cal_equal_old", "cal_deep_strict_3mends", "cal_deep_strict_nobeat"):
         for rule in ("follow_and_twice", "follow_only"):
             co, cn = cal_for(reg, rule)
@@ -818,44 +876,53 @@ def recompute_all_data_lines() -> list[str]:
                 res = deconv_one(co, cn, t_res[(tgt, rule)])
                 d_store[(reg, rule, tgt)] = res
                 pto, ptn, po, pn, ro, rn, dr, clpo, clpn, dc, sto, stn, gate, nto, ntn, yld, jm, tm, cm = res
-                ol, oh, _ = ci_bounds(jm[0])
-                nl, nh, _ = ci_bounds(jm[1])
-                dl, dh, _ = ci_bounds(jm[2])
+                ol, oh, mco = ci_bounds(jm[0])
+                nl, nh, mcn = ci_bounds(jm[1])
+                dl, dh, mdc = ci_bounds(jm[2])
+                d5l, d5h, md5 = ci_bounds(jm[3])
                 tl, th, _ = ci_bounds(tm[2])
                 cl, ch, _ = ci_bounds(cm[2])
-                rl, rh, mr = ci_bounds(jm[3])
-                yl, yh, _ = ci_bounds(jm[4])
+                rl, rh, mr = ci_bounds(jm[4])
+                yl, yh, _ = ci_bounds(jm[5])
                 out.append(
                     f"DECONV | regime={reg} | rule={rule} | target={tgt} | "
                     f"cal_old=({pfmt(pto['tpr'])},{pfmt(pto['fpr'])},J={pfmt(pto['j'])}) | "
                     f"cal_new=({pfmt(ptn['tpr'])},{pfmt(ptn['fpr'])},J={pfmt(ptn['j'])}) | "
                     f"obs=({pfmt(po)},{pfmt(pn)}) | "
                     f"raw=({pfmt(ro)},{pfmt(rn)},d={pfmt(dr, plus=True)}[{pfmt(rl, plus=True)}..{pfmt(rh, plus=True)};m={mr}]) | "
-                    f"clip_old={pfmt(clpo)}% ({pfmt(ol)} to {pfmt(oh)}) | "
-                    f"clip_new={pfmt(clpn)}% ({pfmt(nl)} to {pfmt(nh)}) | "
-                    f"d_clip_joint={pfmt(dc, plus=True)}pp ({pfmt(dl, plus=True)} to {pfmt(dh, plus=True)}; p={sfmt(pval2(jm[2]), 5)}) | "
+                    f"clip_old={pfmt(clpo)}% ({pfmt(ol)} to {pfmt(oh)};m={mco}) | "
+                    f"clip_new={pfmt(clpn)}% ({pfmt(nl)} to {pfmt(nh)};m={mcn}) | "
+                    f"d_clip_joint={pfmt(dc, plus=True)}pp ({pfmt(dl, plus=True)} to {pfmt(dh, plus=True)};m={mdc}; p={sfmt(pval2(jm[2]), 5)}) | "
                     f"d_clip_tgtCI=({pfmt(tl, plus=True)} to {pfmt(th, plus=True)}) | "
                     f"d_clip_calCI=({pfmt(cl, plus=True)} to {pfmt(ch, plus=True)}) | "
                     f"status=({sto},{stn}) | gate={'PASS' if gate else 'FAIL'} | "
-                    f"oob_pct_old=(deg={sfmt(100*jm[5]/10000,1)},lo={sfmt(100*jm[7]/10000,1)},hi={sfmt(100*jm[8]/10000,1)}) | "
-                    f"oob_pct_new=(deg={sfmt(100*jm[6]/10000,1)},lo={sfmt(100*jm[9]/10000,1)},hi={sfmt(100*jm[10]/10000,1)}) | "
+                    f"excl_nonpos=(old={jm[6]},new={jm[7]}) | "
+                    f"oob_pct_old=(deg05={sfmt(100*jm[8]/10000,1)},lo={sfmt(100*jm[10]/10000,1)},hi={sfmt(100*jm[11]/10000,1)}) | "
+                    f"oob_pct_new=(deg05={sfmt(100*jm[9]/10000,1)},lo={sfmt(100*jm[12]/10000,1)},hi={sfmt(100*jm[13]/10000,1)}) | "
                     f"Ntrue=({sfmt(nto,1)},{sfmt(ntn,1)}) | "
                     f"yield_pct={sfmt(yld, 1, True)} ({sfmt(yl, 1, True)} to {sfmt(yh, 1, True)})"
                 )
+                d05_lines.append(
+                    f"DECONV_D005_SENS | regime={reg} | rule={rule} | target={tgt} | "
+                    f"d_clip_Dgt0=({pfmt(dl, plus=True)} to {pfmt(dh, plus=True)};m={mdc}) | "
+                    f"d_clip_Dgt005=({pfmt(d5l, plus=True)} to {pfmt(d5h, plus=True)};m={md5})"
+                )
+    out.extend(d05_lines)
 
     for reg, narm in (("cal_separate_3mends", "new_3mends"), ("cal_separate_nobeat", "new_with_nobeat")):
         for rule in ("follow_and_twice", "follow_only"):
-            for slbl, co, cn, tgt in (
-                ("tgt_cal_dates_117", c_main[("old", rule, "four")], c_main[(narm, rule, "four")], t_date[("ALL", rule)]),
-                ("cal_rec_weeks_129", c_sw[("old", rule)], c_sw[(narm, rule)], t_res[("ALL", rule)]),
-            ):
-                res = deconv_one(co, cn, tgt)
-                dl, dh, _ = ci_bounds(res[16][2])
-                out.append(
-                    f"DECONV_CLUSTER_SENS | sens={slbl} | regime={reg} | rule={rule} | "
-                    f"d_clip_joint={pfmt(res[9], plus=True)}pp ({pfmt(dl, plus=True)} to {pfmt(dh, plus=True)}) | "
-                    f"oob_new_hi={sfmt(100*res[16][10]/10000, 1)}% | gate={'PASS' if res[12] else 'FAIL'}"
-                )
+            for tgt in ("ALL", *REGION_ORDER):
+                for slbl, co, cn, tv in (
+                    ("tgt_cal_dates", c_main[("old", rule, "four")], c_main[(narm, rule, "four")], t_date[(tgt, rule)]),
+                    ("cal_rec_weeks_129", c_sw[("old", rule)], c_sw[(narm, rule)], t_res[(tgt, rule)]),
+                ):
+                    res = deconv_one(co, cn, tv)
+                    dl, dh, mdc = ci_bounds(res[16][2])
+                    out.append(
+                        f"DECONV_CLUSTER_SENS | sens={slbl} | regime={reg} | rule={rule} | target={tgt} | "
+                        f"d_clip_joint={pfmt(res[9], plus=True)}pp ({pfmt(dl, plus=True)} to {pfmt(dh, plus=True)};m={mdc}) | "
+                        f"oob_new_hi={sfmt(100*res[16][13]/10000, 1)}% | gate={'PASS' if res[12] else 'FAIL'}"
+                    )
 
     # 9 & 10. Mechanism helpers
     def bin_stat(rows: list[dict], fn, clusters: list[str], cfn, draws):
@@ -863,6 +930,8 @@ def recompute_all_data_lines() -> list[str]:
         agg = [[0, 0, 0, 0] for _ in clusters]
         for r in rows:
             fv = fn(r)
+            if fv is None:
+                continue
             dr = 1 if r["twice"] > 0.50 else 0
             ci = cm[cfn(r)]
             if fv:
@@ -876,8 +945,14 @@ def recompute_all_data_lines() -> list[str]:
         r0 = d0 / n0 if n0 else math.nan
         df = r1 - r0 if (not math.isnan(r1) and not math.isnan(r0)) else math.nan
         k1, k0 = n1 - d1, n0 - d0
-        hal = 1 if min(d1, k1, d0, k0) == 0 else 0
-        orv = ((d1 + 0.5) * (k0 + 0.5)) / ((k1 + 0.5) * (d0 + 0.5)) if hal else (d1 * k0) / (k1 * d0)
+        hal = 0
+        if n1 == 0 or n0 == 0:
+            orv = math.nan
+        elif min(d1, k1, d0, k0) == 0:
+            hal = 1
+            orv = ((d1 + 0.5) * (k0 + 0.5)) / ((k1 + 0.5) * (d0 + 0.5))
+        else:
+            orv = (d1 * k0) / (k1 * d0)
         ds = []
         for d in draws:
             s0 = s1 = s2 = s3 = 0
@@ -981,6 +1056,8 @@ def recompute_all_data_lines() -> list[str]:
         ("has_half_line", lambda x: x["hhalf"]),
         ("multi_line_within_15s", lambda x: x["ml"]),
         ("multi_whale_min_ge2", lambda x: x["mw_ge2"]),
+        ("multi_whale_ge2_vs_eq1", lambda x: None if x["mw_any"] == 0 else (1 if x["mw_any"] >= 2 else 0)),
+        ("min_whales_eq0", lambda x: 1 if x["mw_any"] == 0 else 0),
         ("in_beat_cluster", lambda x: x["nb"]),
         ("delay_lt_60ms", lambda x: 1 if x["ms"] < 60.0 else 0),
         ("delay_60_120ms", lambda x: 1 if 60.0 <= x["ms"] < 120.0 else 0),
@@ -1003,6 +1080,7 @@ def recompute_all_data_lines() -> list[str]:
         ("abs_way", lambda x: x["abs_way"], 3),
         ("score", lambda x: x["score"], 2),
         ("follow", lambda x: x["follow"], 3),
+        ("twice", lambda x: x["twice"], 3),
         ("pairs", lambda x: float(x["pairs"]), 1),
         ("above", lambda x: float(x["above"]), 1),
         ("above_ratio", lambda x: x["above_ratio"], 3),
@@ -1034,6 +1112,41 @@ def recompute_all_data_lines() -> list[str]:
                     f"cliffs_delta={sfmt(st[11], 4, True)} ({sfmt(st[12], 4, True)} to {sfmt(st[13], 4, True)}; p={sfmt(st[14], 5)})"
                 )
 
+    ub_feats = [
+        ("is_shallow_lt300m", lambda x: x["shallow"]),
+        ("has_2x_line", lambda x: x["h2x"]),
+        ("multi_line_within_15s", lambda x: x["ml"]),
+        ("multi_whale_ge2_vs_eq1", lambda x: None if x["mw_any"] == 0 else (1 if x["mw_any"] >= 2 else 0)),
+        ("delay_ge_250ms", lambda x: 1 if x["ms"] >= 250.0 else 0),
+    ]
+    uc_feats = [
+        ("ms", lambda x: x["ms"], 2),
+        ("delay_to_2way", lambda x: x["d2w"], 3),
+        ("lines_within_15s", lambda x: float(x["w15"]), 2),
+        ("click_rate_s", lambda x: x["crate"], 2),
+        ("abs_way", lambda x: x["abs_way"], 3),
+        ("follow", lambda x: x["follow"], 3),
+        ("above_ratio", lambda x: x["above_ratio"], 3),
+    ]
+    for tl, pr in (("four_1", lambda x: x["four"] == 1), ("answer_1_strict", lambda x: x["answer"] == 1)):
+        for nm in ("old", "new_3mends"):
+            sub = [x for x in arms[nm] if pr(x)]
+            for fn_n, fn in ub_feats:
+                st = bin_stat(sub, fn, sad_dates, lambda x: x["cdate"], d_sd)
+                out.append(
+                    f"MECH_UNCOND_BIN | truth={tl} | arm={nm} | feat={fn_n} | "
+                    f"f1_drop={st[0]}/{st[1]} ({pfmt(st[4])}%) | f0_drop={st[2]}/{st[3]} ({pfmt(st[5])}%) | "
+                    f"diff_pp={pfmt(st[6], plus=True)} ({pfmt(st[7], plus=True)} to {pfmt(st[8], plus=True)}) | "
+                    f"OR={sfmt(st[10], 2)}"
+                )
+            for fn_n, fn, dg in uc_feats:
+                st = cont_stat(sub, fn, sad_dates, lambda x: x["cdate"], d_sc)
+                out.append(
+                    f"MECH_UNCOND_CONT | truth={tl} | arm={nm} | feat={fn_n} | n_drop={st[0]} | n_keep={st[1]} | "
+                    f"med_drop={sfmt(st[2], dg)} | med_keep={sfmt(st[5], dg)} | "
+                    f"cliffs_delta={sfmt(st[11], 4, True)} ({sfmt(st[12], 4, True)} to {sfmt(st[13], 4, True)})"
+                )
+
     # 11. Bridge to T-5592
     for tgt in ("ALL", *REGION_ORDER):
         st = six_cln if tgt == "ALL" else [x for x in six_cln if x["region"] == tgt]
@@ -1042,10 +1155,19 @@ def recompute_all_data_lines() -> list[str]:
             drp = [x for x in fl if x["twice"] > 0.50]
             kep = [x for x in fl if x["twice"] <= 0.50]
             nd, nk = len(drp), len(kep)
+            in_bc = sum(x["nb"] for x in drp)
+            eq1 = sum(x["nb_bad"] == 1 for x in drp)
+            ge2 = sum(x["nb_bad"] >= 2 for x in drp)
+            ge3 = sum(x["nb_bad"] >= 3 for x in drp)
+            harm = sum(x["h2x"] == 1 or x["hhalf"] == 1 for x in drp)
+            bch = sum(x["nb"] == 1 and (x["h2x"] == 1 or x["hhalf"] == 1) for x in drp)
+            bchw = sum(x["nb"] == 1 and (x["h2x"] == 1 or x["hhalf"] == 1) and x["way"] == 0.0 for x in drp)
             out.append(
                 f"BRIDGE_T5592_SUMMARY | target={tgt} | finder={fnd} | n_fol={len(fl)} | "
                 f"n_drop={nd} ({pfmt(nd / len(fl))}%) | "
-                f"drop_in_beat_cluster={sum(x['nb'] for x in drp)}/{nd} ({pfmt(sum(x['nb'] for x in drp) / nd)}%) | "
+                f"drop_in_beat_cluster={in_bc}/{nd} ({pfmt(in_bc / nd)}%) | "
+                f"drop_nb_bad60s=(eq1:{eq1},ge2:{ge2},ge3:{ge3}) | "
+                f"drop_harm=(any:{harm},bc_and_harm:{bch},bc_harm_way0:{bchw}) | "
                 f"drop_has2x={sum(x['h2x'] for x in drp)}/{nd} ({pfmt(sum(x['h2x'] for x in drp) / nd)}%) | "
                 f"keep_has2x={sum(x['h2x'] for x in kep)}/{nk} ({pfmt(sum(x['h2x'] for x in kep) / nk)}%) | "
                 f"drop_multi={sum(x['ml'] for x in drp)}/{nd} ({pfmt(sum(x['ml'] for x in drp) / nd)}%) | "
@@ -1056,6 +1178,13 @@ def recompute_all_data_lines() -> list[str]:
             )
 
     d_6c = gen_mults(len(six_weeks), 2000, 20270105)
+    t59_cf = (
+        ("ms", lambda x: x["ms"], 2), ("delay_to_2way", lambda x: x["d2w"], 3),
+        ("lines_within_15s", lambda x: float(x["w15"]), 2), ("sounds", lambda x: float(x["sounds"]), 1),
+        ("in_30s", lambda x: float(x["in_30s"]), 1), ("abs_way", lambda x: x["abs_way"], 3),
+        ("track_span_s", lambda x: x["span"], 1), ("score", lambda x: x["score"], 2),
+        ("follow", lambda x: x["follow"], 3),
+    )
     for fnd in ("old", "new"):
         fl = [x for x in six_cln if x["finder"] == fnd and x["follow"] >= 0.15]
         for fn_n, fn in (("has_2x_line", lambda x: x["h2x"]), ("in_beat_cluster", lambda x: x["nb"]), ("multi_line_within_15s", lambda x: x["ml"])):
@@ -1065,19 +1194,31 @@ def recompute_all_data_lines() -> list[str]:
                 f"f1_drop={st[0]}/{st[1]} ({pfmt(st[4])}%) | f0_drop={st[2]}/{st[3]} ({pfmt(st[5])}%) | "
                 f"diff_pp={pfmt(st[6], plus=True)} ({pfmt(st[7], plus=True)} to {pfmt(st[8], plus=True)})"
             )
-        for fn_n, fn, dg in (
-            ("ms", lambda x: x["ms"], 2), ("delay_to_2way", lambda x: x["d2w"], 3),
-            ("lines_within_15s", lambda x: float(x["w15"]), 2), ("sounds", lambda x: float(x["sounds"]), 1),
-            ("in_30s", lambda x: float(x["in_30s"]), 1), ("abs_way", lambda x: x["abs_way"], 3),
-            ("track_span_s", lambda x: x["span"], 1), ("score", lambda x: x["score"], 2),
-            ("follow", lambda x: x["follow"], 3),
-        ):
+        for fn_n, fn, dg in t59_cf:
             st = cont_stat(fl, fn, six_weeks, lambda x: x["rweek"], d_6c)
             out.append(
                 f"BRIDGE_T5592_ALL_CONT | finder={fnd} | feat={fn_n} | n_drop={st[0]} | n_keep={st[1]} | "
                 f"med_drop={sfmt(st[2], dg)} | med_keep={sfmt(st[5], dg)} | "
                 f"cliffs_delta={sfmt(st[11], 4, True)} ({sfmt(st[12], 4, True)} to {sfmt(st[13], 4, True)})"
             )
+
+    for reg in REGION_ORDER:
+        sub_r = [x for x in six_cln if x["region"] == reg]
+        for fnd in ("old", "new"):
+            fl = [x for x in sub_r if x["finder"] == fnd and x["follow"] >= 0.15]
+            drp = [x for x in fl if x["twice"] > 0.50]
+            kep = [x for x in fl if x["twice"] <= 0.50]
+            for fn_n, fn, dg in t59_cf:
+                dv = sorted(float(fn(x)) for x in drp)
+                kv = sorted(float(fn(x)) for x in kep)
+                md = q7(dv, 0.5) if dv else math.nan
+                mk = q7(kv, 0.5) if kv else math.nan
+                cd = wcliff_bisect(dv, [1] * len(dv), kv, [1] * len(kv)) if (dv and kv) else math.nan
+                out.append(
+                    f"BRIDGE_T5592_REG_CONT | region={reg} | finder={fnd} | feat={fn_n} | "
+                    f"n_drop={len(dv)} | n_keep={len(kv)} | med_drop={sfmt(md, dg)} | "
+                    f"med_keep={sfmt(mk, dg)} | cliffs_delta={sfmt(cd, 4, True)}"
+                )
 
     # 12. Verdicts
     def nz(lo: float, hi: float) -> bool:
