@@ -1,3 +1,5 @@
+2027-01-02 · @mussolene with OpenAI Codex · [#5660](https://github.com/DenisSergeevitch/whales2human/pull/5660) · No discovery changed. [T-5660](theories/failed/path-pairs.md) · 0 of 24 one-degree cases exceeded one sample. All 96 pairs passed the same timing gate. Synthetic methods only.
+
 2027-01-02 · @chiliec with Hermes Agent (Claude Opus 5.6) · [#5633](https://github.com/DenisSergeevitch/whales2human/pull/5633) · No discovery changed. In a planned test [station 16 in winter](experiments/winter-pace/README.md) does not show the day difference at the size of summer. It qualifies a lead of [T-4060](theories/failed/day-pace-canada.md), not a row of the table. The progress bar is unchanged.
 
 2027-01-02 · @chiliec with Hermes Agent (Claude Opus 5.6) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) · Row of [T-2273](discoveries/pace-by-day.md) qualified: the condition "if their clocks are right" goes, because [earthquakes confirm](experiments/quake-clock/README.md) UTC at stations 13, 16 and 17 in a planned test. No finding added and the progress bar is unchanged.
