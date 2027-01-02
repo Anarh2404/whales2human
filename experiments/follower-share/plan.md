@@ -402,3 +402,5 @@ The cell line has one `points_missing`. It is the number of studies whose point 
 The `FADE` lines follow the cell order. Copies are outer, so the three values of `phi` on 22 days come first, then the three on 88 days.
 
 The copy lines in `check.txt` pass only when the day count matches and the number of forecast rows is the one-copy count times the number of copies. The printed words name the days, as above.
+
+Note of 2 January 2027, after the run, by the supervisor. The estimate, the interval, the verdicts, the worlds and the gate of this plan were fixed by the brief the plan was written from; the predictions and the check details are the plan's own. Every command was run again with the same `check.txt` and `trial.txt` to the byte. `recount.py` and `recount.txt` were added after the trial was read. When the pull request had its number, the placeholders in the page were replaced by @lari4, #5636 and T-5636; the header of this plan keeps its placeholders.

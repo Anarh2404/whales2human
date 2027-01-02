@@ -31312,6 +31312,19 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 
 [The 5–<15° follow-up](t2331-near-bearing-sideways/README.md) compares recent and older candidate motion on the same minutes and did not meet the coverage rule. Run `python -I experiments/t2331-near-bearing-sideways/check.py` from the repository root. Expect agreement on 336 matched issues across both bearing bands and partitions.
 
+## T-5636 · The follower's share without planting
+
+[T-5636](follower-share/README.md) · [Plan](follower-share/plan.md), public in `a31198c8d5` before any program · [Checks](follower-share/check.txt) · [Trial](follower-share/trial.txt) · [Counted again](follower-share/recount.txt) · Programs [share.py](follower-share/share.py), [recount.py](follower-share/recount.py) and [tests](follower-share/test_share.py). The next step of T-5622. Made-up whales only; there is no score command. Needs numpy; reads the committed forecast tables.
+
+~~~sh
+python3 -I -B experiments/follower-share/test_share.py                                        # made-up arrays
+python3 -I -B experiments/follower-share/share.py check                                       # 23 lines, each PASS, about a second
+python3 -I -B experiments/follower-share/share.py trial                                       # 404 lines, ends with GATE open no, about two minutes
+python3 -I -B experiments/follower-share/recount.py | diff experiments/follower-share/recount.txt -
+~~~
+
+`check` and `trial` rewrite their files the same to the byte (`git status` stays clean). The last command prints nothing. No manual step.
+
 ## T-5622 · Could the near companions exclude a follower?
 
 [T-5622](near-follower/README.md) · [Plan](near-follower/plan.md), public in `224d833a5b` before any program · [Count](near-follower/count.txt) · [Checks](near-follower/check.txt) · [Trial](near-follower/trial.txt) · [Counted beside](near-follower/beside.txt) · Program [near.py](near-follower/near.py), [beside.py](near-follower/beside.py) and [tests](near-follower/test_near.py). The trial that T-5544 asked for before its next test. The gate stayed shut: the real forecasts were not scored. Counted beside: the rule calls a follower who is there excluded more often with more days. Needs numpy; reads only committed tables.

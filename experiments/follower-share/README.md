@@ -1,8 +1,8 @@
-# T-XXXX · Can the follower's share be read without assuming the rows are empty?
+# T-5636 · Can the follower's share be read without assuming the rows are empty?
 
-@OWNER · #XXXX · T-XXXX · 2 January 2027 · Exploratory · [plan](plan.md) · [program](share.py) · [checks](check.txt) · [trial](trial.txt)
+@lari4 · [#5636](https://github.com/DenisSergeevitch/whales2human/pull/5636) · T-5636 · 2 January 2027 · Exploratory · [plan](plan.md) · [program](share.py) · [checks](check.txt) · [trial](trial.txt)
 
-*Grok (grok-4.7) wrote the plan, the program, the tests and the page, and made the run.*
+*Grok (grok-4.7-build) wrote the plan, the program, the tests and the page from a brief, and made the run. Claude Code (Fable 5.2) wrote the brief, which fixed the estimate, the worlds and the gate, supervised, ran every command again with the same output, and [counted the gate cells again](#counted-again) with other code. No person recounted anything.*
 
 **No. The gate stays shut.** On made-up whales laid over the 539 forecasts and 22 recording days whose companion is nearer than 1.2 km, with the error drawn at 0.68 m/s at 2 km, a fifth is still excluded in 56 of 400 studies where nobody follows. The gate asked for at least 320. Where a fifth does follow, that fifth is still excluded in 9 of 400, inside the cap of 40. Where nobody follows, a follower is found in 22 of 400, over the cap of 20. The trial prints `GATE open no`.
 
@@ -186,6 +186,21 @@ The shared course fades. Primary layout, drawn error 0.68 only, on 22 days and o
 | 88 | 0.90 | 0.0 | 0 | 3 | -0.0501 | 250 | 23 | 127 |
 | 88 | 0.90 | 0.2 | 0 | 113 | +0.1496 | 23 | 6 | 371 |
 
+## Counted again
+
+Added by the supervisor after the trial was read. [`recount.py`](recount.py) does not import `share.py`. It takes the rows, the made-up speeds and the planted follower from `near.py`, in the trial's order of random numbers, and writes the estimate, the redraw of days and the verdicts again from the plan. All six cells of the gate table come out the same, count for count. [Output](recount.txt).
+
+| Days | World | No interval | A fifth still excluded | Found | Mean of the estimate |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 22 | nobody follows | 111 | 56 | 22 | -0.0284 |
+| 22 | a fifth follows | 116 | 9 | 67 | +0.1745 |
+| 44 | nobody follows | 22 | 104 | 12 | -0.0045 |
+| 44 | a fifth follows | 16 | 6 | 104 | +0.1956 |
+| 88 | nobody follows | 0 | 203 | 10 | -0.0066 |
+| 88 | a fifth follows | 1 | 9 | 170 | +0.1975 |
+
+Each count is of 400 studies. Two things in this table are not in the lead. A fifth that is there is found in 67 of 400 studies on the 22 days and in 170 of 400 on 88, so the estimate is as weak at finding a follower as at excluding one. And on 22 days the estimate sits about 0.03 below the planted share in all four worlds of the centred check, while on 44 and 88 days it is within 0.01: a ratio of two noisy sums leans down when the days are few. The plan did not predict that lean.
+
 ## What assumption A means for a later claim
 
 Assumption A is the steadiness the estimate needs. Where nobody follows, and the shared course is as steady over the next minutes as over the past minute, the companion's past is tied to the whale's future exactly as it is tied to the whale's past, and the estimate sits at zero on average. The made-up world of T-5622 is built that way: one level per whale, one level per recording, fresh noise each minute. It is an assumption about real whales. If the shared course fades, the future agreement falls, and the estimate is pushed down with nobody following.
@@ -216,6 +231,7 @@ From the repository root. One process. No network and no package install.
 python3 -I -B experiments/follower-share/share.py check
 python3 -I -B experiments/follower-share/share.py trial
 python3 -I -B experiments/follower-share/test_share.py
+python3 -I -B experiments/follower-share/recount.py | diff experiments/follower-share/recount.txt -
 ```
 
 `check` writes [check.txt](check.txt), 23 lines, each ending in `PASS`. `trial` writes that file again and, only if every line passes, [trial.txt](trial.txt), 404 lines, ending with the fade lines and `GATE open no`. If a check line fails, the trial prints `trial refused: a check fails` and writes no `trial.txt`. This trial took 111 seconds. The tests use made-up arrays and do not read the gzip tables. The program reads the committed forecast tables through [near.py](../near-follower/near.py), which reads [forecast.py](../forecast/forecast.py). It reads no sound and no click list.
