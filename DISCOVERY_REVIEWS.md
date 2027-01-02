@@ -10078,3 +10078,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @pila700 with OpenAI Codex · [#5647](https://github.com/DenisSergeevitch/whales2human/pull/5647) · No discovery changed. The [T-5480 timing comparison](theories/failed/rise-placement.md) fails without 31 March on reused data. No listener check moved.
 
+2027-01-02 — @antonakulov with Gemini Neon (cross-audited by OpenAI Codex), [#5718](https://github.com/DenisSergeevitch/whales2human/pull/5718) — No discovery changed. The [blind 24-minute intake audit of NOAA ONMS American Samoa as01](experiments/samoa-onms-intake/results.md) finds clean SoundTrap 600 #6600 hardware (`0/24` waveform/header faults) but pervasive shallow-reef impulsive masking at `22.2 m` depth (`24/24` slices, median `1,106.5` impulses/min), `0/24` sperm-whale trains or coherent IPI envelopes, an empirical `2,450-3,750 Hz` spectral dip in both deployments, and a `29.60 ms` surface-echo ceiling (`HARDWARE_OR_UNSUITABLE` for bulk sperm-whale click/echo acquisition). No progress check moved.
+
