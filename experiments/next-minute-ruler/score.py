@@ -6,6 +6,8 @@
     python score.py score          the planned count, reads both.csv.gz
     python score.py after          looks without a vote, planned before the score. With HALVES as a second argument also those that need halves.csv.gz
     python score.py later          looks chosen after the score, HALVES as above
+    python score.py shared         the count again with shared encounters drawn together, asked for in the review
+    python score.py steps          which step of that moves the limits, over eight seeds
 
 Needs numpy. Run it in the root of the repository."""
 import csv
@@ -58,7 +60,7 @@ def cases(kind):
     return np.array(out), where
 
 
-def two_recorders(kind, four=False, own=None):
+def two_recorders(kind, four=False, own=None, cut=np.inf, names=False):
     """the change of a minute by the published table of one recorder, and the change of the same two minutes read by the other"""
     n, by = KINDS.index(kind), defaultdict(dict)
     with gzip.open(HERE / "both.csv.gz", "rt", encoding="utf-8", newline="") as f:
@@ -66,14 +68,16 @@ def two_recorders(kind, four=False, own=None):
             if r["paced"] == "1" and (own is None or r["own"] == own):
                 v = [float(r[f"{k}_{w}"] or "nan") for k, w in ((kind, "table"), (kind, "other"), ("bearing", "table"))]
                 by[r["own"], r["recording"], r["whale"]][int(r["minute"])] = v
-    out, day = [], []
+    out, day, rec = [], [], []
     for (own_, name, _), v in by.items():
         for t in sorted(v):
             need = (t - 1, t, t + 1, t + 2) if four else (t - 1, t)
             if all(m in v and np.isfinite(v[m][0]) and np.isfinite(v[m][2]) for m in need) and np.isfinite(v[t][1]) and np.isfinite(v[t - 1][1]):
                 out.append([change(kind, v[t - 1][w], v[t][w]) for w in (0, 1)])
                 day.append(name[:8])
-    return np.array(out), np.array(day)
+                rec.append((own_, name))
+    k = abs(np.array(out)[:, 0]) <= cut
+    return (np.array(out)[k], np.array(day)[k], [q for q, a in zip(rec, k) if a])[:3 if names else 2]
 
 
 def sums(columns, group):
@@ -119,8 +123,12 @@ def ends(f, part):
 def decide(M, R, draws=DRAWS, seed=SEED):
     """the limits for a real copier under both ways to carry the ruler over, and the word"""
     rng = np.random.default_rng(seed)
-    slope, spread = share(drawn(M, draws, rng))
-    part, error = real(drawn(R, draws, rng))
+    return word(drawn(M, draws, rng), drawn(R, draws, rng))
+
+
+def word(M, R):
+    """M, R: the whole and the draws of both panels, a row of each for one draw"""
+    (slope, spread), (part, error) = share(M), real(R)
     other = 1 - error / spread
     out = {"slope": ends(slope, np.ones_like(slope)), "part": ends(part, np.ones_like(part)), "part, same error": ends(other, np.ones_like(other)),
            "copied": ends(slope, part), "copied, same error": ends(slope, other)}
@@ -287,6 +295,81 @@ def later(halves=None):
             quick(kind, x, where, halves)
 
 
+def block(recorder, recording, wide=False):
+    """one place on one date, whichever recorder heard it. wide: recordings that begin up to 10 minutes before midnight go to the next date, as the
+    other recorder begins the same half-hour after midnight, and the two AEON recorders of 2023 count as one place"""
+    date = np.datetime64(f"{recording[:4]}-{recording[4:6]}-{recording[6:8]}T{recording[9:11]}:{recording[11:13]}:{recording[13:15]}")
+    place = site(recorder)
+    return f"{'AEON' if wide and place == 'AE' else place}|{(date + np.timedelta64(10 * wide, 'm')).astype('datetime64[D]')}"
+
+
+def joint(M, R, draws=DRAWS, seed=SEED, twelve=False):
+    """M, R: sums by block of the cases and of the ruler. One draw of blocks serves both. twelve: as many blocks of the ruler in each draw as there are"""
+    names = sorted({*M, *R})
+    full = lambda S: np.array([S.get(n, np.zeros_like(next(iter(S.values())))) for n in names])
+    rng, n, k = np.random.default_rng(seed), len(names), np.array([n in R for n in names])
+    if twelve:
+        w = np.zeros((draws, n))
+        for q in (k, ~k):
+            w[:, q] = rng.multinomial(q.sum(), np.full(q.sum(), 1 / q.sum()), size=draws)
+    else:
+        w = rng.multinomial(n, np.full(n, 1 / n), size=draws).astype(float)
+    whole = lambda S: np.concatenate([S.sum(0)[None], np.tensordot(w, S, 1)])
+    return whole(full(M)), whole(full(R))
+
+
+def together(M, R, *how):
+    return word(*joint(M, R, *how))
+
+
+def shared():
+    """the count again. Two recorders at one place on one date are one block, and a date of the ruler has the same weight in the cases and in the ruler"""
+    words = defaultdict(list)
+    for kind in KINDS:
+        x, where = cases(kind)
+        def blocks(columns, names):
+            names = np.array(names)
+            return dict(zip(np.unique(names), sums(columns, names)))
+        def panels(keep=None, wide=False, **how):
+            k = np.ones(len(x), bool) if keep is None else keep
+            r, _, rec = two_recorders(kind, names=True, **how)
+            return (blocks((x[k, 0], x[k, 1], x[k, 2]), [block(w[0], w[1], wide) for w, q in zip(where, k) if q]),
+                    blocks(r.T, [block(*q, wide) for q in rec]))
+        M, R = panels()
+        W = panels(wide=True)
+        print(f"{kind} #{TESTS[kind]}: {len(M)} blocks of cases, {len(R)} of the ruler, {len({*M} & {*R})} in both. Wide: {len(W[0])}, {len(W[1])}, {len({*W[0]} & {*W[1]})}")
+        for title, o in (("one draw for both", together(M, R)), ("the same, twelve days of the ruler in each draw", together(M, R, DRAWS, SEED, True)), ("one draw for both, wide blocks", together(*W))):
+            words[title].append(o["word"])
+            print(f"   {title:48s} {line(o)}")
+        places, cut = np.array([site(w[0]) for w in where]), np.percentile(abs(x[:, 2]), 99)
+        days = np.array([f"{w[0]}|{w[1][:8]}" for w in where])
+        names, n = np.unique(days, return_counts=True)
+        looks = {"Blake Escarpment only": panels(places == "BLE"), "all other places": panels(places != "BLE"), "without the largest day": panels(days != names[n.argmax()]),
+                 "ruler by the rule of four minutes": panels(four=True), "ruler with BLE2018-384 as the table": panels(own="BLE2018-384"),
+                 "ruler with BLE2019-705 as the table": panels(own="BLE2019-705"), "without the largest hundredth of changes": panels(abs(x[:, 2]) <= cut, cut=cut)}
+        for title, (m, r) in looks.items():
+            o = together(m, r, 4000)
+            print(f"   look: {title:42s} upper ends {name(o['copied'][2])} {name(o['copied, same error'][2])}  {o['word']}")
+    for title, w in words.items():
+        print(f"{title}: falls {w.count('falls')}, stands {w.count('stands')}, cannot tell {w.count('cannot tell')}")
+
+
+def steps():
+    """the upper ends of both ways, in per cent, mean and spread over eight seeds, for each step from the planned draw to the joint one"""
+    for kind in KINDS:
+        x, where = cases(kind)
+        r, day, rec = two_recorders(kind, names=True)
+        here, there = np.array([block(w[0], w[1]) for w in where]), np.array([block(*q) for q in rec])
+        M, R, S = moments(x, where), sums(r.T, day), sums(x[:, :3].T, here)
+        m, q = dict(zip(np.unique(here), S)), dict(zip(np.unique(there), R))
+        for title, f in {"as planned": lambda s: decide(M, R, 5000, s), "one block a place and date, panels drawn apart": lambda s: decide(S, R, 5000, s),
+                         "and one weight for both, twelve days of the ruler": lambda s: together(m, q, 5000, s, True), "and any number of them": lambda s: together(m, q, 5000, s)}.items():
+            v = np.array([[100 * o[k][2] for k in ("copied", "copied, same error")] for o in map(f, range(8))])
+            print(f"{kind:8s} {title:50s}" + "".join(f"  {a:5.1f} (sd {b:.2f})" for a, b in zip(v.mean(0), v.std(0, ddof=1))))
+        a, b = joint(m, q, 10000, 1, True)
+        print(f"{kind:8s} slope and real part over such draws of twelve days: correlation {np.corrcoef(share(a)[0][1:], real(b)[0][1:])[0, 1]:+.2f}")
+
+
 def other_whale(kind):
     """as two_recorders, but the second reading is that of every other matched whale in the same minutes"""
     n, by = KINDS.index(kind), defaultdict(dict)
@@ -337,7 +420,7 @@ def rehearse(halves=None):
 if __name__ == "__main__":
     sys.stdout.reconfigure(newline="\n")
     what = sys.argv[1] if len(sys.argv) > 1 else ""
-    if what in ("count", "test", "score", "after", "later", "rehearse"):
+    if what in ("count", "test", "score", "after", "later", "shared", "steps", "rehearse"):
         globals()[what](*sys.argv[2:])
     else:
         sys.exit(__doc__)

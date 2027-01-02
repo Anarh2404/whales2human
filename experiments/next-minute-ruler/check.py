@@ -1,6 +1,7 @@
 """The planned count again, written from plan.md. It shares no code with score.py and extract.py.
 
     python check.py                 slopes, ruler and words from the tables and both.csv.gz, standard library alone
+    python check.py shared          the words again with shared encounters drawn together, asked for in the review
     python check.py clicks FOLDER   both.csv.gz again from the single clicks (needs pyarrow to open them)"""
 import calendar
 import csv
@@ -72,7 +73,8 @@ def over(a, b):
     return a / b if b > 0.02 else None
 
 
-def main(draws=2000):
+def gather():
+    """sums of the cases by recorder and date, their number, and sums of the ruler by date"""
     with open(MINUTES / "days.csv", encoding="utf-8", newline="") as f:
         others = {(r["recorder"], r["day"]) for r in csv.DictReader(f) if r["kind"] == "other"}
     boxes, number = {k: {} for k in VALUE}, dict.fromkeys(VALUE, 0)
@@ -105,14 +107,32 @@ def main(draws=2000):
             if q and all(x[f"{k}_{s}"] for x in (q, r) for s in ("table", "other")):
                 d = circle if k == "bearing" else float
                 add(rulers[k], name[:8], [d(float(r[f"{k}_{s}"]) - float(q[f"{k}_{s}"])) for s in ("table", "other")])
+    return boxes, number, rulers
+
+
+def main(draws=2000, joint=False):
+    boxes, number, rulers = gather()
     rng, words = random.Random(1), []
     for k in VALUE:
+        if joint:       # a key is a place and a date. A draw takes a key with all that is known of it, from any recorder and for the ruler
+            known = {}
+            for (recorder, date), s in boxes[k].items():
+                known.setdefault((recorder[:3] if recorder[:3].isalpha() else recorder[:2], date), ([], []))[0].append(s)
+            places = len(known)
+            for date, s in rulers[k].items():
+                known.setdefault(("BLE", date), ([], []))[1].append(s)
+            pool = list(known.values())
         days, weeks = list(boxes[k].values()), list(rulers[k].values())
         rows = []
         for n in range(draws + 1):
-            s, left = slope(total(days if n == 0 else rng.choices(days, k=len(days))))
-            r = total(weeks if n == 0 else rng.choices(weeks, k=len(weeks)))
-            part, error = cov(r, 1, 2) / cov(r, 1, 1), cov(r, 1, 1) - cov(r, 1, 2)
+            if joint:
+                hand = pool if n == 0 else rng.choices(pool, k=len(pool))
+                first, second_ = [s for q in hand for s in q[0]], [s for q in hand for s in q[1]]
+            else:
+                first, second_ = days if n == 0 else rng.choices(days, k=len(days)), weeks if n == 0 else rng.choices(weeks, k=len(weeks))
+            s, left = slope(total(first))
+            r = total(second_) if second_ else None
+            part, error = (cov(r, 1, 2) / cov(r, 1, 1), cov(r, 1, 1) - cov(r, 1, 2)) if r else (0.0, math.inf)
             rows.append((s, part, over(s, part), over(s, 1 - error / left)))
         tops, text = [], []
         for c in (2, 3):
@@ -121,7 +141,7 @@ def main(draws=2000):
             tops.append(v[math.ceil(.975 * (draws - 1))])
             text.append(f"{rows[0][c]:+.3f} ({u[int(.025 * (draws - 1))]:+.3f} to {tops[-1]:+.3f})")
         words.append("falls" if min(tops) >= .1 else "stands" if max(tops) < .1 else "cannot tell")
-        print(f"{k:8s} {number[k]} cases, {len(days)} recorder-days, {int(total(weeks)[0][0])} changes on {len(weeks)} days: slope {rows[0][0]:+.3f}, real part {rows[0][1]:+.3f}, copied {text[0]}, same error {text[1]}  {words[-1]}")
+        print(f"{k:8s} {number[k]} cases, {f'{places} places and dates' if joint else f'{len(days)} recorder-days'}, {int(total(weeks)[0][0])} changes on {len(weeks)} days: slope {rows[0][0]:+.3f}, real part {rows[0][1]:+.3f}, copied {text[0]}, same error {text[1]}  {words[-1]}")
     print("falls", words.count("falls"), "stands", words.count("stands"), "cannot tell", words.count("cannot tell"))
 
 
@@ -189,7 +209,7 @@ def from_clicks(folder):
                     if v not in left and w not in right:
                         left.add(v), right.add(w)
                         pairs[i, v, j, w] = s
-    print(len(pairs), "whales on both recorders")
+    print(len(pairs), "pairs of tracks on both recorders")
     worst, n, odd = dict.fromkeys(VALUE, 0.0), dict.fromkeys(VALUE, 0), 0
     seen = set()
     for r in read(Path(__file__).parent / "both.csv.gz"):
@@ -215,4 +235,4 @@ def from_clicks(folder):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(newline="\n")
-    from_clicks(sys.argv[2]) if sys.argv[1:2] == ["clicks"] else main()
+    from_clicks(sys.argv[2]) if sys.argv[1:2] == ["clicks"] else main(joint=sys.argv[1:2] == ["shared"])

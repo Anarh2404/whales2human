@@ -196,7 +196,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     if sys.argv[1] in ("both", "count"):
         pairs, out = both(sys.argv[2])
-        print(f"{len(pairs)} whales on both recorders, {len({p[0][0][:8] for p in pairs})} days")
+        print(f"{len(pairs)} pairs of tracks on both recorders, {len({p[0][0][:8] for p in pairs})} days")
         for n, k in enumerate(KINDS):
             have = [r for r in out if r[6] and np.isfinite(r[7 + n]) and np.isfinite(r[12 + n])]
             print(f"  {k:8s}", len(have), "minutes of paced tracks with both values,", dict(Counter(r[0] for r in have)))
