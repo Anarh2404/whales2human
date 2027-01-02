@@ -12,6 +12,8 @@
 
 [T-5499 / T-2695 · Can the earlier quiet-listener opportunity stay enrolled?](prospective-quiet/README.md) · [#5624](https://github.com/DenisSergeevitch/whales2human/pull/5624) · Exact synthetic histories, encounter-level decisions and an independent arithmetic check.
 
+[T-5662 · Two waveform scores on the same path changes](../theories/failed/path-scores.md) · [#5662](https://github.com/DenisSergeevitch/whales2human/pull/5662) · [Plan](path-scores/plan.md) · [Replay](../theories/failed/path-scores.md#replay).
+
 [T-4060 · Clock of station 16](quake-clock/README.md) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) · [Plan](quake-clock/plan.md) · Run `python3 -I experiments/quake-clock/clock.py LEVELS score` with numpy and twelve files of sound levels. Expect `-> UTC` six times.
 
 [T-5543 follow-up · One type per coda](coherent-dialogues/README.md) · [Plan](coherent-dialogues/plan.md) · [Exact and simulated counts](coherent-dialogues/result.txt). Expect 955 matches against 953.46 at fixed within-role transitions. [Direction check](coherent-dialogues/direction.md#replay): 97 ties and three own repeats in 100 comparisons. Same Dominica recordings.
