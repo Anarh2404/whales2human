@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5783 · Missing next depths](../theories/current/missing-minute.md) · [#5783](https://github.com/DenisSergeevitch/whales2human/pull/5783) · [Plan](missing-minute/plan.md) · [Bounds](missing-minute/bounds.py) · [Recount](missing-minute/check.py). Two independent constructions give −4.87 to +9.50 m for the corrected point coefficient at a 30 m cap.
+
 [T-5782 · Higher waves in lighter wind](../theories/failed/wind-or-waves.md) · [#5782](https://github.com/DenisSergeevitch/whales2human/pull/5782) · [Plan](wind-or-waves/plan.md) · [Code](wind-or-waves/check.py). Run `python3 -IB experiments/wind-or-waves/check.py`. On 59 Gulf, 85 Pacific and 146 Atlantic disagreements the longer echo had no consistent advantage. With #5709 the Gulf pooled order flips, still dependent on one recorder.
 
 [T-5781 · Vertical turn order on hunting tracks](../theories/failed/depth-turn-order.md) · [#5781](https://github.com/DenisSergeevitch/whales2human/pull/5781) · [Plan](depth-turn-order/plan.md) · Run `python3 -I experiments/depth-turn-order/turn.py` with NumPy and `python3 -I experiments/depth-turn-order/check.py` with pandas and SciPy too. Both programs agree on 203 evaluation comparisons and the near tie in 2019–20.

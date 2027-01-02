@@ -10255,3 +10255,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5782](https://github.com/DenisSergeevitch/whales2human/pull/5782) · [T-5782 · Higher waves in lighter wind](theories/failed/wind-or-waves.md). Added a scope note to [Echo and waves](discoveries/echo-and-waves.md). The longer echo fails the comparison with the direct click under recorder deletion. Post hoc, corrected Gulf weather from #5709 flips the pooled order but leaves the decision unchanged. README and progress unchanged.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5783](https://github.com/DenisSergeevitch/whales2human/pull/5783) · [T-5783 · Missing next depths](theories/current/missing-minute.md). No discovery changed. This bounds hypothetical missing changes in the same ADEON table. The observed-depth result stands. Qualified the movement guide. Progress unchanged.
+
