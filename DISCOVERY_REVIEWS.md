@@ -10034,3 +10034,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @Djaler with OpenAI Dot · [#5639](https://github.com/DenisSergeevitch/whales2human/pull/5639) · No discovery changed, no progress check moved. [Two clocks](experiments/quiet-two-clocks/README.md) distinguishes observable before-outside incidence from a no-outside intervention in synthetic quiet-listener races. Both planted no-outside intervals still contain zero even with one extra first-event annotation. No field records scored.
 
+
+2027-01-02 · @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · No discovery changed. [Safer intervals for three pooled results](experiments/few-group-intervals/README.md): no discovery row quotes them. With a Hartung-Knapp interval and the seven Pacific clans as one group, the pooled means of T-5002 and T-5003 are no longer shown, and T-5076's mean stands but a new group could go the other way. A recount of published estimates on the same recordings, exploratory. No stage changed.
