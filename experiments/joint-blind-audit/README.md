@@ -90,6 +90,60 @@ constructed index comes with a missed target. These numbers **cannot
 size a field audit**. Sample complete quiet windows independently of
 any reader and estimate prevalence by encounter and noise condition.
 
+## Check the grouped interval without fitting a model
+
+2 January 2027 · [Review follow-up](https://github.com/DenisSergeevitch/whales2human/pull/5582#pullrequestreview-6586276474). The [check votes](check_masks.tsv)
+keep the individual decisions behind the aggregate counts. From this
+directory run the following with Python and NumPy (tested with 2.3.5).
+Only [masks.py](masks.py) and the TSV are needed for this calculation.
+
+~~~sh
+python3 -IB masks.py
+~~~
+
+Expected output in proportions
+
+~~~text
+misses NF ND VF VD 440 484 480 495
+all weak misses 1899 of 2000
+background alarms union 66 F0-0 19
+weak excess 0.17741777
+bootstrap 0.13787578 0.21554708 material True
+~~~
+
+All 8,000 rows belong to the original check split. Each (panel, index)
+has both arms (`free`, `double`), each with a background and a target
+(weak at even indices, strong at odd ones). Indices run from 15400000
+through 15400999 separately in N and V. Read `mask20` as 20 binary
+digits, **bit zero at the right**. Bit `5*k + j` is one if the score at
+origin k (0–3) for model j (F0, F1, F2, F3, R in that order) strictly
+exceeds its calibration cutoff. Ties are negative. Thus the rightmost
+bit is F0 at origin 0 and the leftmost is R at origin 3. Leading zeros
+matter for the text format.
+
+The recount pairs the two arms by index. For the weak comparison it
+draws 500 even indices with replacement 2,000 times for N, then for V
+using the same NumPy generator seeded with 151009. It recomputes all
+twenty marginal miss rates within each cell on every draw, subtracts
+their product from the simultaneous miss rate and averages the four
+differences. The linear 2.5% and 97.5% quantiles are 13.79 and 21.55
+percentage points. This checks the conditional interval. The table
+does not encode the alternate-bearing flag used for target removal.
+
+To regenerate the table after the full replay below, use the same D.
+The exporter checks the calibration and check probability digests,
+keys and thresholds before writing any rows.
+
+~~~sh
+python3 -IB masks.py --export "$D" > "$D/check_masks.tsv"
+cmp check_masks.tsv "$D/check_masks.tsv"
+~~~
+
+SHA-256 (LF) is `1f58ea6d8673eec7940f267ce2d6c260644c370175ef24a3c431c3fef4518df4`.
+The full rerun matched the six original transcripts. Comparing every
+exported bit with the primary evaluator gave 160,000 matches out of
+160,000. No model, threshold, split or decision rule changed.
+
 ## Replay
 
 Keep the sibling joint-rescue directory at the cited version. On Linux
