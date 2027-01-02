@@ -31298,18 +31298,18 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 
 ## T-5622 · Could the near companions exclude a follower?
 
-[T-5622](near-follower/README.md) · [Plan](near-follower/plan.md), public in `224d833a5b` before any program · [Count](near-follower/count.txt) · [Checks](near-follower/check.txt) · [Trial](near-follower/trial.txt) · [Counted beside](near-follower/beside.txt) · Program [near.py](near-follower/near.py), [beside.py](near-follower/beside.py) and [tests](near-follower/test_near.py). The trial that T-5544 asked for before its next test. The gate stayed shut: the real forecasts were not scored. Needs numpy; reads only committed tables.
+[T-5622](near-follower/README.md) · [Plan](near-follower/plan.md), public in `224d833a5b` before any program · [Count](near-follower/count.txt) · [Checks](near-follower/check.txt) · [Trial](near-follower/trial.txt) · [Counted beside](near-follower/beside.txt) · Program [near.py](near-follower/near.py), [beside.py](near-follower/beside.py) and [tests](near-follower/test_near.py). The trial that T-5544 asked for before its next test. The gate stayed shut: the real forecasts were not scored. Counted beside: the rule calls a follower who is there excluded more often with more days. Needs numpy; reads only committed tables.
 
 ~~~sh
-python3 -I -B experiments/near-follower/test_near.py                                         # 12 tests, made-up numbers
+python3 -I -B experiments/near-follower/test_near.py                                         # 14 tests, made-up numbers
 python3 -I -B experiments/near-follower/near.py count                                        # 539 forecasts on 22 days, 341 under 1 km
-python3 -I -B experiments/near-follower/near.py check                                        # six lines ending in PASS
+python3 -I -B experiments/near-follower/near.py check                                        # seven lines ending in PASS
 python3 -I -B experiments/near-follower/near.py trial                                        # ends with GATE open no and two DAYS lines
 python3 -I -B experiments/near-follower/near.py score                                        # score refused: the gate is shut, status 2
 python3 -I -B experiments/near-follower/beside.py | diff experiments/near-follower/beside.txt -
 ~~~
 
-`count`, `check` and `trial` rewrite their committed outputs, the same to the byte (`git status` stays clean). The last command prints nothing. About a minute and a half for the trial and two for `beside.py`. No manual step.
+`count`, `check` and `trial` rewrite their committed outputs, the same to the byte (`git status` stays clean). The last command prints nothing. About a minute and a half for the trial and five for `beside.py`. No manual step.
 
 ## T-5544 · A whale that follows the true gap
 

@@ -37,7 +37,6 @@ SIZE_SHIFT = DAY_SD ** 2 + TRACK_SD ** 2
 T_SCALE = float(np.sqrt(5 / 3))
 TEST_FILES = ("2017-2018", "2019-2020")
 DEV_FILE = "2018-2019"
-PARTS = ("yy", "yo", "yx", "oo", "xx", "xo")
 
 
 def past_mean_near(ranges, cut):
@@ -101,7 +100,9 @@ def verdict(g_low, g_high, upper):
 
 
 def gate_is_open(text):
-    return any(line == "GATE open yes" for line in str(text).splitlines())
+    """Open only when the one gate line of the trial says yes. Two gate lines, or none, are a damaged file."""
+    gate = [line for line in str(text).splitlines() if line.startswith("GATE open")]
+    return gate == ["GATE open yes"]
 
 
 def gate_passes(null_fifth, follower_fifth):
@@ -284,7 +285,6 @@ def make_layout(rows, catalogue, copies):
             rr["orig_rec"] = r["rec"]
             rr["rec"] = r["rec"] + suffix
             rr["day"] = r["day"] + suffix
-            rr["copy"] = c
             block_rows.append(rr)
         whales = sorted({(r["orig_rec"], r["whale"]) for r in block_rows} | {(r["orig_rec"], r["comp"]) for r in block_rows})
         windex = {k: n for n, k in enumerate(whales)}
@@ -372,8 +372,11 @@ def nominal_variance(layout, wrong):
     return float(vx), float(vo)
 
 
-def expected_parts(layout, wrong, share):
-    """Truth: added skill from the expected products of this layout, in percent."""
+def expected_parts(layout, wrong, share, nominal=None):
+    """Truth: added skill from the expected products of this layout, in percent.
+
+    `wrong` is the error drawn into the minutes. `nominal` is the error the adjustment subtracts; left out, it is `wrong`.
+    """
     sa, sb, se = WHALE, SHARED, MINUTE
     scale = (wrong / 2.0) ** 2
     cos = layout["cos"]
@@ -387,7 +390,7 @@ def expected_parts(layout, wrong, share):
     oo = np.sum(w * (sa + sb + se / layout["n_own"] + v_own))
     xx = np.sum(w * (cos ** 2 * (sa + sb + se / layout["n_comp"]) + cos ** 2 * v_comp))
     xo = np.sum(w * (cos * sb))
-    vx, vo = nominal_variance(layout, wrong)
+    vx, vo = nominal_variance(layout, wrong if nominal is None else nominal)
     return float(skills_of(adjust([yy, yo, yx, oo, xx, xo], share, vx, vo)))
 
 
@@ -555,7 +558,7 @@ def _one_line(label, ok):
     return f"{label} {'PASS' if ok else 'FAIL'}"
 
 
-def cmd_check():
+def check_lines():
     lines = []
     dev_rows, _cat = forecasts_of(DEV_FILE)
     lines.append(_one_line("rows development match forecast.py", rows_match(dev_rows, DEV_FILE)))
@@ -602,7 +605,6 @@ def cmd_check():
     lines.append(_one_line(f"check 2 world full {means[0]:.4f} short {means[1]:.4f}", world_ok))
     rng = np.random.default_rng(11)
     ww = F.weights(c)
-    diffs = []
     measured_m, formula_m = [], []
     for _ in range(200):
         X = sx * 0.8 * rng.normal(size=n)
@@ -612,20 +614,39 @@ def cmd_check():
         formula = float(skills_of(adjust(parts_of(y, O, X, ww), 0.2, 0.0, 0.0)))
         measured_m.append(measured)
         formula_m.append(formula)
-        diffs.append(abs(measured - formula))
     diff = abs(float(np.mean(measured_m)) - float(np.mean(formula_m)))
     none_ok = diff <= 0.20
     lines.append(_one_line(
         f"check 2 no-error measured {np.mean(measured_m):.4f} formula {np.mean(formula_m):.4f} diff {diff:.4f}",
         none_ok))
+    return lines
+
+
+def cmd_check():
+    lines = check_lines()
     text = "\n".join(lines) + "\n"
     (HERE / "check.txt").write_text(text)
     sys.stdout.write(text)
     return 0 if all(line.endswith("PASS") for line in lines) else 1
 
 
+def refusal(loaded):
+    """The plan stops the trial and the score when the count or a check with a known answer fails."""
+    bad = count_report(loaded)[1]
+    if bad:
+        return "the count fails: " + " ".join(bad)
+    failed = [line for line in check_lines() if not line.endswith("PASS")]
+    if failed:
+        return "a check fails: " + failed[0]
+    return ""
+
+
 def cmd_trial():
     loaded = load_seasons()
+    why = refusal(loaded)
+    if why:
+        sys.stdout.write(f"trial refused: {why}\n")
+        return 1
     layouts = {}
     for copies in LAYOUTS:
         for cut in (1200.0, 1000.0):
@@ -703,6 +724,10 @@ def cmd_score():
         sys.stdout.write("score refused: the gate is shut\n")
         return 2
     loaded = load_seasons()
+    why = refusal(loaded)
+    if why:
+        sys.stdout.write(f"score refused: {why}\n")
+        return 1
     lines = ["near-follower score", "coefficients fixed from the development season", "1 km decides nothing"]
     for cut, decides in ((1200.0, True), (1000.0, False)):
         rows, catalogue = select(loaded, cut)

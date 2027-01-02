@@ -95,6 +95,37 @@ class Rules(unittest.TestCase):
         self.assertFalse(near.gate_is_open("GATE open yes please\n"))
         self.assertFalse(near.gate_is_open("GATE open yesterday\n"))
         self.assertFalse(near.gate_is_open(""))
+        self.assertFalse(near.gate_is_open("GATE open yes\nGATE open no\n"))
+        self.assertFalse(near.gate_is_open("GATE open no\nGATE open yes\n"))
+
+    def test_the_made_up_follower_closes_the_true_gap_not_the_measured_one(self):
+        # two whales, one forecast: the target is whale 0, the companion whale 1
+        layout = {
+            "ti": np.array([0]), "ci": np.array([1]), "cos": np.array([0.5]),
+            "own_m": np.array([[3, 4]]), "comp_m": np.array([[3, -1]]), "fut_m": np.array([[6, 7]]),
+        }
+        speed = np.zeros((1, 2, 30))
+        speed[0, 0, [3, 4, 6, 7]] = [1.0, 3.0, 5.0, 7.0]
+        speed[0, 1, 3] = 10.0
+        err = np.zeros((1, 2, 30))
+        err[0, 0, [3, 4, 6, 7]] = [0.5, 0.5, -1.0, -1.0]
+        err[0, 1, 3] = 4.0
+        y, o, x, y0 = near._measured(layout, speed, err, 0.2)
+        self.assertAlmostEqual(float(o[0, 0]), 2.5)           # measured own past: (1.5 + 3.5) / 2
+        self.assertAlmostEqual(float(x[0, 0]), 7.0)           # measured companion, turned: 14 * 0.5
+        self.assertAlmostEqual(float(y0[0, 0]), 5.0)          # measured future with nobody following
+        self.assertAlmostEqual(float(y[0, 0]), 5.0 + 0.2 * (10.0 * 0.5 - 2.0))   # the true gap is 5 - 2
+        self.assertNotAlmostEqual(float(y[0, 0]), 5.0 + 0.2 * (7.0 - 2.5))       # and not the measured one
+
+    def test_expected_gain_can_subtract_another_error_than_the_one_drawn(self):
+        layout = {
+            "w": np.array([1.0]), "cos": np.array([0.5]),
+            "r2_own": np.array([2.0]), "r2_comp": np.array([1.5]), "r2_fut": np.array([2.0]),
+            "n_own": np.array([2.0]), "n_comp": np.array([1.0]), "n_fut": np.array([2.0]),
+        }
+        same = near.expected_parts(layout, 0.68, 0.2)
+        self.assertEqual(same, near.expected_parts(layout, 0.68, 0.2, nominal=0.68))
+        self.assertNotEqual(same, near.expected_parts(layout, 0.68, 0.2, nominal=0.81))
 
     def test_score_refuses_unless_the_gate_line_is_open(self):
         with tempfile.TemporaryDirectory() as tmp:
