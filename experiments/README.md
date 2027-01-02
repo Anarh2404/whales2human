@@ -75499,3 +75499,17 @@ shasum -a 256 COPY/S19A.csv COPY/dialogues.csv
 Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues, then `Matched 3799 codas, 0 with another number. Split: 0 recordings of S01, 0 of S19A`. The two sums are `ab2a5f8741134182a2d666852fe8aa02f41b1254fdf38fb2ba072821642e67cf` and `76b5f8b1b98056fc402d30ad1a20b02d4fe7e492f0b195f61322d60f1b39e8ad`. How to run a single command again stands [on the page](conversation-borders/README.md#use-it).
 
 [T-4566 · Causal turn windows at a trained false-alert budget](causal-turn-budget/README.md) · [plan](causal-turn-budget/plan.md) · [decision](causal-turn-budget/results/decision.json). A shorter window recovers more known finite turns; two frozen gates fail on synthetic bearings.
+
+## OpenWhale v1 structural audit and synthetic filter null
+
+[Plan (frozen before scoring)](openwhale-coda-audit/plan.md), [Results](openwhale-coda-audit/results.md), [Summary](openwhale-coda-audit/summary.txt), [Scorer](openwhale-coda-audit/analyze.py), [Independent recount](openwhale-coda-audit/recount.py) ([#5668](https://github.com/DenisSergeevitch/whales2human/pull/5668)). Standard library only (Python 3.11+). Fetch the two pinned OpenWhale v1 CSVs (`expert.csv`, SHA-256 `f04990179fdc7a223f92126f06fd890723385af310ca9d84881e0d4b80f37143`, and `candidates.csv`, SHA-256 `0e4746bcbe43fe72223e57e7db46643cbf7da5f1e4c625e9835d7dde8171afc1`) outside the repository into `$WHALES_DATA_DIR`, then verify:
+
+```sh
+mkdir -p "$WHALES_DATA_DIR"
+python3 -I tools/coda-library/openwhale.py expert "$WHALES_DATA_DIR"
+python3 -I tools/coda-library/openwhale.py candidates "$WHALES_DATA_DIR"
+python3 -I experiments/openwhale-coda-audit/analyze.py --no-write
+python3 -I experiments/openwhale-coda-audit/recount.py
+```
+
+Expect `NO_WRITE_CHECK PASS: 0 differences from summary.txt` and `RECOUNT PASS: verified 186/186 data lines (100.0%, 0 skipped, 0 mismatches)`, with verdicts `HYGIENE_VERDICT=MATERIAL_CONCENTRATION_AND_ARTIFACTS`, `T5076_VERDICT=FILTER_CONFOUNDED`, `W01_VERDICT=UNDERPOWERED`, and `OVERALL_VERDICT=FILTER_CONFOUNDED`.
