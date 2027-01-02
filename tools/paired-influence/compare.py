@@ -1,6 +1,7 @@
 """Audit matched cases with group identifiers. See README for the CSV contract."""
 import argparse
 import csv
+import json
 from pathlib import Path
 import sys
 
@@ -33,6 +34,7 @@ def main():
     parser.add_argument('file', type=Path)
     parser.add_argument('--mode', required=True, choices=('hits', 'loss'))
     parser.add_argument('--margin', default='0', help='strict advantage required, decimal')
+    parser.add_argument('--json', action='store_true', help='keep exact ratios as strings')
     args = parser.parse_args()
     try:
         with args.file.open('r', encoding='utf-8-sig', newline='') as stream:
@@ -40,7 +42,10 @@ def main():
     except (OSError, ValueError, csv.Error) as exc:
         parser.error(str(exc))
     result['mode'] = args.mode
-    display(result)
+    if args.json:
+        print(json.dumps(dict(schema=1, **result), sort_keys=True, default=str))
+    else:
+        display(result)
 
 
 if __name__ == '__main__':
