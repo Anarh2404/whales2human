@@ -168,3 +168,14 @@ positive gain deleting each date and under both subset checks, and
 improve on 241. No pooling with 248. Report any gain there as a
 false-partner control only. A useful screen alone cannot identify
 the caller. No empirical promotion on reused dates.
+
+### Clock audit before scoring
+
+The two S160W readers agree. The parent #5652 also takes the earliest
+non-baseline heading-table minute on 241a. This moves the 241 censor
+5 s earlier than the first S160W positive field. Keep the four-field
+definition above on both dates. Repeat 241 once with that earlier
+parent censor at nominal offsets. All 248a/b and 241a/b pressure
+records have finite exposure fields. Missing outcomes at the censor
+still count as issued. Only the list extent check limits t alone.
+The pressure and exposure limits must also cover the outcome to score.
