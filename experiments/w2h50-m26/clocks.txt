@@ -2,6 +2,8 @@ Counts: pursuit at onset, onsets, pursuit otherwise, others. D and M in pp.
 nominal (10, 23, 220, 461) -4.2441 -2.1411
 ping +2400 -12500 (13, 27, 218, 458) +0.5499 -1.2764
 ping +2400 -12300 (13, 27, 218, 458) +0.5499 -1.2764
+boundary -6000 (10, 23, 220, 461) -4.2441 -2.1411
+boundary -6001 (13, 27, 218, 458) +0.5499 -1.2764
 date, feasible boxes, tables, always eligible, stable table, date range (pp)
 2005-07-18 12 2 94 (1, 3, 30, 89) -9.7826 +15.5914 undefined 0
 2017-07-01 3 1 36 (1, 3, 9, 33) +8.3333 +8.3333 undefined 0
@@ -24,3 +26,18 @@ M max +0.4390 ((0, 0, 0), (0, 0), (0, 0), (0, 0), (-6001, 6001), (4001, -4001))
 M any minimum ms 6001 ((0, 0, 0), (0, 0), (0, 0), (0, 0), (-6001, 6001), (4001, -4001))
 witness (13, 26, 217, 457) +2.5164 +0.4390
 M single date no nonnegative value
+255c to 255b, d, rows, A ages (ms), first and last UTC hours 0 44 [26000] 8 14
+255c to 255b, d, rows, A ages (ms), first and last UTC hours 6000 44 [20000] 8 14
+255c to 255b, d, rows, A ages (ms), first and last UTC hours 6001 45 [79999] 8 14
+255c to 255b, d, rows, A ages (ms), first and last UTC hours 12500 45 [73500] 8 14
+history, with onset, gain, dates improved 0.65698316 0.65764118 -0.00065802 1 of 6
+ping -12500 common, lost, added, cue removed, cue added 484 0 1 3 7
+affected directions, pursuits among removed and added flags [('sw19_255c', 'sw19_255b')] 2 5
+common original (10, 23, 220, 461) -4.2441 -2.1411
+common shifted (13, 27, 217, 457) +0.6646 -1.1671
+history, with onset, gain, dates improved 0.66164488 0.66231847 -0.00067359 2 of 6
+ping -12300 common, lost, added, cue removed, cue added 484 0 1 3 7
+affected directions, pursuits among removed and added flags [('sw19_255c', 'sw19_255b')] 2 5
+common original (10, 23, 220, 461) -4.2441 -2.1411
+common shifted (13, 27, 217, 457) +0.6646 -1.1671
+history, with onset, gain, dates improved 0.66166177 0.66233530 -0.00067354 2 of 6

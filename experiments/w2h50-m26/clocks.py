@@ -5,6 +5,7 @@ from hashlib import sha256
 from itertools import product
 from pathlib import Path
 import sys
+from unittest.mock import patch
 
 parent = Path(__file__).resolve().parents[1] / 'recheck-ascent-before-companion-pursuit'
 if sha256((parent / 'score.py').read_bytes()).hexdigest() != (
@@ -55,9 +56,11 @@ def closest(box):
 
 
 def table(rows):
-    return tuple(v for group in (1, 0)
-                 for y in [[hit for _, cue, hit in rows if cue == group]]
-                 for v in (sum(y), len(y)))
+    hits, totals = [0, 0], [0, 0]
+    for _, cue, hit in rows:
+        hits[cue] += hit
+        totals[cue] += 1
+    return hits[1], totals[1], hits[0], totals[0]
 
 
 def contrast(counts):
@@ -79,23 +82,80 @@ def show(label, tables):
     print(label, tuple(map(sum, zip(*tables))), *(fmt(x) for x in both(tables)))
 
 
+def forecast(records):
+    predictions, bad = score.fold_score(records, [None, 'cue'])
+    assert not bad and len(predictions) == len(records)
+    result = score.losses(predictions)
+    by_date = [s['log'] for s in result['groups'].values()]
+    print('history, with onset, gain, dates improved',
+          *(f'{x:.8f}' for x in (*result['log'], *result['gains'])),
+          sum(b < a for a, b in by_date), 'of', len(by_date))
+    return by_date
+
+
+def follow_up(cases):
+    # The first pooled sign change occurs when the 255c minute switches.
+    for d in (0, 6000, 6001, 12500):
+        group = cases('sw19_255c', 'sw19_255b', d)
+        ages = sorted({r['key'][3] - r['a_end'] for r in group})
+        hours = [r['key'][3] // 3600000 % 24 for r in group]
+        print('255c to 255b, d, rows, A ages (ms), first and last UTC hours',
+              d, len(group), ages, min(hours), max(hours))
+
+    def keyed(offsets):
+        sample = {}
+        for pairs in score.GROUPS.values():
+            for a, b in pairs:
+                d = offsets.get(a, 0) - offsets.get(b, 0)
+                for r in cases(a, b, d):
+                    sample[tuple(r['key'])] = r
+        return sample
+
+    base = keyed({})
+    nominal = forecast(list(base.values()))
+    expected = [(522435, 523176), (577181, 577198), (706709, 708007),
+                (708498, 710334), (746888, 746986), (680188, 680146)]
+    assert [tuple(round(x*1e6) for x in row) for row in nominal] == expected
+    for b in (-12500, -12300):
+        alt = keyed({'sw19_244a': 2400, 'sw19_255b': b})
+        common = base.keys() & alt.keys()
+        assert all(base[k]['y'] == alt[k]['y'] for k in common)
+        print('ping', b, 'common, lost, added, cue removed, cue added',
+              len(common), len(base) - len(common), len(alt) - len(common),
+              sum(base[k]['cue'] > alt[k]['cue'] for k in common),
+              sum(base[k]['cue'] < alt[k]['cue'] for k in common))
+        moved = [k for k in common if base[k]['cue'] != alt[k]['cue']]
+        changed_pairs = sorted({k[1:3] for k in moved + list(base.keys() ^ alt.keys())})
+        print('affected directions, pursuits among removed and added flags',
+              changed_pairs, *(sum(alt[k]['y'] for k in moved if alt[k]['cue'] == cue)
+                               for cue in (0, 1)))
+        for label, sample in [('original', base), ('shifted', alt)]:
+            tables = [table((k, sample[k]['cue'], sample[k]['y'])
+                            for k in common if k[0] == date) for date in score.GROUPS]
+            assert sum(n + m for _, n, _, m in tables) == len(common)
+            show('common ' + label, tables)
+        forecast(list(alt.values()))
+
+
 def main():
     tracks, _ = score.load()
     phase = {}
     for tag, track in tracks.items():
         phase[tag], = {t % 60000 for t in track.times}
 
+    dates = {pair: date for date, pairs in score.GROUPS.items() for pair in pairs}
+
     @cache
-    def indexed(d):
-        out = {}
-        for r in score.cases(tracks, d)[0]:
-            _, a, b, t = r['key']
-            out.setdefault((a, b), set()).add(((b, t), r['cue'], r['y']))
-        return out
+    def cases(a, b, d):
+        # Run the unchanged eligibility code only on the requested direction.
+        one = {dates[a, b]: ((a, b),)}
+        with patch.object(score, 'GROUPS', one):
+            return score.cases(tracks, d)[0]
 
     def rows(pairs, shifts):
-        return set().union(*(indexed(d).get(pair, set())
-                             for pair, d in zip(pairs, shifts, strict=True)))
+        return {(tuple(r['key']), r['cue'], r['y'])
+                for (a, b), d in zip(pairs, shifts, strict=True)
+                for r in cases(a, b, d)}
 
     def fixed(corrections):
         return [table(rows(pairs, [corrections.get(a, 0) - corrections.get(b, 0)
@@ -107,6 +167,8 @@ def main():
     for b in (-12500, -12300):
         show(f'ping +2400 {b}', fixed({'sw19_244a': 2400, 'sw19_255b': b}))
 
+    for b in (-6000, -6001):
+        show(f'boundary {b}', fixed({'sw19_255b': b}))
     options, stable = [], []
     print('date, feasible boxes, tables, always eligible, stable table, date range (pp)')
     for date, pairs in score.GROUPS.items():
@@ -151,6 +213,8 @@ def main():
             _, radius, _, shifts, tables = min(hits, key=lambda x: x[1:4])
             print(name, label, 'minimum ms', radius, shifts)
             show('witness', tables)
+
+    follow_up(cases)
 
 
 if __name__ == '__main__':
