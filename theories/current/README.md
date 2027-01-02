@@ -2,6 +2,8 @@
 
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
+[T-5595 · Does the form of a coda tell who calls next?](next-caller-form.md) · [#5595](https://github.com/DenisSergeevitch/whales2human/pull/5595) · A published score of .607 comes back at .600, and at .602 with the other whales' calls moved. Inside one caller and recording .542 is left. Whether that belongs to the moment is open.
+
 [Can two unused WAV columns supply an independent path?](spare-columns.md) · Times align at shifted offsets. A delay test fails.
 
 ## Start with a question

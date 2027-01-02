@@ -96,7 +96,7 @@ The preprint and its numbers. Of the table: the counts above, the share of chang
 
 ## Notes before the score
 
-2 January 2027, after the plan was public as [#5595](https://github.com/DenisSergeevitch/whales2human/pull/5595) and before any score. Plan and program were read side by side.
+1 January 2027, after the plan was public as [#5595](https://github.com/DenisSergeevitch/whales2human/pull/5595) and before any score. Plan and program were read side by side.
 
 - **A wrong count in rule 7.** 313 codas, 56.2 and 27.0 were counted without the conversation of rule 5. With it, as the rule says and the program does, 42 callers have both kinds, 304 codas, weight 55.1, of it 26.7 from 31 March 2015. No rule changes.
 - **Said more exactly.** Rule 5: if several S19A rows lie within .06 s, one with the same `Whale` goes first, then the nearest. Rule 3: at most 1,000 steps, `random_state=0`. Seven codas have the same start as the next row. The line in the file decides their order, as rule 1 says.
@@ -105,7 +105,7 @@ The preprint and its numbers. Of the table: the counts above, the share of chang
 
 ## Added after the score
 
-2 January 2027. The planned score and attacks 1 and 3 had been run and read.
+1 January 2027. The planned score and attacks 1 and 3 had been run and read.
 
 - **A fault in the program of attack 2, no change of its rule.** no_answer.py writes its rows in a new order. score.py gave the new times to the old lines, and all 100 tables came out equal to the real one. Now a coda is found again by all its entries but the time. Only then was attack 2 run again.
 
@@ -115,6 +115,17 @@ The preprint and its numbers. Of the table: the counts above, the share of chang
 - **The length alone, read.** .4745 on the real table, .5101 on average on the turned ones, above .5 in 80 of 100. So the reason does not stand. What the turned tables keep comes from something else.
 - **The recount found a soft spot.** Its first run ([check-first.txt](check-first.txt)) had the long codas and attack 1 exactly, but the forecast at .6033 for .6003, inside .5491 for .5422, and 0 of 100 turned tables for 12. The cause is the dealing of recordings to folds. 187 of the 203 recordings share their number of codas with another, and which of them goes first is a matter of the library: `GroupKFold` of scikit-learn 1.9.1 sorts in a stable way, our second program did not. Rule 3 had not said so. The numbers of score.py stay the planned ones.
 - **One more check, written before its run: the dealing of the folds.** [folds.py](folds.py) gives the recordings 20 random orders (seed 20270102) before `GroupKFold` deals them, the same 20 for the real table and for each turned one. It prints the inside AUC and the count of attack 2 for each order, and for the mean over the 20. If on the mean 6 or more of 100 turned tables reach the real one, the verdict of attack 2 stays. If fewer do, that verdict hangs on the folds, and the page calls it **open** whether the form tells more than the turned tables keep. It cannot become a yes: we had seen both counts.
+
+- **The folds, read.** On the mean of the 20 orders 1 of 100 turned tables reaches the real one (.5467 against .5219 on average), order by order 0 to 14. So the verdict of attack 2 hangs on the folds, and by the rule above the question is **open**. The first part of the verdict does not hang on them: inside one caller and recording the range lies above .5 in 20 of 20 orders.
+
+## After the review
+
+2 January 2027. Written and committed before these checks ran. @DenisSergeevitch and @solucas1 commented on the plan, and we had scored before we read them. So nothing here can turn the verdict into a yes. The program is [review.py](review.py).
+
+- **A. Numbers that restart** (@DenisSergeevitch). Rule 1 compares the `Whale` of a coda with that of the next row. At the border of two conversations the same number may be another whale, and a new number the same one. So every coda whose next row stands in another conversation (rule 5) is left out, and nothing is joined over the gap. Once with all codas and once with the strict ones of attack 1. **If a range then reaches .5, the page says that the rest inside one caller hangs on these borders.**
+- **B. Range with a new fit** (@DenisSergeevitch). Rule 8 leaves a day out of the mean, but the model had learnt from that day. So the planned range holds *for fixed scores*, and the page says so. Here each day is left out before the folds are dealt and the model is fitted. The range comes from these 13 means. **If it reaches .5, the page calls the rest undecided.**
+- **C. Trained on departures** (@solucas1). The published forecast learns mostly what sets callers apart, and we then look inside one caller. In his invented worlds our rule misses a pull of the printed size in 44%, if callers differ in another direction than single codas do. So a second line: each feature less its mean over the codas of that caller in that recording, before the fit. A number that cannot be formed is then 0. The mean uses later codas too, so this tests a link and is no forecast. Counted on the real table, with A and B as well, and against the 100 turned tables on the 20 orders of folds.py.
+- **How C is read, fixed now.** Range above .5 and 5 or fewer of 100 turned tables reach it on the mean of the orders: the lead holds in a second line, and stays a lead. Range above .5 and 6 or more: this line finds no more than the turned tables keep. Range at or below .5: the second line does not find what the published one finds. He proposed it as a second condition for "caller and recording are enough". We had not come to that verdict, so that use does not arise.
 
 ```sh
 python3 -I experiments/next-caller-form/score.py DATA            # counts only
