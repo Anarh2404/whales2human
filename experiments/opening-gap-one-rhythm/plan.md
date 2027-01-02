@@ -90,3 +90,7 @@ Read only the number of codas per (date, band), no gaps. Gap k of a made-up coda
 ## Run
 
 `score.py` (numpy) scores, `worlds` mode runs the made-up worlds. `check.py` (standard library) is written from this text, imports nothing from the scorer and compares the main numbers.
+
+## Dated notes, before any score on real codas
+
+**2027-01-02, after the made-up worlds, before scoring.** [worlds.json](worlds.json) holds them. Both bands that can qualify by the published counts see a planted relation of the smaller size in at least 98% of worlds, and "hold" with none in at most 3%. With no relation the band rule alone made a median r of 0.10 in the left band. Two details the text left open, copied from #5492: a held-out date is skipped if the other dates have fewer than two codas of the band or no date with differing first gaps; a singleton cell counts for the training means and for the held-out error, not for the slope or r.
