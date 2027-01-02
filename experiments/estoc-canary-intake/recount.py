@@ -24,6 +24,7 @@ import io
 import math
 import os
 import random
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -44,6 +45,19 @@ DENOM_24 = 8_388_608.0
 DENOM_I32 = 2_147_483_648.0
 FLOOR_EPS = 1e-30
 FLOAT_TOL = 1e-5
+INT_TOKEN_RE = re.compile(r"^[+-]?\d+$")
+
+
+def _dot_fallback(u, v) -> float:
+    return math.fsum(a * b for a, b in zip(u, v, strict=True))
+
+
+DOT = getattr(math, "sumprod", _dot_fallback)
+
+
+def must(condition: bool, message: str) -> None:
+    if not condition:
+        raise RuntimeError(message)
 
 
 def linear_quantile(seq: list[float], q: float) -> float:
@@ -270,7 +284,7 @@ def read_window_direct_float(stream: io.BufferedIOBase, data_offset: int, start_
     """Direct int.from_bytes 24-bit signed PCM read on disk (independent of array shift)."""
     stream.seek(data_offset + 3 * start_sample)
     raw = stream.read(3 * count)
-    assert len(raw) == 3 * count, f"short read at sample {start_sample}: {len(raw)} != {3 * count}"
+    must(len(raw) == 3 * count, f"short read at sample {start_sample}: {len(raw)} != {3 * count}")
     inv = 1.0 / DENOM_24
     fb = int.from_bytes
     return [fb(raw[i : i + 3], "little", signed=True) * inv for i in range(0, len(raw), 3)]
@@ -278,17 +292,14 @@ def read_window_direct_float(stream: io.BufferedIOBase, data_offset: int, start_
 
 def check_ticks(ts: list[float]) -> tuple[bool, float, float]:
     n = len(ts)
-    if n < 9:
+    if n < 10:
         return False, 0.0, 1.0
-    r_val = 0.0
-    p_val = 1.0
-    if n >= 10:
-        cx = math.fsum(math.cos(2.0 * math.pi * t) for t in ts) / n
-        sy = math.fsum(math.sin(2.0 * math.pi * t) for t in ts) / n
-        r_val = math.sqrt(cx * cx + sy * sy)
-        p_val = math.exp(-n * r_val * r_val)
+    cx = math.fsum(math.cos(2.0 * math.pi * t) for t in ts) / n
+    sy = math.fsum(math.sin(2.0 * math.pi * t) for t in ts) / n
+    r_val = math.sqrt(cx * cx + sy * sy)
+    p_val = math.exp(-n * r_val * r_val)
     gaps = [ts[i + 1] - ts[i] for i in range(n - 1) if 0.05 <= (ts[i + 1] - ts[i]) <= 10.5]
-    flag_ray = (n >= 10) and (r_val >= 0.80) and (p_val < 1e-4)
+    flag_ray = (r_val >= 0.80) and (p_val < 1e-4)
     flag_cv = False
     flag_per = False
     if len(gaps) >= 8:
@@ -322,14 +333,14 @@ def recount_stream(stream: io.BufferedIOBase, total_bytes: int, depth_m: int) ->
 
     e_sw: list[float] = []
     e_hf: list[float] = []
-    sp = math.sumprod
+    sp = DOT
     scale_sw = (2.0 / (RATE * NORM_512)) / 5.0
     scale_hf = (2.0 / (RATE * NORM_512)) / 4.0
 
     stream.seek(data_offset)
     for sec in range(60):
         raw_sec = stream.read(RATE * 3)
-        assert len(raw_sec) == RATE * 3, f"short second {sec}"
+        must(len(raw_sec) == RATE * 3, f"short second {sec}")
         chunk = decode_chunk_i32_shifted(raw_sec)
         mv = memoryview(chunk)
 
@@ -340,7 +351,7 @@ def recount_stream(stream: io.BufferedIOBase, total_bytes: int, depth_m: int) ->
         if cmax > g_max:
             g_max = cmax
         total_sum += sum(chunk)
-        total_sq += math.sumprod(chunk, chunk)
+        total_sq += DOT(chunk, chunk)
 
         # 1-ms flatline & clipping across 1,000 blocks in this second
         has_hi = (cmax >= clip_99_thr) or (cmin <= -clip_99_thr)
@@ -827,42 +838,128 @@ def build_expected_lines(manifest_rows: list[dict], results: list[dict]) -> list
     return out
 
 
+def _compare_scalar_tokens(a: str, b: str) -> tuple[bool, float]:
+    """Compare two tokens strictly: reject NaN/inf, enforce exact equality on integers."""
+    if a == b:
+        try:
+            fv = float(a)
+            if not math.isfinite(fv):
+                return False, float("inf")
+        except ValueError:
+            pass
+        return True, 0.0
+    # Integer tokens must match strictly as exact integers (never tolerate float/NaN substitution)
+    if INT_TOKEN_RE.match(a) or INT_TOKEN_RE.match(b):
+        return False, float("inf")
+    try:
+        fa, fb = float(a), float(b)
+    except ValueError:
+        return False, float("inf")
+    if not (math.isfinite(fa) and math.isfinite(fb)):
+        return False, float("inf")
+    diff = abs(fa - fb)
+    if diff > FLOAT_TOL and diff > FLOAT_TOL * max(abs(fa), abs(fb)):
+        return False, diff
+    return True, diff
+
+
 def compare_line(line_no: int, committed: str, recomputed: str) -> tuple[bool, float]:
     """Compare every token of a summary line; return (matched, max_abs_float_diff)."""
-    if committed == recomputed:
-        return True, 0.0
-    if "|" in committed and "|" in recomputed:
+    if "|" in committed or "|" in recomputed:
         c_toks = committed.split("|")
         r_toks = recomputed.split("|")
         if len(c_toks) != len(r_toks):
             return False, float("inf")
         max_d = 0.0
         for a, b in zip(c_toks, r_toks):
-            if a == b:
-                continue
-            try:
-                fa, fb = float(a), float(b)
-            except ValueError:
-                return False, float("inf")
-            diff = abs(fa - fb)
-            if diff > FLOAT_TOL and diff > FLOAT_TOL * max(abs(fa), abs(fb)):
+            ok, diff = _compare_scalar_tokens(a, b)
+            if not ok:
                 return False, diff
             if diff > max_d:
                 max_d = diff
         return True, max_d
-    if "=" in committed and "=" in recomputed:
+    if "=" in committed or "=" in recomputed:
+        if "=" not in committed or "=" not in recomputed:
+            return False, float("inf")
         ck, cv = committed.split("=", 1)
         rk, rv = recomputed.split("=", 1)
         if ck != rk:
             return False, float("inf")
-        if cv == rv:
-            return True, 0.0
-        try:
-            diff = abs(float(cv) - float(rv))
-            return diff <= FLOAT_TOL, diff
-        except ValueError:
-            return False, float("inf")
-    return False, float("inf")
+        return _compare_scalar_tokens(cv, rv)
+    return (committed == recomputed), (0.0 if committed == recomputed else float("inf"))
+
+
+def extract_plan_rows(plan_text: str) -> list[tuple[int, str, int, str, str, str, str, int, str]]:
+    """Independently parse the 24 frozen sample table entries from plan.md."""
+    entries: list[tuple[int, str, int, str, str, str, str, int, str]] = []
+    for raw_ln in plan_text.splitlines():
+        s = raw_ln.strip()
+        if not (s.startswith("|") and s.endswith("|")):
+            continue
+        cols = [c.strip() for c in s.strip("|").split("|")]
+        if len(cols) != 10 or not cols[0].isdigit():
+            continue
+        sid = int(cols[0])
+        dep = cols[1].strip("`")
+        depth = int(cols[2])
+        month = cols[3]
+        fdate = cols[4]
+        ustart = cols[5]
+        fname = cols[6].strip("`")
+        rbytes = int(cols[8].replace(",", ""))
+        brange = cols[9].strip("`")
+        entries.append((sid, dep, depth, month, fdate, ustart, fname, rbytes, brange))
+    return entries
+
+
+def prepass_verify_manifest_and_disk(plan_text: str, manifest_rows: list[dict], data_dir: Path) -> list[tuple[dict, Path, int]]:
+    """Verify all 24 plan rows, manifest uniqueness, file sizes, and SHA-256 digests BEFORE opening WAV #1."""
+    plan_entries = extract_plan_rows(plan_text)
+    if len(plan_entries) != 24:
+        raise SystemExit(f"Expected 24 frozen rows in plan.md, parsed {len(plan_entries)}")
+    if len(manifest_rows) != 24:
+        raise SystemExit(f"Expected 24 manifest rows, got {len(manifest_rows)}")
+
+    seen_sids: set[int] = set()
+    seen_dates: set[str] = set()
+    seen_files: set[str] = set()
+    seen_digests: set[str] = set()
+    checked: list[tuple[dict, Path, int]] = []
+
+    for p_ent, row in zip(plan_entries, manifest_rows, strict=True):
+        m_ent = (
+            int(row["sample_id"]),
+            row["deployment"],
+            int(row["depth_m"]),
+            row["calendar_month"],
+            row["folder_date"],
+            row["utc_start"],
+            row["filename"],
+            int(row["remote_bytes"]),
+            row["byte_range"],
+        )
+        if m_ent != p_ent:
+            raise SystemExit(f"Manifest vs plan.md mismatch at sample {p_ent[0]}: {m_ent} != {p_ent}")
+        sid = m_ent[0]
+        if sid in seen_sids or row["folder_date"] in seen_dates or row["local_filename"] in seen_files or row["sha256"] in seen_digests:
+            raise SystemExit(f"Duplicate key in manifest.csv at sample {sid}")
+        seen_sids.add(sid)
+        seen_dates.add(row["folder_date"])
+        seen_files.add(row["local_filename"])
+        seen_digests.add(row["sha256"])
+
+        wav_path = find_wav(data_dir, row["local_filename"])
+        sz = wav_path.stat().st_size
+        if sz != int(row["fetched_bytes"]) or sz != SLICE_LEN:
+            raise SystemExit(f"Size mismatch for {row['local_filename']}: {sz}")
+        sha = digest_sha256(wav_path)
+        if sha != row["sha256"]:
+            raise SystemExit(f"SHA-256 mismatch for {row['local_filename']}: {sha} != {row['sha256']}")
+        checked.append((row, wav_path, sz))
+
+    if seen_sids != set(range(1, 25)) or len(seen_dates) != 24:
+        raise SystemExit("Pre-pass uniqueness failure across 24 samples / 24 dates")
+    return checked
 
 
 def _write_synth_wav(path: Path, samples_24: array.array, depth_m: int = 90) -> None:
@@ -875,7 +972,7 @@ def _write_synth_wav(path: Path, samples_24: array.array, depth_m: int = 90) -> 
     junk = HEADER_LEN - len(hdr) - 8 - 8
     hdr += b"JUNK" + junk.to_bytes(4, "little") + bytes(junk)
     hdr += b"data" + (PCM_LEN if depth_m == 90 else 230_400_000).to_bytes(4, "little")
-    assert len(hdr) == HEADER_LEN
+    must(len(hdr) == HEADER_LEN, f"synth header size {len(hdr)} != {HEADER_LEN}")
     # Pack signed 24-bit LE from i32 shifted by 8
     raw4 = samples_24.tobytes()
     out3 = bytearray(3 * len(samples_24))
@@ -892,10 +989,32 @@ def run_self_test() -> None:
     tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            assert all(alias.name != "analyze" for alias in node.names)
+            must(all(alias.name != "analyze" for alias in node.names), "forbidden import of analyze")
         elif isinstance(node, ast.ImportFrom):
-            assert node.module != "analyze"
-    assert "analyze" not in sys.modules
+            must(node.module != "analyze", "forbidden from-import of analyze")
+    must("analyze" not in sys.modules, "analyze module loaded in sys.modules")
+
+    # 1b. Verify strict n >= 10 boundary on CLOCK_LOCKED_TICK and NaN/inf/int guards in compare_line
+    flag9, r9, p9 = check_ticks([2.001 + float(k) for k in range(9)])
+    flag10, r10, p10 = check_ticks([2.001 + float(k) for k in range(10)])
+    must((not flag9) and r9 == 0.0 and p9 == 1.0, f"n=9 falsely triggered CLOCK_LOCKED_TICK: {(flag9, r9, p9)}")
+    must(flag10 and r10 >= 0.99 and p10 < 1e-4, f"n=10 failed to trigger CLOCK_LOCKED_TICK: {(flag10, r10, p10)}")
+
+    for bad_a, bad_b in (
+        ("a|0", "a|nan"),
+        ("a|0", "a|inf"),
+        ("a|-62.690", "a|nan"),
+        ("a|-62.690", "a|-inf"),
+        ("a|nan", "a|nan"),
+        ("a|0", "a|0.0"),
+        ("a|0", "a|1e-9"),
+        ("k=0", "k=nan"),
+        ("k=inf", "k=inf"),
+    ):
+        ok, _ = compare_line(1, bad_a, bad_b)
+        must(not ok, f"compare_line failed to reject {(bad_a, bad_b)}")
+    ok_f, d_f = compare_line(1, "a|-62.690", "a|-62.690001")
+    must(ok_f and d_f <= FLOAT_TOL, "compare_line rejected valid 1e-6 float match")
 
     # 2. Verify DIF FFT against direct O(N^2) DFT on length 64
     rng = random.Random(777)
@@ -903,9 +1022,9 @@ def run_self_test() -> None:
     f_dif = dif_fft(x64, inverse=False)
     for k in range(64):
         ref = sum(x64[n] * complex(math.cos(-2.0 * math.pi * k * n / 64.0), math.sin(-2.0 * math.pi * k * n / 64.0)) for n in range(64))
-        assert abs(f_dif[k] - ref) < 1e-10, "DIF FFT mismatch vs direct DFT"
+        must(abs(f_dif[k] - ref) < 1e-10, "DIF FFT mismatch vs direct DFT")
     inv_dif = dif_fft(f_dif, inverse=True)
-    assert max(abs(a - b) for a, b in zip(x64, inv_dif)) < 1e-12
+    must(max(abs(a - b) for a, b in zip(x64, inv_dif)) < 1e-12, "DIF IFFT round-trip error")
 
     # 3. End-to-end on-disk synthetic WAV streaming recount (150 m deployment: IPI 2.85 ms, echo 175 ms <= 210 ms PASS, plus dropout/clip detector)
     base_noise = [int(round(rng.gauss(0.0, 0.001) * DENOM_24)) << 8 for _ in range(16384)]
@@ -946,11 +1065,11 @@ def run_self_test() -> None:
         _write_synth_wav(wav_file, arr, depth_m=150)
         with wav_file.open("rb") as fh:
             res = recount_stream(fh, wav_file.stat().st_size, 150)
-        assert res["header_ok"] and res["hw_ok"] and not res["clock_tick_file"]
-        assert len(res["sw_trains"]) == 1, f"expected 1 train, got {res['sw_trains']}"
+        must(res["header_ok"] and res["hw_ok"] and not res["clock_tick_file"], "synth_150m hardware gate failed")
+        must(len(res["sw_trains"]) == 1, f"expected 1 train, got {res['sw_trains']}")
         tr = res["sw_trains"][0]
-        assert tr["ipi_confirmed"] and abs(tr["ipi_ms"] - 2.85) <= 0.05, f"IPI mismatch: {tr}"
-        assert tr["echo_status"] == "ECHO_PHYSICAL_PASS" and abs(tr["echo_in_ms"] - 175.0) <= 1.0, f"Echo mismatch: {tr}"
+        must(tr["ipi_confirmed"] and abs(tr["ipi_ms"] - 2.85) <= 0.05, f"IPI mismatch: {tr}")
+        must(tr["echo_status"] == "ECHO_PHYSICAL_PASS" and abs(tr["echo_in_ms"] - 175.0) <= 1.0, f"Echo mismatch: {tr}")
 
         # Also test hardware failure detection: 15-ms zero flatline dropout
         for i in range(1000 * 256, 1015 * 256):
@@ -959,9 +1078,9 @@ def run_self_test() -> None:
         _write_synth_wav(wav_drop, arr, depth_m=150)
         with wav_drop.open("rb") as fh:
             res_drop = recount_stream(fh, wav_drop.stat().st_size, 150)
-        assert not res_drop["hw_ok"] and res_drop["max_flatline_run_ms"] >= 15
+        must((not res_drop["hw_ok"]) and res_drop["max_flatline_run_ms"] >= 15, "15-ms dropout gate failed")
 
-    print("RECOUNT SELF-TEST PASS: zero analyze imports, DIF FFT exact vs DFT, 150m IPI+echo streaming pass, dropout gate verified.")
+    print("RECOUNT SELF-TEST PASS: zero analyze imports, n=9 vs n=10 clock gate, NaN/inf/int compare guards, DIF FFT exact vs DFT, 150m IPI+echo streaming pass, dropout gate verified.")
 
 
 def find_wav(data_dir: Path, name: str) -> Path:
@@ -986,14 +1105,13 @@ def main() -> int:
     plan_sha = digest_sha256(PLAN_FILE)
     if plan_sha != EXPECTED_PLAN_DIGEST:
         raise SystemExit(f"plan.md SHA-256 mismatch: {plan_sha} != {EXPECTED_PLAN_DIGEST}")
+    plan_text = PLAN_FILE.read_text(encoding="utf-8")
 
     if not MANIFEST_FILE.is_file() or not SUMMARY_FILE.is_file():
         raise SystemExit("Missing manifest.csv or summary.txt")
 
     with MANIFEST_FILE.open("r", encoding="utf-8", newline="") as fh:
         manifest_rows = list(csv.DictReader(fh))
-    if len(manifest_rows) != 24:
-        raise SystemExit(f"Expected 24 manifest rows, got {len(manifest_rows)}")
 
     if args.data_dir is not None:
         data_dir = args.data_dir.expanduser().resolve()
@@ -1001,16 +1119,11 @@ def main() -> int:
         env = os.environ.get("WHALES_DATA_DIR")
         data_dir = Path(env).expanduser().resolve() if env else (Path.home() / "whales2human-inputs" / "estoc-canary-intake")
 
-    results: list[dict] = []
-    for row in manifest_rows:
-        wav_path = find_wav(data_dir, row["local_filename"])
-        sz = wav_path.stat().st_size
-        if sz != int(row["fetched_bytes"]) or sz != SLICE_LEN:
-            raise SystemExit(f"Size mismatch for {row['local_filename']}: {sz}")
-        sha = digest_sha256(wav_path)
-        if sha != row["sha256"]:
-            raise SystemExit(f"SHA-256 mismatch for {row['local_filename']}: {sha} != {row['sha256']}")
+    # Mandatory pre-pass: verify plan.md rows, manifest uniqueness, all 24 sizes and SHA-256 digests BEFORE opening WAV #1
+    checked_inputs = prepass_verify_manifest_and_disk(plan_text, manifest_rows, data_dir)
 
+    results: list[dict] = []
+    for row, wav_path, sz in checked_inputs:
         depth_m = int(row["depth_m"])
         with wav_path.open("rb") as fh:
             res = recount_stream(fh, sz, depth_m)

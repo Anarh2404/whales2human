@@ -15,6 +15,7 @@ import hashlib
 import math
 import os
 import random
+import re
 import struct
 import sys
 import tempfile
@@ -42,6 +43,17 @@ SW_PROBE_BINS = (6, 12, 18, 24, 30)       # 3, 6, 9, 12, 15 kHz on W=512 (df=500
 HF_PROBE_BINS = (50, 80, 110, 140)        # 25, 40, 55, 70 kHz on W=512 (df=500 Hz)
 CLOCK_PERIODS_FILE = (0.5, 1.0, 2.0, 5.0, 10.0)
 CLOCK_PERIODS_TRAIN = (0.5, 1.0, 1.5, 2.0)
+
+_SUMPROD = getattr(
+    math,
+    "sumprod",
+    lambda a, b: math.fsum(x * y for x, y in zip(a, b, strict=True)),
+)
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise RuntimeError(msg)
 
 
 def quantile(sorted_vals: list[float], q: float) -> float:
@@ -277,20 +289,16 @@ def unpack_pcm24_to_i32_shifted(pcm: bytes) -> array.array:
 
 def clock_tick_check(times_s: list[float]) -> tuple[bool, float, float]:
     n = len(times_s)
-    if n < 9:
+    if n < 10:
         return False, 0.0, 1.0
-    if n >= 10:
-        c = math.fsum(math.cos(2.0 * math.pi * t) for t in times_s) / n
-        s = math.fsum(math.sin(2.0 * math.pi * t) for t in times_s) / n
-        r_1hz = math.hypot(c, s)
-        p_ray = math.exp(-n * r_1hz * r_1hz)
-    else:
-        r_1hz = 0.0
-        p_ray = 1.0
+    c = math.fsum(math.cos(2.0 * math.pi * t) for t in times_s) / n
+    s = math.fsum(math.sin(2.0 * math.pi * t) for t in times_s) / n
+    r_1hz = math.hypot(c, s)
+    p_ray = math.exp(-n * r_1hz * r_1hz)
 
     dts = [times_s[i + 1] - times_s[i] for i in range(n - 1)]
     dts_filt = [dt for dt in dts if 0.05 <= dt <= 10.5]
-    ray_flag = (n >= 10) and (r_1hz >= 0.80) and (p_ray < 1e-4)
+    ray_flag = (r_1hz >= 0.80) and (p_ray < 1e-4)
     cv_flag = False
     per_flag = False
     if len(dts_filt) >= 8:
@@ -305,7 +313,7 @@ def clock_tick_check(times_s: list[float]) -> tuple[bool, float, float]:
 
 def analyze_pcm(arr: array.array, depth_m: int, header_info: dict) -> dict:
     n = len(arr)
-    assert n == N_SAMPLES, f"expected {N_SAMPLES} samples, got {n}"
+    require(n == N_SAMPLES, f"expected {N_SAMPLES} samples, got {n}")
     mv = memoryview(arr)
 
     # 1. Hardware waveform metrics
@@ -316,7 +324,7 @@ def analyze_pcm(arr: array.array, depth_m: int, header_info: dict) -> dict:
     dc_ppm = dc_fs * 1e6
     dc_fail = abs(dc_fs) > 0.01
 
-    sq_i32 = math.sumprod(arr, arr)
+    sq_i32 = _SUMPROD(arr, arr)
     mean_sq_fs = sq_i32 / (n * SCALE_I32_SHIFT * SCALE_I32_SHIFT)
     ac_var = max(mean_sq_fs - dc_fs * dc_fs, EPS)
     rms_dbfs = 10.0 * math.log10(ac_var)
@@ -403,7 +411,7 @@ def analyze_pcm(arr: array.array, depth_m: int, header_info: dict) -> dict:
     n_frames = n // 512  # 30,000
     e_sw = [0.0] * n_frames
     e_hf = [0.0] * n_frames
-    sp = math.sumprod
+    sp = _SUMPROD
     psd_scale_512 = 2.0 / (FS * U_512)
     inv_sw_n = psd_scale_512 / len(SW_BASES)
     inv_hf_n = psd_scale_512 / len(HF_BASES)
@@ -677,7 +685,7 @@ def analyze_pcm(arr: array.array, depth_m: int, header_info: dict) -> dict:
             seg = [v * inv_s for v in mv[pk - 1024 : pk + 64512]]
             env = hilbert_bp_env(seg)
             bins = [
-                math.sqrt(math.sumprod(env[b * 64 : (b + 1) * 64], env[b * 64 : (b + 1) * 64]) / 64.0)
+                math.sqrt(_SUMPROD(env[b * 64 : (b + 1) * 64], env[b * 64 : (b + 1) * 64]) / 64.0)
                 for b in range(1024)
             ]
             pk_val = max(bins[12:33])
@@ -998,12 +1006,95 @@ def _make_synth_noise(seed: int, std_fs: float = 0.001) -> array.array:
     return arr
 
 
+def parse_plan_table(plan_text: str) -> list[dict]:
+    pat = re.compile(
+        r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|\s*(\d+)\s*\|\s*(\d{2})\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|"
+        r"\s*(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s*\|\s*`([^`]+)`\s*\|"
+        r"\s*(\d+)\s*\((\d+)/(\d+)\)\s*\|\s*([\d,]+)\s*\|\s*`([^`]+)`\s*\|$"
+    )
+    rows: list[dict] = []
+    for line in plan_text.splitlines():
+        m = pat.match(line.strip())
+        if not m:
+            continue
+        rows.append(
+            {
+                "sample_id": int(m.group(1)),
+                "deployment": m.group(2),
+                "depth_m": int(m.group(3)),
+                "calendar_month": m.group(4),
+                "folder_date": m.group(5),
+                "utc_start": m.group(6),
+                "filename": m.group(7),
+                "day_wav_total": int(m.group(8)),
+                "day_wav_nominal": int(m.group(9)),
+                "day_wav_offgrid": int(m.group(10)),
+                "remote_bytes": int(m.group(11).replace(",", "")),
+                "byte_range": m.group(12),
+            }
+        )
+    return rows
+
+
+def verify_all_inputs_prepass(plan_text: str, manifest_rows: list[dict], data_dir: Path) -> list[tuple[dict, Path]]:
+    plan_rows = parse_plan_table(plan_text)
+    if len(plan_rows) != 24:
+        raise SystemExit(f"Expected 24 frozen sample rows in plan.md, found {len(plan_rows)}")
+    if len(manifest_rows) != 24:
+        raise SystemExit(f"Expected 24 manifest rows, got {len(manifest_rows)}")
+
+    seen_ids: set[int] = set()
+    seen_dates: set[str] = set()
+    seen_local: set[str] = set()
+    seen_sha: set[str] = set()
+    verified: list[tuple[dict, Path]] = []
+
+    for prow, mrow in zip(plan_rows, manifest_rows, strict=True):
+        sid = int(mrow["sample_id"])
+        if sid != prow["sample_id"]:
+            raise SystemExit(f"manifest/plan sample_id mismatch: {sid} != {prow['sample_id']}")
+        for key in ("deployment", "calendar_month", "folder_date", "utc_start", "filename", "byte_range"):
+            if mrow[key] != prow[key]:
+                raise SystemExit(f"manifest/plan mismatch on sample {sid} field {key}: {mrow[key]} != {prow[key]}")
+        for int_key in ("depth_m", "day_wav_total", "day_wav_nominal", "day_wav_offgrid", "remote_bytes"):
+            if int(mrow[int_key]) != prow[int_key]:
+                raise SystemExit(f"manifest/plan mismatch on sample {sid} field {int_key}: {mrow[int_key]} != {prow[int_key]}")
+        if sid in seen_ids or mrow["folder_date"] in seen_dates or mrow["local_filename"] in seen_local or mrow["sha256"] in seen_sha:
+            raise SystemExit(f"Duplicate sample/date/file/sha256 detected at sample_id={sid}")
+        seen_ids.add(sid)
+        seen_dates.add(mrow["folder_date"])
+        seen_local.add(mrow["local_filename"])
+        seen_sha.add(mrow["sha256"])
+
+        wav_path = resolve_wav_path(data_dir, mrow["local_filename"])
+        fsize = wav_path.stat().st_size
+        expected_size = int(mrow["fetched_bytes"])
+        if fsize != expected_size or fsize != EXPECTED_FETCHED_BYTES:
+            raise SystemExit(f"Byte size mismatch for {mrow['local_filename']}: {fsize} != {expected_size}")
+        actual_sha = sha256_file(wav_path)
+        if actual_sha != mrow["sha256"]:
+            raise SystemExit(f"SHA-256 mismatch for {mrow['local_filename']}: {actual_sha} != {mrow['sha256']}")
+        verified.append((mrow, wav_path))
+
+    if len(seen_ids) != 24 or seen_ids != set(range(1, 25)) or len(seen_dates) != 24:
+        raise SystemExit("Failed 24-sample / 24-date uniqueness check in pre-pass")
+    return verified
+
+
 def run_self_test() -> None:
     # 1. Verify RIFF/WAV 512-byte header parser and 24-bit unpacking round-trip
     test_vals = [-8_388_608, -123456, -1, 0, 1, 123456, 8_388_607]
     raw24 = b"".join(int(v).to_bytes(3, "little", signed=True) for v in test_vals)
     unpacked = unpack_pcm24_to_i32_shifted(raw24)
-    assert [v >> 8 for v in unpacked] == test_vals, "24-bit signed unpack mismatch"
+    require([v >> 8 for v in unpacked] == test_vals, "24-bit signed unpack mismatch")
+
+    # 1b. Verify strict n >= 10 boundary on CLOCK_LOCKED_TICK (plan.md section 4.1)
+    nine_ticks = [5.001 + float(k) for k in range(9)]
+    ten_ticks = [5.001 + float(k) for k in range(10)]
+    flag9, r9, p9 = clock_tick_check(nine_ticks)
+    flag10, r10, p10 = clock_tick_check(ten_ticks)
+    require((not flag9) and r9 == 0.0 and p9 == 1.0, f"n=9 must not trigger CLOCK_LOCKED_TICK: {(flag9, r9, p9)}")
+    require(flag10 and r10 >= 0.99 and p10 < 1e-4, f"n=10 equal 1s ticks must trigger CLOCK_LOCKED_TICK: {(flag10, r10, p10)}")
 
     with tempfile.TemporaryDirectory() as td:
         hdr = bytearray()
@@ -1012,9 +1103,9 @@ def run_self_test() -> None:
         junk_len = 512 - len(hdr) - 8 - 8
         hdr += b"JUNK" + struct.pack("<I", junk_len) + (b"\x00" * junk_len)
         hdr += b"data" + struct.pack("<I", PCM_BYTES)
-        assert len(hdr) == 512
+        require(len(hdr) == 512, f"synthetic header length {len(hdr)} != 512")
         hinfo = parse_wav_header(bytes(hdr), EXPECTED_FETCHED_BYTES, 90)
-        assert hinfo["header_ok"] and hinfo["data_offset"] == 512, f"header parse failed: {hinfo}"
+        require(hinfo["header_ok"] and hinfo["data_offset"] == 512, f"header parse failed: {hinfo}")
 
     # 2. Synthetic Case A: Clean sperm whale train (8 kHz, IPI 4.20 ms, physical 90 m echo at 105 ms)
     arr_sw = _make_synth_noise(101, std_fs=0.001)
@@ -1029,11 +1120,11 @@ def run_self_test() -> None:
             _synth_add_pulse(arr_sw, epk + off, 8000.0, 0.12, -0.35 * amp)
         t += 0.72 * (1.0 + rng.uniform(-0.08, 0.08))
     res_sw = analyze_pcm(arr_sw, 90, {"header_ok": True, "aux_chunks": "JUNK:460", "aux_text": "none"})
-    assert res_sw["hw_ok"] and not res_sw["clock_tick_file"]
-    assert len(res_sw["sw_trains"]) == 1, f"expected 1 SW train, got {res_sw['sw_trains']}"
+    require(res_sw["hw_ok"] and not res_sw["clock_tick_file"], "Case A hardware/clock failed")
+    require(len(res_sw["sw_trains"]) == 1, f"expected 1 SW train, got {res_sw['sw_trains']}")
     tr = res_sw["sw_trains"][0]
-    assert tr["ipi_confirmed"] and abs(tr["ipi_ms"] - 4.20) <= 0.05, f"IPI fail: {tr}"
-    assert tr["echo_status"] == "ECHO_PHYSICAL_PASS" and abs(tr["echo_in_ms"] - 105.0) <= 1.0, f"Echo fail: {tr}"
+    require(tr["ipi_confirmed"] and abs(tr["ipi_ms"] - 4.20) <= 0.05, f"IPI fail: {tr}")
+    require(tr["echo_status"] == "ECHO_PHYSICAL_PASS" and abs(tr["echo_in_ms"] - 105.0) <= 1.0, f"Echo fail: {tr}")
 
     # 3. Synthetic Case B: Forbidden-zone echo violation at 90 m (165 ms > 130 ms)
     arr_viol = _make_synth_noise(102, std_fs=0.001)
@@ -1045,9 +1136,9 @@ def run_self_test() -> None:
         _synth_add_pulse(arr_viol, pk + int(round(165.0 * 256)), 8000.0, 0.12, -0.04)
         t += 0.80 * (1.0 + rng.uniform(-0.08, 0.08))
     res_viol = analyze_pcm(arr_viol, 90, {"header_ok": True, "aux_chunks": "none", "aux_text": "none"})
-    assert len(res_viol["sw_trains"]) == 1
-    assert not res_viol["sw_trains"][0]["ipi_confirmed"], "single-pulse train falsely confirmed IPI"
-    assert res_viol["sw_trains"][0]["echo_status"] == "ECHO_BOUND_VIOLATION", f"missed echo violation: {res_viol['sw_trains'][0]}"
+    require(len(res_viol["sw_trains"]) == 1, f"Case B train count: {len(res_viol['sw_trains'])}")
+    require(not res_viol["sw_trains"][0]["ipi_confirmed"], "single-pulse train falsely confirmed IPI")
+    require(res_viol["sw_trains"][0]["echo_status"] == "ECHO_BOUND_VIOLATION", f"missed echo violation: {res_viol['sw_trains'][0]}")
 
     # 4. Synthetic Case C: HF odontocete click train (40 kHz broadband) must NOT register as SW
     arr_hf = _make_synth_noise(103, std_fs=0.001)
@@ -1058,8 +1149,9 @@ def run_self_test() -> None:
         _synth_add_pulse(arr_hf, pk, 40000.0, 0.03, 0.15)
         t += 0.55 * (1.0 + rng.uniform(-0.08, 0.08))
     res_hf = analyze_pcm(arr_hf, 90, {"header_ok": True, "aux_chunks": "none", "aux_text": "none"})
-    assert res_hf["n_hf_clicks"] >= 8 and res_hf["n_sw_clicks"] == 0 and len(res_hf["sw_trains"]) == 0, (
-        f"HF separation failed: hf={res_hf['n_hf_clicks']} sw={res_hf['n_sw_clicks']}"
+    require(
+        res_hf["n_hf_clicks"] >= 8 and res_hf["n_sw_clicks"] == 0 and len(res_hf["sw_trains"]) == 0,
+        f"HF separation failed: hf={res_hf['n_hf_clicks']} sw={res_hf['n_sw_clicks']}",
     )
 
     # 5. Synthetic Case D: Exact 1.000 s clock-locked electronic ticks must be rejected
@@ -1067,17 +1159,18 @@ def run_self_test() -> None:
     for k in range(5, 20):
         _synth_add_pulse(arr_clk, k * FS + 256, 8000.0, 0.10, 0.12)
     res_clk = analyze_pcm(arr_clk, 90, {"header_ok": True, "aux_chunks": "none", "aux_text": "none"})
-    assert res_clk["clock_tick_file"] and len(res_clk["sw_trains"]) == 0 and res_clk["n_trains_clock_rej"] >= 1, (
-        f"clock tick screen failed: {res_clk['clock_tick_file']} rej={res_clk['n_trains_clock_rej']}"
+    require(
+        res_clk["clock_tick_file"] and len(res_clk["sw_trains"]) == 0 and res_clk["n_trains_clock_rej"] >= 1,
+        f"clock tick screen failed: {res_clk['clock_tick_file']} rej={res_clk['n_trains_clock_rej']}",
     )
 
-    print("SELF-TEST PASS: header/24-bit unpack, SW IPI+echo pass, echo bound violation, HF separation, clock-tick rejection all verified.")
+    print("SELF-TEST PASS: header/24-bit unpack, n=9 vs n=10 clock gate, SW IPI+echo pass, echo bound violation, HF separation, clock-tick rejection all verified.")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Blind 24-minute ESTOC Canary Islands acoustic intake audit.")
     ap.add_argument("--self-test", action="store_true", help="Run synthetic verification tests and exit.")
-    ap.add_argument("--no-write", action="store_true", help="Do not write summary.txt; assert exact match with committed summary.txt.")
+    ap.add_argument("--no-write", action="store_true", help="Do not write summary.txt; verify exact match with committed summary.txt.")
     ap.add_argument(
         "--data-dir",
         type=Path,
@@ -1095,13 +1188,12 @@ def main() -> int:
     actual_plan_sha = sha256_file(PLAN_PATH)
     if actual_plan_sha != PLAN_SHA256:
         raise SystemExit(f"plan.md SHA-256 mismatch: {actual_plan_sha} != {PLAN_SHA256}")
+    plan_text = PLAN_PATH.read_text(encoding="utf-8")
 
     if not MANIFEST_PATH.is_file():
         raise SystemExit("Missing manifest.csv")
     with MANIFEST_PATH.open("r", encoding="utf-8", newline="") as f:
         manifest_rows = list(csv.DictReader(f))
-    if len(manifest_rows) != 24:
-        raise SystemExit(f"Expected 24 manifest rows, got {len(manifest_rows)}")
 
     if args.data_dir is not None:
         data_dir = args.data_dir.expanduser().resolve()
@@ -1109,17 +1201,12 @@ def main() -> int:
         env_dir = os.environ.get("WHALES_DATA_DIR")
         data_dir = Path(env_dir).expanduser().resolve() if env_dir else (Path.home() / "whales2human-inputs" / "estoc-canary-intake")
 
-    file_results: list[dict] = []
-    for row in manifest_rows:
-        wav_path = resolve_wav_path(data_dir, row["local_filename"])
-        fsize = wav_path.stat().st_size
-        expected_size = int(row["fetched_bytes"])
-        if fsize != expected_size or fsize != EXPECTED_FETCHED_BYTES:
-            raise SystemExit(f"Byte size mismatch for {row['local_filename']}: {fsize} != {expected_size}")
-        actual_sha = sha256_file(wav_path)
-        if actual_sha != row["sha256"]:
-            raise SystemExit(f"SHA-256 mismatch for {row['local_filename']}: {actual_sha} != {row['sha256']}")
+    # Mandatory pre-pass: verify plan.md table alignment, uniqueness, byte sizes, and all 24 SHA-256 digests BEFORE parsing WAV #1
+    verified_inputs = verify_all_inputs_prepass(plan_text, manifest_rows, data_dir)
 
+    file_results: list[dict] = []
+    for row, wav_path in verified_inputs:
+        fsize = wav_path.stat().st_size
         raw = wav_path.read_bytes()
         depth_m = int(row["depth_m"])
         hinfo = parse_wav_header(raw[:1024], fsize, depth_m)
