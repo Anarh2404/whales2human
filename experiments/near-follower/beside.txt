@@ -1,0 +1,9 @@
+1. counted again: test forecasts 3353, under 1.2 km 539 on 22 days, under 1 km 341 on 21 days
+2. whole test layout, 3353 forecasts on 36 days, nobody follows, error 0.68, 400 studies; 5th, 50th and 95th percentile
+   what the companion adds: -1.96, 0.66, 2.93; its upper end F: 0.97, 3.53, 6.29 (T-2331 found an upper end of 3.9 on the real whales)
+   planted gain of a fifth at 0.68: 0.51, 3.32, 6.45; of a tenth: -0.76, 1.97, 4.62 (T-5544 has 3.0 and 2.5 on the development season)
+   a fifth still excluded in 41 of 400, a tenth in 1
+3. under 1.2 km, error 0.68: studies that call a fifth still excluded, by the rule of the plan and with the gain fixed at its expected value
+   22 days, expected gain 3.7389: nobody follows 95 and 149 of 400; a fifth is there 0 and 17 of 400
+   44 days, expected gain 3.7389: nobody follows 234 and 231 of 400; a fifth is there 0 and 10 of 400
+   88 days, expected gain 3.7389: nobody follows 384 and 336 of 400; a fifth is there 0 and 13 of 400

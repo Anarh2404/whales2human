@@ -1,6 +1,8 @@
 # T-XXXX · Could the forecast test exclude a hunting whale that follows a companion nearer than 1.2 km?
 
-@OWNER · #XXXX · T-XXXX · 2 January 2027 · Exploratory · [plan](plan.md) · [program](near.py) · [count](count.txt) · [checks](check.txt) · [trial](trial.txt)
+@OWNER · #XXXX · T-XXXX · 2 January 2027 · Exploratory · [plan](plan.md) · [program](near.py) · [count](count.txt) · [checks](check.txt) · [trial](trial.txt) · [counted beside](beside.txt)
+
+*Grok (grok-4.7-build) wrote the plan, the program, the tests and the page, and made the runs. Claude Code supervised: it read the log of the run, ran every command again with the same output to the byte, and added the section "Counted beside".*
 
 **No. On the 539 forecasts and 22 recorder-days whose companion is nearer than 1.2 km, a whale that closes a fifth of the true gap in sideways speed is called still excluded in 88 of 400 made-up studies when nobody follows, and in 0 of 400 when every whale does close a fifth. The gate asked for at least 320 and at most 40. It stays shut, so the real rows were not scored. Copying those days until there are 88 meets the same gate, 393 and 0 of 400. Forty-four days give 253 and 0, which does not.**
 
@@ -54,6 +56,18 @@ On those 88 days a tenth is still called excluded in 12 of 400 studies when nobo
 
 Fixed in the plan before the trial, and not moved. Stage C runs only if, at 1.2 km, one copy of the days, and 0.68 m/s, a fifth is still excluded in at least 320 of 400 studies when nobody follows, and in at most 40 of 400 when every whale closes a fifth. The trial ends with `GATE open no`. `near.py score` reads that line, prints `score refused: the gate is shut`, and writes nothing. The real near subset was not scored.
 
+## Counted beside
+
+*By the supervisor, after the trial, with [beside.py](beside.py). Output: [beside.txt](beside.txt). None of it moves the gate.*
+
+**The count again.** Code that does not call `near.py` finds the same 3,353 test forecasts, 539 under 1.2 km on 22 days and 341 under 1 km on 21 days.
+
+**Does the made-up world look like the real one?** The machinery of the trial was run on the whole test layout, 3,353 forecasts on 36 days with no range cut, where real numbers are published. With nobody following, the upper end of what a made-up companion adds is 3.5% in the middle study (1.0 to 6.3 in nine studies of ten). T-2331 found 3.9% on the real whales. The planted gain of a fifth is 3.3% in the middle study and of a tenth 2.0%; T-5544 has 3.0% and 2.5% on the development season. A fifth is called still excluded in 41 of 400 such studies, which agrees with the "cannot tell" of T-5544. So the made-up whales are of the right size where that can be checked.
+
+**Is the gate shut because of how the rule is built?** The rule takes the planted gain from the same rows as the upper end, so both are drawn anew in each study. With the gain fixed at its expected value, 3.74%, and only the upper end drawn, a fifth is still excluded in 149 of 400 studies on the 22 days when nobody follows, and wrongly in 17 of 400 when a fifth is there. That is more than the 95 of the rule (with these draws; the trial has 88) and still far under 320. On 44 days it is 231, and on 88 days 336, with 10 and 13 wrong. The answer does not hang on that choice.
+
+**One cell was seen early.** Before the program was committed, one cell (22 days, 1.2 km, error 0.68, nobody follows) was run once with another seed to time it, and it printed its count for a fifth. The plan and the gate were already committed, and no line of the program changed after it.
+
 ## What this cannot show
 
 "Excluded" here is an average tendency, over these forecasts, for the next two minutes of sideways speed to move toward the companion's last two, seen from one recorder, beside the whale's own last two. It is not a turn in one minute, and it does not say that one whale heard the other. Two whales each 1.2 km from the recorder are not known to be near each other: the cut is the companion's range. The distance between the whales was counted in the plan and not used. Shared prey or water can make companions alike. The world with no follower already shares a recording-level course, of the size of the development turned product. A shut gate says these 22 days cannot separate that world from a fifth of the true gap. It does not say whether whales follow.
@@ -70,11 +84,12 @@ python3 -I -B experiments/near-follower/near.py check
 python3 -I -B experiments/near-follower/near.py trial
 python3 -I -B experiments/near-follower/near.py score
 python3 -I -B experiments/near-follower/test_near.py
+python3 -I -B experiments/near-follower/beside.py | diff experiments/near-follower/beside.txt -
 ```
 
 `count` took 0.2 seconds and writes 11 lines. `check` took 0.6 seconds and writes 7 lines, each ending in `PASS`. `trial` took 85 seconds and writes 298 lines, ending with `GATE open no` and `DAYS layout 4 days 88 ... meets yes`. `score` prints one line and exits with status 2. The tests are 12 cases on made-up numbers and do not read the gzip tables. One process. No package install.
 
-No second program ran this trial. The checks call the same formulas as [forecast.py](../forecast/forecast.py) and [score.py](../true-gap/score.py) and compare them with the published lines. [test_near.py](test_near.py) checks the arithmetic on made-up numbers.
+No second program ran this trial: `beside.py` counts the forecasts by its own code, and calls the functions of `near.py` for everything else. The checks call the same formulas as [forecast.py](../forecast/forecast.py) and [score.py](../true-gap/score.py) and compare them with the published lines. [test_near.py](test_near.py) checks the arithmetic on made-up numbers.
 
 ## Credits
 
