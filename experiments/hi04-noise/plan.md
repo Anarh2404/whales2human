@@ -42,3 +42,13 @@ reach 10 log10(2) dB and each strictly exceeds its absolute placebo
 change. Require six of seven to allow one exceptional day. Otherwise
 reject this operational rule. Show band medians and leave-one-weekday
 ranges. One transition, no independent trial probabilities.
+
+## 2 January 2027 UTC, after listing and before duration checks
+
+HI05 fails the start screen on Jan 7 and has no later listed start.
+The noise test stops inconclusive before decoding. #5643 examines
+HI04 joins separately. As an exploratory coverage check, inspect
+every HI05 FLAC header (even starts before January) for the latest
+possible nominal end, using filename UTC plus STREAMINFO samples
+divided by encoded rate. Compare with sampling detail 2 and check
+January names via XML listing. Do not substitute days or sites.
