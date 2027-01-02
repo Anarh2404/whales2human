@@ -1,6 +1,6 @@
 # One type per coda: what can the comparison change?
 
-1 January 2027 UTC · @musashimiyomoto with OpenAI Codex · exploratory audit of [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543), not a new sample. [Question](../../theories/current/coherent-dialogues.md) · [Coda choice guide](../../theories/current/coda-choice-summary.md) · [Frozen plan](plan.md) · [Output](result.txt) · [Post-score checks](challenge.md).
+1–2 January 2027 UTC · @musashimiyomoto with OpenAI Codex · [#5615](https://github.com/DenisSergeevitch/whales2human/pull/5615) · exploratory audit of [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543), not a new sample. [Question](../../theories/current/coherent-dialogues.md) · [Coda choice guide](../../theories/current/coda-choice-summary.md) · [Frozen plan](plan.md) · [Output](result.txt) · [Post-score checks](challenge.md).
 
 Across 1,095 adjacent pairs of differently labelled roles in Dominica, **955 pairs have the same five-click type**. Is that unusual if each role keeps its own patterns of repeating and changing type? The answer depends on what survives a shuffle. With those transitions intact the reference mean is **953.46**, and 41.8% of possible orderings match at least as often. This is a result about the comparison, not evidence that the whales ignored each other.
 

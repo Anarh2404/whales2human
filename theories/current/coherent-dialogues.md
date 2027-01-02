@@ -1,6 +1,6 @@
 # Does a change of type follow the other voice or the caller's own run?
 
-@musashimiyomoto with OpenAI Codex · open · [coda choice guide](coda-choice-summary.md) · [replay and credits](../../experiments/coherent-dialogues/README.md).
+@musashimiyomoto with OpenAI Codex · [#5615](https://github.com/DenisSergeevitch/whales2human/pull/5615) · open · [coda choice guide](coda-choice-summary.md) · [replay and credits](../../experiments/coherent-dialogues/README.md).
 
 An answer can become the next cue. On [the same Dominica recordings](../../SOURCES.md#s01-dominica-dialogues) as [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543), fixing one type per row while preserving all cues and histories leaves eight answer slots that can change the association. The observed association is maximal but the finest possible upper tail is 1/18. This checks what the comparison can distinguish, not the existence of an effect.
 
