@@ -189,6 +189,7 @@ def panel(group, pair, inputs, records, shift=(0, 0), censor=True, trim=True):
     for z in ev:
         flag, ok = flags[z['key']]
         z['G'] = flag == 'use'
+        z['distinct'] = ok is True
         z['P'] = z['G'] and ok is True
         for model in ('G', 'P'):
             src = 'F' if z[model] else 'C'
