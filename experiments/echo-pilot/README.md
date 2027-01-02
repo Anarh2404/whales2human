@@ -25,11 +25,11 @@
 
 Нужны Python 3.12 и четыре [исходных файла S04](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE) из [исследования Gubnitsky, Mevorach, Gero, Gruber и Diamant (2025)](https://doi.org/10.1038/s41598-025-97009-z), DSWP. Файлы sw140a_Coda_15.flac, sw140a_Coda_16.flac, sw140b_Coda_19.flac и sw140b_Coda_21.flac проверяются по SHA-256. В архиве сохранены [детектор и контрольные суммы](https://github.com/maximlafe/whales2human/tree/6bbb2e315500c04a97880fa769473a24695fe9bc/experiments/clock-step). Звук не распространяется.
 
-Из корня архива задайте D равным каталогу с четырьмя FLAC и выполните команды.
+Из каталога echo-pilot задайте D равным каталогу с четырьмя FLAC и выполните команды.
 
 ~~~sh
-python3 -m pip install -r clock-step/requirements.txt
-python3 pilot.py clock-step "$D" > replay.csv
+python3 -m pip install -r ../clock-step/requirements.txt
+python3 pilot.py ../clock-step "$D" > replay.csv
 diff pilot.csv replay.csv
-python3 check.py clock-step "$D"
+python3 check.py ../clock-step "$D"
 ~~~

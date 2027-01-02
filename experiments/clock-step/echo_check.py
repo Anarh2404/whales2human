@@ -3,6 +3,7 @@ from collections import Counter
 import csv
 from pathlib import Path
 import sys
+from hashlib import sha256
 import numpy as np
 from detector import detect_audio
 from echo import correlations, dominance, review
@@ -86,6 +87,39 @@ def totals(rows):
                 assert not r['step_ms'] and not r['time_a_ms']
 
 
+def direct_recount(root):
+    """Independently mix a pilot swap and reconstruct its odd-frame statistics."""
+    import soundfile as sf
+    originals = []
+    for name in ("sw140a_Coda_15.flac", "sw140b_Coda_19.flac"):
+        path = root/name
+        digest = sha256(path.read_bytes()).hexdigest()
+        assert [digest,name] in [line.split() for line in (BASE/'audio.sha256').read_text().splitlines()]
+        originals.append(sf.read(path, dtype="float32")[0])
+    a,b = originals
+    # Change gain in B at 85.720 s. The detector receives no cut or delay.
+    w = np.clip((np.arange(len(b))-84.720*60000)/120000,0,1)
+    gain = (1-.7*w)/1.3
+    lag = 2400
+    signal = (gain*b+(1-gain)*np.pad(b[:-lag],(lag,0))).astype(np.float32)
+    result = detect_audio(a,signal)
+    assert result['status']=='echo_switch' and result['lag_change_b_ms']==42
+    assert result['echo_b']['candidate_samples']==lag and result['residual_ms']==2
+    for side,key in enumerate(('trial_left_ms','trial_right_ms')):
+        split = (result['trial_cut_ms']-result[key])*60
+        ratios,values = [],[]
+        for n in range(1,12,2):
+            start = split + (4+n if side else -5-n)*60000
+            z = np.diff(signal[start:start+60000].astype(float))
+            x,y = z[:-lag],z[lag:]
+            values.append(np.sum(x*y)/np.sum(z**2))
+            ratios.append((np.sum(x**3*y)-np.sum(y**3*x)) /
+                          np.sum(np.abs(x**3*y)+np.abs(y**3*x)))
+        assert abs(np.median(ratios)-result['echo_b']['dominance'][side])<1e-10
+        assert abs(np.mean(values)-result['echo_b']['test_corr'][side])<1e-10
+    print("Alternative mix and 12 direct held-out frame checks passed")
+
+
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -93,3 +127,17 @@ if __name__=='__main__':
     if '--smoke' not in sys.argv:
         totals(archived())
         totals(read('echo-results/challenge.csv'))
+        rows = read('echo-results/final.csv')
+        assert len(rows)==270
+        totals(rows)
+        switches = [r for r in rows if r['kind']=='switch_B' and r['baseline']=='step']
+        clocks = [r for r in rows if r['kind']=='equal_step' and r['old_size']=='1']
+        assert len(switches)==10 and all(r['status']=='echo_switch' for r in switches)
+        assert len(clocks)==11 and all(r['new_size']=='1' for r in clocks)
+        both = [r for r in rows if r['status']=='step_with_echo']
+        assert len(both)==26 and all(r['new_size']=='1' for r in both)
+        for r in both:
+            assert abs(float(r['residual_ms'])+float(r['echo_effect_ms'])-float(r['apparent_ms']))<1e-10
+            assert round(float(r['residual_ms']))==int(r['step_ms'])
+        if len(sys.argv)>1:
+            direct_recount(Path(sys.argv[1]))
