@@ -1,4 +1,4 @@
-"""Reproduce the T-4992 normal-draw witness. No evaluation panels or downloads."""
+"""Reproduce the T-4992 normal-draw witness. Synthetic data only, no downloads."""
 import argparse
 from fractions import Fraction
 from hashlib import sha256
@@ -91,6 +91,8 @@ def tables(waves):
     rows = {k: [] for k in PATHS}
     for m in range(9):
         hashes = {k: sha256() for k in PATHS}
+        if m != MODE:
+            hashes['separate'] = hashes['fused']
         for start in range(0, 1500, 40):
             ix = range(start, min(start + 40, 1500))
             block = np.concatenate([legacy.scene('T', m, i)[0] for i in ix])
@@ -101,7 +103,8 @@ def tables(waves):
                     block[j:j+2] = waves[k]
                 if changed or k == 'fused':
                     values = legacy.features(block)
-                hashes[k].update(block.astype('<f4', copy=False).tobytes())
+                if m == MODE or k == 'fused':
+                    hashes[k].update(memoryview(block.astype('<f4', copy=False)))
                 rows[k].append(values)
         print('wave', m, *(hashes[k].hexdigest()[:16] for k in PATHS), flush=True)
     return {k: np.concatenate(rows[k]) for k in PATHS}
@@ -134,13 +137,37 @@ def compare(t, native):
             print(fit, score, k, digest(arr.astype('u1')),
                   np.count_nonzero(base[k] & ~arr), np.count_nonzero(~base[k] & arr))
 
+    return models
+
+
+def published(models, native):
+    from dispatch import MASK, decisions, features
+
+    print('panel, fit, detector, mask, reference match, lost, gained, FP, misses')
+    for tag in 'NV':
+        x = np.concatenate([features((tag, i)) for i in range(18000, 23000, 10)])
+        assert x.shape == (10000, 12) and np.isfinite(x).all()
+        masks = {k: decisions(models[k], x) for k in PATHS}
+        for fit, alerts in masks.items():
+            for name, a, b, ref in zip(('S', 'X', 'union'), masks[native], alerts,
+                                       (*MASK[tag], None), strict=True):
+                key = digest(b.astype('u1'))
+                lost, gained = np.count_nonzero(a & ~b), np.count_nonzero(~a & b)
+                assert lost + gained == np.count_nonzero(a != b)
+                assert b.sum() - a.sum() == gained - lost
+                print(tag, fit, name, key, key == ref if ref else '-', lost, gained,
+                      b[::2].sum(), (~b[1::2]).sum(), flush=True)
+
 
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Assertions are required')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--full', action='store_true', help='also rebuild T and refit')
+    parser.add_argument('--published', action='store_true', help='also score published N and V')
     args = parser.parse_args()
     waves, native = witness()
-    if args.full:
-        compare(tables(waves), native)
+    if args.full or args.published:
+        models = compare(tables(waves), native)
+        if args.published:
+            published(models, native)

@@ -40,3 +40,16 @@ fused separate union 3ed4eafdd5bd9f75 0 0
 separate separate S 2eb247b49d9cf013 16 63
 separate separate X 40540ba1bdc7718c 47 54
 separate separate union 12c85742c5963950 43 67
+panel, fit, detector, mask, reference match, lost, gained, FP, misses
+N fused S 13ff1a08065395db False 0 0 1925 2982
+N fused X d119147691b8c8ab False 0 0 1941 2795
+N fused union 789b517eb51613b9 - 0 0 2630 2123
+N separate S 3accc54dc4004a7e False 13 122 1979 2927
+N separate X f9b420bc59e93d7e True 92 160 1975 2761
+N separate union faab32792e81f1e6 - 53 137 2673 2082
+V fused S da392447bfdb3077 False 0 0 2028 2877
+V fused X 1acaa55fb35c6ed2 False 0 0 3650 1286
+V fused union 1309a23ab61bd65f - 0 0 3886 1045
+V separate S 2bf286a38d64b81e False 26 131 2073 2817
+V separate X e2b569908ac930a1 True 66 270 3749 1181
+V separate union 4beb343c1a1b9a6b - 52 244 3988 955
