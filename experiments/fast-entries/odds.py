@@ -111,3 +111,38 @@ def compare(title, rows, detail=False, extra=None):
     for test in (source, ~source):
         if test.any():
             report([r for r, keep in zip(rows, test) if keep], y[test], fast[test], p[test], detail)
+    return p
+
+
+def ceiling(rows, p):
+    """What if the fixed increase was too large? Descriptive, not a held-out fit."""
+    for prefix in ('G', 'M'):
+        blocks = defaultdict(list)
+        alternatives = defaultdict(list)
+        for i, r in enumerate(rows):
+            if r.group.startswith(prefix):
+                blocks[r.group].append(i)
+                if not r.fast:
+                    alternatives[r.piece, r.a.role].append(r.a.clicks[3]-r.a.t)
+        if not blocks:
+            continue
+        linear = quadratic = 0.
+        support = hits = total = 0
+        for indices in blocks.values():
+            for i in indices:
+                r = rows[i]
+                if not r.fast:
+                    continue
+                total += 1
+                y = int(r.b is not None)
+                span = r.a.clicks[3]-r.a.t
+                if any(abs(span-s) <= 50_000_000 for s in alternatives[r.piece, r.a.role]):
+                    support += 1
+                    hits += y
+                d = 1.5*p[i]/(1+.5*p[i])-p[i]
+                weight = 1/(len(blocks)*len(indices))
+                linear += weight*2*d*(y-p[i])
+                quadratic += weight*d*d
+        f = np.clip(linear/(2*quadratic), 0, 1)
+        print(f'{prefix} L={linear:+.9f} Q={quadratic:.9f} oracle fraction={f:.6f}',
+              f'ceiling={f*(linear-f*quadratic):+.9f} span support={support}/{total} hits={hits}')

@@ -2,7 +2,7 @@
 
 2 January 2027 · @musashimiyomoto with OpenAI Codex · exploratory audit on spent Dominica recordings · [decision](../../theories/current/fast-entries.md) · [plan](plan.md) · [listener guide](../../theories/current/listener-summary.md) · [ending guide](../../theories/current/ending-guide.md).
 
-**On the tag recording the second series often started before the first finished, among the very few starts we could put in order.** This limits claims about a response to the whole sound. It does not show a response to the beginning. No movement comparison survived both the caller and overlap checks.
+**The next listed series began before the last click in four of five timed examples.** That limits what could have preceded it, not whether one whale answered another. No movement comparison survived both the caller and overlap checks. In a [separate four-click test](../../theories/failed/fast-four.md) the proposed short-gap rule made the forecast slightly worse on both sets of recordings.
 
 ## Which changes were observable?
 
@@ -59,3 +59,28 @@ Expect empty diff. Dates and grouping follow [@ormeilu's roster](../return-reuse
 
 * Dominica Sperm Whale Project and Shane Gero, recordings and original annotation. Assayag, Gero, Paradise & Diamant (2026), [S19A](../../SOURCES.md#s19a-retagged-deployment) `aab40e2`, timing, forms, bouts, roles and pulse intervals. Separate dataset terms unclear. Sharma, Gero, Payne, Gruber, Rus, Torralba & Andreas, Project CETI (2024), [S01](../../SOURCES.md#s01-dominica-dialogues) `7228c8ee`, dialogue timing and role cross-check. Article CC BY 4.0, no separate file licence assumed. Links only.
 * Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter & Madsen (2024), [S06](../../SOURCES.md#s06-depth-and-posture), [Mendeley Data v2](https://doi.org/10.17632/msvscjgtfp.2) CC BY 4.0. Pressure and native rate only, transformed to signed speeds and absolute changes.
+
+## Replay the four-click test
+
+[Plan](early-plan.md) `5399676681` · [result](../../theories/failed/fast-four.md) · [primary output](early.txt) `10e3e10bbd` · [post hoc checks](challenge.txt) specified in `f761f90dec`. Continue in the same shell after the parent replay above. The May manifest below selects only the 27 launch sheets; the explicit clip list covers every pair with both rows in the stereo block. No other downloads needed.
+
+```bash
+"$d/env/bin/pip" install xlrd==2.0.2 soundfile==0.14.0
+mkdir -p "$d/S04" "$d/S07"
+awk 'NR==FNR {if ($2 ~ /^S04\/.*xls$/) sheet[$2]=1; next} $1 in sheet {print $1,$2}' \
+  experiments/inputs.sha256 experiments/audio-caller-check-files.tsv | tr -d '\r' |
+while read -r name id; do
+  curl -fLsS "https://drive.usercontent.google.com/download?export=download&id=$id" -o "$d/$name" || exit 1
+done
+for n in 1231 1257 1295 1311 1319 1335 1359 1361 1363 1365 1380 1381 1382 1388 1395 1396 1399 1407 1415 1416; do
+  curl -fLsS "https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be/$n.wav" -o "$d/S07/$n.wav" || exit 1
+done
+OPENBLAS_NUM_THREADS=1 "$d/env/bin/python" -IB "$x/early.py" \
+  "$d/S19A.csv" "$d/dialogues.csv" "$d/S06" "$d/S04" "$d/S07" > "$d/early"
+cat "$x/early.txt" "$x/challenge.txt" | diff -u - "$d/early"
+```
+
+Expect an empty diff. [Enumeration and clock controls](early.py) use the same CSV and pressure checks as the audit. An independent [Decimal reader and backward recount](check_four.py) checks all 1,652 primary keys, speed classes and first B lines including misses, not the [regression and rotations](odds.py). A separate worker implemented the [stereo screen](bearings.py). Codex chose the question and rules, integrated the methods and checked the results. No manual annotation, unseen sample or added tracks. Playback crops cannot establish complete recording windows.
+
+* [S04](../../SOURCES.md#s04-may-recordings), [Gubnitsky, Mevorach, Gero, Gruber & Diamant (2025)](https://doi.org/10.1038/s41598-025-97009-z), DSWP, Project CETI and University of Haifa, Mevorach and DSWP annotations. First sheets, [27 pinned workbooks](../inputs.sha256), timing and focal flags; no worksheet licence assumed. See [@Takexito's May controls](../../theories/current/may-wearer-join.md).
+* [S07](../../SOURCES.md#s07-wham-clips), DSWP recordings, [Paradise, Muralikrishnan, Chen, Flores García, Pardo, Diamant, Gruber, Gero & Goldwasser (WhAM 2025)](https://arxiv.org/abs/2512.02206), `a2e5d6dd`, CC BY 4.0. [Pinned WAVs](../stereo-caller-label.sha256), 20 excerpts for arrival differences; no audio included. Uses @egbred's [sequence join and M1 estimator](../stereo_caller_label.py) with prefix and first-target checks.

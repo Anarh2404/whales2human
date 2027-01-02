@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 import run as base
 from bearings import audit
 from check_four import recount
-from odds import compare
+from odds import ceiling, compare, report
 
 S = 1_000_000_000
 PROMPTS = {52, 129, 356, 695, 1044, 1056, 1061, 1065, 1067, 1210, 2298, 2547, 3906}
@@ -197,7 +197,7 @@ def main(retag, dialogues, folder, may, stereo):
                 unknown = sum(r.edge and r.b is None for r in rows)
                 print(prefix, 'fast' if fast else 'other', 'range with edges:',
                       f'{hits}..{hits+unknown}/{len(rows)}')
-    compare('four', primary, detail=True)
+    first = compare('four', primary, detail=True)
     compare('including edges', [r for r in all_rows if not r.concurrent])
     compare('including concurrent', [r for r in all_rows if not r.edge])
     compare('at .600', [r for r in population('common') if r.interior])
@@ -221,8 +221,23 @@ def main(retag, dialogues, folder, may, stereo):
     extra = {r.key: x for r in earlier if (x := motion(r, sensors)) is not None}
     covered = [r for r in earlier if r.key in extra]
     compare('pressure subset', covered)
-    compare('plus depth/speed', covered, extra=extra)
+    pressure = compare('plus depth/speed', covered, extra=extra)
     audit(raw, stereo, [(r.a.line, r.b, r.fast) for r in earlier if r.b is not None])
+
+    print('Post hoc: four, then pressure')
+    ceiling(primary, first)
+    ceiling(covered, pressure)
+    report(covered, np.array([int(r.b is not None) for r in covered]),
+           np.array([r.fast for r in covered]), pressure, detail=True)
+    print('Prompt: A first 3 gaps (ms) fast concurrent edge B in next second')
+    prompts = {r.a.line: r for r in all_rows if r.group.startswith('G') and r.a.line in PROMPTS}
+    for line in sorted(PROMPTS):
+        r = prompts.get(line)
+        if r is None:
+            print(line, 'prefix unavailable')
+        else:
+            print(line, *(f'{(v-u)/1e6:.4f}' for u, v in pairwise(r.a.clicks[:4])),
+                  int(r.fast), int(r.concurrent), int(r.edge), r.b or '-')
 
 
 if __name__ == '__main__':
