@@ -26080,14 +26080,21 @@ measurements. No manual steps.
 [Result](../theories/failed/first-pulse-departure.md) · [frozen plan](first-pulse-departure/plan.md).
 Use Python 3.11+ and the pinned [S19A](../SOURCES.md#s19a-retagged-deployment)
 CSV. The scorer checks the SHA-256. An optional local `--trace FILE` gives
-each prediction and loss, indexed by source lines.
+each prediction, loss, cue Bout, and the source lines used in its pulse
+reference.
 
 ```sh
 python3 -I experiments/first-pulse-departure/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/first-pulse-departure/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --by-bout
 ```
 
-Expect 590 issues and 386 unique marked returns. Equal-date log-latency
-MAE rises from .588979 to .599225 on adding pulse departure to the comparison.
+The frozen REC-label comparison gives 590 issues, 465 scorable issues and
+386 distinct marked returns. Equal-date log-latency MAE rises from .588979
+to .599225. The REC-and-Bout sensitivity gives 585 issues, 462 scorable
+issues and 384 distinct returns, with MAE rising from .589370 to .599571.
+Its Tag/REC/Bout/Whale rotation blocks cover 360 returns across 13 dates
+(observed gain −.009796, upper tail .995). Both runs meet the ten-return
+floor on five dates.
 
 ## Pulse intervals of other whales
 

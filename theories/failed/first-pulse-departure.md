@@ -1,8 +1,9 @@
 # T02 · First-pulse departures did not improve the wearer's return forecast
 
 **Inconclusive at the planned coverage.** Adding the first pulse interval's
-departure from the same local voice's recent spacing increased held-date mean
-absolute log-latency error from **0.588979 to 0.599225** on 386 marked returns.
+departure from recent spacing under the same Whale label within a REC
+increased held-date mean absolute log-latency error from **0.588979 to
+0.599225** on 386 marked returns.
 Only five dates had ten returns, one below the frozen support requirement.
 This is an exploratory comparison on spent observations.
 
@@ -14,10 +15,11 @@ This is an exploratory comparison on spent observations.
 
 At the first marked click of a putative other voice plus 10 ms, predict the
 wearer's next marked start within eight seconds, given that one is marked.
-Both models use the wearer's own clock, recency and activity of both voices,
-plus the current first-click inter-pulse interval and the median of up to three
-recent first intervals for that local role. The added feature is the absolute
-log ratio of those two interval measurements. A negative slope would suggest
+Both models use the wearer's own clock, recency and activity under both role
+labels, plus the current first-click inter-pulse interval and the median of
+up to three recent first intervals for the cue's Whale label within the same
+REC. The added feature is the absolute log ratio of those two interval
+measurements. A negative slope would suggest
 an earlier return after a larger departure. This differs from testing
 absolute spacing alone, steadiness across three clicks, or the wearer's rise.
 [#398](../current/first-beat.md) · [#685](ipi-clarity.md) ·
@@ -95,6 +97,32 @@ squares implementation independently recovered the 590 issues, 465 scorable
 targets before deduplication, all 386 selected target rows and the primary
 predictions to within 10⁻¹². This repeats the computation on the same
 recordings.
+
+## Bout-boundary sensitivity · 2027-01-02
+
+The [source audit in #2595](https://github.com/DenisSergeevitch/whales2human/pull/2595)
+records `coda-numbers-restart` in `tools/known-faults.csv`. Non-wearer Whale
+numbers restart at Bout boundaries, which can occur inside a REC. The
+frozen score compares the same label within a REC. Eight selected cues, all
+on sw061b, used at least one reference interval from another Bout. At CSV
+line 854 (Bout 39), all three role-2 reference rows, lines 849–851, came
+from Bout 38, where that number may identify a different whale.
+
+The retrospective replay limits cue histories, wearer histories, and return
+targets to the same Tag, REC, and Bout. Collision and onset-tie checks still
+use the entire tag clock. Fits still hold out a whole date. The rotation
+blocks are sorted by Tag, REC, and Bout as text, then by numeric Whale
+label. The replay draws 199 shifts with the frozen seed.
+
+| Grouping | Issues | Scorable | Distinct returns | Absolute spacing | Plus departure |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| REC (frozen) | 590 | 465 | 386 | .588979 | .599225 |
+| REC and Bout | 585 | 462 | 384 | .589370 | .599571 |
+
+The Bout-restricted rotations covered 360 returns across 13 dates. Observed
+gain was −.009796, with an upper tail of .995. The 2015-03-02 count
+fell from 184 to 182, and five dates still met the ten-return floor. The
+replay is inconclusive at the planned coverage.
 
 ## What would settle it
 

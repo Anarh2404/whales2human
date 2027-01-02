@@ -1,4 +1,4 @@
-"""Replay the frozen S19A first-pulse departure test."""
+"""Replay the frozen S19A first-pulse departure test or its Bout sensitivity."""
 import argparse
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
@@ -34,6 +34,7 @@ class Row:
     line: int
     tag: str
     rec: str
+    bout: str
     starts: tuple
     end: int | None
     role: int
@@ -63,6 +64,7 @@ class Case:
     wait: float
     alias: bool
     strict_flags: tuple
+    reference_lines: tuple
 
     @property
     def y(self):
@@ -107,7 +109,7 @@ def read(path):
                 ipi = Decimal(raw["IPI1"])
             except InvalidOperation:
                 ipi = Decimal("NaN")
-            tags[tag].append(Row(line, tag, rec, marks, end, role,
+            tags[tag].append(Row(line, tag, rec, raw["Bout"], marks, end, role,
                                  number(raw["Focal"]), ipi if ipi.is_finite() and 1 <= ipi <= 10 else None))
     assert set(tags) == {tag for views in DAYS.values() for tag in views}
     return tags
@@ -155,10 +157,10 @@ def issuance(a, past, clicks, ties):
             and s - r.t <= 60 * NS][-3:]
     if any(ties[r.t] != 1 for r in same):
         return "tied cue history", None
-    prior = [r.ipi for r in same if r.ipi is not None]
+    prior = [r for r in same if r.ipi is not None]
     if not prior:
         return "missing same-role IPI history", None
-    reference = median(prior)
+    reference = median(r.ipi for r in prior)
     elapsed = (q - latest.t) / NS
     valid = [r for r in past if r.valid and before_cut(r.tag, r.t)]
     counts = tuple(sum(r.role == role and r.t >= s - width * NS for r in valid)
@@ -167,10 +169,14 @@ def issuance(a, past, clicks, ties):
     features = (period, elapsed, elapsed / period, (q - same[-1].t) / NS,
                 *counts, other, log(a.ipi), log(reference), abs(log(a.ipi / reference)))
     alias = min(abs(2 * a.ipi - reference), abs(a.ipi - 2 * reference)) <= Decimal(".10")
-    return "issued", (features, alias, own)
+    return "issued", (features, alias, own, tuple(r.line for r in prior))
 
 
-def cases(tags):
+def recording_block(row, by_bout):
+    return (row.rec, row.bout) if by_bout else (row.rec,)
+
+
+def cases(tags, by_bout=False):
     counts = {day: Counter() for day in DAYS}
     all_cases = []
     prefix_checked = 0
@@ -179,14 +185,14 @@ def cases(tags):
         disputed = disputed_for_date([r for tag in views for r in tags[tag]])
         clicks = sorted(mark for r in rows for mark in r.starts)
         ties = Counter(r.t for r in rows)
-        by_rec = defaultdict(list)
+        blocks = defaultdict(list)
         for r in sorted(rows, key=lambda r: (r.t, r.line)):
-            by_rec[r.rec].append(r)
+            blocks[recording_block(r, by_bout)].append(r)
         tally = counts[day]
         tally["rows"] = len(rows)
         tally["unknown ends"] = sum(r.end is None for r in rows)
         tally["unvalidated roles"] = sum(not r.valid for r in rows)
-        for block in by_rec.values():
+        for block in blocks.values():
             targets = [r for r in block if r.wearer_mark]
             target_times = [r.t for r in targets]
             for i, a in enumerate(block):
@@ -209,11 +215,12 @@ def cases(tags):
                 if data is not None:
                     assert prefix_data[:2] == data[:2]
                     assert [r.line for r in prefix_data[2]] == [r.line for r in data[2]]
+                    assert prefix_data[3] == data[3]
                 prefix_checked += 1
                 tally[state] += 1
                 if data is None:
                     continue
-                features, alias, own = data
+                features, alias, own, reference_lines = data
                 j = bisect_right(target_times, q)
                 if j == len(targets):
                     tally["no wearer mark"] += 1
@@ -234,7 +241,7 @@ def cases(tags):
                     strict.append("wearer already active or end unknown")
                 if wait < .1:
                     strict.append("return under 100 ms")
-                all_cases.append(Case(a, day, features, b, wait, alias, tuple(strict)))
+                all_cases.append(Case(a, day, features, b, wait, alias, tuple(strict), reference_lines))
                 tally["scorable before dedup"] += 1
     unique = {}
     for case in sorted(all_cases, key=lambda c: (c.cue.t, c.cue.line)):
@@ -327,11 +334,11 @@ def stats(output):
     return {"n": len(output), "dates": dates, "loss": losses, "gain": losses[0] - losses[1]}
 
 
-def rotations(output):
+def rotations(output, by_bout=False):
     blocks = defaultdict(list)
     for row in output:
         c = row[0]
-        blocks[(c.cue.tag, c.cue.rec, c.cue.role)].append(row)
+        blocks[(c.cue.tag, *recording_block(c.cue, by_bout), c.cue.role)].append(row)
     groups = [sorted(block, key=lambda row: (row[0].cue.t, row[0].cue.line))
               for key, block in sorted(blocks.items()) if len(block) >= 2]
     observed = stats([row for block in groups for row in block])
@@ -356,8 +363,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("--trace", type=Path)
+    parser.add_argument("--by-bout", action="store_true",
+                        help="restrict histories, targets and rotations to the same REC and Bout")
     args = parser.parse_args()
-    values, all_values, coverage, prefix_count = cases(read(args.source))
+    values, all_values, coverage, prefix_count = cases(read(args.source), args.by_bout)
     output = dates_fit(values)
     largest = min(DAYS, key=lambda day: (-coverage[day]["unique"], day))
     strict = stats([r for r in output if not r[0].strict_flags])
@@ -369,12 +378,13 @@ def main():
         "date_deletions": {day: stats([r for r in output if r[0].day != day])["gain"]
                            for day in DAYS},
         "all_targets": stats(dates_fit(all_values)), "strict": strict, "alias": alias,
-        "rotation": rotations(output),
+        "rotation": rotations(output, args.by_bout),
     }
     if args.trace:
         records = [
             {"cue": c.cue.line, "target": c.target.line, "date": c.day, "tag": c.cue.tag,
-             "rec": c.cue.rec, "role": c.cue.role, "wait": c.wait, "features": c.features,
+             "rec": c.cue.rec, "bout": c.cue.bout, "reference_lines": c.reference_lines,
+             "role": c.cue.role, "wait": c.wait, "features": c.features,
              "predictions": prediction, "loss": [abs(p - c.y) for p in prediction],
              "alias": c.alias, "strict_flags": c.strict_flags}
             for c, prediction, _ in output
