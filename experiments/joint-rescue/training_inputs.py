@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run  # match the original thread limits before importing NumPy
 import numpy as np
 import legacy
-from model import FEATURES, train
+from model import train
+from dispatch import MASK, decisions, features
 
 MODE, PAIR, INDEX = 5, 458, 12365  # zero based
 PATHS = ('fused', 'separate')
@@ -91,8 +92,6 @@ def tables(waves):
     rows = {k: [] for k in PATHS}
     for m in range(9):
         hashes = {k: sha256() for k in PATHS}
-        if m != MODE:
-            hashes['separate'] = hashes['fused']
         for start in range(0, 1500, 40):
             ix = range(start, min(start + 40, 1500))
             block = np.concatenate([legacy.scene('T', m, i)[0] for i in ix])
@@ -106,8 +105,16 @@ def tables(waves):
                 if m == MODE or k == 'fused':
                     hashes[k].update(memoryview(block.astype('<f4', copy=False)))
                 rows[k].append(values)
+        if m != MODE:
+            hashes['separate'] = hashes['fused']
         print('wave', m, *(hashes[k].hexdigest()[:16] for k in PATHS), flush=True)
     return {k: np.concatenate(rows[k]) for k in PATHS}
+
+
+def fit_table(t):
+    with TemporaryDirectory() as work:
+        np.save(Path(work) / 'T.npy', t, allow_pickle=False)
+        return train(Path(work))
 
 
 def compare(t, native):
@@ -120,34 +127,29 @@ def compare(t, native):
               *(digest(np.rint(y[:, j]).astype('<i4')) for y in (a, b)))
     for i, j in np.argwhere(np.rint(a) != np.rint(b)):
         print('different integer at', i, j, 'from', float(a[i, j]), float(b[i, j]))
-    with TemporaryDirectory() as work:
-        models = {}
-        for k in PATHS:
-            np.save(Path(work) / 'T.npy', t[k], allow_pickle=False)
-            models[k] = train(Path(work))
+    models = {k: fit_table(t[k]) for k in PATHS}
     other = next(k for k in PATHS if k != native)
     print('fit, score, detector, mask, lost, gained vs native / 27000')
     for fit, score in [(native, native), (other, native), (native, other), (other, other)]:
-        alerts = {k: models[fit][k][0].predict_proba(t[score][:, FEATURES[k]])[:, 1] >= 0.5
-                  for k in ('S', 'X')}
-        alerts['union'] = alerts['S'] | alerts['X']
+        alerts = decisions(models[fit], t[score])
         if fit == score == native:
             base = alerts
-        for k, arr in alerts.items():
+        for k, ref, arr in zip(('S', 'X', 'union'), base, alerts, strict=True):
             print(fit, score, k, digest(arr.astype('u1')),
-                  np.count_nonzero(base[k] & ~arr), np.count_nonzero(~base[k] & arr))
-
+                  np.count_nonzero(ref & ~arr), np.count_nonzero(~ref & arr))
     return models
 
 
 def published(models, native):
-    from dispatch import MASK, decisions, features
-
+    panels, original = {}, {}
     print('panel, fit, detector, mask, reference match, lost, gained, FP, misses')
     for tag in 'NV':
         x = np.concatenate([features((tag, i)) for i in range(18000, 23000, 10)])
         assert x.shape == (10000, 12) and np.isfinite(x).all()
+        panels[tag] = x
+        print('score inputs', tag, digest(x.astype('<f8')))
         masks = {k: decisions(models[k], x) for k in PATHS}
+        original[tag] = masks
         for fit, alerts in masks.items():
             for name, a, b, ref in zip(('S', 'X', 'union'), masks[native], alerts,
                                        (*MASK[tag], None), strict=True):
@@ -157,6 +159,33 @@ def published(models, native):
                 assert b.sum() - a.sum() == gained - lost
                 print(tag, fit, name, key, key == ref if ref else '-', lost, gained,
                       b[::2].sum(), (~b[1::2]).sum(), flush=True)
+    return panels, original
+
+
+def joint(t, panels, original):
+    # The two reported B-to-A increments from cross.txt, always applied separately.
+    refs = dict(T=('2476d63efa54a616', '40540ba1bdc7718c'), **MASK)
+    increments = {4576: 2**-22, 26719: 2**-21}
+    for i in increments:
+        print('row, neighbor, difference before adding', i, i ^ 1,
+              t['fused'][i, 3] - t['fused'][i ^ 1, 3])
+    print('path, row, tag, S, X, matches, union FP, misses, flips vs same path, flips vs fused')
+    for path in PATHS:
+        for i, inc in increments.items():
+            changed = t[path].copy()
+            changed[i, 3] += inc
+            fit = fit_table(changed)
+            for tag, x in dict(T=changed, **panels).items():
+                s, z, union = decisions(fit, x)
+                keys = tuple(digest(a.astype('u1')) for a in (s, z))
+                same = [a == b for a, b in zip(keys, refs[tag], strict=True)]
+                if tag == 'T':
+                    print(path, i, tag, *keys, *same, '-', '-', '-', '-')
+                else:
+                    flips = [np.count_nonzero(union != original[tag][k][2])
+                             for k in (path, 'fused')]
+                    print(path, i, tag, *keys, *same, union[::2].sum(),
+                          (~union[1::2]).sum(), *flips)
 
 
 if __name__ == '__main__':
@@ -168,6 +197,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     waves, native = witness()
     if args.full or args.published:
-        models = compare(tables(waves), native)
+        t = tables(waves)
+        models = compare(t, native)
         if args.published:
-            published(models, native)
+            panels, original = published(models, native)
+            joint(t, panels, original)

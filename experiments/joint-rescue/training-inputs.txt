@@ -41,15 +41,32 @@ separate separate S 2eb247b49d9cf013 16 63
 separate separate X 40540ba1bdc7718c 47 54
 separate separate union 12c85742c5963950 43 67
 panel, fit, detector, mask, reference match, lost, gained, FP, misses
+score inputs N d5da26c3d62d21f9
 N fused S 13ff1a08065395db False 0 0 1925 2982
 N fused X d119147691b8c8ab False 0 0 1941 2795
 N fused union 789b517eb51613b9 - 0 0 2630 2123
 N separate S 3accc54dc4004a7e False 13 122 1979 2927
 N separate X f9b420bc59e93d7e True 92 160 1975 2761
 N separate union faab32792e81f1e6 - 53 137 2673 2082
+score inputs V 19a20f51b2f2b2f7
 V fused S da392447bfdb3077 False 0 0 2028 2877
 V fused X 1acaa55fb35c6ed2 False 0 0 3650 1286
 V fused union 1309a23ab61bd65f - 0 0 3886 1045
 V separate S 2bf286a38d64b81e False 26 131 2073 2817
 V separate X e2b569908ac930a1 True 66 270 3749 1181
 V separate union 4beb343c1a1b9a6b - 52 244 3988 955
+row, neighbor, difference before adding 4576 4577 -2.384185791015625e-07
+row, neighbor, difference before adding 26719 26718 -4.76837158203125e-07
+path, row, tag, S, X, matches, union FP, misses, flips vs same path, flips vs fused
+fused 4576 T 4b7005311b9fbb93 4cc7e6988367e64d False False - - - -
+fused 4576 N 13ff1a08065395db d119147691b8c8ab False False 2630 2123 0 0
+fused 4576 V da392447bfdb3077 1acaa55fb35c6ed2 False False 3886 1045 0 0
+fused 26719 T 8e565a8bfa7eea5a 4cc7e6988367e64d False False - - - -
+fused 26719 N 74dcb524ee8557d3 d119147691b8c8ab False False 2632 2118 41 41
+fused 26719 V 0b1f590fbc5efdae 1acaa55fb35c6ed2 False False 3881 1047 17 17
+separate 4576 T 2eb247b49d9cf013 40540ba1bdc7718c False True - - - -
+separate 4576 N 3accc54dc4004a7e f9b420bc59e93d7e False True 2673 2082 0 190
+separate 4576 V 2bf286a38d64b81e e2b569908ac930a1 False True 3988 955 0 296
+separate 26719 T 2476d63efa54a616 40540ba1bdc7718c True True - - - -
+separate 26719 N 38c3dd67d6cb024c f9b420bc59e93d7e True True 2640 2117 112 164
+separate 26719 V c60c34889248d555 e2b569908ac930a1 True True 3975 960 46 276
