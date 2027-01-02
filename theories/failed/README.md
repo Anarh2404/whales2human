@@ -16,6 +16,8 @@
 
 [T-4240 · Learned count weights](count-blend.md) · [#5574](https://github.com/DenisSergeevitch/whales2human/pull/5574) · Adding the other call raised loss by 0.00410 bits per return.
 
+[T-5573 · Visible counts and longer returns](visible-overrun.md) · [#5573](https://github.com/DenisSergeevitch/whales2human/pull/5573)
+
 [T-5316 · HI03 pulse recovery](hi03-noise.md#equal-alarm-rates-still-lost-pulses) · [#5455](https://github.com/DenisSergeevitch/whales2human/pull/5455) · At 1% background alarms, fixed pulse recovery fell from 546/600 to 26/600.
 
 [T01 · A fast opening ends the exchange](turn-exit.md) · [#5537](https://github.com/DenisSergeevitch/whales2human/pull/5537) · Two gains and three losses. Both tags recorded two later series on one descent.
