@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5774 · Time left after the slowdown](../experiments/lead-clock/README.md) · [#5774](https://github.com/DenisSergeevitch/whales2human/pull/5774) · [Plan](lead-clock/plan.md) · [Every deadline transition](lead-clock/result.txt). Run `python3 -I experiments/lead-clock/lead.py S01.csv` on the S01 dialogue table. The daily fixed counter first catches up near 192 ms.
+
 [T-5772 · Can stranger similarity settle the Gulf test?](../theories/current/one-low-mark.md) · [#5772](https://github.com/DenisSergeevitch/whales2human/pull/5772) · [Plan](one-low-mark/plan.md) · [Continuous bounds and verification](one-low-mark/README.md). No common calibration between the T-5611 marks gives a 10 s upper limit below one with either draw matrix.
 
 [T-5771 · First surface departure mark in the Gulf](../experiments/gulf-first-start/README.md) · [#5771](https://github.com/DenisSergeevitch/whales2human/pull/5771) · [Plan](gulf-first-start/plan.md) · Run `python3 -I experiments/gulf-first-start/count.py` with NumPy. Ten of 15 middle starts were first, with an excess over the next six minutes of 1.20 percentage points (−10.15 to +12.15).

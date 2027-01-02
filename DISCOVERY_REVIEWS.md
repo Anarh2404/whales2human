@@ -10239,3 +10239,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5772](https://github.com/DenisSergeevitch/whales2human/pull/5772) · [T-5772 · Can stranger similarity settle the Gulf test?](theories/current/one-low-mark.md). No discovery changed. This bounds one method of counting same-voice activity on reused Gulf rows. W01 and progress unchanged.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5774](https://github.com/DenisSergeevitch/whales2human/pull/5774) · [T-5774 · Time left after the slowdown](experiments/lead-clock/README.md). No discovery changed. This times the narrower #223 advances in the existing Dominica annotations. W01 includes terminal alarms. No independent sample or progress change.
+
