@@ -10251,3 +10251,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5778](https://github.com/DenisSergeevitch/whales2human/pull/5778) · [T-5778 · Direction on the voice scale](theories/current/voice-weights.md). No discovery changed. Two ways of estimating repeated callers still disagree on reused detections. No identity or progress check.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5781](https://github.com/DenisSergeevitch/whales2human/pull/5781) · [T-5781 · Vertical turn order on hunting tracks](theories/failed/depth-turn-order.md). No discovery changed. Raising B's reversal probability after A turned improved one season only. The existing depth association stands. No new listener evidence or progress change.
+
