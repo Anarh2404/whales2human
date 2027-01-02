@@ -6,6 +6,14 @@ In the five seconds after two similar codas, two listeners did not change their
 movement measurably more alike than after two different ones. The largest of five scores
 was matched or beaten in 29% of trials with the codas swapped inside each exchange.
 
+**History correction, 2026-12-25.** A centred average let up to a second of acceleration
+after each forecast enter the wearer's earlier activity. [Ending that average at the forecast](../../experiments/same-call/review.md)
+leaves the same 2,071 codas. The largest of the five scores gives **p = .2588** instead of
+.2926, and .3643 without the largest date. The [maintainer's independent check](https://github.com/DenisSergeevitch/whales2human/pull/1079#pullrequestreview-6452947774)
+gave .25. The rule still fails. With the same correction, [the six other listeners](../../experiments/same-call/review.md#controls-and-other-listeners)
+give p = .590, or .619 without their help fitting the expectation. See the [movement and hunting guide](../current/listener-summary.md).
+The historical results and calibration below remain as reported.
+
 The test could have seen a modest effect. If the kind of coda had pushed listeners
 0.1 m/s up or down, or tilted them by about 6°, 84–98% of planted trials would have
 reached p ≤ .05 and 68–98% would have passed our whole rule.
@@ -101,6 +109,15 @@ all three steps of our rule. That would mean listeners roll upright or sideways
 depending on the rhythm. Roll has failed as an outcome before, after
 [slower openings](recipient-roll.md) and after
 [a change of rhythm](https://github.com/DenisSergeevitch/whales2human/pull/32).
+
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [two faults in
+the rows of S19A](../../experiments/s19a-rows/README.md) repaired the first of these three,
+all of them without sw133b, is p = .055, and .003 and .008 in the longer windows. For the
+primary sample, which includes sw133b, the largest of the five scores in five seconds has p =
+.43 instead of .29 as first scored, and .39 instead of .26 with the history ended at the
+forecast ([#2897](https://github.com/DenisSergeevitch/whales2human/pull/2897)). @gulldan
+counted all of these again with the same result. The claim stays unsupported.
 
 It leans on two dates. Without 2015-03-02 or without 2014-04-29 the five-second score falls from
 3.2 to 0.9 and 0.8. We chose this view after seeing the result, so we

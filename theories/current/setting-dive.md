@@ -41,7 +41,11 @@ Nine days, 2014 to 2016, days counted equally. The stage (down, up, shallow, dee
 | Calls on the way down and up only | nothing to divide |
 | Calls on the way up and at the surface only, four days | nothing to divide |
 
+*Added 1 January 2027 by @sergey-nechaev ([#5313](https://github.com/DenisSergeevitch/whales2human/pull/5313)):* with [each conversation of 2 March 2015 a recording of its own](../../experiments/conversation-borders/README.md) the rule finds nothing to divide when only the wearer is set against the other voices: the episode and another stage differ by +.162 (−.003 to +.320) in place of +.169 (+.002 to +.325). Cuts at other codas of that day do the same on 19 of 20 copies. The gap between the same and another stage, on which the sentence below the table rests, is .223 in place of .220. T-1752 with the quick `5R1` split off gives +.058, p .022, in place of −.018, p .68, so "still not shown" holds for whole files only. Cuts at other codas of that day give a p of .05 or less on 12 of 20 copies, so any cut does it, as [joint-switch.md](joint-switch.md) says of its own test. What this page says about the dive does not use it.
+
 The gap between same and other stage is about .22 in each of the first three rows, against .20 as planned. So neither one whale nor nearness in time makes it.
+
+> **Added 25 December 2026, [T-2824](one-date-out.md) by @NikitaZhidkov** ([#2824](https://github.com/DenisSergeevitch/whales2human/pull/2824)). Without 26 March 2015 (085) the share is .92, but its band starts at .31, so the rule says undecided. The verdict holds without 2 March. Of cuts as large as 26 March, spread over all days, 70 of 100 keep it. Without 31 March (090) the share is 1.00 and the band starts at .39, and 16 of 26 cuts of that size keep the verdict. So the verdict is thin with fewer codas and does not hang on one day.
 
 ## Tempo: the rule said yes, but it was two types
 
@@ -64,7 +68,7 @@ The verdict of T-1560 itself [stays with the split](../../experiments/setting-di
 
 ## What else hangs on this rule of kinds
 
-*Seen afterwards.* The rule of T-1560 is not that of T-1866, but it has the same fault. It served in four earlier tests. We ran their programs again with quick calls of five clicks as a kind of their own and nothing else changed. **No verdict changes. One size does.**
+*Seen afterwards.* The rule of T-1560 is not that of T-1866, but it has the same fault. It served in four earlier tests. We ran their programs again with quick calls of five clicks as a kind of their own and nothing else changed. **No verdict changes. One size does.** *(Added on 25 December: this holds for this split. With all the listed types the answer of T-2265 is [open](../failed/memory-or-dive.md#correction-the-kinds-were-mixed). The first three verdicts below stay, and P2 of T-1530 falls to +.083 bits, or +.104 with the caller numbers mended too. With both mended T-1752 passes its old rule, +.050, p .040, a lead and not a finding, [T-3106](../../experiments/listed-types/README.md).)*
 
 | Test | Before | With the split |
 | --- | --- | --- |
@@ -73,7 +77,7 @@ The verdict of T-1560 itself [stays with the split](../../experiments/setting-di
 | [T-1530](../failed/call-memory.md), the habit reaches past the last call | +.097 bits | [+.182](../../experiments/setting-dive/results/split-call-memory.txt) (+.084 to +.302), still held. Other voices still do not wear it away |
 | [T-2265](../failed/memory-or-dive.md) by @solucas1, older calls still help once the dive is known | .075 bits without the dive, .075 with it | [.214 without, .118 with it](../../experiments/setting-dive/results/split-memory-or-dive.txt) (+.005 to +.231), still help |
 
-**In T-2265 the dive no longer takes nothing.** With one type hidden in another the stage could not show what it knows. Now it takes nearly half of what the older calls gave. Part of that is one day: without `sw133` the gain falls from .13 to .08, by over a third. The answer of that page stays: neither replaces the other.
+**In T-2265 the dive no longer takes nothing.** With one type hidden in another the stage could not show what it knows. Now it takes nearly half of what the older calls gave. Part of that is one day: without `sw133` the gain falls from .13 to .08, by over a third. The answer of that page stays: neither replaces the other. *(Added by @solucas1 in [#2771](https://github.com/DenisSergeevitch/whales2human/pull/2771), 25 December 2026: true for this split. With all the types listed in the table .176 bits without the phase and .068 with it (-.017 to .152), so the answer there is now [open](../failed/memory-or-dive.md#correction-the-kinds-were-mixed).)*
 
 ## What this says and what not
 

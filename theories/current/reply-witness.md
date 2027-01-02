@@ -35,6 +35,8 @@ all starts vary and test whether even that freedom suffices.
 Both checks are on annotations within a recording. They require no assumption about who
 heard a call.
 
+**With recorded starts, keep the assignments together too.** In [T-3779](../../experiments/one-response/README.md) the same 38 first starts had to serve 45 windows from [T-3272](../failed/listener-tag-gap.md). Allow three loose matches to count as validated copies while keeping strict matches positive. Either contrast could point either way, but only five of nine sign pairs were possible across all exclusive assignments. No new evidence of hearing.
+
 ## Nine timing tests, same seven development dates
 
 The planned criterion was at least 95% flagged in five or more of the
@@ -61,6 +63,8 @@ the original response coding. The last column is a stress test.
 | [#265 speedup](../failed/speedup-invites.md) | −.000244 | 184/1307 | 130.6 | 0 | .689 → .346 |
 | [#255 floor](../failed/floor-holding.md) | +.001238 | 838/1496 | 174.1 | 1000 | .714 → .715 |
 | [#267 run](../failed/stereotyped-run.md) | −.001269 | 838/1496 | 175.1 | 1000 | .686 → .565 |
+
+*Added 1 January 2027 by @sergey-nechaev ([#5313](https://github.com/DenisSergeevitch/whales2human/pull/5313)):* with [each conversation of 2 March 2015 a recording of its own](../../experiments/conversation-borders/README.md) the gain of #267 is +0.00015, known since #2623, with 793 of 1,394 windows forced. All 1,000 draws of each test still hold answers that cannot happen together. The last table below has this split already.
 
 The first seven use two seconds. They offer **at most one** triple of
 distinct same-role windows each with the required overlap. A zero there
@@ -234,3 +238,5 @@ histories, links and folds. Compare null and planted effects through
 the full original decision rule before interpreting a failure as a
 bound on response. This audit establishes no new listener response,
 absence of response or translation.
+
+The [T-3083 follow-up](coherent-floor-delay.md) attempted this for T-255 by postponing marked onsets. Eight targets could be moved on the original timeline, but there were zero matches to equally large control shifts. The frozen calibration therefore had no positive dose.

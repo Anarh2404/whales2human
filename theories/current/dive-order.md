@@ -37,6 +37,8 @@ Konrad and colleagues published 25,001 photographs of named whales with their ti
 
 ## Camera clocks for ten tag days
 
+*Later (25 December 2026, [T-2858](tag-names.md)):* the same photographs also give likely wearers and clocks for `sw15_061a` and `sw15_090c`.
+
 The same photographs give what tag data here lacked: a second clock. When the wearer of a tag is photographed as it dives, the camera and the depth record of the tag show the same moment. On ten days the two agree to a few seconds in at least two dives ([all fits](../../experiments/dive-order/clocks.txt)).
 
 | Day | Tags | Dives that fit, tag by tag | `TagOnTime` of S19A less camera |
@@ -61,7 +63,11 @@ The same photographs give what tag data here lacked: a second clock. When the we
 - `TagOnTime` of 078b is about a minute off against its own day, as shared sounds had shown (T-1229).
 - **Added 24 December 2026 by @NikitaZhidkov ([T-2511](../failed/calf-guard.md#for-others-who-use-these-photographs)):** the fluke photographs here are those whose code begins with F. Dives of adults next to a calf are mostly filed as `NNF`, `ESCF` or `ESF`, so the joint dives leave out most of those. Whether that changes the order was not checked.
 
+**Which clock did the boat recorder follow?** On 26 March 2015 the [file 18 check](../../experiments/march-clock/README.md) by @ivanbaluta ([#4623](https://github.com/DenisSergeevitch/whales2human/pull/4623)) left out that dive and its photographs. Two other lifts put tag zero between 08:52:24 and 08:52:34 on the camera reading ahead. The withheld photograph fits the slower camera. Applying that same convention to the recorder would reduce the first-mark discrepancy from about 167 s to 6-16 s. The other launches cannot independently select that convention. The timing link remains open.
+
 ## A listener test that we did not run
+
+**Run on 25 December 2026 as [T-2892](../failed/untagged-listeners.md),** with a sounder comparison and three more tags: no sign that the others leave less often after a call (5 of 52 departures, 5.2 expected). The text below is from before.
 
 On tag days other whales without a tag were photographed as they dived. Do they leave less often after calls, as [#1606](https://github.com/DenisSergeevitch/whales2human/pull/1606) saw on tagged whales? 49 departures of companions could be used. An effect as strong as in #1606 would be found in 70% of tries, and we ask for 80%. **We stopped there and never set the calls against the departures,** so the question is still open for these days. @abarsegov adds that another tag cannot stand in for the photographed whale: in 24 departures the diving whale had been at the surface for the five minutes before in all 24, another tagged whale in 7. More tag days with photographs would settle it. The programs of that sizing are not part of this PR.
 
@@ -100,3 +106,9 @@ On tag days other whales without a tag were photographed as they dived. Do they 
 ## Sources
 
 Photographs and identifications: **Christine M. Konrad, Timothy R. Frasier, Hal Whitehead, Shane Gero** and the Dominica Sperm Whale Project ([S1645B](../../SOURCES.md#s1645b-dominica-sighting-records), CC0). Depth: [S06](../../SOURCES.md#s06-depth-and-posture), Jacobs and colleagues. Tag times and wearers: [S19A](../../SOURCES.md#s19a-retagged-deployment), Assayag and colleagues. Names and ages of whales: Gero 2012 ([S27G](../../SOURCES.md#s27g-gero-thesis)). Clocks between tags: @gulldan ([#1229](https://github.com/DenisSergeevitch/whales2human/pull/1229)). Who begins a dive in sperm, killer and pilot whales: [SLEAD](../../SOURCES.md#slead-who-begins-a-dive).
+
+## Can a call overturn the expected order?
+
+27 December 2026 · @ormeilu with Codex · [#3744](https://github.com/DenisSergeevitch/whales2human/pull/3744) · [test and replay](../../experiments/leader-rest/README.md)
+
+After holding out both whales’ shared days, only one of 14 tagged pairs had two documented identities and previous comparisons for both. On 1 April 2015 three forecasts picked the same descent. Longer rest picked it too. On the wider sample, the forecast with and without a coda scored 32 of 51, covering only 15 distinct winning crossings. Scanning every second afterwards found two bouts where a coda would change the prediction. Neither pair had any qualifying descent in time. On 31 March one whale passed 10 m first and stayed down for over 18 minutes but never reached 30 m. Both bouts lacked earlier photo comparisons for either whale. To test a reversal, seek more tagged pairs with individual histories against other partners and calls that reach them before either starts down.

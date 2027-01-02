@@ -79,6 +79,8 @@ rival to an island effect. The historical EC2 fit spans three unit labels
 and six dates. Assign survey clan labels independently of coda rhythm
 before comparing clans across islands.
 
+[Watkins follow-up](../../experiments/idcall-prefix-suffix/README.md) · Only one of fourteen dated repertoires had enough stretched and other endings for an early-span comparison. There was no test across recording dates.
+
 ## Do hunting clicks end late as well?
 
 Clicks are driven by air inside the head. If a series slows because air runs short, hunting clicks should slow before a pause too, though no answer is expected. A second plan was frozen for the click times of 148 tagged whales off the Azores, Norway, New Zealand, Delaware and Dominica, in the Gulf of Mexico and the Mediterranean ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)). 31,612 series of 20 clicks or more end in a pause of 3 s or more.
@@ -115,6 +117,7 @@ The [five-click follow-up](../../experiments/session-rhythm-trough/README.md) fo
 
 1. Frozen for a sea that is not used here: in every clan or group with 5 dates or more, the last gap of calls of 5 to 8 clicks is the longest at least 1.5 times as often as chance. Lengths are combined by their number of calls, days equal inside a length, as in the last column above. EC1 would fail this test.
    The report from Brazil already speaks against "every". Long calls there are outside 5 to 8 clicks, so the prediction stays as it is.
+   Tested on 26 December 2026 at Blake Escarpment, off the south-eastern United States: 2.5 times as often as chance in 146 calls on 45 days, all whales of the place taken as one group ([T-3213](blake-calls.md)).
 2. Frozen for tags that are not in S429C: the last usual gap before a pause of 3 s is 3 to 11% longer than the five before it, and the fourth from the end is within 1%.
 
 ## Limits

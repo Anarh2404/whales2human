@@ -6,6 +6,8 @@
 
 **Exploratory.** The expanded comparison cleared the planned date thresholds, but 11 of 19 dates contributed one excerpt pair apiece. Ten of those 11 pairs gave perfect agreement. The eight dates with multiple pairs averaged just 53.68%. In the subset allowing us to compare one role against itself, using the other role added 1.83 percentage points, with a range including zero. The evidence does not establish adjustment by either caller.
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [every click listed once](../../experiments/s19a-rows/README.md) using the other role adds 1.56 percentage points on eight dates. With the joined codas cut apart too it costs 1.10 points on nine. The dates with several pairs average 56.1% and 59.3% instead of 53.68%. Both primary estimates still clear their thresholds, on 18 dates and 12.
+
 ## What can be compared
 
 [The parent](https://github.com/DenisSergeevitch/whales2human/pull/1923) used the supplied type and click count. We recovered 149 agreements in 244 choices over 97 pairs and eight dates, 67.07% by date. That test still lacks two dates. The May sheets have no matching type field. Here we apply one relative rhythm rule to all archives, also allowing the labelled view sw133a. An earlier archive adds two reported individual codes in place of a focal and an outside pool. These design changes make this a distinct test.
@@ -65,6 +67,10 @@ On 4 March 2010 the 0005 minus 0008 median span was +485.45 ms for code 5561 on 
 * Repeat the matched comparison from #1923. Require y in both X excerpts too and replace Y's y durations with X's y durations, holding every other choice fixed. Across 65 choices on 32 pairs and ten dates we get **60.55% across roles versus 58.71% within X**. The date bootstrap on paired differences gives −2.00 to +7.50 percentage points. Eight days had identical scores. Requiring different counts leaves 40 choices on 22 pairs and seven dates, 36.10% versus 35.50%, difference range 0.00 to +1.79 points. Only one of seven daily differences was nonzero. Shared conditions or changing rhythm mixtures remain plausible. A new test needs repeated excerpts on independently localized pairs.
 
 **Shared-click sensitivity added after review of [#1923](https://github.com/DenisSergeevitch/whales2human/pull/1923).** Reconstruct the retained S19A and S04 marks by adding rounded gaps to the rounded first onset. Within the same excerpt and unit, flag a focal and outside pair if at least two focal clicks each have an outside mark within 10 ms inclusive. An outside mark can qualify twice. Remove both calls of all 38 pairs, 76 rows, before rebuilding the comparison. Historical keys have no usable onsets and stay unchanged. We get 75.14% by date and 49.15% pooled (174 agreements in 354 choices over 106 pairs on 19 dates). This screen cannot verify the remaining assignments.
+
+## Missing caller assignments on the historical dates
+
+[Follow-up #3072](https://github.com/DenisSergeevitch/whales2human/pull/3072) held each reported caller's supplied type and click count fixed across paired recordings and required the two callers to use different counts. This leaves 20 quartets on three of the seven historical dates. Nine agree on the recording rank and 11 disagree. None of the 202 typed calls with unknown caller IDs matches an eligible recording, type and count cell. The completion bounds therefore equal the known-caller estimate, 77.78% by date and 45.00% pooled. One date accounts for 18 quartets. This audit establishes a coverage gap for the attribution test. [Results and replay](../../experiments/recheck-role-rank-attribution/README.md).
 
 ## Data, limits and replay
 
