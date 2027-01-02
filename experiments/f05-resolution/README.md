@@ -58,9 +58,10 @@ python3 -I experiments/f05-resolution/check.py
 
 The first reads the four rows and enumerates shifts. The second uses
 the printed sizes and counts subsets with equivalent circular gaps,
-including rotational symmetry. Both return the same four, two and five
-allocations above across the 108 possible allocations. No simulation
-error applies. No raw tags, individual identities or hearing verified.
+including rotational symmetry. Each date allows zero through its fast
+count (1, 1, 2 and 5), giving 2 × 2 × 3 × 6 = **72 possible allocations**.
+Both methods find the same four, two and five winning allocations above.
+No simulation error applies. No raw tags, individual identities or hearing verified.
 
 For a new paired study, inspect the distribution of opportunities across
 dates and simulate the full history comparison with clustered departures
