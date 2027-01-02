@@ -81,7 +81,8 @@ Blake Escarpment means our 122 codas with the 138 known before. 96 of these are 
 | **Even, pause, one more,** 5 to 7 clicks | Gulf 91 of 3,337, Blake Escarpment 6 of 94 | Clan EC1 1 of 6,402, clan EC2 0 of 810 |
 
 - **The slow end at Blake Escarpment is not our discovery.** T-1524 saw it first. T-3213 showed without asking for it that the last gap is the longest in 55% of the calls there, and that many slow down over two gaps. What we add: with 7, 8, 9 or 10 clicks the end is nearly the same. The clicks come at an even pace, then follow gaps of about 150 to 170 ms and 230 to 275 ms.
-- **How common it is there:** 46.1 of 100 codas of 7 to 10 clicks at any pace (33.3 to 55.4 with the dates drawn again), on 18 of 42 dates. Clan EC1 has such an end, too (98 of 849), but in calls about three times as fast.
+- **How common it is there:** 46.1 of 100 codas of 7 to 10 clicks at any pace (33.3 to 55.4 with the dates drawn again), on 18 of 42 dates. Clan EC1 has such an end, too (98 of 849, on 33 of 66 dates), but in calls about three times as fast.
+- **The rules leave a little room.** In 3 of the 95 slow ends at Blake Escarpment the gap before the last two, too, is not even with the others. In 5 of the 320 that get faster one gap is as long as the one before or up to 1.05 times as long. [rhythms.py](../experiments/coda-new-places/rhythms.py) says each rule in full.
 - **In the Gulf, "gets faster" hangs on few dates:** 34.2 of 100, 17.7 to 50.8.
 - **Others described such shapes before.** Paulos (thesis, University of Southern Mississippi, 2007) sorted 5,035 Gulf codas. Calls with one late click are among the 34 types there, and the largest class of six clicks is a mixed one without a fixed rhythm. Our "gets faster" may lie in it. [Gero and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC4929901/) describe fast calls of 6 to 10 clicks with growing gaps in clan EC1.
 - **Not read:** the Pacific table of Hersh and colleagues and the thesis of Ricardo Antunes did not open for us. One of these rhythms may well stand there.
@@ -90,7 +91,7 @@ Blake Escarpment means our 122 codas with the 138 known before. 96 of these are 
 
 - **Not that each is a sperm whale.** We did not measure pulses. At Blake Escarpment [T-3170](coda-makers.md) did, in rows like these, and found them in 15 of 24.
 - **The dolphin limit of the catalogue cannot be asked at Blake Escarpment,** because the sound there ends at 8 kHz.
-- **Not how many codas there are,** and not that whales are silent at Howland Island or in Onslow Bay. In the seas of the catalogue the finder misses more than half of hidden codas. Here we did not test that.
+- **Not how many codas there are,** and not that whales are silent at Howland Island or in Onslow Bay. In the seas of the catalogue the finder misses more than half of hidden codas. Here we did not test that. The two rounds of that test share recordings and overlap in part, and real calls count there [once for each call](coda-catalogue.md#how-a-coda-gets-in).
 - **No caller, no clan, no meaning.** No planned test, and no check of the progress bar is passed.
 
 ## Use it
