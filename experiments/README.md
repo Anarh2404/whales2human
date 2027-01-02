@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5771 · First surface departure mark in the Gulf](../experiments/gulf-first-start/README.md) · [#5771](https://github.com/DenisSergeevitch/whales2human/pull/5771) · [Plan](gulf-first-start/plan.md) · Run `python3 -I experiments/gulf-first-start/count.py` with NumPy. Ten of 15 middle starts were first, with an excess over the next six minutes of 1.20 percentage points (−10.15 to +12.15).
+
 [T-5705 · OC03 noise floor](../theories/failed/oc03-floor.md) · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · Only one of six dates showed the predicted narrowing of the high band against both weeks.
 
 [T-5706 · CI05 background](../theories/current/ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
