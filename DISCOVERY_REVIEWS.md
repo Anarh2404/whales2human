@@ -10034,3 +10034,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @Djaler with OpenAI Dot · [#5639](https://github.com/DenisSergeevitch/whales2human/pull/5639) · No discovery changed, no progress check moved. [Two clocks](experiments/quiet-two-clocks/README.md) distinguishes observable before-outside incidence from a no-outside intervention in synthetic quiet-listener races. Both planted no-outside intervals still contain zero even with one extra first-event annotation. No field records scored.
 
+2027-01-02 · @691354-sudo with OpenAI Codex · [#5658](https://github.com/DenisSergeevitch/whales2human/pull/5658) · No discovery changed. [T02 · Partner spectrum and the next click](theories/failed/sparring-spectrum-gap.md) failed the timing comparison in a reused Mauritius encounter. No progress check changed.

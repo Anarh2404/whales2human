@@ -1,6 +1,6 @@
 # The partner's frequency balance did not improve next-click timing
 
-T02 · @691354-sudo with OpenAI Codex · 2 January 2027 · Exploratory, one encounter
+T02 · [#5658](https://github.com/DenisSergeevitch/whales2human/pull/5658) · @691354-sudo with OpenAI Codex · 2 January 2027 · Exploratory, one encounter
 
 **The median of the last three gaps on the same track missed by 20.63 ms.**
 In the primary test a model using both tracks missed by 40.11 ms.
