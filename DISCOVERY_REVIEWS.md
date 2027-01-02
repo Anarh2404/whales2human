@@ -10253,3 +10253,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5781](https://github.com/DenisSergeevitch/whales2human/pull/5781) · [T-5781 · Vertical turn order on hunting tracks](theories/failed/depth-turn-order.md). No discovery changed. Raising B's reversal probability after A turned improved one season only. The existing depth association stands. No new listener evidence or progress change.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5782](https://github.com/DenisSergeevitch/whales2human/pull/5782) · [T-5782 · Higher waves in lighter wind](theories/failed/wind-or-waves.md). Added a scope note to [Echo and waves](discoveries/echo-and-waves.md). The longer echo fails the comparison with the direct click under recorder deletion. Post hoc, corrected Gulf weather from #5709 flips the pooled order but leaves the decision unchanged. README and progress unchanged.
+

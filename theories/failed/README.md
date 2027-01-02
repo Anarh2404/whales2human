@@ -10,6 +10,8 @@
 
 [T-5781 · Vertical turn order on hunting tracks](depth-turn-order.md) · [#5781](https://github.com/DenisSergeevitch/whales2human/pull/5781) · 21/69 reversals after fresh turns, 44/134 otherwise. Brier error fell .25457 to .24948 in 2017–18 and rose .22970841 to .22971201 in 2019–20. Pooled gain .00230 (−.00464 to +.01394).
 
+[T-5782 · Higher waves in lighter wind](wind-or-waves.md) · [#5782](https://github.com/DenisSergeevitch/whales2human/pull/5782) · Echo vs direct click, Gulf 35 vs 36 of 59 and 37 vs 35 of 60 after [#5709](https://github.com/DenisSergeevitch/whales2human/pull/5709), Pacific 42 vs 50 of 85, Atlantic 40 vs 74 of 146.
+
 [T-5705 · OC03 noise floor](oc03-floor.md) · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · Only one of six dates showed the predicted narrowing of the high band against both weeks.
 
 [T-5543 · Does a sperm whale answer a call with the same type of call? Beyond its own last call undecided](own-last-type.md) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) · A preprint's count comes out again. With the next caller's own last call held fixed and each whale kept apart the exact p is .049, on 61 pairs that can decide, and .006 to .29 without one date. Copies in up to about one call in ten stay possible. The planned shuffle mixed whales (found by @DenisSergeevitch).
