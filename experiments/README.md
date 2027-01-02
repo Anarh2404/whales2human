@@ -66656,6 +66656,8 @@ Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: und
 
 [T-4566 · Finite turns through the actual waveform detector](appearance-waveform-turn/README.md) · [plan](appearance-waveform-turn/plan.md) · [replay](appearance-waveform-turn/waveform.py) · [results](appearance-waveform-turn/results/summary.txt). 28 synthetic records and 24 pairs. High controls pass; two 2°/30 s plants retain 0.225 and 0.266° at knots (0.2 and 0.3° at minute export), so the strict 0.25° gate fails. Noisier controls fail; no biological claim.
 
+[T-4566 · Source-seeded short-window transfer](seeded-bearing-transfer/README.md) · [plan](seeded-bearing-transfer/plan.md) · [replay](seeded-bearing-transfer/replay.py) · [aggregate results](seeded-bearing-transfer/results/aggregate.json). Six fixed raw ADEON backgrounds, synthetic signed 2°/30 s turns. Oracle short 10/12 vs long 2/12, seeded alone/far 9/12 vs 2/12; near competitor yields 0/12 strict both windows and 3/6 sham alarm hosts. No animal effect measured.
+
 ## T-3642 The way of the neighbours at other places
 
 [Result](../theories/current/next-way-elsewhere.md) · [plan](next-way-elsewhere/plan.md) · [program](next-way-elsewhere/live.py) · [second program](next-way-elsewhere/second.py) · [looks after the score](next-way-elsewhere/after.py) · [every forecast](next-way-elsewhere/forecasts) · [odd click trains](next-way-elsewhere/odd-trains.csv) · [which of them are double clicks](next-way-elsewhere/double-clicks.csv) · [closed dates left out](next-way-elsewhere/closed-days.csv) · [outputs](next-way-elsewhere/results)
