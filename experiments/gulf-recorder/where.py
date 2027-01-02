@@ -9,10 +9,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LISTED, RIGHT = (27.9271, -89.5604), (27.9271, -88.5604)
-# DEP3.xlsx, sheet META-DATA, rows 10 to 14: latitude, longitude and the hour the recorder went over the side, UTC
-DROPS = {"S3": (27.80895, -89.278873, "2019-05-06T17:12:00"), "S1": (27.927115, -88.560394, "2019-05-06T23:13:00"),
-         "S9": (28.179767, -88.834862, "2019-05-07T01:17:30"), "S7": (28.491634, -89.258064, "2019-05-07T11:55:00"),
-         "S6": (28.385181, -89.685272, "2019-05-07T14:34:00")}
+SHEETS = list(csv.DictReader(open(HERE / "drops.csv")))         # the crew's own sheets, read by sheets.py
+# latitude, longitude and the hour the recorder went over the side, UTC
+DROPS = {r["site"]: (float(r["latitude"]), float(r["longitude"]), r["drop_utc"]) for r in SHEETS if r["sheet"] == "DEP3.xlsx"}
 
 
 def km(a, b):
@@ -34,11 +33,17 @@ def stations(name):
     return out
 
 
-print(f"The listed place is {km(LISTED, RIGHT):.0f} km from the right one, the right one {1000 * km(RIGHT, DROPS['S1']):.0f} m from the drop sheet")
-print(f"Straight from S1 to the next drop, S9: {knots((*LISTED, DROPS['S1'][2]), DROPS['S9']):.1f} knots from the listed place, {knots(DROPS['S1'], DROPS['S9']):.1f} from the right one")
+print(f"The listed place is {km(LISTED, RIGHT):.0f} km from the right one, the right one {1000 * km(RIGHT, DROPS['S01']):.0f} m from the drop sheet")
+print(f"Straight from S1 to the next drop, S9: {knots((*LISTED, DROPS['S01'][2]), DROPS['S09']):.1f} knots from the listed place, {knots(DROPS['S01'], DROPS['S09']):.1f} from the right one")
 for name in ("positions.csv", "positions-corrected.csv"):
     P = stations(name)
     P["dep02"]["s7"] = 28.490, -89.257                           # the other slip, which the studies had mended themselves
     apart = [km(a, b) for p in P.values() for a, b in combinations(p.values(), 2)]
     moved = ", ".join(f"{s.upper()} {km(P['dep02'][s], P['dep03'][s]):.0f}" for s in ("s1", "s3", "s9"))
     print(f"{name}: stations of one period {min(apart):.0f} to {max(apart):.0f} km apart, moved in May 2019 by {moved} km")
+
+print("Listed against the crew's sheets")
+LIST = {n: {r["deployment"]: r for r in csv.DictReader(open(HERE.parent / "deep-gulf" / n))} for n in ("positions.csv", "positions-corrected.csv")}
+for name, site, field in (("dep03_s1", "S01", "longitude"), ("dep02_s7", "S07", "longitude"), ("dep04_s7", "S07", "instrument")):
+    r = next(r for r in SHEETS if r["sheet"] == f"DEP{name[4]}.xlsx" and r["site"] == site)
+    print(f"{name} {field}: listed {LIST['positions.csv'][name][field]}, {r['sheet']} row {r['row']} {r['unit' if field == 'instrument' else field]}, corrected {LIST['positions-corrected.csv'][name][field]}")

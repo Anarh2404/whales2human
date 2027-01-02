@@ -16,6 +16,18 @@
 
 Two smaller slips are in the same table. For `dep02_s7` it has 82.257 W, on land in Florida, and the crew's sheet has 89.25695. This one was known, and the programs that use the place mend it themselves. For `dep04_s7` it has the recorder RH404, which stood at S6 then. The sound files and the crew's sheet say RH410.
 
+## The crew's sheets
+
+All three corrections can be read in the crew's own sheets, in the archive's folder `dep01_s1/docs`. Each is on the sheet META-DATA: unit in column C, site in G, latitude in O, longitude in P, drop in Y and Z, UTC.
+
+| File | Row | It says | The archive lists | SHA-256 |
+| --- | --- | --- | --- | --- |
+| [DEP2.xlsx](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep01_s1/docs/2017_HDR_GoMex_80670%20%28Rockhopper%29%20DEP2.xlsx) | 12, S07 | -89.25695 | `dep02_s7` at -82.257 | `2dd1101ef13f9f78a2b751bf60acd4c71ba52a485a5f02df7bfaad5cfa0a4684` |
+| [DEP3.xlsx](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep01_s1/docs/2017_HDR_GoMex_80670%20%28Rockhopper%29%20DEP3.xlsx) | 10, S01 | -88.560394 | `dep03_s1` at -89.5604 | `dec4d681bf2019d3b1ad13107f61c80ae4a1797fe03a74dc70b7144950e89c5d` |
+| [DEP4.xlsx](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep01_s1/docs/2017_HDR_GoMex_80670%20%28Rockhopper%29%20DEP4.xlsx) | 13, S07 | unit 410 | `dep04_s7` as RH404 | `6b37e15b459c445ba56cdfecbe6d1c14fabcf9509b0163dba796a66b9e306a36` |
+
+[drops.csv](drops.csv) has rows 10 to 14 of each. [sheets.py](sheets.py) fetches the three files, checks their SHA-256 and compares every row.
+
 **Take places from [positions-corrected.csv](../deep-gulf/positions-corrected.csv).** [positions.csv](../deep-gulf/positions.csv) stays as the archive has it, because finished programs check its checksum.
 
 ## What it changes
@@ -37,12 +49,21 @@ Two smaller slips are in the same table. For `dep02_s7` it has 82.257 W, on land
 From the root of the repository:
 
 ```sh
-python3 -I experiments/gulf-recorder/where.py      # distances and the ship's speed, standard library
+python3 -I experiments/gulf-recorder/sheets.py     # the crew's sheets against drops.csv, standard library, fetches 150 kB
+python3 -I experiments/gulf-recorder/where.py      # distances, the ship's speed and the three slips, standard library
 python3 experiments/gulf-recorder/waves.py         # echo and wind again, numpy and scipy, seconds
+
+python3 -I experiments/before-gale/files.py > FILES.csv       # the archive's public list of sound files, two minutes
+python3 experiments/gulf-recorder/gale.py FILES.csv           # before a gale again, numpy, seconds
 ```
 
 Expect [result.txt](result.txt). [weather.csv](weather.csv) has the 14 rows of this recorder read anew from ERA5 at the right place, by the steps of [weather.py](../echo-and-waves/weather.py). At the old place the same steps give the published rows.
 
-The sunrise rows are [deep.py](../twilight/deep.py) and [places.py](../twilight/places.py) as they are, with `positions-corrected.csv` in place of `positions.csv`, after [without.py](../repeated-recordings/without.py). The gale rows are the count of [before.py](../before-gale/before.py) with this recorder's own wind (ERA5 through Open-Meteo, 27.9271, -88.5604) in place of its point D. With the old places both give the published numbers.
+The sunrise rows are [deep.py](../twilight/deep.py) and [places.py](../twilight/places.py) as they are, with `positions-corrected.csv` in place of `positions.csv`, after [without.py](../repeated-recordings/without.py). With the old places they give the published numbers.
+
+**The gale rows:** [gale.py](gale.py) loads [before.py](../before-gale/before.py) as it is, counts once as published, puts this recorder's own wind in place of point D, and counts again. It checks that the wind of every other recorder stays the same.
+
+- **Wind:** [wind-dep03_s1.csv.gz](wind-dep03_s1.csv.gz), 21,960 hours of ERA5 from 1 May 2018 to 31 October 2020, asked from [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The full query and the SHA-256 of the reply are in gale.py, and `--ask` asks again and compares.
+- **FILES.csv:** 72,901 files, 3.3 MB, so not kept here. gale.py stops if its SHA-256 is not `50fb9be9bd1fffd247e4095a63c8dc96c59461caef0b85ea3008bc303a153ee8`.
 
 Source: [SRHGOM](../../SOURCES.md#srhgom-gulf-rockhopper-recordings). Contains modified Copernicus Climate Change Service information (ERA5).
