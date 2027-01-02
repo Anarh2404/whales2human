@@ -17,11 +17,12 @@ SHARED = ("tools", "experiments")      # their own files are pinned by many stud
 HELPER = "tools/as_published.py"
 MANY = 40                              # digests searched as fixed strings
 PINS = "pin the old version"
+ENV = {**os.environ, "LC_ALL": "C", "GIT_NO_LAZY_FETCH": "1"}       # a partial clone is not filled from its remote
 
 
 def git(root, *args, stdin=None):
     done = subprocess.run(["git", "-C", root, "-c", "core.quotepath=off", "-c", "diff.autoRefreshIndex=false", *args],
-                          input=stdin, capture_output=True, env={**os.environ, "LC_ALL": "C"})
+                          input=stdin, capture_output=True, env=ENV)
     unread = args[0] == "grep" and b"unable to read" in done.stderr       # git grep passes over such a file and goes on
     if unread or done.returncode and not (args[0] == "grep" and done.returncode == 1):
         raise SystemExit(done.stderr.decode(errors="replace").strip())
@@ -40,7 +41,7 @@ def read(root, ref, path):
                 return f.read()
         except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
             return None
-    done = subprocess.run(["git", "-C", root, "cat-file", "blob", f"{ref}:{path}"], capture_output=True)
+    done = subprocess.run(["git", "-C", root, "cat-file", "blob", f"{ref}:{path}"], capture_output=True, env=ENV)
     if done.returncode and b" blob " in git(root, "ls-tree", ref, "--", path):
         raise SystemExit(f"{path}: it is there at {ref[:12]}, but git cannot read it. " + done.stderr.decode(errors="replace").strip())
     return None if done.returncode else done.stdout

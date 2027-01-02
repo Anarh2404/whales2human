@@ -6,7 +6,6 @@ Needs the full history of main. Method: tools/pinned-by-plan.md. Takes some minu
 import csv
 import hashlib
 import re
-import subprocess
 import sys
 from pathlib import Path
 from runpy import run_path
@@ -20,13 +19,12 @@ SEEN = {}
 
 
 def git(*args):
-    return subprocess.run(["git", *args], capture_output=True, check=True).stdout.decode(errors="replace")
+    return tool["git"](".", *args).decode(errors="replace")
 
 
 def blob(spec):
     if spec not in SEEN:
-        done = subprocess.run(["git", "cat-file", "blob", spec], capture_output=True)
-        SEEN[spec] = None if done.returncode else done.stdout
+        SEEN[spec] = tool["read"](".", *spec.split(":", 1))      # None if it is not there, stops if git cannot read it
     return SEEN[spec]
 
 
@@ -44,7 +42,7 @@ def held_in(ref, path):
 def moves():
     """(merge, file, digests of the version before it) for every change of a shared file on main"""
     for name in SHARED:
-        for merge in git("log", "--first-parent", "--format=%H", REPAIRS[5581], "--", name).split():
+        for merge in git("log", "--first-parent", "--min-parents=1", "--format=%H", REPAIRS[5581], "--", name).split():
             old, new = blob(f"{merge}^1:{name}"), blob(f"{merge}:{name}")
             if old is not None and old != new:
                 yield merge, name, digests(old)

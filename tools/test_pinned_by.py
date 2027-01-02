@@ -149,6 +149,28 @@ class PinnedBy(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "run.py"):
             self.pinners("start", head)
 
+    def test_a_partial_clone_is_not_filled_from_its_remote(self):
+        self.write("tools/shared.csv", NEW)
+        self.commit()
+        git(self.repo, "config", "uploadpack.allowFilter", "true")
+        git(self.repo, "clone", "-q", "--no-checkout", "--filter=blob:none", self.repo.as_uri(), "partial")
+        clone = self.repo / "partial"
+
+        def missing():
+            return [o for o in git(clone, "rev-list", "--objects", "--missing=print", "HEAD").split("\n") if o[:1] == "?"]
+
+        before = missing()
+        self.assertTrue(before)
+        with self.assertRaisesRegex(SystemExit, "shared.csv"):
+            TOOL["pinners"](str(clone), "HEAD~1", "HEAD")
+        self.assertEqual(missing(), before)
+        for ref in ("HEAD~1", "HEAD"):                                     # both versions are there, the holders are not
+            git(clone, "cat-file", "blob", f"{ref}:tools/shared.csv")
+        before = missing()
+        with self.assertRaisesRegex(SystemExit, "unable to read"):
+            TOOL["pinners"](str(clone), "HEAD~1", "HEAD")
+        self.assertEqual(missing(), before)
+
     def test_the_index_is_not_written(self):
         index = self.repo / ".git/index"
         before = index.read_bytes()

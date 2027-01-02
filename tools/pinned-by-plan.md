@@ -46,3 +46,8 @@ The first run showed a gap in the rule and one in the test. Both changes were ma
 - **Files that git cannot read.** The command took a changed file that git could not read for a new one and passed over it. It now stops and names the file. While repairing this we found the same for a file that may hold a digest, which `git grep` passes over. The command stops there too.
 - **"Writes nothing in it".** With `--base` alone, `git diff` could renew the time stamps in `.git/index`. This is switched off. Git then also names files of which only the time stamp changed, so a file with the same bytes as at the base is now left out.
 - Three tests cover this. The rule and the history table are unchanged.
+
+## Note of 2027-01-02, after the review by @DenisSergeevitch
+
+- **Outcome of the test above.** "What would make it fail" names less than most of the repaired programs. By the planned rule the command names 17 of 49, with the rule added after the first run 24 of 49. Both are below half, so the test failed. The counts 17 of 24 and 24 of 24 are a narrower check, on programs already on main with the old checksum, chosen after the results.
+- **"Writes nothing in it".** In a partial clone Git could fetch missing files and write them into the repository. All Git calls of both programs now run with `GIT_NO_LAZY_FETCH=1`, as in [as_published.py](as_published.py), and a file that is needed and missing stops the run. A test checks this on a partial clone.

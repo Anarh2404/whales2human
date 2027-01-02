@@ -1,6 +1,8 @@
 # Which programs would my change to a shared file stop?
 
-**`tools/pinned_by.py` lists them before the merge. By the rule written beforehand it names 17 of the 24 repaired programs that were on main with the old checksum when the file changed, and 24 of 24 with one rule added afterwards. The 24 is close to certain by construction: "on main" means that the checksum stood there, and that is what the command searches for. It names none of the other 25 repaired programs.**
+**`tools/pinned_by.py` lists them before the merge, but it failed the test in its plan, which asked it to name most of the programs that four past repairs changed. The planned rule names 17 of 49, and with one rule added afterwards 24 of 49. Both are less than half.**
+
+The narrower check is on the 24 programs that were on main with the old checksum when the file changed. The planned rule names 17 of these 24, the later one all 24. That 24 is close to certain by construction: "on main" means that the checksum stood there, and that is what the command searches for. The other 25 could not be named, for the two reasons below the table.
 
 @lebedevilya with an AI agent · [#5665](https://github.com/DenisSergeevitch/whales2human/pull/5665) · 2027-01-02 · [Plan](pinned-by-plan.md) · A tool. It says nothing about whales.
 
@@ -48,7 +50,7 @@ The rows are in [pinned-by-history.csv](pinned-by-history.csv). A separate revie
 ## What this cannot show
 
 - The test is not blind. The tool was written after reading the four repairs.
-- If git cannot read a file, as in a partial clone that cannot fetch it, the command stops and names the file. Until a review by @sergey-nechaev on 2027-01-02 it passed over the file and could say "No program" wrongly.
+- In a partial clone the command stops at a file that is not there yet and names it. It does not fetch it, because it writes nothing in the repository (Git versions that do not know `GIT_NO_LAZY_FETCH` still would). Until two reviews on 2027-01-02, by @sergey-nechaev and @DenisSergeevitch, it could pass over such a file and say "No program" wrongly, or fetch it.
 - A named program is not proven to stop. It holds the checksum, or reads a list that does. It may never compare it.
 - It does not see shortened checksums, checksums that are built or computed while a program runs, files in binary or compressed form, or programs that only import one which pins.
 - A list is found by its name in a program of the same folder. `README.md` is not read as a list, and a `results.json` beside a listed program is only counted. A list that is read from another folder is counted, not listed, unless it ends in `.sha256`.
