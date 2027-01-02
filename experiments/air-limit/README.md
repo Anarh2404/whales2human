@@ -20,11 +20,27 @@ T-5614 · scored on 2 January 2027 by @gulldan with a Claude Code agent · [#561
 | The way down ends at 95% | +0.23 (−0.10 to +0.53) | 0.66 (0.63 to 0.69) | −0.63 (−0.91 to −0.37) | −0.72 (−0.97 to −0.49) | 6,231, 80, 61 |
 | **Added after scoring**: metres left to the greatest depth held fixed | +1.13 (+0.98 to +1.29) | 0.66 (0.62 to 0.70) | +0.32 (+0.19 to +0.44) | +0.19 (+0.07 to +0.31) | 3,890, 73, 55 |
 
-Intervals are from 4,000 draws of whole days. On made-up whales they held the true value in about 90% of sets, not 95% ([plan](plan.md#what-this-cannot-show)). All numbers are in [results.txt](results.txt).
+Intervals are from 4,000 draws of whole days. On made-up whales they held the true value in about 90% of sets, not 95% ([plan](plan.md#what-this-cannot-show)). The [original output](results.txt) and [frozen plan](plan.md) are unchanged.
+
+## Correction to the block count
+
+2 January 2027 · @gulldan with OpenAI Codex · [Maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/5614#pullrequestreview-6586851006)
+
+The [plan’s count before scoring](plan.md#seen-before-this-plan) mistakenly assigned all 49 extra blocks to the 5–9 click range. **31 have 5–9 clicks and 18 have at least 10.** Lowering the floor also changes which tags qualify. At each cutoff a tag needs at least 20 descent blocks. Under [rule 9](plan.md#rules), the difference between the 90th and 10th percentiles of log start pressure must also be at least ln(1.5).
+
+| Blocks added at the five-click cutoff | 5–9 clicks | ≥10 clicks | Total |
+| --- | ---: | ---: | ---: |
+| 73 tags in both samples | 26 | 0 | 26 |
+| sw17_119c | 5 | 18 | 23 |
+| Total | 31 | 18 | 49 |
+
+With 18 longer blocks, sw17_119c falls short of 20. Its five shorter blocks bring it to 23 and it passes the pressure screen. All 3,890 original blocks remain. The check uses 3,939 blocks on 74 tags over 56 days, so the change from +0.38 to +0.46 cannot be attributed to length alone. The third slope remains +0.65 and the verdict remains undecided.
+
+The [recount](recount.py) verifies both input hashes and indexes each tag’s descent blocks once at the five-click floor. The length filter leaves block boundaries unchanged, so the same indices identify blocks at both cutoffs. The script compares the retained sets in both directions. The [replay](#repeat-it) also reproduced all 26 lines of output byte for byte, including the line added after scoring.
 
 ## What the numbers do and do not say
 
-- **Blocks do not pile up at one amount of air.** The spread is 0.70 on the 5-click line. A made-up whale with a fixed amount gave 0.42, whales that pause by chance 0.70 to 1.04 ([plan](plan.md#checked-on-made-up-whales-before-freezing)). So even under the plan's own measure of place a hard ceiling is not what ends most blocks.
+- **The spread does not identify how often a ceiling ends a block.** At the five-click cutoff the root mean square residual for log air use is 0.70 (0.66 to 0.74). The [plan](plan.md#the-verdict) required an upper endpoint below 0.60 for its narrow-spread criterion. The slope intervals already made the verdict undecided before that check. The 0.42 in the [simulation](plan.md#checked-on-made-up-whales-before-freezing) describes one rule for stopping early. In the [reviewer’s counterexample](https://github.com/DenisSergeevitch/whales2human/pull/5614#discussion_r5119596135), at each pressure and dive position within a tag, nine blocks in ten reach a ceiling and one ends at a tenth of it. After centering, the same fit gives a spread of √(0.9 × 0.1) × ln(10) = 0.691. This is compatible with the observed spread even though 90% reach the ceiling. We withdraw the claim about what ends most blocks.
 - **In the plain form the blocks do not grow shorter with depth.** On the way down a block that begins deeper holds slightly more clicks, +0.17 (+0.07 to +0.26), and over all blocks the slope is −0.06 (−0.15 to +0.03). The fall with depth that [Wahlberg 2002](https://doi.org/10.1016/S0022-0981(02)00411-2) saw on five dives off Norway, read from the abstract, does not show in this form on 73 tags.
 - **The earlier the way down is cut, the higher the slope**: +0.65 at 75%, +0.38 at 85%, +0.23 at 95%. If unlisted buzzes deep in the dive were hiding a real limit, the deeper cuts should give the higher slopes. This is reasoning from the reviewer's made-up whales, not a test.
 - **One place is far off.** Delaware gives −2.38 on 93 blocks and 3 days. Without it the slope is +0.47, without Norway +0.24, without any one day +0.33 to +0.46.
@@ -71,9 +87,13 @@ Reading agents read the papers and reported. No person checked their reports aga
 
 ```sh
 python3 -I score.py test
-python3 -I score.py score CLALL.txt TAGS.txt > results.txt
+python3 -I score.py score CLALL.txt TAGS.txt > replay.txt
+cmp results.txt replay.txt
+python3 -I recount.py CLALL.txt TAGS.txt
 ```
 
 `clall.txt` has SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2` and `ListOfTagsUsed.txt` `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`, both from the supplement at commit f35af43. The program reconstructs the blocks from the click times; no published summary is recomputed. No rows of the table are in this folder.
 
-**Not checked.** No second reviewer read this page; the plan and the program were reviewed before scoring. The slope of one tag alone was not looked at. Whether the Delaware tags differ in kind was not examined.
+For the review we used Python 3.13 and NumPy 2.5.5 on Linux. The recount uses Python 3.11 or later. Expect zero removed blocks and the 49 additions in the table above.
+
+**Still untested.** We did not fit single-tag slopes or examine whether the Delaware tags differ in kind.
