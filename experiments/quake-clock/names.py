@@ -47,7 +47,7 @@ if __name__ == "__main__":
                 loud[t] = statistics.median(v) if len(v) >= 8 else None
             return loud[t]
 
-        fit = {}
+        fit, count = {}, {}
         for move in range(-36, 37):
             pairs = []
             for t, n in found.items():
@@ -56,7 +56,8 @@ if __name__ == "__main__":
                     if a is not None and b is not None:
                         pairs.append((found[t + 1200] - n, b - a))
             if len(pairs) > 100:
-                fit[move] = correlation(pairs)
+                fit[move], count[move] = correlation(pairs), len(pairs)
         best = max(fit, key=fit.get)
-        rest = max(v for m, v in fit.items() if abs(m - best) > 1)
-        print(f"{station} AMAR{device}: best with the names moved by {best / 3:+.1f} h ({fit[best]:.2f}), unmoved {fit[0]:.2f}, best elsewhere {rest:.2f}, {len(pairs)} changes")
+        away = max((m for m in fit if abs(m - best) > 1), key=fit.get)
+        print(f"{station} AMAR{device}: best with the names moved by {best / 3:+.1f} h ({fit[best]:.2f}, {count[best]} changes), "
+              f"unmoved +0.0 h ({fit[0]:.2f}, {count[0]} changes), best elsewhere {away / 3:+.1f} h ({fit[away]:.2f}, {count[away]} changes)")
