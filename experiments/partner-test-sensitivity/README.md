@@ -53,6 +53,7 @@ Added after a separate review. Each cell gives the shift in the study's own esti
 | T-4560 P3 | fewer | -0.021 to +0.052 | -0.052 excluded, 52 | -0.144 excluded, 199 |
 | T-4553 gap | longer | -0.402 to +0.197 | +0.171 allowed, 43 | +0.313 excluded, 115 at 1.35 |
 | T-4553 gap | shorter | -0.402 to +0.197 | -0.182 allowed, 52 | -0.336 allowed, 132 at 1.35 |
+
 ## False alarms at zero
 
 With nothing planted, worlds of 200 with a find: T-4571 same type 5, duration 6 (all six in `family` worlds), either one 11. T-4560 P1 1, P2 4, P3 1, any 5. T-4553 4. None reaches the plan's line of 20. The studies saw 0 to 2 of 20.
