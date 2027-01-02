@@ -14,7 +14,7 @@ def score(raw,expected,group,arm,i,swap=False):
     found = scan(raw,0)['links']
     if swap:
         flipped = scan(raw[::-1],0)['links']
-        assert found==[dict(state=r['state'],**{k:r[k][::-1] for k in ('centres','delays','periods')}) for r in flipped]
+        assert found==[dict(state=r['state'],contrast=r['contrast'],**{k:r[k][::-1] for k in ('centres','delays','periods')}) for r in flipped]
     intended = []
     extra = []
     for r in found:

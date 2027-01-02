@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 from gate import FS,LOW,HIGH,compare,diff,peaks,corr
+from contrast import diagnose
 from pulse import CONT,COPY,curve,period,local
 
 
@@ -55,7 +56,10 @@ def scan(raw,offset):
         raise ValueError('Invalid offset')
     x,y = (diff(v) for v in raw)
     aa,bb = packets(raw[0],x),packets(raw[1],y)
-    return join(x,y,aa,bb,offset)
+    report = join(x,y,aa,bb,offset)
+    for link in report['links']:
+        link['contrast'] = diagnose(raw,(x,y),link)
+    return report
 
 
 def join(x,y,aa,bb,offset):
