@@ -27,3 +27,10 @@ The test is not blind. The rule was written after reading the descriptions of th
 ## What would make it fail
 
 Naming less than most of the repaired programs, or naming so many others that the list cannot be used. Known in advance: it will miss shortened digests, digests built or computed while a program runs, and programs that only import a program which pins.
+
+## Note of 2027-01-02, after a first run of the history test (post hoc)
+
+The first run showed a gap in the rule and one in the test. Both changes were made after seeing which programs were missed, so the counts are reported under the rule above and with this change.
+
+- **Rule.** A page (`.md`) is a list if one of its lines begins with the digest and two spaces, and its name stands in a program of its folder. Some studies keep their checksums as such rows in `plan.md` and read them from there.
+- **Test.** The shared files are those that the four repairs say had grown: `tools/known-faults.csv`, `tools/s06.py`, `experiments/inputs.sha256`, `experiments/whale-minutes/days.csv` and `recorders.csv`, `experiments/adeon/lander.py`. A version is known by its SHA-256 or its git blob id. A breaking merge is a first-parent commit of main, up to the merge of the last repair, that moves one of these files away from a version which a repaired program, or a `.sha256`, `.txt` or `.tsv` file, or a `.md` file with such rows, of its folder that it names, held before the repair and which the file no longer had then. A repaired program is a `.py` file that a repair changed, without tests, `as_published.py` and `run_checks.py` (it registers a test). It was **on main** if at a breaking merge it, or such a list, already held that version in the first parent. It **came later** if it holds such a version but only arrived after the file had moved. The rest hold no digest of these files and pin a program that the repair changed.
