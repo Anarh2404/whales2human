@@ -86,3 +86,11 @@ Fewer than 200 usable worlds per size, a study whose published numbers the impor
 ## Rival explanations and limits
 
 A planted effect has one form: the same size on every date and whale, acting on one coda or one gap. A real effect that varies between dates would be harder to find, so these sizes are optimistic for it. A real effect of another form (delayed, only some types, only some whales) is not measured. The worlds are made from the same 14 dates, so the numbers say what the rule sees on these dates, not on new ones. "Partner" is a role label on the tag recording. The recorder hearing a coda does not show that the whale heard it. Missing annotations are not silence.
+
+## Dated notes
+
+**2 January 2027.** Details that the committed program settled and this text did not say. The first was in the program committed before the full run; these sentences were added while the run was going, after an earlier run had shown its numbers.
+1. T-4571: "every later focal row of the same bout" reaches to 0.15 s after the bout's last focal onset, so that a duplicate copy of that coda goes too.
+2. T-4571 realised size: the share of `stop` in the positive group minus the share in the other group, each computed on the events of the planted world (medians too).
+3. The faster T-4553 route is compared on worlds 1 to 3 of each kind at s = 0, ±ln 1.35 and ±ln 2.0 (30 worlds).
+4. `check.py` plants and scores worlds turned 1 and 58 and family 23 and 91.
