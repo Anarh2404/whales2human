@@ -516,20 +516,21 @@ def greedy_exact_match(src: list[dict], ref: list[dict]) -> tuple[dict[int, dict
 def greedy_tol_match(src: list[dict], ref: list[dict], tol: float) -> dict[int, dict]:
     if not src or not ref:
         return {}
+    tol_eff = tol + EPS
     grid: dict[tuple[int, int], list[dict]] = defaultdict(list)
     for item in ref:
         if not item["gaps"]:
             continue
-        grid[(item["nc"], int(math.floor(item["gaps"][0] / tol)))].append(item)
+        grid[(item["nc"], int(math.floor(item["gaps"][0] / tol_eff)))].append(item)
     edges: list[tuple[float, int, tuple, int, dict]] = []
     for r in src:
         if not r["gaps"]:
             continue
-        b0 = int(math.floor(r["gaps"][0] / tol))
+        b0 = int(math.floor(r["gaps"][0] / tol_eff))
         for db in (-1, 0, 1):
             for item in grid.get((r["nc"], b0 + db), ()):
                 d = max(abs(a - b) for a, b in zip(r["gaps"], item["gaps"]))
-                if d <= tol:
+                if d <= tol_eff:
                     tie_id = item.get("id", item["ref_idx"])
                     edges.append((d, tie_id, item["ref_key"], r["id"], item))
     edges.sort(key=lambda t: (t[0], t[1], t[2], t[3]))
@@ -1423,15 +1424,37 @@ def score_mod_c2_common(label: str, source_rows: list[dict], get_cluster) -> lis
     eg_all = eval_c2_direct([(c, g, x, y) for c, _, g, _, x, y in common])
     es_all = eval_c2_direct([(c, s, x, y) for c, _, _, s, x, y in common])
 
+    def cl_sxx_by_scheme(items: list[tuple], t_idx: int) -> dict[str, float]:
+        cells: dict[tuple[str, str], list[float]] = defaultdict(list)
+        for it in items:
+            cells[(it[0], it[t_idx])].append(it[4])
+        res_sxx: dict[str, float] = defaultdict(float)
+        for (cl, _), xs in cells.items():
+            if len(xs) < 2:
+                continue
+            mx = math.fsum(xs) / len(xs)
+            res_sxx[cl] += math.fsum((u - mx) ** 2 for u in xs)
+        return res_sxx
+
     cur = list(common)
-    while True:
+    while cur:
         gt = Counter(g for _, _, g, _, _, _ in cur)
         gc = Counter((c, g) for c, _, g, _, _, _ in cur)
         st = Counter(s for _, _, _, s, _, _ in cur)
         sc = Counter((c, s) for c, _, _, s, _, _ in cur)
+        gsxx = cl_sxx_by_scheme(cur, 2)
+        ssxx = cl_sxx_by_scheme(cur, 3)
+        cls_all = {it[0] for it in cur}
+        cls_ok = {
+            c for c in cls_all
+            if (math.fsum(v for cl, v in gsxx.items() if cl != c) > EPS)
+            and (math.fsum(v for cl, v in ssxx.items() if cl != c) > EPS)
+        }
         nxt = [
             it for it in cur
-            if (gt[it[2]] - gc[(it[0], it[2])] >= 2) and (st[it[3]] - sc[(it[0], it[3])] >= 2)
+            if (it[0] in cls_ok)
+            and (gt[it[2]] - gc[(it[0], it[2])] >= 2)
+            and (st[it[3]] - sc[(it[0], it[3])] >= 2)
         ]
         if len(nxt) == len(cur):
             break
@@ -1439,14 +1462,24 @@ def score_mod_c2_common(label: str, source_rows: list[dict], get_cluster) -> lis
 
     kept_ids = {it[1] for it in cur}
     excl = sorted(it[1] for it in common if it[1] not in kept_ids)
+    excl_str = ",".join(str(x) for x in excl[:10]) if excl else "NONE"
+    if len(excl) > 10:
+        excl_str += f",+{len(excl) - 10}_more"
+
+    if not cur:
+        return [
+            f"modC2.{label}.common_named rows={len(common)} "
+            f"gero_scored={eg_all['sc']} gero_r={render_num(eg_all['r'])} gero_r2={render_num(eg_all['r2'])} "
+            f"s01_scored={es_all['sc']} s01_r={render_num(es_all['r'])} s01_r2={render_num(es_all['r2'])}",
+            f"modC2.{label}.common_lodo_scored rows=0 excl_count={len(excl)} excl_ids={excl_str} "
+            f"total_clusters=0 usable_clusters=0 gero_r=NA gero_r2=NA s01_r=NA s01_r2=NA delta_r=NA delta_r2=NA",
+        ]
+
     eg_eq = eval_c2_direct([(c, g, x, y) for c, _, g, _, x, y in cur])
     es_eq = eval_c2_direct([(c, s, x, y) for c, _, _, s, x, y in cur])
     check(eg_eq["sc"] == es_eq["sc"] == len(cur), "Common LODO intersection count mismatch")
     dr = (es_eq["r"] - eg_eq["r"]) if (es_eq["r"] is not None and eg_eq["r"] is not None) else None
     dr2 = (es_eq["r2"] - eg_eq["r2"]) if (es_eq["r2"] is not None and eg_eq["r2"] is not None) else None
-    excl_str = ",".join(str(x) for x in excl[:10]) if excl else "NONE"
-    if len(excl) > 10:
-        excl_str += f",+{len(excl) - 10}_more"
     return [
         f"modC2.{label}.common_named rows={len(common)} "
         f"gero_scored={eg_all['sc']} gero_r={render_num(eg_all['r'])} gero_r2={render_num(eg_all['r2'])} "
@@ -2131,6 +2164,37 @@ def self_test() -> None:
         and "matched_excess=20.000000 " in ln and "matched_excess_ci95=20.000000,20.000000 " in ln
         for ln in ld6
     ), f"Blocker 6 matched excess/CI wrong: {ld6}")
+
+    # 7g. C4 item 2: inclusive <= 2 ms float boundary (0.091-0.089 and 0.4483-0.4463)
+    gb = [mk_r(1902, "1", [0.091, 0.2, 0.2, 0.2]), mk_r(1962, "1", [0.4483, 0.2, 0.2, 0.2])]
+    rb = [
+        {"ref_key": ("S01_DLG", 2751), "ref_idx": 2751, "nc": 5, "gaps": [0.089, 0.2, 0.2, 0.2], "r6": (0.089, 0.2, 0.2, 0.2)},
+        {"ref_key": ("S01_DLG", 1435), "ref_idx": 1435, "nc": 5, "gaps": [0.4463, 0.2, 0.2, 0.2], "r6": (0.4463, 0.2, 0.2, 0.2)},
+    ]
+    res_b = greedy_tol_match(gb, rb, 2e-3)
+    check(set(res_b) == {1902, 1962}, f"C4 inclusive <= 2 ms boundary failed: {res_b}")
+
+    # 7h. C4 item 3: real 4-row counterexample (codaNUM 13, 14, 243, 244) with zero-var held-out fold + empty intersection
+    def mk_c2r(cid, day, g, gl="5R1", sl="5R1"):
+        r = mk_r(cid, "1", g, date=day)
+        r["type_label"] = gl
+        r["s01_coda_type"] = sl
+        return r
+
+    sub4 = [
+        mk_c2r(13, "2008-03-25", [0.062, 0.084, 0.063, 0.086]),
+        mk_c2r(14, "2008-03-25", [0.062, 0.063, 0.062, 0.083]),
+        mk_c2r(243, "2010-03-26", [0.081, 0.084, 0.088, 0.116]),
+        mk_c2r(244, "2010-03-26", [0.073, 0.076, 0.085, 0.116]),
+    ]
+    c2_4 = score_mod_c2_common("TEST4", sub4, lambda r: r["date"])
+    check("gero_scored=2 " in c2_4[0] and "s01_scored=2 " in c2_4[0], f"C4 sub4 common_named failed: {c2_4[0]}")
+    check("rows=0 excl_count=4 excl_ids=13,14,243,244 " in c2_4[1] and "delta_r2=NA" in c2_4[1],
+          f"C4 sub4 common_lodo_scored empty stabilization failed: {c2_4[1]}")
+    sub0 = [mk_c2r(1, "2008-01-01", [0.1, 0.2, 0.2, 0.2], "5R1", "5R1"), mk_c2r(2, "2008-01-02", [0.2, 0.2, 0.2, 0.2], "5R2", "5R2")]
+    c2_0 = score_mod_c2_common("TEST0", sub0, lambda r: r["date"])
+    check("gero_scored=0 " in c2_0[0] and "rows=0 excl_count=2 " in c2_0[1] and "delta_r2=NA" in c2_0[1],
+          f"C4 empty common_lodo_scored failed: {c2_0}")
 
     print("recount.py self-test PASS (all synthetic and adversarial checks verified under -O)")
 

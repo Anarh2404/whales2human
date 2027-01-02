@@ -555,14 +555,15 @@ def multiset_match_exact(gero: list[dict], refs: list[dict]) -> tuple[dict[int, 
 
 
 def residual_tol_match(gero_unmatched: list[dict], unused_refs: list[dict], tol: float) -> dict[int, tuple[dict, float]]:
-    """Exact grid-bucketed 1-to-1 greedy residual matching within tol on identical n_clicks."""
+    """Exact grid-bucketed 1-to-1 greedy residual matching within inclusive tol (with TINY float pad) on identical n_clicks."""
     if not gero_unmatched or not unused_refs:
         return {}
+    tol_eff = tol + TINY
     buckets: dict[tuple[int, int], list[dict]] = defaultdict(list)
     for ref in unused_refs:
         if not ref["gaps"]:
             continue
-        b = int(math.floor(ref["gaps"][0] / tol))
+        b = int(math.floor(ref["gaps"][0] / tol_eff))
         buckets[(ref["n_clicks"], b)].append(ref)
     candidates: list[tuple[float, int, tuple, int, dict]] = []
     for rec in gero_unmatched:
@@ -570,11 +571,11 @@ def residual_tol_match(gero_unmatched: list[dict], unused_refs: list[dict], tol:
         gaps = rec["gaps"]
         if not gaps:
             continue
-        b0 = int(math.floor(gaps[0] / tol))
+        b0 = int(math.floor(gaps[0] / tol_eff))
         for db in (-1, 0, 1):
             for ref in buckets.get((n, b0 + db), ()):
                 md = max(abs(a - b) for a, b in zip(gaps, ref["gaps"]))
-                if md <= tol:
+                if md <= tol_eff:
                     tie_id = ref.get("codaNUM2018", ref["ref_idx"])
                     candidates.append((md, tie_id, ref["ref_key"], rec["codaNUM"], ref))
     candidates.sort(key=lambda t: (t[0], t[1], t[2], t[3]))
@@ -1934,16 +1935,39 @@ def run_module_c2_common_intersection(label: str, raw_rows: list[dict], cluster_
     eg_all = eval_within_type([(c, g, gp) for c, _, _, g, _, gp in common])
     es_all = eval_within_type([(c, s, gp) for c, _, _, _, s, gp in common])
 
-    # Fixed-point intersection of rows LODO-scorable under BOTH schemes (>= 2 training rows in held-out fold)
+    # Fixed-point intersection of rows LODO-scorable under BOTH schemes (>= 2 training rows AND tr_sxx > TINY)
+    def cluster_sxx_map(items: list[tuple], t_idx: int) -> dict[str, float]:
+        cells: dict[tuple[str, str], list[float]] = defaultdict(list)
+        for it in items:
+            cells[(it[0], it[t_idx])].append(math.log(it[5][0]))
+        out_sxx: dict[str, float] = defaultdict(float)
+        for (cl, _), xs in cells.items():
+            if len(xs) < 2:
+                continue
+            mx = math.fsum(xs) / len(xs)
+            dx = [x - mx for x in xs]
+            out_sxx[cl] += sumprod(dx, dx)
+        return out_sxx
+
     cur = list(common)
-    while True:
+    while cur:
         gt_tot = Counter(g for _, _, _, g, _, _ in cur)
         gt_cl = Counter((c, g) for c, _, _, g, _, _ in cur)
         st_tot = Counter(s for _, _, _, _, s, _ in cur)
         st_cl = Counter((c, s) for c, _, _, _, s, _ in cur)
+        g_sxx = cluster_sxx_map(cur, 3)
+        s_sxx = cluster_sxx_map(cur, 4)
+        all_cl = {it[0] for it in cur}
+        ok_cl = {
+            c for c in all_cl
+            if (math.fsum(v for cl, v in g_sxx.items() if cl != c) > TINY)
+            and (math.fsum(v for cl, v in s_sxx.items() if cl != c) > TINY)
+        }
         nxt = [
             it for it in cur
-            if (gt_tot[it[3]] - gt_cl[(it[0], it[3])] >= 2) and (st_tot[it[4]] - st_cl[(it[0], it[4])] >= 2)
+            if (it[0] in ok_cl)
+            and (gt_tot[it[3]] - gt_cl[(it[0], it[3])] >= 2)
+            and (st_tot[it[4]] - st_cl[(it[0], it[4])] >= 2)
         ]
         if len(nxt) == len(cur):
             break
@@ -1951,14 +1975,24 @@ def run_module_c2_common_intersection(label: str, raw_rows: list[dict], cluster_
 
     kept_ids = {it[1] for it in cur}
     excl_ids = sorted(it[1] for it in common if it[1] not in kept_ids)
+    excl_str = ",".join(str(x) for x in excl_ids[:10]) if excl_ids else "NONE"
+    if len(excl_ids) > 10:
+        excl_str += f",+{len(excl_ids) - 10}_more"
+
+    if not cur:
+        return [
+            f"modC2.{label}.common_named rows={len(common)} "
+            f"gero_scored={eg_all['lodo_scored']} gero_r={fmt_float(eg_all['r'])} gero_r2={fmt_float(eg_all['r2_lodo'])} "
+            f"s01_scored={es_all['lodo_scored']} s01_r={fmt_float(es_all['r'])} s01_r2={fmt_float(es_all['r2_lodo'])}",
+            f"modC2.{label}.common_lodo_scored rows=0 excl_count={len(excl_ids)} excl_ids={excl_str} "
+            f"total_clusters=0 usable_clusters=0 gero_r=NA gero_r2=NA s01_r=NA s01_r2=NA delta_r=NA delta_r2=NA",
+        ]
+
     eg_eq = eval_within_type([(c, g, gp) for c, _, _, g, _, gp in cur])
     es_eq = eval_within_type([(c, s, gp) for c, _, _, _, s, gp in cur])
     require(eg_eq["lodo_scored"] == es_eq["lodo_scored"] == len(cur), "Common LODO intersection count mismatch")
     dr = (es_eq["r"] - eg_eq["r"]) if (es_eq["r"] is not None and eg_eq["r"] is not None) else None
     dr2 = (es_eq["r2_lodo"] - eg_eq["r2_lodo"]) if (es_eq["r2_lodo"] is not None and eg_eq["r2_lodo"] is not None) else None
-    excl_str = ",".join(str(x) for x in excl_ids[:10]) if excl_ids else "NONE"
-    if len(excl_ids) > 10:
-        excl_str += f",+{len(excl_ids) - 10}_more"
 
     return [
         f"modC2.{label}.common_named rows={len(common)} "
@@ -2546,6 +2580,37 @@ def self_test() -> None:
         except ValueError:
             got_err = True
         require(got_err, f"validate_summary_lines failed to reject {bad_ln!r}")
+
+    # 6h. C4 item 2: inclusive <= 2 ms float boundary (0.091-0.089 and 0.4483-0.4463) without altering strict < 2 ms near-copy
+    g_bnd = [mk_g(1902, "1", [0.091, 0.2, 0.2, 0.2]), mk_g(1962, "1", [0.4483, 0.2, 0.2, 0.2])]
+    r_bnd = [
+        {"ref_key": ("S01_DLG", 2751), "ref_idx": 2751, "n_clicks": 5, "gaps": [0.089, 0.2, 0.2, 0.2], "round6": (0.089, 0.2, 0.2, 0.2)},
+        {"ref_key": ("S01_DLG", 1435), "ref_idx": 1435, "n_clicks": 5, "gaps": [0.4463, 0.2, 0.2, 0.2], "round6": (0.4463, 0.2, 0.2, 0.2)},
+    ]
+    res_bnd = residual_tol_match(g_bnd, r_bnd, 2e-3)
+    require(set(res_bnd) == {1902, 1962}, f"C4 inclusive <= 2 ms boundary failed: {res_bnd}")
+
+    # 6i. C4 item 3: real 4-row counterexample (codaNUM 13, 14, 243, 244) with zero-var held-out fold + empty intersection
+    def mk_c2(cid, day, g, gl="5R1", sl="5R1"):
+        r = mk_g(cid, "1", g, date=day)
+        r["type_label"] = gl
+        r["s01_coda_type"] = sl
+        return r
+
+    sub4 = [
+        mk_c2(13, "2008-03-25", [0.062, 0.084, 0.063, 0.086]),
+        mk_c2(14, "2008-03-25", [0.062, 0.063, 0.062, 0.083]),
+        mk_c2(243, "2010-03-26", [0.081, 0.084, 0.088, 0.116]),
+        mk_c2(244, "2010-03-26", [0.073, 0.076, 0.085, 0.116]),
+    ]
+    c2_sub4 = run_module_c2_common_intersection("TEST4", sub4, lambda r: r["date"])
+    require("gero_scored=2 " in c2_sub4[0] and "s01_scored=2 " in c2_sub4[0], f"C4 sub4 common_named failed: {c2_sub4[0]}")
+    require("rows=0 excl_count=4 excl_ids=13,14,243,244 " in c2_sub4[1] and "delta_r2=NA" in c2_sub4[1],
+            f"C4 sub4 common_lodo_scored empty stabilization failed: {c2_sub4[1]}")
+    sub_empty = [mk_c2(1, "2008-01-01", [0.1, 0.2, 0.2, 0.2], "5R1", "5R1"), mk_c2(2, "2008-01-02", [0.2, 0.2, 0.2, 0.2], "5R2", "5R2")]
+    c2_emp = run_module_c2_common_intersection("TEST0", sub_empty, lambda r: r["date"])
+    require("gero_scored=0 " in c2_emp[0] and "rows=0 excl_count=2 " in c2_emp[1] and "delta_r2=NA" in c2_emp[1],
+            f"C4 empty common_lodo_scored failed: {c2_emp}")
 
     print("analyze.py self-test PASS (all synthetic and adversarial checks verified under -O)")
 
