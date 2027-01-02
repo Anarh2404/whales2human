@@ -46,6 +46,8 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 
 **Which gap came first?** At A’s third click, A’s observed order raised error from .04396 to .04691 against B’s own earlier order with the same cue magnitude. This [T-1887 follow-up](../failed/uneven-opening-order.md) used 65 listed returns on seven reused dates, with no final count required. The earlier unsigned forecast is identical under either order.
 
+**Which type follows?** On the [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) Dominica pairs, requiring a [single type for every use of a call](coherent-dialogues.md) leaves only eight answers that can move the association while cues and histories stay fixed. Moving whole sequences at fixed within-role transitions gives 953.46 matches against 955 observed. With [strictly ordered returns and an earlier catalogue](../../experiments/coherent-dialogues/direction.md), requiring a future cue removes four of five switches toward the previous cue. The two sides differ on just three of 100 returns, all own repeats.
+
 ## Which prediction are you testing?
 
 At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues after click five. Adding whether A reached six to B’s prefix and history reduced mean squared error by .000165 on seven reused dates, below the .005 target. When [only marks visible on one recorder](sixth-selection.md) were used, adding A raised error by .002517. The sign depends on disputed credit and an incomplete interval series.
