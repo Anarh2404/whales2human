@@ -46,7 +46,11 @@ In May 2019, when S1, S3 and S9 did move, the same reckoning gives 8 to 10 knots
 
 **How far the times can be trusted.** At S3, S6 and S9 the sheet and the first sound file give the same start of the recording within a minute. At S7 the sheet is an hour late, so a slip in its other times cannot be ruled out, and S7 rests more on the reports.
 
-**What we do not know:** where the sheet's fourth places come from. The S1 of that period has such a place too. It was lost and is not in the table.
+The ship would have had time only if the third sheet's times on deck were some two hours late against the fourth sheet, and nothing in the files says so.
+
+**Where the sheet's places probably come from: a slip of typing.** If 28° 23.123′ is entered as 28° 23′ 123″, it becomes 28.4175, which is what the sheet has for S6. With that undone, all five new recorders, the lost S1 among them, stood 246 to 366 m from the old ones. The two that stayed in May 2019 were dropped 238 and 398 m away. All ten entries of this sheet are whole seconds of arc, and none of the twenty in the two sheets before. An entry made up at random comes as near in 16% of cases, so all five in about 1 of 10,000. We have not seen what the crew wrote down, so this is a guess, and the table does not use the places it gives.
+
+An independent agent (OpenAI Codex, GPT-6.3 Astra) got the files and the question without our answer. It chose the same four places, and it found this slip.
 
 **If the sheet were right after all,** the dawn vote of four stations would be -4.0% and not -3.3%, and would still fail. We counted nothing else with those places.
 

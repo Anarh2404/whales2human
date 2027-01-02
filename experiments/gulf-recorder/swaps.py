@@ -4,11 +4,14 @@ At each visit the crew dropped the new recorder and took up the old one. The she
 two places at once. Standard library only.
 
     python3 -I experiments/gulf-recorder/swaps.py
-    python3 -I experiments/gulf-recorder/swaps.py OTHER.csv      # also writes the table of positions with the four places of the sheet"""
+    python3 -I experiments/gulf-recorder/swaps.py OTHER.csv      # also writes the table of positions with the four places of the sheet
+The last part undoes one slip of typing: 28 degrees 23.123 minutes entered as 28 degrees 23 minutes 123 seconds."""
 import csv
 import datetime as dt
+import math
+import random
 import sys
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -29,6 +32,17 @@ def speed(new, old):
     wait = (dt.datetime.fromisoformat(old["on_deck_utc"]) - dt.datetime.fromisoformat(new["drop_utc"])).total_seconds() / 60
     apart = km(place(new), place(old))
     return wait, apart, apart / 1.852 / ((abs(wait) + SLACK) / 60)
+
+
+def typed(x):
+    """every number of degrees and minutes with three decimals that the slip turns into x"""
+    seconds = round(abs(x) * 3600)
+    return [math.copysign((m + (seconds - 60 * m) / 1000) / 60, x) for m in range(seconds // 60 - 16, seconds // 60 + 1) if seconds - 60 * m < 1000]
+
+
+def undone(entry, old):
+    """km from the old recorder to the nearest place that the slip turns into this entry"""
+    return min((km(old, p), p) for p in product(*map(typed, entry)))
 
 
 for sheet, before in VISITS.items():
@@ -52,6 +66,18 @@ for name, rows in (("the table", table), ("the four places of the sheet", other)
         periods.setdefault(r["deployment"][:5], []).append(place(r))
     apart = [km(a, b) for p in periods.values() for a, b in combinations(p, 2)]
     print(f"Stations of one period by {name}: {min(apart):.0f} to {max(apart):.0f} km apart")
+
+print("The fourth sheet with the slip of typing undone, nearest place to the old recorder")
+visits = [(place(ROWS["DEP4.xlsx", s]), place(ROWS["DEP3.xlsx", s]), s) for s in ("S01", "S03", "S06", "S07", "S09")]
+for entry, old, site in visits:
+    near, (lat, lon) = undone(entry, old)
+    print(f"  {site}: {1000 * near:3.0f} m away, {int(lat)} {abs(lat) % 1 * 60:.3f} N, {int(-lon)} {abs(lon) % 1 * 60:.3f} W")
+whole = [sum(abs(float(r[k]) * 3600 - round(float(r[k]) * 3600)) < .01 for r in SHEETS if r["sheet"] == sheet for k in ("latitude", "longitude")) for sheet in ("DEP2.xlsx", "DEP3.xlsx", "DEP4.xlsx")]
+print(f"  entries that are whole seconds of arc, of ten: {', '.join(map(str, whole))} in DEP2, DEP3 and DEP4")
+rng, farthest, draws, wide = random.Random(1), max(undone(e, o)[0] for e, o, _ in visits), 2000, 15 / 60
+near = [[undone((o[0] + rng.uniform(0, wide), o[1] - rng.uniform(0, wide)), o)[0] <= farthest for _, o, _ in visits] for _ in range(draws)]
+one = sum(map(sum, near)) / (5 * draws)
+print(f"  an entry made up at random, up to 15 minutes north and west, comes as near in {one:.0%} of cases, so all five in about 1 of {round(1 / one ** 5, -3):,.0f}")
 if len(sys.argv) > 1:
     with open(sys.argv[1], "w", newline="") as f:
         w = csv.DictWriter(f, table[0].keys(), lineterminator="\n")

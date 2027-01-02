@@ -27,6 +27,14 @@ dep04_s7: the sheet is 17.4 km from the table
 dep04_s9: the sheet is 28.8 km from the table
 Stations of one period by the table: 39 to 121 km apart
 Stations of one period by the four places of the sheet: 39 to 121 km apart
+The fourth sheet with the slip of typing undone, nearest place to the old recorder
+  S01: 288 m away, 27 55.502 N, 88 33.519 W
+  S03: 366 m away, 27 48.562 N, 89 16.954 W
+  S06: 366 m away, 28 23.123 N, 89 40.892 W
+  S07: 246 m away, 28 29.374 N, 89 15.538 W
+  S09: 354 m away, 28 10.977 N, 88 50.084 W
+  entries that are whole seconds of arc, of ten: 0, 0, 10 in DEP2, DEP3 and DEP4
+  an entry made up at random, up to 15 minutes north and west, comes as near in 16% of cases, so all five in about 1 of 10,000
 
 83 encounters, 78 days on 14 recorders. Wind 0.6 to 9.7 m/s, middle 3.9
 
