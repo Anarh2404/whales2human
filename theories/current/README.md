@@ -92,6 +92,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does click pace change when a companion is detected or lost? | [Within-track switches at Blake Escarpment](crowd-pace-switches.md) · Inconclusive against stable-company triples. |
 | Does companion pace help with separately measured follow-up? | [T-1979 · California pace window](california-pace-window.md) · [#5287](https://github.com/DenisSergeevitch/whales2human/pull/5287). The whole-record target added 0.018004 to the own-history advantage on 189 reused tracks. Test incremental gain on independently tracked recordings. |
 | Can a coda tell the whale, the family, the clan or the sea? | [Whale, unit, clan or sea](who-from-coda-summary.md) |
+| Are the coda vowels *a* and *i* there, and does anything depend on them? | [Coda vowels](vowels-summary.md) |
 | Does a male's slow click tell anything about other whales, or about his own next move? | [Male slow clicks](slow-click-summary.md) |
 | Is the timing error in a repeated coda fixed in milliseconds or in percent? | [Timing error](timing-error-guide.md) · [#4032](https://github.com/DenisSergeevitch/whales2human/pull/4032) |
 | Can short records and isolated gaps hide pace following off western Canada? | [T-5217 · Gaps in hunting pace](pace-holes.md) · [#5217](https://github.com/DenisSergeevitch/whales2human/pull/5217). The maximum slope was −0.00904 with 131 gaps bounded by neighbouring paces. Another 312 targets remain unresolved. |
