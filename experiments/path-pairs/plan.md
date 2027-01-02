@@ -11,3 +11,7 @@ Provide optional synthetic 192-sample snippets centred on the supplied arrivals.
 ## 2027-01-02 correction before scoring
 
 The image is outside the water even after flipping depth. Place B halfway along its rotated ray from receiver zero. Delay its emission by half the image range divided by 1500 for each click. Sum emission delay and travel time before rounding once. Use the right-handed rotation before the flip. This preserves the tie at receiver zero. Curvature can now break the zero-angle tie elsewhere. The exact tie prediction applies to receiver zero only, including all angles. Keep the one-degree prediction for the whole array. These paired arrival times are deliberately engineered, no behavioural probability is implied.
+
+## 2027-01-02 water boundary check
+
+The first invocation stopped at the water check on scene zero before any counts. Half the vertical separation still places B on the bottom. Use 0.4 of the rotated vector and 0.6 of the image range for emission delay throughout. This gives strict clearance at all angles. Keep all predictions.
