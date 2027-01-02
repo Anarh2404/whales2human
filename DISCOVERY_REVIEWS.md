@@ -10223,3 +10223,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5764](https://github.com/DenisSergeevitch/whales2human/pull/5764) · [T-5764 · Slow clicks and the comparison weeks](experiments/slow-week-pools/README.md). No discovery changed. Joint resampling broadens the uncertainty about hunting returns while leaving the two readings of #2759 on their earlier sides of 4/6.5. No progress check.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5765](https://github.com/DenisSergeevitch/whales2human/pull/5765) · [T-5765 · Role changes on both sides of a long call](theories/failed/turn-boundaries.md). No discovery changed. The directional contrast failed on shared recordings. No biological absence or progress change.
+
