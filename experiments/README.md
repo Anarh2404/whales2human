@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5778 · Direction on the voice scale](../theories/current/voice-weights.md) · [#5778](https://github.com/DenisSergeevitch/whales2human/pull/5778) · [Plan](voice-weights/plan.md) · [Weights, omissions and replay](voice-weights/README.md). Accounting for clarity leaves a 22.66-point long-minus-short discrepancy on 286 Hawaiian pairs.
+
 [T-5705 · OC03 noise floor](../theories/failed/oc03-floor.md) · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · Only one of six dates showed the predicted narrowing of the high band against both weeks.
 
 [T-5706 · CI05 background](../theories/current/ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
