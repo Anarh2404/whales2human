@@ -4,7 +4,11 @@
 
 [T-2331 · Size of the next vertical move](../theories/failed/vertical-distance.md#replay) · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · [Plan](vertical-distance/plan.md) · [Date scores](vertical-distance/scores.txt) · Run `python3 -I experiments/vertical-distance/score.py` and `python3 -I experiments/vertical-distance/check.py` with NumPy. The latest step lost to memory on 1,096 comparisons pooled.
 
+[T02 · Relative tightening](relative-close/README.md) · [#5603](https://github.com/DenisSergeevitch/whales2human/pull/5603) · [Plan](relative-close/plan.md) · [Retired forecast](../theories/failed/relative-close.md). On 804 held-block forecasts, a 10% adjustment for the change in the fourth-to-third gap ratio raised mean squared displacement error from 0.1909 to 0.3758 m².
+
 [T-5597 · OC01 background](../theories/failed/oc01-bands.md) · [#5597](https://github.com/DenisSergeevitch/whales2human/pull/5597) · A low frequency correction raised median error from 4.409 to 5.735 dB.
+
+[T-5480 · Smaller rise corrections](rise-blend/README.md) · [#5606](https://github.com/DenisSergeevitch/whales2human/pull/5606) · Every positive weight on the recent-coda forecast raised error on all six dates pooled.
 
 [T-5531 · Final click brightness](final-brightness/README.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · Adding brightness raised caller switch log loss on both May dates and both channels in March.
 
@@ -9635,6 +9639,8 @@ stereo frames. The spectral check recovers the control in clip 1260.
 ## Calibrate a rare-event decision rule
 
 [F05 check and limits](listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass.
+
+[F05 · Prior activity and simulated tempo effects](f05-state/README.md) · [#5602](https://github.com/DenisSergeevitch/whales2human/pull/5602). With exact activity, 115/400 direct and 10/400 shared scenarios passed at +.30.
 
 ```sh
 python3 -I experiments/listener_sensitivity.py
@@ -49946,6 +49952,8 @@ Expect 12 and 0 losses at ratio 16, no interior or context losses, and equal-fil
 
 ## W01 final-mark omission replay
 
+[Which Pacific endings to check first](w01-audit-budget/README.md) · [#5604](https://github.com/DenisSergeevitch/whales2human/pull/5604). A schedule of 28 definitive checks could tolerate losing one year of review. Allowing one more unresolved ending requires 32.
+
 [Frozen plan](w01-tail-omission-plan.md) ·
 [Aggregate bounds and review replay](../theories/current/w01-tail-omission.md).
 
@@ -55312,6 +55320,17 @@ With `--ended` a run of calls also ends with its conversation, because the numbe
 ```sh
 for what in check run after; do for d in "$D" "$M"; do python3 -IB $E/mended.py $what "$d" --ended --jobs 3; done; done
 ```
+
+## Shared activity clock and the whole-bout pause scan
+
+[T-5104/T-1268 synthetic calibration](quick-reply-shared-activity/README.md), [plan](quick-reply-shared-activity/plan.md), [program](quick-reply-shared-activity/run.py), [summary](quick-reply-shared-activity/summary.csv), [independent verifier](quick-reply-shared-activity/recovery_independent_check.py). Python 3.12.16 and NumPy 2.3.5; no input datasets. From the repository root:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B experiments/quick-reply-shared-activity/run.py --jobs 4
+python -B experiments/quick-reply-shared-activity/recovery_independent_check.py
+```
+
+The full run yields 26,200 world-method rows and 55 summary rows. Expected SHA-256s in [recovery note](quick-reply-shared-activity/RECOVERY.md). No field-data conclusion.
 
 ## Switches at every cutoff
 
@@ -60955,6 +60974,21 @@ Every other run that the page cites is in one script, written on 28 December aft
 python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra.txt -     # 10 minutes on eighteen cores
 ~~~
 
+## Tag onset bench
+
+[T-5605](../tools/tag-onset-bench.md) · [Plan](tag-onset-bench/plan.md), public in `fdefbdeda7` before any program of this task · [Output](tag-onset-bench/output.txt) · [Bands counted by the nearer side](tag-onset-bench/rank.txt) · [Second program](tag-onset-bench/recount.py) and [its output](tag-onset-bench/recount.txt) · @lari4 · [#5605](https://github.com/DenisSergeevitch/whales2human/pull/5605). Numpy builds the score arrays and the chance sets, so the system Python is not enough. The counts, the hashes, the sign test and the Wilson limits are the standard library. It reads the extract of [S2648R](dc-blackfish-audit/extract/README.md), checks the SHA-256 of the two files it opens, and stops on a mismatch. From the repository root:
+
+~~~sh
+python3 -I tools/test_tag_onset_bench.py                                                   # 42 tests, made-up numbers
+python3 -I tools/tag_onset_bench.py --checks                                               # the three stopping checks
+python3 -I tools/tag_onset_bench.py | diff experiments/tag-onset-bench/output.txt -        # the table, under 5 minutes on 18 cores
+python3 -I experiments/tag-onset-bench/test_rank.py                                        # 6 tests of the second count
+python3 -I experiments/tag-onset-bench/rank.py | diff experiments/tag-onset-bench/rank.txt -
+python3 -I experiments/tag-onset-bench/recount.py | diff experiments/tag-onset-bench/recount.txt -
+~~~
+
+No output of `diff` means that every cell came out again. Seeds are fixed and stdout does not depend on the number of processes: the committed output was written on 8 threads and a run on 18 processes gave the same lines. `--quick` does not decide a stopping check. Grok wrote the plan, the program and the page from a brief. Claude Code supervised, added `rank.py` and `recount.py` after the run, and corrected three sentences of the page. `recount.py` was written from the plan alone and recounts the census and the readings against zero for studies of all 29 encounters. No band is recounted and no person recounted.
+
 ## Onset bench with a shared state
 
 [T-4582](../tools/onset-state.md) · [Plan](onset-shared-state/plan.md), public in `149f433331` before any run, with twelve notes in `8226a93e1f` before the first. Standard library only, tested with Python 3.13. It reads the same tables as the [Onset bench](#onset-bench), checks their SHA-256 and stops on any other file. The worlds are in `tools/onset_bench.py`. From the repository root:
@@ -66463,6 +66497,8 @@ Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: und
 [T-4566 · Appearance-minute recovery](appearance-minute-recovery/README.md) replays 1,930 pairs from the pinned catalogue. The original score recovers 1.502°/min from a 2°/min ramp and separated slopes recover 2.000°/min.
 
 [T-4566 · Finite synthetic bearing turns before tracking](appearance-finite-turn/README.md) · [plan](appearance-finite-turn/tracking-plan.md) · [replay](appearance-finite-turn/tracking.py) · [summary](appearance-finite-turn/summary.txt) · [independent review](appearance-finite-turn/verification/independent-review.txt). 440 synthetic scenes, 400 paired plants; a clean 2°/30 s peak at the ideal grid is ~0.0167° at the actual knot and 0° at minute export; all eight clean persistent controls pass. No biological sample.
+
+[T-4566 · Finite turns through the actual waveform detector](appearance-waveform-turn/README.md) · [plan](appearance-waveform-turn/plan.md) · [replay](appearance-waveform-turn/waveform.py) · [results](appearance-waveform-turn/results/summary.txt). 28 synthetic records and 24 pairs. High controls pass; two 2°/30 s plants retain 0.225 and 0.266° at knots (0.2 and 0.3° at minute export), so the strict 0.25° gate fails. Noisier controls fail; no biological claim.
 
 ## T-3642 The way of the neighbours at other places
 
