@@ -1097,6 +1097,8 @@ MPLCONFIGDIR="$work/mpl" python3 months.py picture "$work" "$work/months.png"
 
 [Page](front-or-calendar/README.md), [plan](front-or-calendar/plan.md), outputs [count.txt](front-or-calendar/count.txt), [beside.txt](front-or-calendar/beside.txt) and, with 2016 counted like the other years, [alike.txt](front-or-calendar/alike.txt). In `experiments/front-or-calendar`: `python3 front.py count IN` and `python3 front.py beside IN`, a minute. [inputs.sha256](front-or-calendar/inputs.sha256) names the files of IN. Expect r −0.32 off California and +0.32 in the Gulf of Alaska. numpy and pandas.
 
+[Later California months](front-or-calendar/monterey.md) · [Plan](front-or-calendar/monterey-plan.md) · [Output](front-or-calendar/monterey.txt). From the root with NumPy, run `python3 -IB experiments/front-or-calendar/monterey.py` offline. Expect 54/73 shifts on 40 months, 20/73 within instruments.
+
 ## T-4927 Lengths of sperm whales off Oregon
 
 [Page](oregon-lengths/README.md), [plan](oregon-lengths/plan.md), [output](oregon-lengths/told.txt), every whale of [spring](oregon-lengths/spring.csv), [summer](oregon-lengths/third.csv) and [autumn](oregon-lengths/autumn.csv). In `experiments/oregon-lengths`: `python3 tell.py count` prints the count from the tables there, without a download. `whales.py` measures the whales in OOI's sound, 18 GB, with the trains of `oregon-pair/pair.py`. Needs numpy, scipy, pandas, numba and obspy, the control soundfile too.
