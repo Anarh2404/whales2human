@@ -11,7 +11,7 @@ The page: [331 codas from eight other places](../../discoveries/coda-new-places.
 | [surer-gulf.csv](surer-gulf.csv) | 565 unsure Gulf rows of T-5722 with a rhythm that clear ones have on three other dates or more |
 | [looks.csv](looks.csv) | the word for each of the 698 pictures. `look` 1: nine places, 2: Blake Escarpment, 3: unsure Gulf rows |
 | [recordings.csv](recordings.csv) | the 968 recordings: seconds read, size, MD5 of the archive, SHA-256, path in the bucket `noaa-passive-bioacoustic` |
-| [count.txt](count.txt), [chance.txt](chance.txt), [rhythms.txt](rhythms.txt) | every number of the page |
+| [count.txt](count.txt), [chance.txt](chance.txt), [pace.txt](pace.txt), [rhythms.txt](rhythms.txt) | every number of the page |
 
 **Columns.** As in the [catalogue](../coda-catalogue/README.md): `start_s` is the second of the first click in the recording, `Duration` and `ICI1` to `ICI9` are seconds, `copy`, `goes_on`, `louder` and `grade` are its marks. `date` is the day of the recording in UTC.
 
