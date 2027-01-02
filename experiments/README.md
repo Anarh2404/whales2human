@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5786 · Shared evidence in the Blake list](../theories/current/blake-limits.md) · [#5786](https://github.com/DenisSergeevitch/whales2human/pull/5786) · [Plan](blake-limits/plan.md) · [Replay](blake-limits/check.py). Run `python3 -IB experiments/blake-limits/check.py` with SciPy. 22 of 71 controls are shared. Removing a single clear witness can withdraw support from two other rows.
+
 [T-5705 · OC03 noise floor](../theories/failed/oc03-floor.md) · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · Only one of six dates showed the predicted narrowing of the high band against both weeks.
 
 [T-5706 · CI05 background](../theories/current/ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.

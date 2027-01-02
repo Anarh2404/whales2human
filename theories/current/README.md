@@ -1,5 +1,7 @@
 # Current theories
 
+[T-5786 · Shared evidence in the Blake list](blake-limits.md) · [#5786](https://github.com/DenisSergeevitch/whales2human/pull/5786) · 1/22 shared rows clear, 3/49 outside Blake. Caps 15 and 4 require fixed rate transfer. Two additions depend on the same single witness.
+
 [T-5706 · CI05 background](ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
 
 [T-5642 · HI05 control coverage](hi04-noise.md) · [#5642](https://github.com/DenisSergeevitch/whales2human/pull/5642) · Six of 21 dates qualify. No full comparison week.
