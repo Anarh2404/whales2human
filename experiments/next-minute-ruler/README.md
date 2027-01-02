@@ -38,7 +38,7 @@ The tests look at the minute after A's change. A whale that answers sooner has d
 | 30 s | 44%, 43% | 7%, 18% |
 | **10 s** | **15%, 13%** | **20%, 60%** |
 
-The requests also print how B's change goes with A's change *in the same minute*, without a vote. That slope sees two thirds of an answer after 10 s. After 10 s it leaves at most 6% for the pace, so there a tenth is excluded at each of these delays. For the loudness it leaves about 18%. The last column and this paragraph were worked out after the score. For loudness they are rough, see below. Bearing, height and number were not tried.
+The five requests also count how B's change goes with A's change *in the same minute*, without a vote. That slope sees two thirds of an answer after 10 s. After 10 s it leaves at most 6% for the pace, so there a tenth is excluded at each of these delays. For the loudness it leaves about 18%. The last column and this paragraph were worked out after the score. For loudness they are rough, see below. Bearing, height and number were not tried.
 
 ## Tried to break it
 
@@ -49,7 +49,7 @@ All planned looks are in [after.txt](after.txt).
 - **The height falls in every planned look** at A's last change, also without any one place and with each recorder as the table.
 - **Loudness and number lean on Blake Escarpment,** which has 86 to 88% of the cases. At the other places alone loudness falls (20 and 13%), and for the number we cannot tell (15 and 5%).
 - **For the number of clicks the two recorders disagree about the ruler.** The real part is 18% if the one is the table and 72% if it is the other. With the first alone, and by the rule of four minutes, the word is "cannot tell". For the loudness it is so with the second alone (9.6 and 10.0%).
-- **Does the second recorder see the whale or only the sea?** With another whale of the same minute in its place the real part goes to -3% for the pace, +10% for the bearing, +12% for the height (2 to 21), +4% for the loudness and 0% for the number. In the height, then, a part of what both recorders see is common to all whales. That would widen its limit further.
+- **Does the second recorder see the whale or only the sea?** With another whale of the same minute in its place the real part goes to -3% for the pace, +10% for the bearing, +12% for the height (2 to 21), +4% for the loudness and 0% for the number. In the height, then, a part of what both recorders see is shared by different whales of the same minute. That would widen its limit further.
 - **Where the errors come from.** Two halves of the clicks of one recorder agree on 93% of a change of bearing, the second recorder on 58%. So the error lasts longer than a click, as the [list of known faults](../../tools/known-faults.md) says. In the height it is 83% and 40%. The table gives heights in whole degrees. That alone makes about 0.17 of the 1.46 squared degrees and is not the main cause. At all places the halves agree as well as in these weeks (pace 88 and 87%, bearing 94 and 93, height 82 and 83, loudness 95 and 96). That is a hint that the ruler is alike elsewhere and no proof, as halves do not see slow errors.
 
 ## Checked by a second program
@@ -63,7 +63,7 @@ All planned looks are in [after.txt](after.txt).
 - What we call error may be a real change that the second recorder hears from another side, above all in the loudness, as the clicks are a narrow beam. There two halves of the clicks agree on 95% and two recorders on 45%. Our plan had taken slow errors of the loudness for unlikely, and the table on quick answers uses this. So its loudness is rough. A listener swims on another side too.
 - The cases were chosen knowing that A is followed a minute later. We kept the choice of the requests.
 - On made-up whales that do copy a tenth, the rule wrongly says "stands" in 2 to 6.5% of studies ([output](test.txt)).
-- Three of the requests use pairs nearer than 2 or 3 km and others forecast one behaviour from another. We did not score them. Where they plant a part of a measured change of pace, height, loudness or number, the real part above says how much more of the real change that is.
+- Other requests of the series take only pairs nearer than 2 or 3 km ([#5717](https://github.com/DenisSergeevitch/whales2human/pull/5717), [#5719](https://github.com/DenisSergeevitch/whales2human/pull/5719), [#5720](https://github.com/DenisSergeevitch/whales2human/pull/5720)) or forecast one behaviour from another. We did not score them. Where they plant a part of a measured change of pace, height, loudness or number, the real part above says roughly how much more of the real change that is.
 
 ## What next
 
