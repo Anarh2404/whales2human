@@ -86,8 +86,8 @@ def audit(rows):
         base = (r.p - r.y) ** 2
         a, b = 2 * r.p * (r.y - r.p), r.p ** 2
         cost = D * a + D**2 * b
-        probs = (0, global_rate, 1, rates[r.tag], rates[r.run], r.flag)
-        for key, q in zip(scores, probs, strict=True):
+        probs = dict(H=0, G=global_rate, E=1, T=rates[r.tag], R=rates[r.run], A=r.flag)
+        for key, q in probs.items():
             scores[key] += w * (base + q * cost)
         contrast = w * (rates[r.run] - r.flag)
         linear += contrast * a
@@ -108,7 +108,7 @@ def fmt(values):
 def show(name, rows):
     s, support, a, b, effects = audit(rows)
     root = -a/b if b else None
-    gains = [s[x] - s[y] for x, y in zip("HGTRH", "GTRAA")]
+    gains = [s[x] - s[y] for x, y in ("HG", "GT", "TR", "RA", "HA")]
     print(name, *support, fmt(s.values()), fmt(gains), fmt([a, b]),
           fmt([root]) if root and 0 < root <= 1 else "-")
     return support[-1], min(gains[-2:]), effects

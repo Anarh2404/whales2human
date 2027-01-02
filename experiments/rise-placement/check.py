@@ -32,7 +32,7 @@ def blocks(sample):
     groups = {}
     for tag, values in series.items():
         next_tick = 0
-        for index, seq in itertools.groupby(enumerate(sorted(values)), lambda z: z[1] - z[0]):
+        for _, seq in itertools.groupby(enumerate(sorted(values)), lambda z: z[1] - z[0]):
             times = [t for _, t in seq]
             kept = []
             for t in times:
