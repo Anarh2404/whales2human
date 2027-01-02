@@ -132,12 +132,12 @@ def every_way(cases):
         for (a, b), k in q.items():
             one[a] += k
             two[b] += k
-        return sum(k / n * log(k * n / one[a] / two[b]) for (a, b), k in q.items() if k)
+        return sum(k / n * math.log(k * n / one[a] / two[b]) for (a, b), k in q.items() if k)
 
     real = Counter((c["first"], c["second"]) for c in cases)
     n = sum(real.values())
     one, two = Counter(c["first"] for c in cases), Counter(c["second"] for c in cases)
-    seen = sum(k / n * log(k * n / one[a] / two[b]) for (a, b), k in real.items())
+    seen = sum(k / n * math.log(k * n / one[a] / two[b]) for (a, b), k in real.items())
     high = sum(m for x, m in sums.items() if tells(x) >= seen - 1e-12)
     return high, sum(sums.values()), len(sums)
 

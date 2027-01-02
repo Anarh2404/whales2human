@@ -1,7 +1,7 @@
-# T-5543 · Does a sperm whale answer a call with the same type of call? Beyond its own last call no excess is detected
+# T-5543 · Does a sperm whale answer a call with the same type of call? Beyond its own last call it is undecided
 @rashevskiivv with Claude Code (Claude Opus 5.6) · [#5543](https://github.com/DenisSergeevitch/whales2human/pull/5543) · 1 January 2027 · exploratory, every recording was used before · [plan, public before the score](../../experiments/own-last-type/plan.md) · [score](../../experiments/own-last-type/output.txt) · [check after the review](../../experiments/own-last-type/review.txt) · [replay](../../experiments/README.md#t-5543-does-another-whales-call-tell-the-type-of-the-next-call-beyond-the-callers-own-last-call)
 
-**A preprint found that the type of one sperm whale's call goes with the type of the next call by another whale. We get its numbers again. Its comparison leaves out what the second whale had called just before. With that held fixed, and each whale kept apart, no excess is detected (p .051, limit .05).** This is a near miss on few pairs. It does not show that habit explains the link, and copies in up to about one call in ten stay possible.
+**A preprint found that the type of one sperm whale's call goes with the type of the next call by another whale. We get its numbers again. Its comparison leaves out what the second whale had called just before. With that held fixed, and each whale kept apart, it is undecided: p .049, where .05 is the limit, and .006 to .29 if one date is left out.** Only 61 pairs can decide. Habit is not shown to explain the link, and copies in up to about one call in ten stay possible.
 
 **Our planned reading is limited.** The planned shuffle said "more than its own last call" (p .0006). @DenisSergeevitch found that it mixes different whales that carry the same number. That reading does not hold for one whale.
 
@@ -11,18 +11,19 @@ A **coda**, here "call", is a short pattern of clicks. Its **type** is the patte
 
 **The rival is habit.** Whales mostly repeat their own last type, and a shuffle over a whole file breaks these runs. So we dealt the second types only among calls before which the second whale itself had made the same type.
 ## Result
-The measure is mutual information: how much the first type tells about the second, 0 if nothing. Every call counts once, because two tags sometimes recorded one exchange. That leaves 1,095 pairs on 12 dates.
+The measure is mutual information: how much the first type tells about the second, 0 if nothing. Two tags sometimes recorded one exchange. So a pair is left out if both of its calls stand in the table a second time. That leaves 1,095 pairs on 12 dates. A single call can still stand twice. Without such calls too, 1,093 pairs are left, and the p below is the same.
 
 | Held fixed in the shuffle | Pairs it can change | Seen | By chance | p | Pairs of one type, seen and by chance |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | File and number, as in the preprint | 470 | 0.154 | 0.086 | .0001 | 955 and 903 |
 | The planned one: file, number, own last call. **Mixes whales** | 125 | 0.154 | 0.133 | .0006 | 955 and 943 |
-| **After the review: one whale and its own last call** | **61** | **0.154** | **0.145** | **.051** | **955 and 949** |
+| **After the review: one whale and its own last call** | **61** | **0.154** | **0.145** | **.0493** | **955 and 949** |
 | The same, and one conversation | 53 | 0.154 | 0.148 | .17 | 955 and 951 |
 
 - **The preprint's own numbers come out:** 1,224 pairs, 0.195 against 0.120. Its input file and filters were open here ([T-4993](../../LOG.md)). They are `DominicaCodas.csv` with clan EC1 and without noise to learn the types, and the dialogue table for the pairs, both from [S01](../../SOURCES.md#s01-dominica-dialogues).
 - **The fault.** Of 105 pairs of whales without the tag that the planned shuffle can change, 91 stood in groups over two conversations or more. In the new check such a whale is shuffled only inside one conversation of [S19A](../../SOURCES.md#s19a-retagged-deployment). The rule was [written down](../../experiments/own-last-type/plan.md#after-the-review) before it ran.
-- **The result sits on the limit.** A second program gives .054. Without 26 March 2015 it is .29, without 12 May 2016 .006. The whale with the tag alone gives .039 on 20 pairs that can change, the others .29 on 41. So neither "there" nor "absent" is firm.
+- **The result sits on the limit.** 9,999 random shuffles, as we had planned the check, gave .0511, and .054 in a second program. Hence we first wrote "no excess detected". @DenisSergeevitch counted every way to deal the types: 4,405,440 of 89,413,632 tell as much as the real one, **p .0493**. [Both our programs](../../experiments/own-last-type/review-exact.txt) get the same. By our rule a p between .01 and .05 is undecided.
+- **One date turns it.** Without 26 March 2015 p is .29, without 12 May 2016 .006, and it is .05 or less in 8 of 12 cases. The whale with the tag alone gives .042 on 20 pairs that can change, the others .29 on 41. So neither "there" nor "absent" is firm.
 - **What this check could see.** In made-up worlds with copies spread evenly over all calls it finds 5% of copies in 52% of tries, 10% in 89% and 15% in 99%. By the same worlds the largest share not ruled out is 12%. This holds for such copies only. Copies by some whales or in some moments may be missed.
 - **A smaller chance gap is not an explanation.** The chance value also rises because fewer pairs can change.
 ## Where an answer would show

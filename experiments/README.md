@@ -865,10 +865,11 @@ python3 -IB experiments/own-last-type/review.py coverage "$D"
 python3 -IB experiments/own-last-type/review.py worlds "$D"
 python3 -IB experiments/own-last-type/review.py score "$D"
 python3 -IB experiments/own-last-type/review.py more "$D"
+python3 -IB experiments/own-last-type/review.py exact "$D"
 python3 -IB experiments/own-last-type/check.py "$D"
 ```
 
-The result is in `review.py score`: p .0511 with each whale kept apart ([output](own-last-type/review.txt), about 15 minutes, [counts](own-last-type/review-coverage.txt), [worlds](own-last-type/review-worlds.txt), [two more counts](own-last-type/review-more.txt)). Before it, expect 1,224 pairs and the planned reading `more` with p .0006 from a shuffle that mixes whales ([output](own-last-type/output.txt)), the [worlds before the score](own-last-type/worlds.txt) (about 20 minutes), the [checks chosen after it](own-last-type/after.txt) with [their worlds](own-last-type/after-worlds.txt), [26 single cases](own-last-type/cases.csv), and 1,223 pairs in the [second count](own-last-type/check.txt).
+The result is in `review.py exact`: p .04927 by every way to deal the types, with each whale kept apart ([output](own-last-type/review-exact.txt), 10 seconds), undecided. `review.py score` has p .0511 by 9,999 shuffles ([output](own-last-type/review.txt), about 15 minutes, [counts](own-last-type/review-coverage.txt), [worlds](own-last-type/review-worlds.txt), [two more counts](own-last-type/review-more.txt)). Before it, expect 1,224 pairs and the planned reading `more` with p .0006 from a shuffle that mixes whales ([output](own-last-type/output.txt)), the [worlds before the score](own-last-type/worlds.txt) (about 20 minutes), the [checks chosen after it](own-last-type/after.txt) with [their worlds](own-last-type/after-worlds.txt), [26 single cases](own-last-type/cases.csv), and 1,223 pairs in the [second count](own-last-type/check.txt).
 
 ## T-5152 At the entrance of the Gulf of Maine pulse spacings of 4.3 ms and more in the clicks of sperm whales are shorter from August to October, in three seasons
 
