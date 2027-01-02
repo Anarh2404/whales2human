@@ -88,7 +88,7 @@ Some lines lie under .05. They were planned as attempts to break a pass, none wa
 - **The simulation did not repeat itself,** because it ran through a set in random order. Repaired, with 2,000 rounds: 13 to 17% at half strength, where the plan says 10 to 12%. Both are for three of the four requirements. @DenisSergeevitch pointed out that the plan also called the shared draw "one fate", and that the page did not say which requirements were run.
 - **The recount agrees on all 818 cases.** Before its writer saw our program it gave +0.333 bits and p = .078, because the plan does not say that predictors are standardised with weights. With weights it gives our numbers.
 - **An early warning could not show.** The first version of this page said that the call did not announce a dive. That was too strong, because a caller at the surface had one minute to leave. Ten of 37 fast calls and 36 of 210 slower ones made at 10 m or less came within ten minutes before a dive of 20 minutes, the ten from three ten-minute blocks on two dates. That is too little to tell. If the 20 minutes begin 5 or 10 minutes after the call, the opening saves +0.33 bits (p .063) or +0.21 (p .023). We tried these after the score, and they decide nothing.
-- **Six rows of the table hold two codas each** ([list](../../experiments/s19a-rows/README.md)). Without them the gain is +0.338 and p stays .070.
+- **Six rows of the table hold two or three codas each** ([list](../../experiments/s19a-rows/README.md)). Without them the gain is +0.338 and p stays .070.
 
 ## What this cannot show
 
