@@ -32,3 +32,29 @@ def pair(key, group, reference, candidate, mode):
         raise ValueError('mode must be hits or loss')
     a, b = number(reference), number(candidate)
     return Pair(key, group, a, b, b - a if mode == 'hits' else a - b)
+
+
+def read_csv(stream, mode):
+    reader = csv.reader(stream, strict=True)
+    if next(reader, None) != ['case', 'group', 'reference', 'candidate']:
+        raise ValueError('expected header case,group,reference,candidate')
+    pairs = []
+    for row in reader:
+        try:
+            if len(row) != 4:
+                raise ValueError('expected exactly four fields')
+            pairs.append(pair(*row, mode))
+        except ValueError as exc:
+            raise ValueError(f'line {reader.line_num}: {exc}') from exc
+    require_panel(pairs)
+    return pairs
+
+
+def require_panel(pairs):
+    seen = set()
+    for row in pairs:
+        if row.key in seen:
+            raise ValueError(f'duplicate case {row.key!r}, including across groups')
+        seen.add(row.key)
+    if len({row.group for row in pairs}) < 2:
+        raise ValueError('at least two nonempty groups required')
