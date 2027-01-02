@@ -39,6 +39,7 @@ PROBE_HF = (46, 51, 56, 61)
 BASE_DIR = Path(__file__).resolve().parent
 PLAN_FILE = BASE_DIR / "plan.md"
 FROZEN_PLAN_DIGEST = "65d32ec138efa5631f56071b038cb4d270398e8e0a91659e1c87a0f3c5f6622d"
+FROZEN_MANIFEST_DIGEST = "cd5ec47ec3c7f22428f6a8c69075d0387a3a901f957cbd6e3498a71da941458d"
 NONFINITE_WORDS = frozenset({
     "nan", "+nan", "-nan", "inf", "+inf", "-inf", "infinity", "+infinity", "-infinity"
 })
@@ -245,10 +246,19 @@ def _load_frozen_plan_rows(plan_path: Path) -> list[dict[str, str]]:
 
 
 def verify_inputs_fail_closed(
-    manifest_path: Path, data_dir: Path, plan_path: Path = PLAN_FILE
+    manifest_path: Path,
+    data_dir: Path,
+    plan_path: Path = PLAN_FILE,
+    check_manifest_sha: bool = True,
 ) -> list[dict[str, str]]:
     plan_rows = _load_frozen_plan_rows(plan_path)
     check(manifest_path.is_file(), f"missing manifest: {manifest_path}")
+    if check_manifest_sha:
+        m_digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        check(
+            m_digest == FROZEN_MANIFEST_DIGEST,
+            f"manifest.csv SHA-256 mismatch: {m_digest} != {FROZEN_MANIFEST_DIGEST}",
+        )
     with manifest_path.open("r", encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
     check(len(rows) == 24, f"manifest must hold 24 rows, found {len(rows)}")
@@ -1056,48 +1066,65 @@ def run_self_test() -> None:
     exp_lines = ["LINE_A x=1.23 z_out=NA", "LINE_B y=4"]
     exact, total, errs = verify_summary_lines(exp_lines, "LINE_A x=1.23 z_out=NA\nLINE_B y=4\n")
     check(exact == 2 and total == 2 and errs == 0, "clean verify failed")
-    caught = False
+    mut_err = ""
     try:
         verify_summary_lines(exp_lines, "LINE_A x=1.24 z_out=NA\nLINE_B y=4\n")
-    except RuntimeError:
-        caught = True
-    check(caught, "tamper detection failed to catch mutated summary line")
+    except RuntimeError as exc:
+        mut_err = str(exc)
+    check("line 1 mismatch" in mut_err, f"unexpected tamper error: {mut_err!r}")
     for bad_tok in ("nan", "NaN", "inf", "+inf", "-inf"):
-        nf_caught = False
+        nf_err = ""
         try:
             verify_summary_lines([f"LINE_A x={bad_tok}"], f"LINE_A x={bad_tok}\n")
-        except RuntimeError:
-            nf_caught = True
-        check(nf_caught, f"symmetric non-finite guard failed on {bad_tok}")
+        except RuntimeError as exc:
+            nf_err = str(exc)
+        check("non-finite" in nf_err, f"unexpected non-finite error on {bad_tok}: {nf_err!r}")
 
-    # 6. Verify plan.md SHA-256 and manifest duplicate-row fail-closed guards (before any FLAC decoding)
+    # 6. Verify plan.md SHA-256, manifest.csv SHA-256, and duplicate-row fail-closed guards (before any FLAC decoding)
     manifest_default = BASE_DIR / "manifest.csv"
     if PLAN_FILE.is_file() and manifest_default.is_file():
         with tempfile.TemporaryDirectory() as td2:
             bad_p = Path(td2) / "plan.md"
             bad_p.write_bytes(PLAN_FILE.read_bytes() + b"x")
-            p_caught = False
+            p_err = ""
             try:
                 verify_inputs_fail_closed(manifest_default, Path(td2), plan_path=bad_p)
-            except RuntimeError:
-                p_caught = True
-            check(p_caught, "plan.md SHA-256 guard failed")
+            except RuntimeError as exc:
+                p_err = str(exc)
+            check("plan.md SHA-256 mismatch" in p_err, f"unexpected plan.md guard error: {p_err!r}")
 
             with manifest_default.open("r", encoding="utf-8", newline="") as mf:
                 mrows = list(csv.DictReader(mf))
                 mfields = list(mrows[0].keys())
-            mrows[23] = dict(mrows[22])
-            dup_m = Path(td2) / "manifest.csv"
+
+            mod_rows = [dict(r) for r in mrows]
+            mod_rows[0]["file_rank"] = "9/9"
+            mod_m = Path(td2) / "mod_manifest.csv"
+            with mod_m.open("w", encoding="utf-8", newline="") as outf:
+                wr = csv.DictWriter(outf, fieldnames=mfields, lineterminator="\n")
+                wr.writeheader()
+                wr.writerows(mod_rows)
+            ms_err = ""
+            try:
+                verify_inputs_fail_closed(mod_m, Path(td2), plan_path=PLAN_FILE, check_manifest_sha=True)
+            except RuntimeError as exc:
+                ms_err = str(exc)
+            check("manifest.csv SHA-256 mismatch" in ms_err, f"unexpected manifest SHA guard error: {ms_err!r}")
+
+            dup_rows = [dict(r) for r in mrows]
+            dup_rows[23] = dict(dup_rows[22])
+            dup_rows[23]["slice_index"] = "24"
+            dup_m = Path(td2) / "dup_manifest.csv"
             with dup_m.open("w", encoding="utf-8", newline="") as outf:
                 wr = csv.DictWriter(outf, fieldnames=mfields, lineterminator="\n")
                 wr.writeheader()
-                wr.writerows(mrows)
-            d_caught = False
+                wr.writerows(dup_rows)
+            d_err = ""
             try:
-                verify_inputs_fail_closed(dup_m, Path(td2), plan_path=PLAN_FILE)
-            except RuntimeError:
-                d_caught = True
-            check(d_caught, "manifest duplicate row 23->24 guard failed")
+                verify_inputs_fail_closed(dup_m, Path(td2), plan_path=PLAN_FILE, check_manifest_sha=False)
+            except RuntimeError as exc:
+                d_err = str(exc)
+            check("duplicate filename" in d_err, f"unexpected duplicate-row guard error: {d_err!r}")
 
     print("RECOUNT SELF-TEST PASS: Goertzel/FFT, narrowband cutoff, shallow echo violation + IPI, ffmpeg prefix decode, symmetric nan/inf + tamper check, and plan/manifest guards verified.")
 

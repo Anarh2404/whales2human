@@ -39,6 +39,7 @@ PLAN_PATH = HERE / "plan.md"
 MANIFEST_PATH = HERE / "manifest.csv"
 SUMMARY_PATH = HERE / "summary.txt"
 FROZEN_PLAN_SHA256 = "65d32ec138efa5631f56071b038cb4d270398e8e0a91659e1c87a0f3c5f6622d"
+FROZEN_MANIFEST_SHA256 = "cd5ec47ec3c7f22428f6a8c69075d0387a3a901f957cbd6e3498a71da941458d"
 
 _sumprod = getattr(math, "sumprod", None)
 if _sumprod is None:
@@ -263,10 +264,19 @@ def _parse_frozen_plan_table(plan_path: Path) -> list[dict[str, str]]:
 
 
 def verify_manifest_and_hashes(
-    manifest_path: Path, data_dir: Path, plan_path: Path = PLAN_PATH
+    manifest_path: Path,
+    data_dir: Path,
+    plan_path: Path = PLAN_PATH,
+    check_manifest_sha: bool = True,
 ) -> list[dict[str, str]]:
     plan_rows = _parse_frozen_plan_table(plan_path)
     require(manifest_path.is_file(), f"manifest not found: {manifest_path}")
+    if check_manifest_sha:
+        m_digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        require(
+            m_digest == FROZEN_MANIFEST_SHA256,
+            f"manifest.csv SHA-256 mismatch: {m_digest} != {FROZEN_MANIFEST_SHA256}",
+        )
     with manifest_path.open("r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     require(len(rows) == 24, f"expected 24 manifest rows, got {len(rows)}")
@@ -1396,33 +1406,51 @@ def run_self_test() -> None:
         dec, ok = decode_flac_first_minute(pp, 16)
         require(ok and len(dec) == SLICE_SAMPLES and dec == s_sw, "Test 7 prefix FLAC decode mismatch")
 
-        # Test 8: Fail-closed plan.md SHA-256 and manifest duplicate-row guard (before any FLAC decoding)
+        # Test 8: Fail-closed plan.md SHA-256, manifest.csv SHA-256, and duplicate-row guards (before any FLAC decoding)
         if PLAN_PATH.is_file() and MANIFEST_PATH.is_file():
             bad_plan = Path(td) / "bad_plan.md"
             bad_plan.write_bytes(PLAN_PATH.read_bytes() + b"\n")
-            plan_rejected = False
+            plan_err = ""
             try:
                 verify_manifest_and_hashes(MANIFEST_PATH, Path(td), plan_path=bad_plan)
-            except RuntimeError:
-                plan_rejected = True
-            require(plan_rejected, "Test 8 failed to reject tampered plan.md")
+            except RuntimeError as exc:
+                plan_err = str(exc)
+            require("plan.md SHA-256 mismatch" in plan_err, f"Test 8 unexpected plan error: {plan_err!r}")
 
             with MANIFEST_PATH.open("r", encoding="utf-8", newline="") as mf:
                 m_rows = list(csv.DictReader(mf))
                 m_fields = list(m_rows[0].keys())
-            dup_rows = list(m_rows)
-            dup_rows[23] = dict(dup_rows[22])  # duplicate row 23 onto row 24
+
+            # Mutated metadata column (e.g. file_rank) caught by manifest.csv SHA-256 before any FLAC check
+            mod_rows = [dict(r) for r in m_rows]
+            mod_rows[0]["file_rank"] = "9/9"
+            mod_man = Path(td) / "mod_manifest.csv"
+            with mod_man.open("w", encoding="utf-8", newline="") as bm:
+                w = csv.DictWriter(bm, fieldnames=m_fields, lineterminator="\n")
+                w.writeheader()
+                w.writerows(mod_rows)
+            msha_err = ""
+            try:
+                verify_manifest_and_hashes(mod_man, Path(td), plan_path=PLAN_PATH, check_manifest_sha=True)
+            except RuntimeError as exc:
+                msha_err = str(exc)
+            require("manifest.csv SHA-256 mismatch" in msha_err, f"Test 8 unexpected manifest SHA error: {msha_err!r}")
+
+            # Duplicate row 23->24 caught structurally even with check_manifest_sha=False
+            dup_rows = [dict(r) for r in m_rows]
+            dup_rows[23] = dict(dup_rows[22])
+            dup_rows[23]["slice_index"] = "24"
             bad_man = Path(td) / "dup_manifest.csv"
             with bad_man.open("w", encoding="utf-8", newline="") as bm:
                 w = csv.DictWriter(bm, fieldnames=m_fields, lineterminator="\n")
                 w.writeheader()
                 w.writerows(dup_rows)
-            dup_rejected = False
+            dup_err = ""
             try:
-                verify_manifest_and_hashes(bad_man, Path(td), plan_path=PLAN_PATH)
-            except RuntimeError:
-                dup_rejected = True
-            require(dup_rejected, "Test 8 failed to reject duplicate row 23->24 in manifest.csv")
+                verify_manifest_and_hashes(bad_man, Path(td), plan_path=PLAN_PATH, check_manifest_sha=False)
+            except RuntimeError as exc:
+                dup_err = str(exc)
+            require("duplicate filename" in dup_err, f"Test 8 unexpected duplicate-row error: {dup_err!r}")
 
     print("SELF-TEST PASS: all 8 synthetic modules (SW/IPI/echo, DIFAR tones, narrowband rejection, VHF/clip/flatline, clock-tick, next-click guard, FLAC prefix decode, plan/manifest fail-closed guards) verified.")
 
