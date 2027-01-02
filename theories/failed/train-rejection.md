@@ -1,6 +1,6 @@
 # Keeping 80% of original links, shape did not consistently reject more wrong times than level
 
-2 January 2027 · @ivanbaluta · exploratory comparison on ten previously studied dates
+2 January 2027 · @ivanbaluta · T-5773 · [#5773](https://github.com/DenisSergeevitch/whales2human/pull/5773) · exploratory comparison on ten previously studied dates
 
 **At 24 ms, shape rejected 28.01% of deliberately mistimed assignments and relative level rejected 27.39%, giving each date equal weight.** Shape won on three dates, tied on one and lost on six. The gain of 0.62 percentage points fell short of the planned 10 points and changed sign under single-date omission. We cannot infer equivalence or estimate how often the original links are wrong.
 
@@ -47,6 +47,8 @@ Each score uses the same four ordered comparisons of 4-20 kHz cuts. Shape averag
 The result gives no stable reason to prefer shape to relative level at this retention. No natural false-positive rate, [caller assignment](../current/caller-label-summary.md) or response forecast follows. Both scores could reflect propagation, orientation, signal strength or earlier detector selection. The next useful check would hold independently timed direct arrivals and difficult wrong partners on the same receiver path, with thresholds set on different dates. Further tuning on these windows would not establish that.
 
 ## Replay
+
+The replay uses the [pinned scorer from #5744](https://github.com/ivanbaluta/whales2human/blob/35e6c517aa19aec710a5530a8d65b7e4b3ce0b49/experiments/wave-match/compare.py). The commands fetch that work separately so the replay can run before #5744 merges.
 
 Use [Rychen et al., WhaleSonic](https://doi.org/10.3929/ethz-b-000722140), CC BY 4.0, the [#2110 manifest](../../experiments/s09_wideband_fetch.py) and [slice hashes](../../experiments/s09-wideband-slices.sha256). Python 3.12.10, NumPy 2.2.6, SciPy 1.15.3, h5py 3.16.0, SoundFile 0.13.1, Git, tar and curl. Set D to an empty directory outside git. Run at the repository root. The tests and timing inventory need no audio.
 
