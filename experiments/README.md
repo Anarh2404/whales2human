@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5777 · Calibrating the third hydrophone](../theories/current/third-clock.md) · [#5777](https://github.com/DenisSergeevitch/whales2human/pull/5777) · [Plan](third-clock/plan.md) · [Code](third-clock/check.py). Run `python3 -IB experiments/third-clock/check.py` with NumPy and SciPy. At zero shift the original third-receiver predictions have 16, 86 and 144 direct hits. A shared earlier offset falls short on two receivers.
+
 [T-5705 · OC03 noise floor](../theories/failed/oc03-floor.md) · [#5705](https://github.com/DenisSergeevitch/whales2human/pull/5705) · Only one of six dates showed the predicted narrowing of the high band against both weeks.
 
 [T-5706 · CI05 background](../theories/current/ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
