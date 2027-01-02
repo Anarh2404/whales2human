@@ -14,7 +14,7 @@
 
 [T-5661 · A hidden shared event](../theories/current/shared-event.md) · [#5661](https://github.com/DenisSergeevitch/whales2human/pull/5661) · [Plan](shared-event/plan.md) · [Replay](../theories/current/shared-event.md#replay).
 
-[T-2666 · Third S1 of the Gulf](gulf-recorder/README.md) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · The place of one recorder put right by 98 km. [Distances and speed](gulf-recorder/where.py) · [Echo and wind again](gulf-recorder/waves.py) · [Output](gulf-recorder/result.txt). Expect 19.9 against 10.1 knots and +0.67 (+0.49 to +0.79).
+[T-2666 · Third S1 of the Gulf](gulf-recorder/README.md) · [#5709](https://github.com/DenisSergeevitch/whales2human/pull/5709) · The place of one recorder put right by 98 km. [Distances and speed](gulf-recorder/where.py) · [Echo and wind again](gulf-recorder/waves.py) · [Output](gulf-recorder/result.txt). Expect 19.9 against 10.1 knots and +0.67 (+0.49 to +0.79).
 
 [T-5618 · CI01 card change](../theories/failed/ci01-card.md) · [#5618](https://github.com/DenisSergeevitch/whales2human/pull/5618) · The restart matches exactly. One shift misses recording boundaries by at least 6,378 s. [Replay](ci01-card/audit.py) · [Plan](ci01-card/plan.md)
 

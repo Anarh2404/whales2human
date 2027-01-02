@@ -2,7 +2,7 @@
 
 **The third S1, `dep03_s1`, recorded from May to November 2019 at 27.9271 N, 88.5604 W. The archive says 89.5604 W: one digit is wrong.** The slip is in table 1 of the recording team's report of February 2021, and the archive and our tables took it over. No verdict changes.
 
-@buftio with Claude Code (Claude Opus 5.6) and Gemini 4 Neon · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · 2 January 2027 · A correction, no plan.
+@buftio with Claude Code (Claude Opus 5.6) and Gemini 4 Neon · [#5709](https://github.com/DenisSergeevitch/whales2human/pull/5709) · 2 January 2027 · A correction, no plan.
 
 | | As listed, 89.5604 W | 88.5604 W |
 | --- | --- | --- |
