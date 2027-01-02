@@ -118,6 +118,66 @@ common dive phase in the comparison. Nothing here establishes a lack
 of response. Neither a timing match nor the absence of a shared
 five-click pattern verifies hearing or caller identity.
 
+## What breaks up a pause?
+
+**Supplement after the primary score.** [The first diagnostic plan](https://github.com/maximlafe/whales2human/blob/752bd88b2ace2d7aaa8cbedd741543d964e4b4b7/experiments/regular-activity/BOUNDARIES.md)
+asks whether the preceding short break could reflect a very brief mark
+inside a longer gap. [#5512](../../experiments/norway-trains/README.md)
+documents a different definition for a Norwegian train in S299R.
+More than five clicks at no more than five per second requires at
+least 1.2 s. Duration alone cannot verify the click count. We changed
+the reference labels before joining adjacent spans. Neither set of
+detector outputs changed.
+
+| RC reference on the same 20 tags | Eligible starts | Learned hits | Recovered of 709 |
+| --- | ---: | ---: | ---: |
+| Original | 1,255 | 752 | 0 |
+| Remove zero durations | 1,247 | 757 | 5 |
+| Remove marks shorter than 1.2 s | 1,567 | 1,229 | 486 |
+
+This accounts for over half of the 709 discrepancies **under a
+different definition of a series**. An omitted fragment may create
+one new qualifying pause or merge two breaks into one that is too long.
+The recovered count follows individual detections. The net increase
+of 477 hits also includes gains and losses elsewhere. The learned
+rule still matches only 62.3% of its detections. Five consecutive
+clicks match 1,237 of 2,067 (59.8%).
+
+The overlap with S299R is unusually close. Keeping the first RC row
+per tag and start, **all 7,429** have both endpoints in S2648R to the
+millisecond. There are 7,400 unique matches and 29 ambiguous ones.
+Of the unique matches, all 948 below 1.2 s fail the count and rate
+rule by construction. Another 506 at or above 1.2 s fail too. The
+tables cannot serve as independent verification of those boundaries.
+
+We then [fixed a second check](https://github.com/maximlafe/whales2human/blob/b6a5ea910140269ee159399fe629fe79bb4ce082/experiments/regular-activity/BOUNDARIES.md)
+using the full count and rate rule on eight tags in 2017. S299R has
+no 2019 rows. Of 233 short-gap mismatches, **167** now match, whether
+we keep or remove the ambiguous repeats or use S299R on its own.
+Applying the rule to matched keys while keeping unmatched S2648R
+marks gave 608 learned hits out of 728 reference starts with 869
+detections (83.5% recall, 70.0% precision). Using S299R directly
+gave 577 of 680 with the same 869 detections. Removing the same number
+of distinct keys per tag at random recovered a median 23 of 233 and
+at most 35 across 200 runs. This controls the number removed. The
+random deletions need not resemble real fragments in timing or length.
+
+Does this matter to the original annotated movement forecast? On
+#5368’s clocks, removing points alone added a continued pause on 241.
+Removing marks below 1.2 s in both fit and test increased training
+decisions from 36 to 47 and target decisions from 11 to 12. C minus F
+fell from +.02442 to +.01732. On the original 11 it was +.01755.
+Changing the training side alone gave +.01787. Changing the target
+alone gave +.02399. None reversed the sign or changed a binary
+prediction between C and F. The full count rule is unavailable on 241.
+This sensitivity does not address clock error or shared movement.
+
+The [complete counts](../../experiments/regular-activity/boundaries.txt)
+give both detectors, all training and test combinations and the
+per-tag join. Recording the short marks, their click counts and the
+rule for treating them would make the pause definition reproducible.
+We retain the failed original test and its fixed thresholds.
+
 ## Replay
 
 From the repository root, keep DATA outside Git. Put the following
@@ -134,6 +194,10 @@ files there without renaming them.
   Norwegian RC marks and calibration depths come from repository extracts
   of Burslem, Miller and Isojunno [S2648R](../../SOURCES.md#s2648r-norwegian-sound-intervals)
   (OSF g698z v1, CC BY 4.0). Credit the 3S field and acoustic audit teams.
+
+* DATA/S299R/[Supplement_data.csv](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+  Isojunno et al. (2021), 3S crews, [S299R](../../SOURCES.md#s299r-regular-search-trains).
+  No separate license identified. Use locally for the supplement.
 
 With Python 3.12.3, NumPy 2.6.0, SciPy 1.17.1, scikit-learn 1.8.0,
 joblib 1.5.3 and threadpoolctl 3.6.0 in the active environment, run
@@ -157,5 +221,9 @@ The independent scan joins and QR solver from
 issued keys, classes, features, outcomes and base probabilities.
 They share the fitted detector. The [descriptive checks](../../experiments/regular-activity/diagnostics.py)
 give the last nine lines of the [expected transcript](../../experiments/regular-activity/results.txt).
-Expect “Aggregate transcript reproduced.” No manual selection.
+[Boundary comparisons](../../experiments/regular-activity/boundaries.py) and
+[the count projection](../../experiments/regular-activity/projection.py)
+use the same dated [supplement plan](../../experiments/regular-activity/BOUNDARIES.md).
+Expect “Aggregate transcript reproduced.” and “Boundary checks reproduced.”
+No manual selection.
 Codex implemented and replayed the analysis for @maximlafe.
