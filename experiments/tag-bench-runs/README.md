@@ -1,12 +1,20 @@
-# T-XXXX · Thinning cue runs does not bring a matched third to 5%
+# T-5632 · Thinning cue runs does not bring a matched third to 5%
 
-@OWNER · [#XXXX](https://github.com/DenisSergeevitch/whales2human/pull/XXXX) · T-XXXX · Grok wrote the plan, the program and this page from a brief. The null cells were run by the supervisor with the committed program. Nobody has recounted them with a second program. This is a check of methods. It rescored no published result, and it can pass no check of the progress bar. [Plan](plan.md), committed before any program of this task. [Output](output.txt). [Checks](checks.txt). [Tables](tables.md), printed by [table.py](table.py) from those two files. The tables on this page are that print.
+@lari4 · [#5632](https://github.com/DenisSergeevitch/whales2human/pull/5632) · T-5632 · Grok (grok-4.7-build) wrote the plan, the program and this page from a brief. Claude Code supervised: it wrote the dated note of the second attempt, ran the null cells with the committed program, ran them again with the same output, recounted six cells with [a second program](#recounted-by-a-second-program), and wrote the four paragraphs in bold below. Exploratory: every one of these records was used before. This is a check of methods. It rescored no published result, and it can pass no check of the progress bar. [Plan](plan.md), committed before any program of this task. [Output](output.txt). [Checks](checks.txt). [Tables](tables.md), printed by [table.py](table.py) from those two files. The tables on this page are that print.
 
 A cue is a buzz start taken from a tag the listener never met. The score is after minus before, on a window of 120 s. W0 keeps the stranger's time of day. W1 lays each hunt of the stranger on the same-numbered hunt of the listener. Found means p ≤ .05. On 2,000 studies the plan's Wilson interval contains 5% when the count is 81 to 119. The bench calls that holds. A lower limit above 5% is too generous. An upper limit below 5% is too strict. The plan's own words for a new share are holds, stays, middle and other, in that order. Stays means the interval of the new count contains the published nearer-side share. Middle means the count is at least 120 and it neither holds nor stays. Other is what remains. `Mr` and `Zt` have no published share, so stays cannot apply to them.
 
 `Me` is a control second in the same third of the hunt. `Mp` pools those controls across cues. `Oh` is the same point in the listener's other hunts. `In` turns the cues inside the hunt. `Mr` moves a whole run onto one new second. `Zb`, `Zf`, `Zs` and `Zt` read the encounter means against zero: a bootstrap, sign flips, a sign test, and a t-test. `Ta` and `Tn` turn the whole record. `S2` and `S20` slide it. `Rf` is a fresh stranger. A band has two counts. The plan's count asks whether the cue is farther from zero than its chance sets. The nearer side asks which side of the chance sets the cue falls on. The four readings against zero have one count.
 
-## Answer
+**Keeping one cue of each run does not mend a matched control, and with the hunts aligned it breaks comparisons that were sound.** With nothing a listener could have heard, a second in the same third of the hunt, counted by the side of its controls the cue falls on, calls a change in buzzing in 261 to 284 of 2,000 studies when every buzz is a cue (13% to 14%, where 5% is meant). With only the first buzz of each run kept, runs being buzzes at most 240 s apart, it still calls 186 to 203 of 2,000 (9% to 10%). A control that moves a whole run together is no better: 222 to 293 of 2,000 on all cues.
+
+**The first buzz of a run is not an ordinary moment.** When each hunt of the stranger is laid on a hunt of the listener, the mean score of the first cues is +0.044 buzzes at 29 encounters, against +0.002 for all cues. A t-test of the encounter means, which calls 77 of 2,000 studies on all cues, then calls 394 of 2,000. Turning or sliding the whole record calls 527 to 547. A [second program](recount.txt) finds 397 of 2,000 for the t-test. By the clock the thinned lists stay near zero and those comparisons hold. A likely reason, not tested here: hunts have a common shape, and after the first buzz of a run come the rest.
+
+**The excess of the bootstrap at 7 encounters is mostly the bootstrap.** On normal numbers with nothing there, the same bootstrap calls 12.86% of samples of 7 and 6.62% of samples of 29. On the tag records it calls 14.4% and 7.5% by the clock; only the first lies above its reference, by 0.07 of a point at the lower limit. A t-test of the same encounter means holds by the clock: 81 and 86 of 2,000.
+
+**The planted responses were not run.** One of the sixteen rates of a fresh stranger after thinning did not hold, on the strict side, and the plan stops there. So this page cannot say which comparison finds most at a cut that really is 5%. Of the 68 predictions of the plan, 25 came out as written.
+
+## The answer in full
 
 This is a second attempt. Two checks failed.
 
@@ -78,13 +86,28 @@ The t-test's interval contains 5% by the clock when every buzz cue is kept: 81 a
 
 A fresh stranger holds on the cues as they are, in the published cells, and in fifteen of the sixteen thinned rates. The miss is too strict, on the plan's count, at the secondary gap.
 
+## Recounted by a second program
+
+Added by the supervisor after the output was read. [`recount.py`](recount.py) does not import `runs.py` or the bench. It takes the records, the hunts, the two mappings and the score from the second program of T-5605, thins the cue lists by its own code and reads the encounter means against zero with its own bootstrap and t-test, at all 29 encounters. Its random numbers are its own, so it agrees within sampling error and not to the digit. [Output](recount.txt).
+
+| World | Cue list | Cues a study, run and recount | Mean score, run and recount | `Zb` of 2,000 | `Zt` of 2,000 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| W0 | as they are | 5,091.1 and 5,076.4 | −0.0007 and −0.0003 | 150 and 151 | 86 and 80 |
+| W0 | thinned at 240 | 812.9 and 813.8 | +0.0032 and +0.0029 | 143 and 144 | 91 and 93 |
+| W0 | thinned at 120 | 1,396.2 and 1,396.3 | −0.0029 and −0.0026 | 145 and 160 | 105 and 99 |
+| W1 | as they are | 5,846.6 and 5,873.7 | +0.0022 and +0.0022 | 123 and 133 | 77 and 84 |
+| W1 | thinned at 240 | 856.8 and 856.8 | +0.0443 and +0.0445 | 488 and 494 | 394 and 397 |
+| W1 | thinned at 120 | 1,470.3 and 1,472.8 | +0.0206 and +0.0220 | 281 and 286 | 195 and 209 |
+
+The full run was also made twice, on 12 workers in the checkout and on 7 workers in a copy of the files. `checks.txt` and `output.txt` came out the same to the byte. No band, no matched control and no run-keeping control was recounted by a second program.
+
 ## What this cannot show
 
 These are the same 29 encounters and 44 tags as [T-5605](../../tools/tag-onset-bench.md). Nothing here is a new recording, and nothing here is about what a whale does. A comparison that runs high does not make a published finding wrong. Check 1 reproduced the published counts, 104 of 104 lines.
 
 The page cannot say what a reader should use under the nearer-side count. The plan's rule was to keep the comparisons whose null share holds, and then to take the planted share at a cut that really is 5%. No planted cell was run, so there is no such cut. The plants stay a next step. The expectation that sixteen intervals of 95% miss once more often than not is not a reason to run them against this plan.
 
-No second program recounted these cells. The number of workers does not change a count. This page does not depend on the 12 workers the supervisor used.
+A second program recounted only the readings against zero at 29 encounters. The number of workers does not change a count.
 
 ## What was seen, and who ran it
 
@@ -107,6 +130,7 @@ python3 -I experiments/tag-bench-runs/test_runs.py
 python3 -I experiments/tag-bench-runs/runs.py --checks
 python3 -I experiments/tag-bench-runs/runs.py --jobs 4
 python3 -I experiments/tag-bench-runs/table.py
+python3 -I experiments/tag-bench-runs/recount.py | diff experiments/tag-bench-runs/recount.txt -
 ```
 
 `test_runs.py` uses made-up numbers. It does not read the extract. `--checks` runs the replaced check 3 and the published cells, and does not thin a list. The full command runs the null cells and then the fresh-stranger gate. It writes `plant.txt` only when all sixteen thinned rates hold. This run did not get there. `table.py` reads the two committed files and writes `tables.md`. It does not score a cell.

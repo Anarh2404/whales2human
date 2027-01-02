@@ -355,3 +355,11 @@ By the supervisor of the run, after the first run stopped and before any tag cel
 **The reading of `Zb`, replaced.** Wherever "What would count as which reading" and "Predictions" compare a `Zb` rate with 11.951% or 6.433%, the comparison is now with the reference rate of that size. If the Wilson interval (z = 1.96) of a tag rate of `Zb` holds the reference rate, the records add nothing that this run can tell from a bootstrap of so few normal units. If its lower limit lies above the reference, the part above it belongs to these records. The sentence in "Predictions" that T-5605's W0 result at 7 encounters (288 of 2,000, lower limit 12.93%) is already in the second class was written against 11.951% and is withdrawn: against the reference it is not yet known. The prediction that thinning leaves `Zb` where it is stands.
 
 **Order of the run.** The replaced check 3, then check 1 (the published cells), then the cells, with check 2 as written. A failed check stops the run, and this time nothing is replaced: it is reported.
+
+### Dated note, 2 January 2027, after the run
+
+By the supervisor. The session of the second run ended while the full command was still computing, so the supervisor ran the committed program as it stood (`4de6da2786`): once on 12 workers, and once more on 7 workers in a copy of the files, with the same `checks.txt` and `output.txt` to the byte. Check 2 failed at one of sixteen rates and the plants were not run, as the note above requires. A third run wrote `table.py` and the page from those files and ran no cell.
+
+`recount.py` and `recount.txt` were added after the output was read: a second program for the readings against zero on the thinned lists at 29 encounters.
+
+When the pull request had its number, the placeholders in the page were replaced by @lari4, #5632 and T-5632. Nothing above this note was changed after `94cc2015d0`.
