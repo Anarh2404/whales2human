@@ -4,6 +4,8 @@
 
 [T-2331 · Size of the next vertical move](../theories/failed/vertical-distance.md#replay) · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · [Plan](vertical-distance/plan.md) · [Date scores](vertical-distance/scores.txt) · Run `python3 -I experiments/vertical-distance/score.py` and `python3 -I experiments/vertical-distance/check.py` with NumPy. The latest step lost to memory on 1,096 comparisons pooled.
 
+[T-5597 · OC01 background](../theories/failed/oc01-bands.md) · [#5597](https://github.com/DenisSergeevitch/whales2human/pull/5597) · A low frequency correction raised median error from 4.409 to 5.735 dB.
+
 [T-5531 · Final click brightness](final-brightness/README.md) · [#5531](https://github.com/DenisSergeevitch/whales2human/pull/5531) · Adding brightness raised caller switch log loss on both May dates and both channels in March.
 
 [T-5521 · PM01 and PM02 starts](../theories/failed/pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours. Both double starts leave short gaps at nominal rate ([#5596](https://github.com/DenisSergeevitch/whales2human/pull/5596)).
@@ -75333,3 +75335,27 @@ python3 -I experiments/mediterranean-repeats-pooled/check.py test
 
 Expect `PASS: 33 rows of the plan, copies of invented rows, the trigger, 72 commands of 23 folders` and `PASS: rows left out, the answered hash, 23 main programs`. The run on the five source files takes about three hours and is described [there](mediterranean-repeats-pooled/README.md#repeat-it).
 
+## Two trains at once
+
+[Page](../theories/current/two-at-once.md) · [Plan](two-at-once/plan.md) · [Recordings with MD5](two-at-once/recordings.csv.gz)
+
+Python 3.13 with numpy, scipy, numba and soundfile. The first command streams 144 GB from NOAA's public bucket and keeps only click times (250 MB in `$SCAN`), about an hour and a half on 4 cores. The rest needs no sound.
+
+```sh
+cd experiments/two-at-once; export SCAN=/some/empty/folder
+python3 scan.py read 8     # recordings at once
+for g in counts copies shuffled company power; do python3 gates.py $g; done   # company takes 12 minutes and comes before power and score
+python3 score.py score
+python3 score.py after
+python3 score.py more     # added after the score
+python3 tables.py write   # the committed tables
+```
+
+**Without the scan**, from the committed tables, with numpy alone, in seconds: every train, overlap and made-up pair behind R, RS and T1, and the sum taken off under both means. The second command fetches 24 recordings (about 200 MB), compares SHA-256 and reads them again.
+
+```sh
+python3 tables.py check
+python3 tables.py sample
+```
+
+Expected: [gates](two-at-once/gates.txt), [score](two-at-once/score.txt), [after](two-at-once/after.txt), [more](two-at-once/more.txt), [tables](two-at-once/tables.txt), [sample](two-at-once/sample.txt).
