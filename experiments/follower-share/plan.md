@@ -395,4 +395,10 @@ python3 -I -B experiments/follower-share/test_share.py
 
 ## Dated notes
 
-Nothing has been changed below the method above. A rule settled while coding is appended here, with the date, before the cell it affects is run.
+Nothing in the method above is changed. Two output details, settled on 2 January 2027 while coding, before any cell of the trial was run.
+
+The cell line has one `points_missing`. It is the number of studies whose point denominator is not positive at the drawn error, the error of `mean_drawn` and of check 3. `mean_0.57` and `mean_0.81` each leave out studies that are missing at that error. A study missing only at 0.57 or at 0.81 is not counted in `points_missing`.
+
+The `FADE` lines follow the cell order. Copies are outer, so the three values of `phi` on 22 days come first, then the three on 88 days.
+
+The copy lines in `check.txt` pass only when the day count matches and the number of forecast rows is the one-copy count times the number of copies. The printed words name the days, as above.
