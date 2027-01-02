@@ -179,3 +179,7 @@ Above the whole W0 range: the two ordered pairs `sw19_241a -> sw19_241b` and `sw
 ## Note, 2 January 2027
 
 Written into the program before the census, and recorded here after it because the method above did not say it. A stranger's W1 share counts as not 1 when it is below `1 - 1e-12`. A value that is exactly 1 does not add to that count. The position still uses the mean. This note uses no census count.
+
+## Note, 2 January 2027, after the measure
+
+The supervisor ran `pairs.py measure` at commit `a0cb98e54f`, twice. Both runs exited 0 and wrote the same bytes of `pairs.txt`. The supervisor also wrote `recount.py` and `recount.txt`, a second count of the kept buzz starts and of those inside a hunt. `table.py`, its tests, `tables.md` and the result page were written afterwards from that output. Nothing about the real pairs was computed again.
