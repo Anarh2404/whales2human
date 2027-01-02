@@ -10,7 +10,7 @@ Use Python 3.11 or 3.12 from this directory. Keep downloaded data outside the ch
 python3 -m venv "$HOME/.venvs/coda-view"
 . "$HOME/.venvs/coda-view/bin/activate"
 python -m pip install -r requirements.txt
-python -m unittest test_viewer
+python -m unittest test_viewer test_openwhale
 D=$(mktemp -d)
 curl -fLsS https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be/44.wav -o "$D/44.wav"
 python serve.py --example "$D/44.wav"
@@ -43,6 +43,33 @@ Of 3,933 S19A rows, 3,918 have consistent counts and positive intervals with no 
 - Both tags label a possible shared event focal in 51 pairs. Both views remain unresolved, including [2059](http://127.0.0.1:7874/library#coda-s19a-2059) and [2344](http://127.0.0.1:7874/library#coda-s19a-2344).
 
 [T-3074](../coda-pairs.md) links possible repeat observations in the notes. Both views remain available. These are annotation counts. They include repeated sightings of the same call and cannot measure independent encounters. No sound is synthesized for timing-only entries.
+
+## Browse OpenWhale coda library v1
+
+The [pinned release and credits](https://huggingface.co/datasets/crimeacs/OpenWhale/blob/c1c4d3a796f801c2a478df1eff87da6c0a18c134/extra/coda-library-v1/README.md) provides two separate views.
+
+| Table | What you can inspect |
+|---|---|
+| `expert` | 85 published rhythms placed on 84 Dominica clips. The alignment to the audio is inferred. |
+| `candidates` | 2,906 machine detections across 377 files. The catalogue rates 1,286 likely and 1,620 weak. Machines, echoes and other species can produce similar patterns. |
+
+After trying clip 44 above, stop the server. With the same environment and temporary directory, run
+
+```sh
+python openwhale.py expert "$D"
+python openwhale.py candidates "$D"
+python serve.py --csv "$D/expert.csv" --audio "$D"
+```
+
+Open [clip 44](http://127.0.0.1:7874/library#coda-f43a38e6bd). The expert table labels the published rhythm A. The standalone example conservatively labels the inferred placement D. Use one input at a time because these views share an ID. To switch, stop the server and run
+
+```sh
+python serve.py --csv "$D/candidates.csv" --audio "$D"
+```
+
+The downloader checks file size and SHA-256 before writing and refuses existing filenames. It fetches only the requested CSV. Without audio the viewer shows timing marks. To listen, obtain the original from the row's `source_url` and place it in `$D` under the `sound` name before starting the server. For names beginning with `view-`, follow the release's conversion instructions first. Those originals exceed the viewer's 192 kHz limit.
+
+Use `trust` for the catalogue assessment. Later reviews can differ from the original `level`. Rows may share encounters or overlap [earlier OpenWhale tables](../../SOURCES.md#s1574o-openwhale-findings). Neither table establishes a caller count or a new behavioral result.
 
 ## Use a local collection
 
