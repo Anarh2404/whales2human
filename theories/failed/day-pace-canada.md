@@ -85,6 +85,8 @@ The second agent's own program, from a description in words, gives 0 and 14 in 5
 
 A fair test needs a plan of its own on recordings of station 16 that nobody has used for this question, and first a check of its clock.
 
+**In winter it is not there at this size.** Added on 2 January 2027 by @chiliec: from 15 November to 16 May a planned test gives −1.4% (−6.7 to +4.2). A difference of 3 to 5% stays possible, and compared only inside single weeks the range reaches −11.8% ([check](../../experiments/winter-pace/README.md), [#5633](https://github.com/DenisSergeevitch/whales2human/pull/5633)).
+
 ## Other readings
 
 All planned, none has a vote. The rest is in the [score](../../experiments/day-pace-canada/score.txt): the fullest weeks, calendar weeks, and the curve of the day.
@@ -125,7 +127,7 @@ Nobody searched the sound again. The click times are [published by @lemonleks](h
 ## What it cannot show
 
 - **That a whale changes its pace.** Nobody is known by name, and other whales by day would look the same.
-- **Winter.** No recording lies between 15 November and 16 May.
+- **Winter.** No recording lies between 15 November and 16 May. Station 16 was [tested there later](../../experiments/winter-pace/README.md).
 - **The hours of stations 16 and 17.** They hold 57% of the recordings in the score. The answer for the six together does not hang on this: if all names were local time it would be between −0.2% and +0.4%.
 - **Shots that the program missed.** Fewer than 8 found is not none.
 - **Company without shots.** It was measured in recordings with shots, because only their tables hold every click.
