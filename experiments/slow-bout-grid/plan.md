@@ -219,3 +219,13 @@ python3 -I -B experiments/slow-bout-grid/grid.py DATA experiments/slow-bout-grid
 ```
 
 `test_grid.py` uses made-up numbers only. `grid.py` writes `output.txt` and, only when both checks pass, `starts.csv`. The csv is derived. Columns: `array`, `seasons`, `start`, `bouts`, `beginnings`, `cases`, `bouts_matched_to_0`, `mean_change`, `interval_low`, `interval_high`, `band_low`, `band_high`, `verdict_1`, `answers`, `answers_low`, `answers_high`, `near`, `verdict_2`, `h2_points`, `h2_p`. No click time and no source row. The random-moment band is in the csv because the verdict "a reaction" is not readable without it. `output.txt` has the checks, then one line per array, season pair and start, then the summaries, the stable bouts, the restricted reading, the comparison with the change of array, the four listener-grid groups, and the three readings with the verdict under this plan.
+
+## Dated note, 2 January 2027, after the run
+
+By the supervisor of the run. Nothing above this note was changed after the first commit.
+
+**The fifth number of check 1.** The plan has −0.015180 for the corrected array on 2022 with 2024. That was the mean of the second count of T-5613 when this plan was written. A review of that pull request then found that the second count took the beginning of a bout as `bouts` returns it, where the plan of T-5613 rounds it to 0.01 s before the score. Put right, it gives −0.015336, which is the number of the first program and of the page of T-5613. The program of this plan takes the beginning as `bouts` returns it, so check 1 passed on the number the plan names. The other numbers of check 1 are the same under both.
+
+**A value stored on a gate.** The same review found that the release stores `loud` to 0.1 and `alike` and `low` to 0.01, and that the programs of T-5613, and this one, let a value stored exactly on a gate pass. T-2038 gated values that were not rounded. This plan did not name the choice.
+
+Both were found after the run, so the page names them and gives the counts under the other readings. `grid.py` has two switches, `TIES` and `BEGIN`, whose defaults are the run of the plan, and `readings.py` counts the 16 starts under the four combinations into `readings.txt`. The committed `output.txt` and `starts.csv` come out the same to the byte with the switches in place.

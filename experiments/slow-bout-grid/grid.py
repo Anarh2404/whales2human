@@ -25,6 +25,12 @@ sys.path[:0] = [str(ROOT / "experiments" / p) for p in ("slow-listeners", "whale
 import slow
 
 STARTS = tuple(k / 4 for k in range(16))
+# Two readings the plan did not name. The run of the plan is "admit" and "full". readings.py counts the others.
+# TIES: the release stores loud to 0.1 and low and alike to 0.01. "admit" lets a value stored on a gate pass,
+# "reject" makes it fail. BEGIN: the beginning of a bout as bouts() returns it, or "rounded" to 0.01 s as
+# slow.table writes it, before the score.
+TIES = "admit"
+BEGIN = "full"
 PAIRS = (("2022+2024", ("2022", "2024")), ("2023", ("2023",)))
 YEARS = ("2022", "2023", "2024")
 PREFIX = {"2022": "AMAR511", "2023": "AMAR700", "2024": "AMAR370"}
@@ -362,7 +368,8 @@ def build(pack, c):
         rows = slow.bouts(t, azc, loud, low)
         if not rows:
             continue
-        B[name] = [dict(begin=float(q[0]), end=float(q[1]), bearing=float(q[5]), snr=float(q[6])) for q in rows]
+        begin = (lambda x: round(float(x), 2)) if BEGIN == "rounded" else float
+        B[name] = [dict(begin=begin(q[0]), end=float(q[1]), bearing=float(q[5]), snr=float(q[6])) for q in rows]
         L[name] = [
             ("listener", float(centre), listener_bins(times, R[name]), np.zeros(0, int))
             for centre, times in slow.listeners(t, azc, [q[5] for q in rows])
@@ -384,6 +391,10 @@ def load_year(data, year):
     table = pq.read_table(path, columns=["recording", "second", "loud", "low", "alike", "x", "y", "up"])
     rec = np.array(table.column("recording").to_pylist())
     col = {c: table.column(c).to_numpy(zero_copy_only=False).astype(float) for c in ("second", "loud", "low", "alike", "x", "y", "up")}
+    if TIES == "reject":
+        col["loud"], col["low"], col["alike"] = np.round(col["loud"], 1), np.round(col["low"], 2), np.round(col["alike"], 2)
+    elif TIES != "admit":
+        raise SystemExit(f"TIES is {TIES!r}")
     v_c = np.column_stack([col["x"], col["y"], col["up"]])
     v_e = v_c @ np.linalg.inv(new["T"]).T @ old["T"].T
     with gzip.open(ROOT / f"experiments/whale-minutes/recordings/{year}.csv.gz", "rt") as f:

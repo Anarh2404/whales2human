@@ -1,8 +1,10 @@
 # T-XXXX · How much of the bout set, the listener score and H2 of T-2038 is an accident of where the bearing grid starts?
 
-@OWNER · #XXXX · T-XXXX · 2 January 2027 · a check of method on published recordings · exploratory · [plan](plan.md) · [output](output.txt) · [starts](starts.csv)
+@OWNER · #XXXX · T-XXXX · 2 January 2027 · a check of method on published recordings · exploratory · [plan](plan.md) · [output](output.txt) · [starts](starts.csv) · [two more readings](readings.txt)
 
-**On 2022 with 2024 the two verdicts do not move, and the p of H2 does. All 16 starts of both arrays say they go on hunting, and not answered. The p of H2 runs from 0.0183 to 0.1920 (median 0.1078) on the earlier array, 4 of 16 starts at or under .05, and from 0.0031 to 0.0931 (median 0.0324) on the corrected array, 12 of 16. A later page should quote that median and that range, not the p at one start. The bout set moves by about as much as the change of array: the median loss to another start of the same array is 157 of 1,099 bouts and 145 of 1,106, beside 157 of 1,099 and 164 of 1,106 lost between the two arrays. The comparison of the means is mixed. The corrected mean at the published start, −0.015180, sits inside the 16 means of the earlier array (−0.021715 to −0.009615). The earlier mean, −0.010745, sits outside every one of the 16 means of the corrected array (−0.021523 to −0.012323).**
+*Grok (grok-4.7-build) wrote the plan, the program, the tests and the page, and made the run. Claude Code supervised: it reran every command, counted the shares of lost bouts again with its own code, and added the section on two readings the plan did not name.*
+
+**On 2022 with 2024 the two verdicts do not move, and the p of H2 does. All 16 starts of both arrays say they go on hunting, and not answered. The p of H2 runs from 0.0183 to 0.1920 (median 0.1078) on the earlier array, 4 of 16 starts at or under .05, and from 0.0031 to 0.0931 (median 0.0324) on the corrected array, 12 of 16. A later page should quote that median and that range, not the p at one start. When a click the release stores exactly on a gate is left out, the verdicts are the same at all 16 starts, the p of H2 runs from 0.0309 to 0.2338 (median 0.1394) and from 0.0064 to 0.2092 (median 0.0601), and 2 and 6 of the 16 starts are at or under .05. The 16 starts share about seven bouts in ten, so they are not 16 tests. The bout set moves by about as much as the change of array: the median loss to another start of the same array is 157 of 1,099 bouts and 145 of 1,106, beside 157 of 1,099 and 164 of 1,106 lost between the two arrays. The comparison of the means is mixed. The corrected mean at the published start, −0.015180, sits inside the 16 means of the earlier array (−0.021715 to −0.009615). The earlier mean, −0.010745, sits outside every one of the 16 means of the corrected array (−0.021523 to −0.012323).**
 
 This adds one constant, from 0 to 3.75 degrees in steps of 0.25, to every bearing. No angle between two whales changes. No whale can have caused the constant. It is not a test. `2023` is the development season of [T-2038](../../discoveries/slow-click-listeners.md). It is reported beside. It decides nothing.
 
@@ -24,6 +26,8 @@ Both were run before any other start was scored. Both passed. The program would 
 | Published tables, 2023 | | | 559 | | −0.8463, p = 0.1827 |
 
 H2 on the rebuilt cases uses 466, 217, 465 and 214 beginnings, in 54, 25, 54 and 25 weeks. A recording with no listener is left out of H2, so those beginnings are fewer than the score's. The case counts stay 1,078, 574, 1,065 and 580.
+
+The corrected mean of 2022 with 2024 in this table, −0.015180, is not the −0.015336 on the page of T-5613. The plan took the number from the second count of that pull request as it stood when the plan was written. A review then found that the second count had not rounded the beginning of a bout to 0.01 s before the score, as its plan says, and the count was put right. This program takes the beginning as `bouts` returns it, so it gives the earlier number. [Both readings are below](#two-readings-the-plan-did-not-name).
 
 **Check 2.** A turn of 4 degrees. The grids repeat, so the bouts should come back with the same beginning and the bearing turned by 4 degrees. The plan did not require an exact match: the scan of `bouts` rotates by one place, and a tie across ±180 degrees can change which piece is kept.
 
@@ -114,6 +118,43 @@ Beside, `2023`. Both arrays at the published start say they go on hunting, and t
 
 The 16 starts fall into four groups of four that share the listener grid, up to a whole number of degrees: the fractional part of the turn. Inside a group the bout grid still moves. In every group, on both arrays and both season pairs, the four bout counts are not all equal. The spread is not only the 1 degree grid of `listeners`. On 2022 with 2024 the earlier array's four groups have bout counts 745 to 755, 756 to 760, 749 to 761 and 741 to 752. The means and the p of H2 also move inside those groups. A tie in the sort of `bouts`, or the scan of `listeners` at the wrap, can move a mean whose bout count does not. Here the bout count moves too.
 
+## Two readings the plan did not name
+
+*Counted after the run by the supervisor, with [readings.py](readings.py). All lines are in [readings.txt](readings.txt).*
+
+The run makes two choices that came with the second count of T-5613 and that the plan did not name. A review of that pull request found both after this plan was committed.
+
+**A value stored on a gate.** The release stores `loud` to 0.1 and `alike` and `low` to 0.01. The run lets a value stored exactly on a gate (11.8, 0.4, 0.55) pass. T-2038 gated values that were not rounded, and about half of the clicks stored on a gate were under it. Neither reading is the gate of T-2038.
+
+**The beginning of a bout.** The score in the run takes the beginning as `bouts` returns it. The first program of T-5613 rounds it to 0.01 s, as the published tables hold it.
+
+On 2022 with 2024, over the 16 starts. Smallest, median and largest.
+
+| | Earlier, on a gate passes (the run) | Earlier, on a gate fails | Corrected, on a gate passes (the run) | Corrected, on a gate fails |
+| --- | --- | --- | --- | --- |
+| Bouts at the published start, all seasons | 1,099 | 1,048 | 1,106 | 1,054 |
+| Starts with both published verdicts | 16 of 16 | 16 of 16 | 16 of 16 | 16 of 16 |
+| Mean change | −0.021715, −0.014172, −0.009615 | −0.019302, −0.011376, −0.008772 | −0.021523, −0.016322, −0.012323 | −0.019608, −0.012694, −0.010284 |
+| Starts whose interval leaves out 0 | 8 | 5 | 12 | 4 |
+| H2, points | −1.1382, −0.8475, −0.6567 | −1.0095, −0.7632, −0.5817 | −1.3220, −1.0552, −0.7946 | −1.2149, −0.9084, −0.6085 |
+| H2, p | 0.0183, 0.1078, 0.1920 | 0.0309, 0.1394, 0.2338 | 0.0031, 0.0324, 0.0931 | 0.0064, 0.0601, 0.2092 |
+| Starts with p ≤ .05 | 4 | 2 | 12 | 6 |
+| Bouts lost to the other array | 157 | 147 | 164 | 153 |
+| Bouts lost to another start | 66, 157, 190 | 60, 146, 180 | 46, 145, 166 | 48, 133, 160 |
+| Stable bouts | 777 | 747 | 811 | 770 |
+
+The three readings of the plan come out the same when a value on a gate fails. Every start of both arrays gives both published verdicts. The p of H2 has a range of 0.2029 and 0.2028, wider than 0.02. The second reading is mixed again: the corrected mean at the published start, −0.010673, lies inside the 16 means of the earlier array, and the earlier mean, −0.008772, lies above all 16 of the corrected array.
+
+What does move is how often p is small. On the corrected array 12 of 16 starts have p at or under .05 when a value on a gate passes, and 6 of 16 when it fails. The median p goes from 0.0324 to 0.0601. So the count of small p values depends on some 110,000 clicks whose side of the gate the release cannot give. The 16 starts are also not 16 tests: they are the same clicks, and 70% to 73% of the bouts are the same at every start. H2 was read on these seasons before, and everything here was counted after its outcome was known.
+
+Rounding the beginning to 0.01 s changes 3 of the 64 lines under either reading of the gate, all on the corrected array on 2022 with 2024, at turns of 0, 0.25 and 0.5 degrees. The mean moves by 0.00015 to 0.00016 (at the published start, from −0.015180 to −0.015336 when a value on a gate passes). No verdict, no count and no H2 value changes: the H2 step rounds the beginning in both.
+
+On 2023, which decides nothing, one start says a reaction when a value on a gate passes, and none does when it fails.
+
+The restricted reading on the stable bouts was not counted again under the other reading of the gate.
+
+The lines of the run in `readings.txt` agree with `starts.csv` on all 64 rows. The counts of lost and stable bouts there are made by code that does not call the program of the run, and they agree with `output.txt`: 157 and 164, 66 to 190 and 46 to 166, 777 and 811.
+
 ## What this cannot show
 
 There is no listener response to detect here. The design can show how far the bout count, the case count, the listener score and the p of H2 move under a constant that no whale can have caused. It cannot say which grid start is the right one, because none is. It cannot say the corrected directions are better or worse than the earlier ones. It cannot say a listener heard the slow clicks, or how far away it was. It cannot say the verdict of T-2038 is true or false. It cannot say which whales stopped and which began. The score is a net over cases.
@@ -125,9 +166,10 @@ There is no listener response to detect here. The design can show how far the bo
 ```sh
 python3 -I -B experiments/slow-bout-grid/test_grid.py
 python3 -I -B experiments/slow-bout-grid/grid.py DATA experiments/slow-bout-grid/output.txt experiments/slow-bout-grid/starts.csv
+for r in "admit full" "admit rounded" "reject full" "reject rounded"; do python3 -I -B experiments/slow-bout-grid/readings.py DATA $r; done | diff experiments/slow-bout-grid/readings.txt -
 ```
 
-Expect the six lines of check 1 to say `PASS`, with the counts in the table above, and check 2 to say `PASS` on every season, with one line `unmatched corrected 2022 AMAR511.20220812T130110Z 147.42`. Then `reading1 holds`, `reading2` ending in `mixed`, and `reading3 wider than 0.02`. The program writes `starts.csv` only when both checks pass. Columns are the array, the seasons, the start, the bout and case counts, the mean and its interval, the random-moment band, both verdicts, and H2. No click time and no source row.
+Expect the six lines of check 1 to say `PASS`, with the counts in the table above, and check 2 to say `PASS` on every season, with one line `unmatched corrected 2022 AMAR511.20220812T130110Z 147.42`. Then `reading1 holds`, `reading2` ending in `mixed`, and `reading3 wider than 0.02`. The program writes `starts.csv` only when both checks pass. Columns are the array, the seasons, the start, the bout and case counts, the mean and its interval, the random-moment band, both verdicts, and H2. No click time and no source row. The last command prints nothing when the four readings come out as committed. It takes about six minutes for each reading.
 
 ## Credits
 
