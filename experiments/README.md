@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4060 · Clock of station 16](quake-clock/README.md) · [#5545](https://github.com/DenisSergeevitch/whales2human/pull/5545) · [Plan](quake-clock/plan.md) · Run `python3 -I experiments/quake-clock/clock.py LEVELS score` with numpy and twelve files of sound levels. Expect `-> UTC` six times.
+
 [T-4240 · Learned count weights](../theories/failed/count-blend.md#replay) · [#5574](https://github.com/DenisSergeevitch/whales2human/pull/5574) · [Plan](count-blend/plan.md) · [Output](count-blend/result.txt) · [Second calculation](count-blend/check.txt). Expect −0.00410 bits per return.
 
 [T-2331 · Size of the next vertical move](../theories/failed/vertical-distance.md#replay) · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · [Plan](vertical-distance/plan.md) · [Date scores](vertical-distance/scores.txt) · Run `python3 -I experiments/vertical-distance/score.py` and `python3 -I experiments/vertical-distance/check.py` with NumPy. The latest step lost to memory on 1,096 comparisons pooled.
@@ -23,6 +25,8 @@
 [T-5560 · Leftover Gulf marks after a blind look](gulf-eye-check/README.md) · [#5560](https://github.com/DenisSergeevitch/whales2human/pull/5560) · [Plan](gulf-eye-check/plan.md) · Look took 18 of 53 marks for calls. Rest-and-quiet score +.016 on 17 encounters; floor missed; inconclusive.
 
 [T01 · Check clocks on two tags](tag-sync/README.md) · [Table plan](tag-sync/plan.md) · [Audio plan](tag-sync/audio-plan.md) · [Pair audit](tag-sync/results/pairs.csv). Check 253 combinations and 64 waveform pairings.
+
+[T-5573 · Visible counts and longer returns](../theories/failed/visible-overrun.md) · [Plan](visible-overrun/plan.md) · [Score](visible-overrun/score.py) · [#5573](https://github.com/DenisSergeevitch/whales2human/pull/5573)
 
 [T-5356 · SB02 coverage](stellwagen-flanks/README.md) · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · All 56 extended windows cross a file boundary.
 
@@ -74847,19 +74851,6 @@ python3 $A/replay.py "$D" WORK --page theories/failed/axis-memory.md
 
 Expect `3933 rows, 77 changed: 24 cut, 27 new` for the first repair and `54 changed` for the second. `links.py` says `3960 rows, 3785 on another line, 3438 with another link` for the repaired table and gives the published one back byte for byte. The four sums begin with `8351d107d0d365eb`, `58f7b080d641f9a0`, `d8b266bf68c2402c` and `c0d4a56941e9c25c`. `check.py` prints the counts of the page. `openers.py` prints a gain of +17.65% for T-2937, and +42.04% for the published table. `WORK` is a new folder outside the checkout and takes about 2 GB. `replay.py` needs a git checkout, because some pages run a program as it stood at an earlier commit. [choose.py](s19a-rows/choose.py) drew the list of programs, in a clean checkout of `c311eadb09`. Fixed seeds. Which sentences no longer hold was decided by reading.
 
-## Conversations that end inside a recording
-
-[Result](conversation-borders/README.md) · [Plan with dated notes](conversation-borders/plan.md) · [The 60 sentences](conversation-borders/sentences.csv) · [Every command of the first list](conversation-borders/commands.csv), [of the second](conversation-borders/commands-rest.csv), [those that our search had missed](conversation-borders/commands-late.csv). On 2 March 2015 one recording of [S19A](../SOURCES.md#s19a-retagged-deployment) holds 37 conversations, and [S01](../SOURCES.md#s01-dominica-dialogues) has them in three parts. [make.py](conversation-borders/make.py) writes copies of both tables in which each conversation is a recording of its own, [check.py](conversation-borders/check.py) compares the two tables of a copy, and [replay.py](conversation-borders/replay.py) runs a published command on the tables and on the copy. `$D` holds `dswp-2014-2016-retagged-maor-2025.csv` and `sperm-whale-dialogues.csv` in the versions [named on the page](conversation-borders/README.md#the-two-tables), and `COPY` is a new folder. Standard library, but for the programs that `replay.py` starts.
-
-```sh
-A=experiments/conversation-borders
-python3 -I $A/make.py "$D/dswp-2014-2016-retagged-maor-2025.csv" "$D/sperm-whale-dialogues.csv" COPY both
-python3 -I $A/check.py "$D/dswp-2014-2016-retagged-maor-2025.csv" "$D/sperm-whale-dialogues.csv" COPY
-shasum -a 256 COPY/S19A.csv COPY/dialogues.csv
-```
-
-Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues, then `Matched 3799 codas, 0 with another number. Split: 0 recordings of S01, 0 of S19A`. The two sums are `ab2a5f8741134182a2d666852fe8aa02f41b1254fdf38fb2ba072821642e67cf` and `76b5f8b1b98056fc402d30ad1a20b02d4fe7e492f0b195f61322d60f1b39e8ad`. How to run a single command again stands [on the page](conversation-borders/README.md#use-it).
-
 ## Which known faults change what your program says?
 
 [Page](../tools/try-faults.md) · [Plan with dated notes](try-faults/plan.md) · [The 124 commands](try-faults/lot.csv) · [Every answer](try-faults/results.csv). [tools/try_faults.py](../tools/try_faults.py) runs a program on copies of [S19A](../SOURCES.md#s19a-retagged-deployment) in which one [known fault](../tools/known-faults.md) is put right, and [check.py](try-faults/check.py) compares what it says with the merged audits. `NAMES` is a folder with the published inputs under the names that the commands use, `OUT` a new folder outside the checkout. Four commands need the output of others first. The [plan](try-faults/plan.md#the-pass-that-counts) says of which.
@@ -75401,3 +75392,16 @@ python3 tables.py sample
 ```
 
 Expected: [gates](two-at-once/gates.txt), [score](two-at-once/score.txt), [after](two-at-once/after.txt), [more](two-at-once/more.txt), [tables](two-at-once/tables.txt), [sample](two-at-once/sample.txt).
+
+## Conversations that end inside a recording
+
+[Result](conversation-borders/README.md) · [Plan with dated notes](conversation-borders/plan.md) · [The 60 sentences](conversation-borders/sentences.csv) · [Every command of the first list](conversation-borders/commands.csv), [of the second](conversation-borders/commands-rest.csv), [those that our search had missed](conversation-borders/commands-late.csv). On 2 March 2015 one recording of [S19A](../SOURCES.md#s19a-retagged-deployment) holds 37 conversations, and [S01](../SOURCES.md#s01-dominica-dialogues) has them in three parts. [make.py](conversation-borders/make.py) writes copies of both tables in which each conversation is a recording of its own, [check.py](conversation-borders/check.py) compares the two tables of a copy, and [replay.py](conversation-borders/replay.py) runs a published command on the tables and on the copy. `$D` holds `dswp-2014-2016-retagged-maor-2025.csv` and `sperm-whale-dialogues.csv` in the versions [named on the page](conversation-borders/README.md#the-two-tables), and `COPY` is a new folder. Standard library, but for the programs that `replay.py` starts.
+
+```sh
+A=experiments/conversation-borders
+python3 -I $A/make.py "$D/dswp-2014-2016-retagged-maor-2025.csv" "$D/sperm-whale-dialogues.csv" COPY both
+python3 -I $A/check.py "$D/dswp-2014-2016-retagged-maor-2025.csv" "$D/sperm-whale-dialogues.csv" COPY
+shasum -a 256 COPY/S19A.csv COPY/dialogues.csv
+```
+
+Expect `1079 codas changed` for S19A and `1162 codas changed` for the dialogues, then `Matched 3799 codas, 0 with another number. Split: 0 recordings of S01, 0 of S19A`. The two sums are `ab2a5f8741134182a2d666852fe8aa02f41b1254fdf38fb2ba072821642e67cf` and `76b5f8b1b98056fc402d30ad1a20b02d4fe7e492f0b195f61322d60f1b39e8ad`. How to run a single command again stands [on the page](conversation-borders/README.md#use-it).
