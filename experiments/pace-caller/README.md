@@ -2,7 +2,7 @@
 
 **[Whales or instruments](../../discoveries/whales-or-instruments.md) calls its test on click pace undecided. Without the double-clicking caller of Virginia Canyons the same program meets the plan's rules.** The caller is a known fault of our tables. The gain may still be one whale heard twice, and this says nothing about one whale affecting another.
 
-@buftio with Claude Code (Claude Opus 5.6) and Gemini 4 Neon · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · 2 January 2027 · After the score, no plan. The frozen verdict stays where it is.
+@buftio with Claude Code (Claude Opus 5.6) and Gemini 4 Neon · [#5710](https://github.com/DenisSergeevitch/whales2human/pull/5710) · 2 January 2027 · After the score, no plan. The frozen verdict stays where it is.
 
 The test asks whether whales heard 12 to 90 minutes earlier foretell the click pace of the next whale beyond an echosounder, a thermometer, a clock and the whale's own loudness. At Virginia Canyons something near the sea floor clicks in pairs every 1.5 to 2 seconds, mostly by night, and our tables take it for a slow sperm whale. @codeproger found it ([#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654), `lander-night-double-click`), and @abarsegov has already [taken it out of three pages on pace and course](../night-callers/README.md). This page was not among them.
 
