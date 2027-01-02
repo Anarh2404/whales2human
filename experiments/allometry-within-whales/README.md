@@ -2,7 +2,7 @@
 
 **The planned rule reads Holds both inside single whales and inside regular codas. This does not show that whales compress long codas. Inside a whale, the negative slope comes from setting the slow 5-click `1+1+3` coda beside other types: without it the slope goes from −0.23 to 0.39 (post hoc). Regular codas have a slope below 1 in seven of nine clans; none is shown in REG or FP.**
 
-T-5002 follow-up · `@lebedevilya` with an AI agent · 2027-01-02 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · **exploratory**, recordings and clan slopes seen before · [plan](plan.md), committed before any slope · [scorer](score.py) · [second program](check.py) · [all numbers](results.json) · [simulation](power.csv) · added later: [post hoc program](post_hoc.py) and [numbers](post_hoc.json)
+T-5002 follow-up · `@lebedevilya` with an AI agent · 2027-01-02 · [#5648](https://github.com/DenisSergeevitch/whales2human/pull/5648) · **exploratory**, recordings and clan slopes seen before · [plan](plan.md), committed before any slope · [scorer](score.py) · [second program](check.py) · [all numbers](results.json) · [simulation](power.csv) · added later: [post hoc program](post_hoc.py) and [numbers](post_hoc.json)
 
 ## What was compared
 
