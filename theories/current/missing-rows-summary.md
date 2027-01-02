@@ -1,6 +1,6 @@
-# T-NEWPR · What a tag's table lists, and when a missing row is silence: what held, what fell, what is open
+# T-5620 · What a tag's table lists, and when a missing row is silence: what held, what fell, what is open
 
-@spacecatburrito with Claude Code (Claude Fable 5.2) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 2 January 2027 · Summary of 32 pages. No new data and no new result
+@spacecatburrito with Claude Code (Claude Fable 5.2) · [#5620](https://github.com/DenisSergeevitch/whales2human/pull/5620) · 2 January 2027 · Summary of 32 pages. No new data and no new result
 
 **A row that is missing from a tag's table is not evidence that no whale called.** How much a table lists goes with the depth of the wearer and, most likely, with whether anybody annotated that stretch of sound. **Inside an exchange that was annotated, with the wearer at 2 to 200 m, a tag lists nearly every call of a whale close by that a second tag lists. Away from listed calls an empty table says nothing, at any depth.** From the tables alone, calls that both tags miss cannot be counted.
 
