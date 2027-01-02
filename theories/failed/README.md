@@ -1,5 +1,13 @@
 # Failed theories and what survived
 
+[T-5630 · Florida Keys file boundaries](fk-file-phase.md) · [#5630](https://github.com/DenisSergeevitch/whales2human/pull/5630) · The difference between stations hides two joins with over six hours unexplained.
+
+[T-5626 · FK01 background](fk01-turnover.md) · [#5626](https://github.com/DenisSergeevitch/whales2human/pull/5626) · Upright minus compromised after subtracting FK02 gave 0.951 and 3.034 dB against 3 required at both transitions.
+
+[T-5618 · CI01 card change](ci01-card.md) · [#5618](https://github.com/DenisSergeevitch/whales2human/pull/5618) · The restart matches exactly. One shift misses recording boundaries by at least 6,378 s.
+
+[T-5627 · OC02 spectral step](oc02-step.md) · [#5627](https://github.com/DenisSergeevitch/whales2human/pull/5627) · A rise at 2.4 kHz beat both controls on 13 dates but cleared the full test on five.
+
 [T-5597 · OC01 background](oc01-bands.md) · [#5597](https://github.com/DenisSergeevitch/whales2human/pull/5597) · A low frequency correction raised median error from 4.409 to 5.735 dB.
 
 [T02 · Relative tightening and vertical movement](relative-close.md) · [#5603](https://github.com/DenisSergeevitch/whales2human/pull/5603) · The change in two pauses lost to history on 13 of 14 dates. Even two separately chosen multipliers could not save 1% on these forecasts.
@@ -10,7 +18,7 @@
 
 [T-5521 · PM01 and PM02 starts](pm-pairs.md) · [#5521](https://github.com/DenisSergeevitch/whales2human/pull/5521) · A fixed correction missed 5,420 of 13,440 half hours. Both double starts leave short gaps at nominal rate ([#5596](https://github.com/DenisSergeevitch/whales2human/pull/5596)).
 
-[T-5522 · Channel Islands clocks](channel-clocks.md) · [#5522](https://github.com/DenisSergeevitch/whales2human/pull/5522) · Every day fits separately. Three CI01 starts require 4.43 ms beyond one second.
+[T-5522 · Channel Islands clocks](channel-clocks.md) · [#5522](https://github.com/DenisSergeevitch/whales2human/pull/5522) · Every day fits separately. Three CI01 starts require 4.43 ms beyond one second. [#5619](https://github.com/DenisSergeevitch/whales2human/pull/5619) · The jump screen caught 64 of 1,188 artificial gaps.
 
 [T-2331 · Size of the next vertical move](vertical-distance.md) · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · The latest step gave 32.13 m error against 32.07 m remembering the first. The seasons disagreed.
 
@@ -31,6 +39,8 @@
 [T-4240 · Choosing another visible count](any-visible.md) · [#5570](https://github.com/DenisSergeevitch/whales2human/pull/5570) · The best visible row matched 261 times versus 454 for five on 547 cued returns.
 
 [T-5072 · Tempo at fixed count](still-tempo.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · Scaling prior motion by tempo lost on five dates combined.
+
+[T-5610 · What a fast opening tells a companion](listener-side.md) · [#5610](https://github.com/DenisSergeevitch/whales2human/pull/5610) · It improved on the companion's own movement on 6 of 7 dates, p .070. The fast openings that fitted came from dives already begun.
 
 [T-5072 · First change of depth](still-exit.md) · [#5415](https://github.com/DenisSergeevitch/whales2human/pull/5415) · Tightening gaps lost to travel and mean rate for first sustained two-metre crossings.
 
@@ -1808,6 +1818,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-2247 · Incomplete peak sets accompanied every lost correct grouping](id-detecttransfer.md) | Search retained 80/191 correct groupings on Remote and 21/57 on S04. Every lost grouping lacked at least one original mark. | The T-2248 check retained only 75/151 Remote groupings without extra marks. Validate the search on independently timed clicks. |
 | [T-5487 · Peak offsets on shared May marks](may-offsets.md) | Narrow came later on 24.54% and 17.22% of the joint hits at 2 ms. | Compare timing on the 139 shared human marks in Norway. |
 | [T-2248 · Removing windows with extra worksheet marks did not restore peak recovery](id-markcompetition.md) | Without extra marks Remote kept 75/151 original hits and S04 kept 21/43. Of 592 missed peaks, 416 ranked below the seven-pick limit. | Check whether ranking by contrast against the local background improves recovery. |
+| [T-5481 · Why did a peak miss the list?](hydro-blocks.md) | At a 6 kHz lower edge in June, low rank alone accounted for 50% of the lost link weight. A strict majority was required. | Count regained and displaced matches under a shorter minimum spacing. |
 | [T-2262 · The largest height gap often recovered the count but overcounted Remote](id-gapcount.md) | Exact counts reached 668/1510 on Remote and 797/1147 on S04. Mean absolute error on Remote was 1.968 versus 1.803 for a constant three. | Check annotation presence across all full seconds including unmarked intervals. |
 | [T-2268 · A half-second shift changed recovery of 530 Remote and 152 S04 marks](id-gridphase.md) | The shift changed 9.57% of Remote and 3.88% of S04 matches. Without July 9, 2022 the Remote rate increased to 10.36%, above the planned limit. | Test whether requiring the same selected peak in both grids improves agreement at equal volume. |
 | [T-2196 · Waiting for an eighth mark to check a partition](id-trackrepeat.md) | S07 decisions stayed unchanged on eligible cases. Remote gained one exact result in 186 and S04 tied a seven-mark control at 51/51. | Evaluate complete recordings including cases without a later isolated mark. |
