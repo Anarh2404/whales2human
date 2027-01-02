@@ -6,7 +6,7 @@ Does a tagged caller's fast opening tell a tagged companion more about the calle
 | --- | --- |
 | [score.py](score.py) | The planned score and the planned attempts to break it. `--coverage` counts predictors, `--power` and `--power-four` invent outcomes, none of them reads a real one |
 | [after.py](after.py) | Looks made after the score. They change no verdict |
-| [planted.py](planted.py) | How often the rule passes if the openings told something, on the real dives. Made after the score, in place of `--power`, whose invented outcomes contradict each other |
+| [planted.py](planted.py) | How often the rule passes if the openings told something, on the real dives. Its scenes keep an odds ratio, not the shares gone. Made after the score, in place of `--power`, whose invented outcomes contradict each other |
 | [recount.py](recount.py) | A second program, written from the plan alone before its writer saw `score.py` or a result. Two things were added after that blind run: the weights in the standardisation, and the comparison case by case |
 | [results/](results/) | Printed output, and [one row for each case](results/cases.csv): row of S19A, caller, companion, fast, gone, bits of the state alone. No data of the sources is copied |
 
