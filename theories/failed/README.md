@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T02 · Frequency balance and the next click](sparring-spectrum-gap.md) · Adding the other track’s spectral balance raised timing error from 40.11 to 43.03 ms off Mauritius.
+
 [T-5630 · Florida Keys file boundaries](fk-file-phase.md) · [#5630](https://github.com/DenisSergeevitch/whales2human/pull/5630) · The difference between stations hides two joins with over six hours unexplained.
 
 [T-5626 · FK01 background](fk01-turnover.md) · [#5626](https://github.com/DenisSergeevitch/whales2human/pull/5626) · Upright minus compromised after subtracting FK02 gave 0.951 and 3.034 dB against 3 required at both transitions.
