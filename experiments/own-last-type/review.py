@@ -3,7 +3,8 @@
 python3 -IB review.py coverage DATA    what the planned shuffle mixed, and what this one can change. Counts only
 python3 -IB review.py worlds DATA      how often it notices copies, on made-up worlds only
 python3 -IB review.py score DATA       the check on the real pairs
-python3 -IB review.py more DATA         two counts added after that check, without a vote"""
+python3 -IB review.py more DATA         two counts added after that check, without a vote
+python3 -IB review.py exact DATA        after the second review: every way to deal the types, and the stricter rule for copies"""
 
 import sys
 from collections import Counter, defaultdict
@@ -133,6 +134,74 @@ def score(rows, talks):
         print(f"{held}: largest share of copies not ruled out {top}%", flush=True)
 
 
+def ways(a, b):
+    """All tables that dealing b anew can give with a, and the number of ways to each. Tables are 16 counts, first type by second"""
+    from math import comb
+    total = [int((a == i).sum()) for i in range(4)]
+    done = {((0,) * 16, tuple(int((b == j).sum()) for j in range(4))): 1}
+    for i in range(4):  # the calls after first type i draw their second types from what is left
+        new = defaultdict(int)
+        for (t, left), w in done.items():
+            for x in range(min(total[i], left[0]) + 1):
+                for y in range(min(total[i] - x, left[1]) + 1):
+                    for z in range(min(total[i] - x - y, left[2]) + 1):
+                        q = total[i] - x - y - z
+                        if q > left[3]:
+                            continue
+                        k, n = w, total[i]
+                        for c in (x, y, z):
+                            k, n = k * comb(n, c), n - c
+                        u = list(t)
+                        u[4 * i : 4 * i + 4] = x, y, z, q
+                        new[tuple(u), (left[0] - x, left[1] - y, left[2] - z, left[3] - q)] += k
+        done = new
+    return {t: w for (t, _), w in done.items()}
+
+
+def exact(ps, held):
+    """Share of all ways to deal the second types inside the groups that tell at least as much as the real one"""
+    a, b, g = s.column(ps, "a"), s.column(ps, "b"), s.groups(ps, held)
+    done = {(0,) * 16: 1}
+    for k in range(g.max() + 1):
+        new, one = defaultdict(int), ways(a[g == k], b[g == k])
+        for t, v in done.items():
+            for u, w in one.items():
+                new[tuple(x + y for x, y in zip(t, u))] += v * w
+        done = new
+    def tells(t):
+        q = np.array(t).reshape(4, 4) / len(a)
+        e = np.outer(q.sum(1), q.sum(0))
+        return float((q[q > 0] * np.log(q[q > 0] / e[q > 0])).sum())
+    seen, every = s.information(a, b)[0], sum(done.values())
+    high = sum(w for t, w in done.items() if tells(t) >= seen - 1e-12)
+    return high, every, len(done)
+
+
+def again(rows, talks):
+    """After the second review"""
+    strict = lambda ps: [p for p in ps if rows[p["i"]]["line"] not in s.copies() and rows[p["i"] - 1]["line"] not in s.copies()]
+    rng, ps = np.random.default_rng(SEED + 3), pairs(rows, talks)
+    links = f.link(FOLDER, rows)
+    print("calls without a row in S19A", sum(q is None for q in links), "· of these with the conversation of their neighbours", sum(q is None and t is not None for q, t in zip(links, talks)), "· without one", sum(t is None for t in talks))
+    for name, some in (("both-copies rule", ps), ("stricter, either copy", strict(ps))):
+        a, b = s.column(some, "a"), s.column(some, "b")
+        print(f"{name}: pairs {len(some)} · of one type {(a == b).sum()}")
+        seen, mean, p = s.chance(some, "own", SHUFFLES, rng)
+        print(f"  own, as planned   seen {seen:.4f} · shuffled {mean:.4f} · p {p:.4f}")
+        seen, mean, p = s.chance(some, "own, one whale", SHUFFLES, rng)
+        high, every, tables = exact(some, "own, one whale")
+        box = movable(some, "own, one whale")
+        print(f"  own, one whale    seen {seen:.4f} · shuffled {mean:.4f} · p {p:.4f} by {SHUFFLES} shuffles · can change {sum(map(len, box))} in {len(box)} groups · EXACT p {high / every:.5f} ({tables} tables)")
+        out = []
+        for d in sorted({x["date"] for x in some}):
+            h, e, _ = exact([x for x in some if x["date"] != d], "own, one whale")
+            out.append((h / e, d))
+        print(f"  exact p without one date: {min(out)[0]:.4f} ({min(out)[1]}) to {max(out)[0]:.4f} ({max(out)[1]}), .05 or less in {sum(x[0] <= .05 for x in out)} of {len(out)}")
+        for who, take in list(PARTS.items())[1:]:
+            h, e, _ = exact([x for x in some if take(x)], "own, one whale")
+            print(f"  {who}: exact p {h / e:.4f}")
+
+
 def more(rows, talks):
     ps = pairs(rows, talks)
     clear = [p for p in ps if p["own"] < 4]
@@ -153,5 +222,6 @@ def more(rows, talks):
 if __name__ == "__main__":
     what, folder = sys.argv[1:3]
     rows, _ = s.codas(folder)
+    FOLDER = folder
     talks = conversations(folder, rows)
-    {"coverage": coverage, "worlds": worlds, "score": score, "more": more}[what](rows, talks)
+    {"coverage": coverage, "worlds": worlds, "score": score, "more": more, "exact": again}[what](rows, talks)

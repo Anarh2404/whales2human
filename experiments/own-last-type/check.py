@@ -92,6 +92,56 @@ def deal(cases, key, times, rng):
     return seen, total / times, high / (times + 1), alike, same / times
 
 
+def orders(left, n):
+    """every different row of n letters out of the stock `left`"""
+    if n == 0:
+        yield ()
+        return
+    for k in list(left):
+        if left[k]:
+            left[k] -= 1
+            for rest in orders(left, n - 1):
+                yield (k, *rest)
+            left[k] += 1
+
+
+def every_way(cases):
+    """exact share of all ways to deal the second types inside one whale and own last call that tell at least as much"""
+    box = defaultdict(list)
+    for c in cases:
+        box[c["one"]].append((c["first"], c["second"]))
+    fixed, sums = Counter(), Counter({(): 1})
+    for v in box.values():
+        if len({a for a, _ in v}) < 2 or len({b for _, b in v}) < 2:
+            fixed.update(v)
+            continue
+        mine = Counter(tuple(sorted(Counter(zip((a for a, _ in v), o)).items())) for o in orders(Counter(b for _, b in v), len(v)))
+        new = Counter()
+        for x, n in sums.items():
+            for y, m in mine.items():
+                z = Counter(dict(x))
+                z.update(dict(y))
+                new[tuple(sorted(z.items()))] += n * m
+        sums = new
+
+    def tells(free):
+        q = Counter(fixed)
+        q.update(dict(free))
+        n = sum(q.values())
+        one, two = Counter(), Counter()
+        for (a, b), k in q.items():
+            one[a] += k
+            two[b] += k
+        return sum(k / n * log(k * n / one[a] / two[b]) for (a, b), k in q.items() if k)
+
+    real = Counter((c["first"], c["second"]) for c in cases)
+    n = sum(real.values())
+    one, two = Counter(c["first"] for c in cases), Counter(c["second"] for c in cases)
+    seen = sum(k / n * log(k * n / one[a] / two[b]) for (a, b), k in real.items())
+    high = sum(m for x, m in sums.items() if tells(x) >= seen - 1e-12)
+    return high, sum(sums.values()), len(sums)
+
+
 def main(folder):
     folder, rng = Path(folder), random.Random(5543)
     people = [r for r in read(folder / "DominicaCodas.csv") if r["Clan"] == "EC1" and "noise" not in r["CodaType"].lower()]
@@ -145,12 +195,13 @@ def main(folder):
                 wears = c["who"] == "1"
                 case["one"] = (file, "1", case["own"]) if wears else (tag, c["bout"], c["who"], said.get((c["bout"], c["who"]), "none") or "another")
                 case["lost"] = not wears and c["bout"] is None
+                case["copy"] = calls[i - 1]["row"] in again or c["row"] in again
                 everything.append(case)
                 if not (calls[i - 1]["row"] in again and c["row"] in again):
                     cases.append(case)
             last[c["who"]] = c["kind"]
             said[c["bout"], c["who"]] = c["kind"]
-    print("pairs", len(everything), "· every call once", len(cases), "· dates", len({c["day"] for c in cases}))
+    print("pairs", len(everything), "· both-copies rule", len(cases), "· dates", len({c["day"] for c in cases}))
 
     keys = {
         "mix": lambda c: (c["file"], c["who"]),
@@ -159,7 +210,7 @@ def main(folder):
         "own+talk": lambda c: (c["file"], c["talk"], c["who"], c["own"]),
         "own+stage": lambda c: (c["file"], c["who"], c["own"], c["phase"]),
     }
-    for title, some in (("as in the preprint", everything), ("every call once", cases)):
+    for title, some in (("as in the preprint", everything), ("both-copies rule", cases)):
         for k, key in keys.items():
             seen, mean, p, alike, same = deal(some, key, 4000, rng)
             print(f"{title:20} {k:10} seen {seen:.4f} · shuffled {mean:.4f} · p {p:.4f} · alike {alike} · expected {same:.1f}", flush=True)
@@ -178,6 +229,11 @@ def main(folder):
         free = sum(len(v) for v in box.values() if len({c["first"] for c in v}) > 1 and len({c["second"] for c in v}) > 1)
         seen, mean, p, alike, same = deal(some, lambda c: c["one"], 4000, rng)
         print(f"{title:28} pairs {len(some)} · can change {free} · seen {seen:.4f} · shuffled {mean:.4f} · p {p:.4f} · alike {alike} · expected {same:.1f}", flush=True)
+    print("\nAfter the second review: every way to deal the types")
+    for title, some in (("both-copies rule", held), ("stricter, either copy", [c for c in everything if not c["lost"] and not c["copy"]])):
+        high, all_ways, tables = every_way(some)
+        seen, mean, p, alike, same = deal(some, keys["own"], 4000, rng)
+        print(f"{title:28} pairs {len(some)} · alike {alike} · {high} of {all_ways} ways, {tables} tables, exact p {high / all_ways:.5f} · own as planned p {p:.4f}", flush=True)
 
 
 main(sys.argv[1])

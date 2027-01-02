@@ -141,7 +141,7 @@ Checks 1 to 6 use 9,999 shuffles, seed 20270102, and the 1,095 pairs unless a ch
 **The check, `own, one whale`.** The same pairs, measure and 9,999 shuffles, seed 20270103.
 - Second whale wears the tag (`Whale` 1): shuffled inside file and own last call, as planned. It is one animal through the file.
 - Second whale is another: shuffled only inside one conversation of S19A (`Tag` and `Bout`), number and own last call. Its own last call has to stand in that conversation too.
-- A call of the dialogue table is linked to S19A by tag, number of clicks, first gap and a start within 0.05 s. Twelve calls have no partner. They take the conversation of the nearest linked calls on both sides if these agree. Otherwise a pair of a whale without the tag is left out. None is.
+- A call of the dialogue table is linked to S19A by tag, number of clicks, first gap and a start within 0.05 s. Twelve calls have no partner. They take the conversation of the nearest linked calls on both sides if these agree. Otherwise a pair of a whale without the tag is left out. None is. *Corrected 2 January 2027, found by @DenisSergeevitch: 106 calls of the dialogue table have no row in S19A. 94 of them take the conversation of their neighbours, and 12 stay without one.*
 
 It can change **61 pairs** in 13 groups on six dates, 20 of the whale with the tag and 41 of others. None is from 2 March 2015. `own, one conversation` holds the conversation for the whale with the tag too and can change 53.
 **What each outcome changes**
@@ -167,3 +167,7 @@ These rates hold for copies spread evenly over all calls and for nothing else. T
 The second program [check.py](check.py) gets the same check, written for it anew.
 ### Result of this check
 *Added after it ran.* p .0511 ([review.txt](review.txt)), .0537 in the second program. By the rule: **no excess detected**, by a hair. Without one date p lies between .0063 and .29. The planned reading "more" is limited to the shuffle by file. Check 1 above did not test this fault: it took the conversations of S19A only to find the own last call and still shuffled over the file. Checks 2 to 4 and 6 mix whales in the same way, so their p-values do not support the planned reading. [Two more counts](review-more.txt) were added afterwards and have no vote.
+## After the second review
+*2 January 2027. Written and committed before we ran it. @DenisSergeevitch had counted both already, and we had read his numbers.*
+- **The exact chance.** `own, one whale` can deal its second types in a limited number of ways. We add up all of them in place of 9,999 random ones, in both programs. The planned p of .0511 stays on the page beside it. The rule above is read with the exact p, because a limit should not hang on a random draw: above .05 is "no excess detected", between .01 and .05 is **undecided**.
+- **Both copies.** Rule 4 is called "every call once", and that says too much. It leaves out a pair only if *both* of its calls stand in the table a second time, from the other tag. A call can stay twice if its neighbour differs: lines 2509 and 2511 stand beside 2221 and 2223. The rule stays as it is and is now called the *both-copies rule*. A stricter one leaves out a pair if *either* call is such a second copy. It is counted for the planned shuffle and for `own, one whale`. If a verdict differs, the page says so.
