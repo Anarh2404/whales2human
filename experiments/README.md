@@ -1,7 +1,5 @@
 # Reproduce the findings
 
-[T-2748 · Overlap after a slow series](../theories/failed/slow-divergence.md) · [#5721](https://github.com/DenisSergeevitch/whales2human/pull/5721) · [Plan](slow-divergence/PLAN.md) · Run sh replay.sh in [slow-divergence](slow-divergence/). The forecast increased error on 42 weeks.
-
 [T-5642 · HI05 control coverage](../theories/current/hi04-noise.md) · [#5642](https://github.com/DenisSergeevitch/whales2human/pull/5642) · Six of 21 dates qualify. No full comparison week.
 
 [T-5480 · Timing of a rise forecast](rise-placement/README.md) · [#5647](https://github.com/DenisSergeevitch/whales2human/pull/5647) · [Plan](rise-placement/plan.md) · Two standard-library calculations agree on 194 decisions. The gain reverses without 31 March.
@@ -2333,6 +2331,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-2748 · Can a ship passage time a common disturbance?](passage-onsets/README.md#replay) · [Plan](passage-onsets/plan.md) · [Recount](passage-onsets/check.txt). One of 982 slow-click recordings matched a retained passage. None of the three pairs matched.
 
 [T-2748 · Was a listener direction eligible before onset?](recheck-slow-listener-prefix/README.md#replay) · [Frozen plan](recheck-slow-listener-prefix/plan.md) · The primary split is 185 certified, 96 below 30 clicks and 330 indeterminate in the pinned T-2038 tables.
+
+[T-2748 · Overlap after a slow series](../theories/failed/slow-divergence.md) · [#5721](https://github.com/DenisSergeevitch/whales2human/pull/5721) · [Plan](slow-divergence/PLAN.md) · Run sh replay.sh in [slow-divergence](slow-divergence/). The forecast increased error on 42 weeks.
 
 [T-2748 · Predecessor gaps at slow-click onset](pace-certificates/README.md) · [Plan](pace-certificates/plan.md) · [Replay](pace-certificates/audit.py)
 
