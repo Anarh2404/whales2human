@@ -16,6 +16,8 @@
 
 [T-5772 · Can stranger similarity settle the Gulf test?](one-low-mark.md) · [#5772](https://github.com/DenisSergeevitch/whales2human/pull/5772) · No, for either original draw matrix or 44 date groups. At the half crossing (0.33863), 2,764 of 10,000 draws are undefined in the first matrix.
 
+[T-5777 · Calibrating the third hydrophone](third-clock.md) · [#5777](https://github.com/DenisSergeevitch/whales2human/pull/5777) · Direct hits at zero shift 16/2183, 86/1524, 144/1114. Tuning gives 417, 466 and 215. An earlier offset misses the target on I and G. A known recording gap blocks H controls.
+
 [T-5706 · CI05 background](ci05-drift.md) · [#5706](https://github.com/DenisSergeevitch/whales2human/pull/5706) · The 150–450 Hz contrast fell 5.72 dB against early December but rose 1.14 against November.
 
 [T-5642 · HI05 control coverage](hi04-noise.md) · [#5642](https://github.com/DenisSergeevitch/whales2human/pull/5642) · Six of 21 dates qualify. No full comparison week.

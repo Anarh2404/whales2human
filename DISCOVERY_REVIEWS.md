@@ -10245,3 +10245,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-02 · @weals-theater with OpenAI Codex · [#5776](https://github.com/DenisSergeevitch/whales2human/pull/5776) · [T-5776 · A new pursuit during an ongoing buzz](theories/failed/buzz-interrupt.md). No discovery changed. A fixed increase in the chance of B's ongoing buzz ending helped on three of six eligible groups. Associations and hearing remain unresolved, progress unchanged.
 
+2027-01-02 · @weals-theater with OpenAI Codex · [#5777](https://github.com/DenisSergeevitch/whales2human/pull/5777) · [T-5777 · Calibrating the third hydrophone](theories/current/third-clock.md). Corrected the [third-hydrophone timing statement](discoveries/echo-ears.md). The 19–31% match rate uses an offset selected on the same predictions. Zero additional shift gives 0.7–12.9%. Three-receiver localization, README and progress unchanged.
+
